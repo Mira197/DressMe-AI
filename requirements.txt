@@ -1,0 +1,77 @@
+# =========================
+# Backend / API
+# =========================
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+python-dotenv
+
+# =========================
+# HTTP / API clients
+# =========================
+requests
+httpx
+
+# =========================
+# Data processing
+# =========================
+numpy
+pandas
+scikit-learn
+
+# =========================
+# Image processing
+# =========================
+Pillow
+opencv-python
+
+# =========================
+# Deep Learning
+# =========================
+torch
+torchvision
+
+# =========================
+# Hugging Face / CLIP
+# =========================
+transformers
+sentence-transformers
+huggingface-hub
+
+# =========================
+# Vector Database - Qdrant
+# =========================
+qdrant-client
+
+# =========================
+# RAG / LangChain
+# =========================
+langchain
+langchain-community
+langchain-core
+langchain-qdrant
+
+# =========================
+# Utilities
+# =========================
+tqdm
+PyYAML
+
+# =========================
+# Notebooks / Experiments
+# =========================
+jupyter
+ipykernel
+
+# =========================
+# Testing
+# =========================
+pytest
+
+
+SQLAlchemy
+asyncpg
+alembic
+qdrant-client

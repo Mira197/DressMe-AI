@@ -1,0 +1,152 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# =========================
+# Environment variables / secrets
+# =========================
+.env
+.env.local
+.env.*.local
+.env*
+
+# Keep the template
+!.env.example
+
+# =========================
+# IDE / Editors
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Frontend / Node.js
+# =========================
+node_modules/
+frontend/node_modules/
+
+# Vite / frontend caches
+.vite/
+.cache/
+*.tsbuildinfo
+vite.config.*.timestamp-*
+
+# Frontend build outputs
+frontend/dist/
+frontend/build/
+dist/
+build/
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Figma Make generated / local state
+# =========================
+frontend/.figma/design-context/
+frontend/.plugins/
+frontend/.opencode-skills/
+
+# If these folders appear at project root
+.figma/design-context/
+.plugins/
+.opencode-skills/
+
+# Figma / agent temporary files
+.claude-replay.*
+.tmp-*
+
+# =========================
+# Data
+# =========================
+data/raw/
+data/processed/
+
+# Keep placeholders if needed
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# =========================
+# AI / ML models
+# =========================
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+*.safetensors
+
+models/
+checkpoints/
+
+# =========================
+# Hugging Face cache
+# =========================
+huggingface/
+hf_cache/
+
+# =========================
+# Qdrant local storage
+# =========================
+qdrant_storage/
+storage/
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.temp
+~$*
+
+# =========================
+# Coverage / tests
+# =========================
+.coverage
+htmlcov/
+.pytest_cache/
+
+# =========================
+# Local databases
+# =========================
+*.db
+*.sqlite
+*.sqlite3
