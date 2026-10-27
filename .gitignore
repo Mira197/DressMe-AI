@@ -150,3 +150,61 @@ htmlcov/
 *.db
 *.sqlite
 *.sqlite3
+
+# =========================
+# Codex scratch files (not source/notebooks)
+# =========================
+.codex_cell_*.txt
+
+# Additional Python environments and caches
+*_venv/
+venv-*/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+.hypothesis/
+*.egg
+.coverage.*
+coverage.xml
+
+# Local temporary files and logs
+*.log.*
+*.pid
+*.pid.lock
+*.tmp.*
+*.temp.*
+.tmp/
+tmp/
+temp/
+
+# SQLite sidecars
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# BO1 runtime/test storage only; preserve source, tests, JSON configs and notebooks
+ai/bo1_aya/**/bo1_aya_qdrant_data/
+ai/bo1_aya/**/bo1_aya_qdrant_storage/
+ai/bo1_aya/bo1_aya_qdrant_data/
+ai/bo1_aya/bo1_aya_qdrant_storage/
+ai/bo1_aya/bo1_aya_api_????????/
+ai/bo1_aya/bo1_aya_6d_????????/
+
+# Large exported model weights; keep processors/tokenizers/configuration files
+*.gguf
+*.ggml
+*.tflite
+ai/bo1_aya/bo1_aya_models/**/*.bin
+ai/bo1_aya/bo1_aya_models/**/*.bin.index.json
+
+# BO1 exploratory Colab notebooks retained locally, excluded from GitHub
+/bo1_aya_Single_Image_Garment_3D_Exploration (1).ipynb
+/bo1_aya_Single_Image_Garment_3D_Exploration_CORRIGE.ipynb

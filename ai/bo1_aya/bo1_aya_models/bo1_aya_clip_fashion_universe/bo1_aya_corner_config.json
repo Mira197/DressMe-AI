@@ -1,0 +1,73 @@
+{
+  "model_id": "openai/clip-vit-base-patch32",
+  "model_type": "CLIP ViT-B/32 (pretrained, not fine-tuned)",
+  "transformers_version_at_export": "5.20.2",
+  "classification_method": "cosine similarity; mean of two text prompts per corner",
+  "universes_and_corners": {
+    "Wardrobe Studio": {
+      "Knit & Tops": [
+        "a product photo of a knitted cardigan or sweater",
+        "a product photo of a t-shirt or shirt or blouse"
+      ],
+      "Denim & Bottoms": [
+        "a product photo of jeans or trousers",
+        "a product photo of shorts or a skirt"
+      ],
+      "Dress Avenue": [
+        "a product photo of a dress",
+        "a product photo of an evening gown"
+      ],
+      "Outerwear Lab": [
+        "a product photo of a jacket",
+        "a product photo of a coat or blazer"
+      ],
+      "Sneaker Station": [
+        "a product photo of casual sneakers",
+        "a product photo of running sneakers"
+      ],
+      "Shoe Gallery": [
+        "a product photo of high heels or sandals",
+        "a product photo of boots or formal shoes"
+      ],
+      "Sport Corner": [
+        "a product photo of sportswear leggings",
+        "a product photo of sportswear tracksuit"
+      ]
+    },
+    "Vanity Lounge": {
+      "Perfume Bar": [
+        "a product photo of a perfume bottle",
+        "a product photo of a fragrance spray"
+      ],
+      "Makeup Artist Studio": [
+        "a product photo of lipstick or lip gloss",
+        "a product photo of makeup palette or mascara"
+      ],
+      "Skincare Spa": [
+        "a product photo of face cream or moisturizer",
+        "a product photo of a facial skincare serum"
+      ],
+      "Bag Boutique": [
+        "a product photo of a handbag",
+        "a product photo of a shoulder bag or purse"
+      ],
+      "Jewelry Box": [
+        "a product photo of a necklace or earrings",
+        "a product photo of a bracelet or ring"
+      ],
+      "Watch & Shades": [
+        "a product photo of a wristwatch",
+        "a product photo of sunglasses"
+      ],
+      "Nail Bar": [
+        "a product photo of nail polish",
+        "a product photo of manicure nail cosmetics"
+      ],
+      "Hair Accessories": [
+        "a product photo of hair clips or barrettes",
+        "a product photo of a headband or hair scrunchie"
+      ]
+    }
+  },
+  "review_margin": 0.025
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>My Fashion Rooms — showroom interactif BO1 Aya</title>
+<link rel="stylesheet" href="bo1_aya_FashionRoomsPrototype.css">
+<script src="bo1_aya_FashionRoomsPrototype.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller aux pièces</a>
+<header class="mast">
+  <a href="#home" class="brand">DressMe<span>YOUR STYLE, AT HOME.</span></a>
+  <span class="prototype-badge"><i aria-hidden="true"></i> Prototype interactif · hors connexion</span>
+  <button id="preview-guide" class="quiet">Comment explorer <span aria-hidden="true">↗</span></button>
+</header>
+<main id="main" tabindex="-1"></main>
+<section class="preview-tools" aria-labelledby="preview-title">
+  <details id="preview-details">
+    <summary id="preview-title">Votre photo, dans le décor <span>· aperçu local facultatif</span></summary>
+    <div class="preview-tools-content">
+      <p>Choisissez une collection dans une room, puis une ou plusieurs photos. Elles restent des aperçus non enregistrés et non classés, visibles seulement jusqu’à la fermeture de cette page.</p>
+      <label for="photo">Photos d’aperçu · PNG, JPEG ou WEBP, 25 Mo maximum par photo</label>
+      <input id="photo" type="file" multiple accept="image/png,image/jpeg,image/webp" disabled aria-describedby="upload-context">
+      <p id="upload-context">Entrez dans une room et sélectionnez une collection.</p>
+      <button id="clear" class="quiet" disabled>Retirer tous les aperçus</button>
+    </div>
+  </details>
+  <p id="upload-status" class="upload-status" role="status" aria-live="polite"></p>
+</section>
+<button class="aya" id="aya"><span class="aya-spark" aria-hidden="true">✧</span><span>Une question à Aya ?</span></button>
+<dialog id="assistant" aria-labelledby="assistant-title">
+  <button class="dialog-close" data-close="assistant" aria-label="Fermer l’aperçu Aya">×</button>
+  <span class="eyebrow">AYA · EMPLACEMENT CONTEXTUEL</span>
+  <h2 id="assistant-title">Un peu d’aide pour<br>faire de la place ?</h2>
+  <p id="assistant-context"></p>
+  <p class="disclaimer">Le chat LangGraph existant sera réutilisé après validation. Aucun agent, outil ou message n’est exécuté ici.</p>
+  <div id="assistant-actions" class="assistant-actions"></div>
+</dialog>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <button class="dialog-close" data-close="sheet" aria-label="Fermer la fiche">×</button>
+  <div id="sheet-content"></div>
+</dialog>
+<div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+<footer><span>MY FASHION ROOMS</span><p>Décors illustratifs CSS/SVG · photos locales d’aperçu uniquement.<br>Aucun accès à vos articles, aucune classification, aucune sauvegarde.</p><span>BO1 AYA · DESIGN STUDY 02</span></footer>
+</body>
+</html>
