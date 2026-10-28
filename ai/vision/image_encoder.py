@@ -6,7 +6,11 @@ from pathlib import Path
 import torch
 from PIL import Image
 
-from ai.vision.clip_model import get_clip_model, get_clip_processor, get_device
+from ai.vision.clip_model import (
+    get_clip_processor,
+    get_device,
+    get_image_features,
+)
 
 
 EXPECTED_EMBEDDING_DIMENSION = 512
@@ -22,7 +26,6 @@ def encode_image(image_path: str) -> list[float]:
         with Image.open(path) as image:
             rgb_image = image.convert("RGB")
             processor = get_clip_processor()
-            model = get_clip_model()
             inputs = processor(images=rgb_image, return_tensors="pt")
     except (OSError, ValueError) as error:
         raise ValueError(f"Unable to open image '{image_path}': {error}") from error
@@ -31,7 +34,7 @@ def encode_image(image_path: str) -> list[float]:
     inputs = {name: value.to(device) for name, value in inputs.items()}
 
     with torch.inference_mode():
-        image_features = model.get_image_features(**inputs)
+        image_features = get_image_features(**inputs)
         embedding = torch.nn.functional.normalize(image_features, p=2, dim=-1)
 
     vector = embedding[0].detach().cpu().tolist()

@@ -17,7 +17,7 @@ httpx
 # =========================
 # Data processing
 # =========================
-numpy
+numpy<2
 pandas
 scikit-learn
 
@@ -25,7 +25,9 @@ scikit-learn
 # Image processing
 # =========================
 Pillow
-opencv-python
+opencv-python==4.10.0.84
+mediapipe==0.10.21
+protobuf<5
 
 # =========================
 # Deep Learning
@@ -52,6 +54,8 @@ langchain
 langchain-community
 langchain-core
 langchain-qdrant
+langgraph
+langchain-groq
 
 # =========================
 # Utilities
@@ -75,3 +79,9 @@ SQLAlchemy
 asyncpg
 alembic
 qdrant-client
+
+datasets
+mediapipe==0.10.21
+numpy<2
+protobuf<5
+opencv-python==4.10.0.84

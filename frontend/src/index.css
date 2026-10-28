@@ -78,6 +78,10 @@ main { max-width: 1600px; margin: auto; }
 .field svg { width: 18px; }
 .panel { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: 0 3px 18px rgba(65,26,43,.035); }
 .section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.hair-recommendations { margin: 0 0 36px; padding: 24px; }
+.hair-color-list { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 22px; }
+.hair-color-item { display: flex; align-items: center; gap: 9px; color: var(--wine); font-weight: 600; }
+.hair-color-item i { display: block; width: 42px; height: 42px; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px var(--border); }
 .section-head button { border: 0; background: transparent; color: var(--burgundy); cursor: pointer; }
 .two-actions, .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 

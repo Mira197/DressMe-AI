@@ -3,9 +3,10 @@ import {
   Bell, CalendarDays, Camera, Check, ChevronLeft, ChevronRight, CircleUserRound,
   CloudSun, Compass, Heart, ImagePlus, Menu, MessageCircle, PersonStanding,
   Palette, Plus, Search, Send, Shirt, ShoppingBag, Sparkles, Sun, Trash2, Upload,
-  WandSparkles, X,
 } from "lucide-react"
-import { initialWardrobe, looks, palette, photos, sampleProducts, stylistLooks, type Garment, type Look } from "./data"
+import { initialWardrobe, looks, photos, sampleProducts, stylistLooks, type Garment, type Look } from "./data"
+import ColorsPage from "./pages/ColorsPage"
+import { Button, IconButton, Modal, PageTitle } from "./components/shared"
 
 type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner"
 type EventItem = { id: string; date: string; day: string; occasion: string; outfit: string; temp: number }
@@ -36,40 +37,12 @@ function useLocal<T>(key: string, fallback: T) {
   return [value, setValue] as const
 }
 
-function Button({ children, onClick, variant = "primary", className = "", type = "button", disabled = false }: {
-  children: ReactNode; onClick?: () => void; variant?: "primary" | "soft" | "outline" | "ghost"; className?: string; type?: "button" | "submit"; disabled?: boolean
-}) {
-  return <button type={type} disabled={disabled} onClick={onClick} className={`btn btn-${variant} ${className}`}>{children}</button>
-}
-
-function IconButton({ label, children, onClick, active = false }: { label: string; children: ReactNode; onClick?: () => void; active?: boolean }) {
-  return <button type="button" aria-label={label} title={label} onClick={onClick} className={`icon-button ${active ? "active" : ""}`}>{children}</button>
-}
-
 function Field({ icon, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { icon?: ReactNode }) {
   return <label className="field">{icon}{<input {...props} />}</label>
 }
 
-function Modal({ title, children, onClose, wide = false }: { title: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
-  useEffect(() => {
-    const close = (event: KeyboardEvent) => event.key === "Escape" && onClose()
-    window.addEventListener("keydown", close)
-    return () => window.removeEventListener("keydown", close)
-  }, [onClose])
-  return <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
-    <section className={`modal ${wide ? "modal-wide" : ""}`} role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => e.stopPropagation()}>
-      <div className="modal-head"><div><span className="eyebrow">DressMe</span><h2>{title}</h2></div><IconButton label="Close dialog" onClick={onClose}><X /></IconButton></div>
-      {children}
-    </section>
-  </div>
-}
-
 function Toast({ text }: { text: string }) {
   return <div className="toast" role="status"><Check size={16} />{text}</div>
-}
-
-function PageTitle({ eyebrow, title, subtitle, action }: { eyebrow?: string; title: string; subtitle?: string; action?: ReactNode }) {
-  return <header className="page-title"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>{action}</header>
 }
 
 function Shell({ route, navigate, children, openTryOn }: { route: Route; navigate: (r: Route) => void; children: ReactNode; openTryOn: () => void }) {
@@ -207,21 +180,6 @@ function filePreview(event: React.ChangeEvent<HTMLInputElement>, setter: (x: str
   const reader = new FileReader()
   reader.onload = () => setter(String(reader.result))
   reader.readAsDataURL(file)
-}
-
-function ColorsPage({ favorites, setFavorites, tryOn, notify }: { favorites: string[]; setFavorites: (x: string[]) => void; tryOn: (x: TryOnItem) => void; notify: (x: string) => void }) {
-  const [portrait, setPortrait] = useState("")
-  const [analyzed, setAnalyzed] = useState(false)
-  const [selected, setSelected] = useState("Cream")
-  const recs = [{ id: "color-1", title: "Everyday Warmth", item: "Camel knit sweater", image: photos.neutral }, { id: "color-2", title: "Effortless Balance", item: "Olive wrap blouse", image: photos.blazerModel }, { id: "color-3", title: "Soft Statement", item: "Terracotta slip dress", image: photos.pink }]
-  return <div className="page">
-    <PageTitle eyebrow="My Colors" title="Find the colors that feel like you." subtitle="A playful way to explore shades that complement your style." action={<Button variant="soft" onClick={() => notify("Preferences are ready to adjust")}><WandSparkles /> Adjust Preferences</Button>} />
-    <div className="color-layout">
-      <section className="portrait-card panel"><img src={portrait || photos.neutral} alt={portrait ? "Your uploaded portrait" : "Sample portrait"} /><label className="upload-btn"><Upload /> Upload Your Photo<input type="file" accept="image/*" onChange={(e) => filePreview(e, setPortrait)} /></label><p>Use a photo in natural light.</p><Button variant="outline" className="full" onClick={() => { setAnalyzed(true); notify("Sample analysis ready") }}>Preview Sample Analysis</Button></section>
-      <section className="palette-card panel"><div className="palette-hero"><div><span className="eyebrow">{analyzed ? "Sample result" : "Preview palette"}</span><h2>Soft Autumn</h2><p>Soft, warm tones to explore.</p></div><div className="fabric-shapes"><i /><i /><i /></div></div><div className="swatch-groups">{["neutral", "signature"].map((group) => <div key={group}><h3>{group === "neutral" ? "Your best neutrals" : "Your signature colors"}</h3><div className="swatches">{palette.filter((x) => x.group === group).map((x) => <button type="button" key={x.name} className={selected === x.name ? "active" : ""} onClick={() => setSelected(x.name)}><i style={{ background: x.hex }} /><span>{x.name}</span></button>)}</div></div>)}</div><div className="palette-footer"><span>Exploring <b>{selected}</b></span><Button onClick={() => notify("Soft Autumn palette saved")}>Save Palette</Button></div></section>
-    </div>
-    <section><div className="section-head"><div><span className="eyebrow">Styled in {selected}</span><h2>Bring your palette to life</h2></div></div><div className="recommendation-grid">{recs.map((rec) => <article className="recommend-card" key={rec.id}><img src={rec.image} alt={rec.title} /><div><span className="eyebrow">Soft Autumn edit</span><h3>{rec.title}</h3><p>{rec.item}</p><div className="mini-swatches">{palette.slice(0, 4).map((x) => <i key={x.name} style={{ background: x.hex }} />)}</div><div className="card-actions"><Button onClick={() => tryOn({ name: rec.title, image: rec.image, details: rec.item })}>Try It On</Button><IconButton label={`Favorite ${rec.title}`} active={favorites.includes(rec.id)} onClick={() => setFavorites(favorites.includes(rec.id) ? favorites.filter((x) => x !== rec.id) : [...favorites, rec.id])}><Heart fill={favorites.includes(rec.id) ? "currentColor" : "none"} /></IconButton></div></div></article>)}</div></section>
-  </div>
 }
 
 function ShoppingPage({ wishlist, setWishlist, tryOn, notify }: { wishlist: string[]; setWishlist: (x: string[]) => void; tryOn: (x: TryOnItem) => void; notify: (x: string) => void }) {

@@ -1,0 +1,1222 @@
+[
+  {
+    "skin_tone": "fair",
+    "undertone": "cool",
+    "eye_color": "blue",
+    "contrast": "low",
+    "current_hair_color": "blonde",
+    "recommended_hair_colors": [
+      {
+        "name": "ash blonde",
+        "hex": "#B8A88A"
+      },
+      {
+        "name": "pearl blonde",
+        "hex": "#D8D2C4"
+      },
+      {
+        "name": "champagne blonde",
+        "hex": "#D6C3A0"
+      },
+      {
+        "name": "light ash brown",
+        "hex": "#8F8173"
+      }
+    ],
+    "avoid_hair_colors": [
+      "brassy golden blonde",
+      "bright copper"
+    ],
+    "reason": "Fair skin with cool undertone and low contrast looks best with soft, cool, light shades; heavy warmth turns brassy and a gentle ash tone keeps the face harmonious."
+  },
+  {
+    "skin_tone": "fair",
+    "undertone": "cool",
+    "eye_color": "gray",
+    "contrast": "medium",
+    "current_hair_color": "light brown",
+    "recommended_hair_colors": [
+      {
+        "name": "ash blonde",
+        "hex": "#B8A88A"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      },
+      {
+        "name": "light ash brown",
+        "hex": "#8F8173"
+      },
+      {
+        "name": "beige blonde",
+        "hex": "#C8B393"
+      }
+    ],
+    "avoid_hair_colors": [
+      "very warm copper",
+      "extreme blue-black"
+    ],
+    "reason": "Neutral-cool gray eyes and medium contrast suit muted ash tones that echo the eyes without overpowering the light skin."
+  },
+  {
+    "skin_tone": "fair",
+    "undertone": "cool",
+    "eye_color": "blue",
+    "contrast": "high",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "ash brown",
+        "hex": "#6E5F54"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      },
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      },
+      {
+        "name": "burgundy",
+        "hex": "#5C1F2E"
+      }
+    ],
+    "avoid_hair_colors": [
+      "brassy auburn",
+      "platinum blonde"
+    ],
+    "reason": "High contrast between pale cool skin and dark hair should be preserved; deep ash browns keep it, while very light or orange shades flatten or clash."
+  },
+  {
+    "skin_tone": "fair",
+    "undertone": "warm",
+    "eye_color": "green",
+    "contrast": "low",
+    "current_hair_color": "blonde",
+    "recommended_hair_colors": [
+      {
+        "name": "honey blonde",
+        "hex": "#C9A064"
+      },
+      {
+        "name": "golden blonde",
+        "hex": "#D9B26F"
+      },
+      {
+        "name": "strawberry blonde",
+        "hex": "#C98F6B"
+      },
+      {
+        "name": "light golden brown",
+        "hex": "#A67B4F"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash gray blonde",
+      "jet black"
+    ],
+    "reason": "Warm undertone with green eyes gains glow from golden and honey shades; icy tones drain the skin and jet black is too heavy for low contrast."
+  },
+  {
+    "skin_tone": "fair",
+    "undertone": "warm",
+    "eye_color": "blue",
+    "contrast": "medium",
+    "current_hair_color": "red",
+    "recommended_hair_colors": [
+      {
+        "name": "strawberry blonde",
+        "hex": "#C98F6B"
+      },
+      {
+        "name": "soft copper",
+        "hex": "#B87345"
+      },
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      }
+    ],
+    "avoid_hair_colors": [
+      "extreme blue-black",
+      "ashy platinum"
+    ],
+    "reason": "Warm fair skin pairs naturally with soft coppery and golden tones that extend the existing red base, while cold or very dark shades look disconnected."
+  },
+  {
+    "skin_tone": "fair",
+    "undertone": "neutral",
+    "eye_color": "hazel",
+    "contrast": "low",
+    "current_hair_color": "light brown",
+    "recommended_hair_colors": [
+      {
+        "name": "beige blonde",
+        "hex": "#C8B393"
+      },
+      {
+        "name": "champagne blonde",
+        "hex": "#D6C3A0"
+      },
+      {
+        "name": "light neutral brown",
+        "hex": "#8C7260"
+      },
+      {
+        "name": "sandy blonde",
+        "hex": "#BFA77F"
+      }
+    ],
+    "avoid_hair_colors": [
+      "bright copper",
+      "jet black"
+    ],
+    "reason": "Neutral undertone and low contrast call for soft, balanced beiges that blend with hazel eyes; strong red or black tones create too much contrast."
+  },
+  {
+    "skin_tone": "fair",
+    "undertone": "neutral",
+    "eye_color": "brown",
+    "contrast": "medium",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "neutral brown",
+        "hex": "#6B5344"
+      },
+      {
+        "name": "light neutral brown",
+        "hex": "#8C7260"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      }
+    ],
+    "avoid_hair_colors": [
+      "platinum blonde",
+      "flat jet black"
+    ],
+    "reason": "Medium contrast with brown eyes is flattering in mid-depth neutral browns; going very light or fully black breaks the balance of the face."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "cool",
+    "eye_color": "gray",
+    "contrast": "medium",
+    "current_hair_color": "light brown",
+    "recommended_hair_colors": [
+      {
+        "name": "ash blonde",
+        "hex": "#B8A88A"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      },
+      {
+        "name": "ash brown",
+        "hex": "#6E5F54"
+      },
+      {
+        "name": "beige blonde",
+        "hex": "#C8B393"
+      }
+    ],
+    "avoid_hair_colors": [
+      "very warm copper",
+      "extreme blue-black"
+    ],
+    "reason": "Cool light skin and gray eyes suit smoky, desaturated shades that stay soft against medium contrast."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "cool",
+    "eye_color": "blue",
+    "contrast": "high",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      },
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      },
+      {
+        "name": "burgundy",
+        "hex": "#5C1F2E"
+      },
+      {
+        "name": "plum brown",
+        "hex": "#4B2A33"
+      }
+    ],
+    "avoid_hair_colors": [
+      "brassy golden blonde",
+      "bright orange red"
+    ],
+    "reason": "A softened cool dark brown or deep berry tone keeps the high contrast but is less harsh than pure black on light cool skin."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "cool",
+    "eye_color": "green",
+    "contrast": "medium",
+    "current_hair_color": "dark blonde",
+    "recommended_hair_colors": [
+      {
+        "name": "ash blonde",
+        "hex": "#B8A88A"
+      },
+      {
+        "name": "sandy blonde",
+        "hex": "#BFA77F"
+      },
+      {
+        "name": "ash brown",
+        "hex": "#6E5F54"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      }
+    ],
+    "avoid_hair_colors": [
+      "golden orange",
+      "warm copper"
+    ],
+    "reason": "Cool undertone and green eyes work with ash-leaning blondes and browns that neutralize warmth already present in dark blonde hair."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "warm",
+    "eye_color": "hazel",
+    "contrast": "medium",
+    "current_hair_color": "medium brown",
+    "recommended_hair_colors": [
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "honey blonde",
+        "hex": "#C9A064"
+      },
+      {
+        "name": "soft copper",
+        "hex": "#B87345"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash gray",
+      "blue-black"
+    ],
+    "reason": "Warm light skin and hazel eyes with golden flecks are brightened by caramel and golden tones; ash shades make the complexion look dull."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "warm",
+    "eye_color": "green",
+    "contrast": "high",
+    "current_hair_color": "auburn",
+    "recommended_hair_colors": [
+      {
+        "name": "auburn",
+        "hex": "#7B3A24"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "soft copper",
+        "hex": "#B87345"
+      },
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      }
+    ],
+    "avoid_hair_colors": [
+      "icy platinum",
+      "ash blonde"
+    ],
+    "reason": "Green eyes contrast beautifully with red-brown tones, and the warm undertone keeps copper and chestnut looking natural at high contrast."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "warm",
+    "eye_color": "brown",
+    "contrast": "low",
+    "current_hair_color": "blonde",
+    "recommended_hair_colors": [
+      {
+        "name": "honey blonde",
+        "hex": "#C9A064"
+      },
+      {
+        "name": "golden blonde",
+        "hex": "#D9B26F"
+      },
+      {
+        "name": "light golden brown",
+        "hex": "#A67B4F"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash gray",
+      "jet black"
+    ],
+    "reason": "Low contrast is best supported by light warm shades close to the skin; brown eyes add depth so a slightly deeper caramel works as a low-effort option."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "neutral",
+    "eye_color": "blue",
+    "contrast": "medium",
+    "current_hair_color": "dark blonde",
+    "recommended_hair_colors": [
+      {
+        "name": "beige blonde",
+        "hex": "#C8B393"
+      },
+      {
+        "name": "sandy blonde",
+        "hex": "#BFA77F"
+      },
+      {
+        "name": "champagne blonde",
+        "hex": "#D6C3A0"
+      },
+      {
+        "name": "neutral brown",
+        "hex": "#6B5344"
+      }
+    ],
+    "avoid_hair_colors": [
+      "brassy orange",
+      "icy platinum"
+    ],
+    "reason": "Neutral undertone accepts both warm and cool, so balanced beige tones avoid both brassiness and chalky coldness around blue eyes."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "neutral",
+    "eye_color": "brown",
+    "contrast": "high",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "neutral brown",
+        "hex": "#6B5344"
+      },
+      {
+        "name": "dark neutral brown",
+        "hex": "#45342B"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      }
+    ],
+    "avoid_hair_colors": [
+      "platinum blonde",
+      "bright copper"
+    ],
+    "reason": "Dark brown eyes with light skin create natural high contrast that rich neutral browns keep intact; very light shades reduce it abruptly."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "warm",
+    "eye_color": "brown",
+    "contrast": "medium",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      },
+      {
+        "name": "warm chocolate brown",
+        "hex": "#5A3825"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash blonde",
+      "blue-black"
+    ],
+    "reason": "Medium warm skin glows with golden-brown depth; ash shades look grayish and blue-black is too cold for the warm base."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "warm",
+    "eye_color": "hazel",
+    "contrast": "low",
+    "current_hair_color": "light brown",
+    "recommended_hair_colors": [
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "honey blonde",
+        "hex": "#C9A064"
+      },
+      {
+        "name": "light golden brown",
+        "hex": "#A67B4F"
+      },
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash gray",
+      "jet black"
+    ],
+    "reason": "Low contrast and warm undertone favor close-to-natural golden shades with gentle dimension, echoing the warm tones in hazel eyes."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "warm",
+    "eye_color": "green",
+    "contrast": "medium",
+    "current_hair_color": "red",
+    "recommended_hair_colors": [
+      {
+        "name": "auburn",
+        "hex": "#7B3A24"
+      },
+      {
+        "name": "soft copper",
+        "hex": "#B87345"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      }
+    ],
+    "avoid_hair_colors": [
+      "platinum blonde",
+      "blue-black"
+    ],
+    "reason": "Green eyes and warm skin are complemented by deeper copper and auburn tones, which add richness without clashing with the existing red."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "cool",
+    "eye_color": "dark brown",
+    "contrast": "high",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      },
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      },
+      {
+        "name": "burgundy",
+        "hex": "#5C1F2E"
+      },
+      {
+        "name": "plum brown",
+        "hex": "#4B2A33"
+      }
+    ],
+    "avoid_hair_colors": [
+      "golden blonde",
+      "orange copper"
+    ],
+    "reason": "Cool medium skin with very dark eyes handles deep, cool, rich shades; golden or orange tones fight the undertone."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "cool",
+    "eye_color": "gray",
+    "contrast": "medium",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "ash brown",
+        "hex": "#6E5F54"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      },
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      },
+      {
+        "name": "neutral brown",
+        "hex": "#6B5344"
+      }
+    ],
+    "avoid_hair_colors": [
+      "warm orange tones",
+      "brassy blonde"
+    ],
+    "reason": "Gray eyes and cool undertone harmonize with muted ash browns; warm orange tones make gray eyes look flat."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "cool",
+    "eye_color": "blue",
+    "contrast": "medium",
+    "current_hair_color": "medium brown",
+    "recommended_hair_colors": [
+      {
+        "name": "ash brown",
+        "hex": "#6E5F54"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      },
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      },
+      {
+        "name": "burgundy",
+        "hex": "#5C1F2E"
+      }
+    ],
+    "avoid_hair_colors": [
+      "golden copper",
+      "brassy caramel"
+    ],
+    "reason": "Blue eyes and a cool undertone stand out against cool, slightly dark browns; a hint of burgundy adds depth without warmth."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "neutral",
+    "eye_color": "hazel",
+    "contrast": "medium",
+    "current_hair_color": "medium brown",
+    "recommended_hair_colors": [
+      {
+        "name": "neutral brown",
+        "hex": "#6B5344"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "light neutral brown",
+        "hex": "#8C7260"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      }
+    ],
+    "avoid_hair_colors": [
+      "platinum blonde",
+      "jet black"
+    ],
+    "reason": "A neutral undertone is versatile, so shades near the middle of the warm-cool range suit hazel eyes best; extreme lightness or darkness is unnecessary."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "neutral",
+    "eye_color": "brown",
+    "contrast": "low",
+    "current_hair_color": "dark blonde",
+    "recommended_hair_colors": [
+      {
+        "name": "beige blonde",
+        "hex": "#C8B393"
+      },
+      {
+        "name": "light neutral brown",
+        "hex": "#8C7260"
+      },
+      {
+        "name": "sandy blonde",
+        "hex": "#BFA77F"
+      },
+      {
+        "name": "champagne blonde",
+        "hex": "#D6C3A0"
+      }
+    ],
+    "avoid_hair_colors": [
+      "bright copper",
+      "blue-black"
+    ],
+    "reason": "Low contrast works best with subtle, blended light shades; sharp dark or vivid tones would overpower the soft overall coloring."
+  },
+  {
+    "skin_tone": "olive",
+    "undertone": "warm",
+    "eye_color": "brown",
+    "contrast": "medium",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "warm chocolate brown",
+        "hex": "#5A3825"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      },
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash blonde",
+      "platinum blonde"
+    ],
+    "reason": "Warm olive skin looks richer with golden chocolate depths, and softening black to deep brown still flatters the eyes; ash blonde makes olive skin look sallow."
+  },
+  {
+    "skin_tone": "olive",
+    "undertone": "warm",
+    "eye_color": "hazel",
+    "contrast": "medium",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "soft copper",
+        "hex": "#B87345"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash gray",
+      "silver ash"
+    ],
+    "reason": "Golden-green flecks in hazel eyes and olive warmth are brought out by caramel and copper-brown tones; cold grays dull the complexion."
+  },
+  {
+    "skin_tone": "olive",
+    "undertone": "cool",
+    "eye_color": "dark brown",
+    "contrast": "high",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      },
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      },
+      {
+        "name": "plum brown",
+        "hex": "#4B2A33"
+      },
+      {
+        "name": "burgundy",
+        "hex": "#5C1F2E"
+      }
+    ],
+    "avoid_hair_colors": [
+      "golden blonde",
+      "bright copper"
+    ],
+    "reason": "Cool olive skin with very dark eyes supports deep, cool dark shades, while berry accents add dimension that stays in the same temperature family."
+  },
+  {
+    "skin_tone": "olive",
+    "undertone": "cool",
+    "eye_color": "gray",
+    "contrast": "medium",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "ash brown",
+        "hex": "#6E5F54"
+      },
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      },
+      {
+        "name": "neutral brown",
+        "hex": "#6B5344"
+      }
+    ],
+    "avoid_hair_colors": [
+      "brassy golden blonde",
+      "orange red"
+    ],
+    "reason": "Muted ash browns echo cool olive skin and gray eyes; strong orange or golden tones create a temperature clash."
+  },
+  {
+    "skin_tone": "olive",
+    "undertone": "neutral",
+    "eye_color": "green",
+    "contrast": "medium",
+    "current_hair_color": "medium brown",
+    "recommended_hair_colors": [
+      {
+        "name": "neutral brown",
+        "hex": "#6B5344"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "mushroom brown",
+        "hex": "#8A7968"
+      },
+      {
+        "name": "dark neutral brown",
+        "hex": "#45342B"
+      }
+    ],
+    "avoid_hair_colors": [
+      "platinum blonde",
+      "bright copper"
+    ],
+    "reason": "Green eyes and neutral olive skin look balanced with mid-depth earthy browns that neither push warm nor cool."
+  },
+  {
+    "skin_tone": "olive",
+    "undertone": "neutral",
+    "eye_color": "brown",
+    "contrast": "high",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "dark neutral brown",
+        "hex": "#45342B"
+      },
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "burgundy",
+        "hex": "#5C1F2E"
+      }
+    ],
+    "avoid_hair_colors": [
+      "platinum blonde",
+      "bleached blonde"
+    ],
+    "reason": "Natural high contrast is best maintained with rich deep browns; very pale shades would lose the depth and require heavy upkeep."
+  },
+  {
+    "skin_tone": "tan",
+    "undertone": "warm",
+    "eye_color": "brown",
+    "contrast": "medium",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "honey blonde",
+        "hex": "#C9A064"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash blonde",
+      "silver ash"
+    ],
+    "reason": "Tanned warm skin shines with golden and caramel tones, and honey can be used as a soft highlight; ash shades look gray against a warm complexion."
+  },
+  {
+    "skin_tone": "tan",
+    "undertone": "warm",
+    "eye_color": "amber",
+    "contrast": "high",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "warm chocolate brown",
+        "hex": "#5A3825"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "copper brown",
+        "hex": "#A5552F"
+      },
+      {
+        "name": "auburn",
+        "hex": "#7B3A24"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash blonde",
+      "blue-black"
+    ],
+    "reason": "Amber eyes glow against warm reddish browns; this palette reinforces the warm undertone while keeping the high contrast."
+  },
+  {
+    "skin_tone": "tan",
+    "undertone": "neutral",
+    "eye_color": "hazel",
+    "contrast": "medium",
+    "current_hair_color": "medium brown",
+    "recommended_hair_colors": [
+      {
+        "name": "neutral brown",
+        "hex": "#6B5344"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "light neutral brown",
+        "hex": "#8C7260"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      }
+    ],
+    "avoid_hair_colors": [
+      "platinum blonde",
+      "ashy gray"
+    ],
+    "reason": "Neutral tan skin looks natural in balanced mid-depth browns, with a touch of caramel to bring out the warmth in hazel eyes."
+  },
+  {
+    "skin_tone": "tan",
+    "undertone": "cool",
+    "eye_color": "brown",
+    "contrast": "high",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      },
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      },
+      {
+        "name": "plum brown",
+        "hex": "#4B2A33"
+      },
+      {
+        "name": "burgundy",
+        "hex": "#5C1F2E"
+      }
+    ],
+    "avoid_hair_colors": [
+      "golden blonde",
+      "bright copper"
+    ],
+    "reason": "Cool-toned tan skin with brown eyes suits dark shades with a cool or berry cast; golden tones appear brassy next to the cool undertone."
+  },
+  {
+    "skin_tone": "deep",
+    "undertone": "warm",
+    "eye_color": "dark brown",
+    "contrast": "medium",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "warm chocolate brown",
+        "hex": "#5A3825"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "copper brown",
+        "hex": "#A5552F"
+      },
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      }
+    ],
+    "avoid_hair_colors": [
+      "ash blonde",
+      "platinum blonde"
+    ],
+    "reason": "Deep warm skin is flattered by rich warm browns and subtle caramel dimension; very light ash shades create stark, unflattering contrast."
+  },
+  {
+    "skin_tone": "deep",
+    "undertone": "cool",
+    "eye_color": "dark brown",
+    "contrast": "high",
+    "current_hair_color": "black",
+    "recommended_hair_colors": [
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      },
+      {
+        "name": "soft black",
+        "hex": "#1E1A18"
+      },
+      {
+        "name": "plum brown",
+        "hex": "#4B2A33"
+      },
+      {
+        "name": "burgundy",
+        "hex": "#5C1F2E"
+      },
+      {
+        "name": "dark ash brown",
+        "hex": "#4A3E38"
+      }
+    ],
+    "avoid_hair_colors": [
+      "golden blonde",
+      "ash gray"
+    ],
+    "reason": "Deep cool skin handles very dark hair with a cool or berry sheen; golden shades look brassy and gray shades look washed out."
+  },
+  {
+    "skin_tone": "deep",
+    "undertone": "neutral",
+    "eye_color": "brown",
+    "contrast": "medium",
+    "current_hair_color": "dark brown",
+    "recommended_hair_colors": [
+      {
+        "name": "dark neutral brown",
+        "hex": "#45342B"
+      },
+      {
+        "name": "chestnut brown",
+        "hex": "#7A4A2B"
+      },
+      {
+        "name": "espresso brown",
+        "hex": "#3B2B25"
+      },
+      {
+        "name": "warm chocolate brown",
+        "hex": "#5A3825"
+      }
+    ],
+    "avoid_hair_colors": [
+      "platinum blonde",
+      "very light blonde"
+    ],
+    "reason": "Neutral deep skin works with dark browns of any gentle temperature, while very light shades would be hard to achieve and would overpower the complexion."
+  },
+  {
+    "skin_tone": "medium",
+    "undertone": "warm",
+    "eye_color": "hazel",
+    "contrast": "medium",
+    "current_hair_color": "gray",
+    "recommended_hair_colors": [
+      {
+        "name": "golden brown",
+        "hex": "#8B5E34"
+      },
+      {
+        "name": "caramel brown",
+        "hex": "#A0693A"
+      },
+      {
+        "name": "honey blonde",
+        "hex": "#C9A064"
+      },
+      {
+        "name": "light golden brown",
+        "hex": "#A67B4F"
+      }
+    ],
+    "avoid_hair_colors": [
+      "stark silver ash",
+      "blue-black"
+    ],
+    "reason": "When covering or blending gray hair on warm skin, golden-leaning browns and soft honey tones camouflage gray more gently than cold or very dark shades."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "cool",
+    "eye_color": "blue",
+    "contrast": "medium",
+    "current_hair_color": "gray",
+    "recommended_hair_colors": [
+      {
+        "name": "silver ash",
+        "hex": "#A9ADB0"
+      },
+      {
+        "name": "pearl blonde",
+        "hex": "#D8D2C4"
+      },
+      {
+        "name": "ash blonde",
+        "hex": "#B8A88A"
+      },
+      {
+        "name": "light ash brown",
+        "hex": "#8F8173"
+      }
+    ],
+    "avoid_hair_colors": [
+      "brassy yellow",
+      "bright copper"
+    ],
+    "reason": "Cool light skin and blue eyes suit a refined silver or pearl finish that embraces the natural gray rather than fighting it."
+  },
+  {
+    "skin_tone": "fair",
+    "undertone": "neutral",
+    "eye_color": "gray",
+    "contrast": "medium",
+    "current_hair_color": "red",
+    "recommended_hair_colors": [
+      {
+        "name": "strawberry blonde",
+        "hex": "#C98F6B"
+      },
+      {
+        "name": "beige blonde",
+        "hex": "#C8B393"
+      },
+      {
+        "name": "light neutral brown",
+        "hex": "#8C7260"
+      },
+      {
+        "name": "sandy blonde",
+        "hex": "#BFA77F"
+      }
+    ],
+    "avoid_hair_colors": [
+      "bright orange",
+      "blue-black"
+    ],
+    "reason": "Neutral fair skin with gray eyes can carry a softened, muted red-blonde that keeps the natural warmth subtle instead of vivid."
+  },
+  {
+    "skin_tone": "light",
+    "undertone": "neutral",
+    "eye_color": "green",
+    "contrast": "low",
+    "current_hair_color": "red",
+    "recommended_hair_colors": [
+      {
+        "name": "strawberry blonde",
+        "hex": "#C98F6B"
+      },
+      {
+        "name": "sandy blonde",
+        "hex": "#BFA77F"
+      },
+      {
+        "name": "beige blonde",
+        "hex": "#C8B393"
+      },
+      {
+        "name": "light neutral brown",
+        "hex": "#8C7260"
+      }
+    ],
+    "avoid_hair_colors": [
+      "bright copper",
+      "jet black"
+    ],
+    "reason": "Low contrast and green eyes work with gentle, light shades near the natural coloring; saturated red or black would dominate the face."
+  }
+]

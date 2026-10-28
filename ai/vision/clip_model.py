@@ -36,3 +36,19 @@ def get_clip_processor() -> CLIPProcessor:
 def get_device() -> torch.device:
     """Return the device selected for CLIP inference."""
     return _device
+
+
+def get_image_features(**inputs) -> torch.Tensor:
+    """Return CLIP image features across supported Transformers output formats."""
+    features = get_clip_model().get_image_features(**inputs)
+    if isinstance(features, torch.Tensor):
+        return features
+
+    projected_features = getattr(features, "pooler_output", None)
+    if isinstance(projected_features, torch.Tensor):
+        return projected_features
+
+    raise TypeError(
+        "CLIP get_image_features returned an unsupported output without "
+        "tensor image features"
+    )
