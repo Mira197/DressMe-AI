@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DressMe AI Stylist — Fashion Dataset Benchmark (Phase 3A)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0c10;
+            --bg-secondary: #12151c;
+            --bg-card: rgba(22, 27, 34, 0.75);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(99, 102, 241, 0.4);
+            --accent-primary: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --badge-packshot: #0ea5e9;
+            --badge-flatlay: #10b981;
+            --badge-person: #f59e0b;
+            --badge-synthetic: #ec4899;
+            --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-serif: 'Playfair Display', Georgia, serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(18, 21, 28, 0.95) 0%, rgba(10, 12, 16, 0.8) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 5% 30px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(16px);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #818cf8;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 700px;
+            margin-top: 4px;
+        }
+
+        .stats-summary {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 20px;
+            text-align: center;
+            min-width: 110px;
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Controls: Filter & Tabs */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .tabs-group {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-dim);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        /* Content Container */
+        .main-container {
+            max-width: 1600px;
+            margin: 30px auto;
+            padding: 0 4%;
+        }
+
+        /* Dataset Section */
+        .dataset-section {
+            margin-bottom: 50px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .dataset-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 18px;
+        }
+
+        .dataset-title-block {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .dataset-rank {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #000;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.05em;
+        }
+
+        .dataset-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .dataset-score-badge {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #a5b4fc;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .dataset-meta-specs {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
+            margin-top: 6px;
+        }
+
+        /* Grid of Products */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(8px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 130%; /* 4:3 or standard fashion vertical ratio */
+            background: #ffffff; /* White background for fashion packshot contrast */
+            overflow: hidden;
+        }
+
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .card-badges {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .pill-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .pill-res {
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            backdrop-filter: blur(4px);
+        }
+
+        .pill-pres {
+            background: rgba(99, 102, 241, 0.85);
+            color: #fff;
+        }
+
+        .pill-pres.person { background: #d97706; }
+        .pill-pres.flat-lay { background: #059669; }
+        .pill-pres.isolated { background: #0284c7; }
+        .pill-pres.synthetic { background: #db2777; }
+
+        .card-details {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-grow: 1;
+        }
+
+        .card-category {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #818cf8;
+        }
+
+        .card-title {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: 2.3em;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+        }
+
+        .card-id {
+            font-family: monospace;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Gated Notice Card */
+        .gated-box {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px dashed rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            color: #fca5a5;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .gated-box svg {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            stroke: #ef4444;
+        }
+
+        /* Floating Lightbox */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-img {
+            max-width: 80vw;
+            max-height: 75vh;
+            object-fit: contain;
+            background: #fff;
+        }
+
+        .modal-info {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div>
+            <div class="brand-badge">DressMe AI — BO2 Phase 3A</div>
+            <h1>Fashion Catalog Benchmark</h1>
+            <p class="subtitle">Analyse comparative et visuelle des 5 datasets candidats pour le catalogue Styliste IA face au baseline BO2 actuel.</p>
+        </div>
+        <div class="stats-summary">
+            <div class="stat-box">
+                <div class="stat-val">66</div>
+                <div class="stat-label">Images Échantillonnées</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">5 + 1</div>
+                <div class="stat-label">Datasets Évalués</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-val">93.5%</div>
+                <div class="stat-label">Meilleur Score</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls-bar">
+        <div class="tabs-group" id="datasetTabs">
+            <button class="tab-btn active" data-ds="all">Tous les Datasets (66)</button>
+            <button class="tab-btn" data-ds="ZooClaw-Fashion">ZooClaw (14)</button>
+            <button class="tab-btn" data-ds="H&M Personalized Recommendations">H&M (11)</button>
+            <button class="tab-btn" data-ds="Fashion LookMatch">LookMatch (14)</button>
+            <button class="tab-btn" data-ds="Fashion-1K">Fashion-1K (14)</button>
+            <button class="tab-btn" data-ds="Baseline BO2 (ashraq / Myntra)">Baseline BO2 (13)</button>
+            <button class="tab-btn" data-ds="Garments2Look (Mytheresa/Polyvore)">Garments2Look (Gated)</button>
+        </div>
+
+        <div class="filter-group" id="categoryFilters">
+            <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700;">Catégorie :</span>
+            <button class="filter-btn active" data-cat="all">Toutes</button>
+            <button class="filter-btn" data-cat="tops">Tops</button>
+            <button class="filter-btn" data-cat="bottoms">Bottoms</button>
+            <button class="filter-btn" data-cat="outerwear">Outerwear</button>
+            <button class="filter-btn" data-cat="shoes">Shoes</button>
+            <button class="filter-btn" data-cat="accessories">Accessories</button>
+            <button class="filter-btn" data-cat="dresses">Dresses</button>
+        </div>
+    </div>
+</header>
+
+<main class="main-container">
+
+    <section class="dataset-section" data-dataset-section="ZooClaw-Fashion">
+        <div class="dataset-header">
+            <div>
+                <div class="dataset-title-block">
+                    <span class="dataset-rank">#1 Recommandé</span>
+                    <h2 class="dataset-name">ZooClaw-Fashion</h2>
+                </div>
+                <p class="dataset-meta-specs">Photos studio multi-marques ultra-nettes (SSENSE / Luxury). Résolutions 1000x1334 à 1812x2048. Packshots isolés sans mannequins. Licence : CC BY-NC 4.0.</p>
+            </div>
+            <div class="dataset-score-badge">Score Pondéré : 93.5 / 100</div>
+        </div>
+    <div class="product-grid">
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_0.jpg', 'GOLDEN GOOSE - glitter star-patch track pants', '1000x1334', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_0.jpg" alt="GOLDEN GOOSE - glitter star-patch track pants" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1000x1334</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="GOLDEN GOOSE - glitter star-patch track pants">GOLDEN GOOSE - glitter star-patch track pants</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_1.jpg', 'MOLO - bello peace-sign cotton sweater', '1000x1334', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_1.jpg" alt="MOLO - bello peace-sign cotton sweater" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1000x1334</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="MOLO - bello peace-sign cotton sweater">MOLO - bello peace-sign cotton sweater</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 1</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_3.jpg', 'ISABEL MARANT - kathlen cropped cardigan', '1000x1334', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_3.jpg" alt="ISABEL MARANT - kathlen cropped cardigan" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1000x1334</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="ISABEL MARANT - kathlen cropped cardigan">ISABEL MARANT - kathlen cropped cardigan</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 3</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_4.jpg', 'SELEZZA LONDON - fringed bralette top', '1000x1335', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_4.jpg" alt="SELEZZA LONDON - fringed bralette top" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1000x1335</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="SELEZZA LONDON - fringed bralette top">SELEZZA LONDON - fringed bralette top</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 4</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_5.jpg', 'PAPA OPPONG - bukom shorts', '1000x1334', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_5.jpg" alt="PAPA OPPONG - bukom shorts" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1000x1334</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="PAPA OPPONG - bukom shorts">PAPA OPPONG - bukom shorts</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 5</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_6.jpg', 'HOBBS - hobbs london carla shorts', '700x875', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_6.jpg" alt="HOBBS - hobbs london carla shorts" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">700x875</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="HOBBS - hobbs london carla shorts">HOBBS - hobbs london carla shorts</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 6</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_7.jpg', 'VANESSA BRUNO - nano moon shoulder bag', '1000x1334', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_7.jpg" alt="VANESSA BRUNO - nano moon shoulder bag" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1000x1334</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="VANESSA BRUNO - nano moon shoulder bag">VANESSA BRUNO - nano moon shoulder bag</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 7</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_8.jpg', 'AVIATOR NATION - asu fork em devils zip hoodie - gold', '2500x2500', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_8.jpg" alt="AVIATOR NATION - asu fork em devils zip hoodie - gold" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">2500x2500</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="AVIATOR NATION - asu fork em devils zip hoodie - gold">AVIATOR NATION - asu fork em devils zip hoodie - gold</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 8</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_9.jpg', 'AQUAZZURA - bow tie small satin clutch', '1812x2048', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_9.jpg" alt="AQUAZZURA - bow tie small satin clutch" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1812x2048</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="AQUAZZURA - bow tie small satin clutch">AQUAZZURA - bow tie small satin clutch</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 9</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_42.jpg', ' - red dot cotton jacket', '1812x2048', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_42.jpg" alt=" - red dot cotton jacket" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1812x2048</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title=" - red dot cotton jacket"> - red dot cotton jacket</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 42</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_57.jpg', 'GOYARD - pre-owned goyard anjou reversible tote coated canvas pm', '1877x1877', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_57.jpg" alt="GOYARD - pre-owned goyard anjou reversible tote coated canvas pm" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1877x1877</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="GOYARD - pre-owned goyard anjou reversible tote coated canvas pm">GOYARD - pre-owned goyard anjou reversible tote coated canvas pm</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 57</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_92.jpg', 'JUNK FOOD CLOTHING - womens suns overtime striped fleece hoodie', '1400x1750', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_92.jpg" alt="JUNK FOOD CLOTHING - womens suns overtime striped fleece hoodie" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1400x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="JUNK FOOD CLOTHING - womens suns overtime striped fleece hoodie">JUNK FOOD CLOTHING - womens suns overtime striped fleece hoodie</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 92</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="shoes">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_203.jpg', 'REFORMATION - cheri wedge', '800x1066', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_203.jpg" alt="REFORMATION - cheri wedge" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">800x1066</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">shoes</span>
+                    <div class="card-title" title="REFORMATION - cheri wedge">REFORMATION - cheri wedge</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 203</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="shoes">
+                <div class="image-wrapper" onclick="openModal('images_zooclaw_bo2/zooclaw_3125.jpg', 'SPERRY - x aritzia ao boat shoe', '1800x2459', 'ZooClaw-Fashion')">
+                    <img class="product-img" src="images_zooclaw_bo2/zooclaw_3125.jpg" alt="SPERRY - x aritzia ao boat shoe" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1800x2459</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">shoes</span>
+                    <div class="card-title" title="SPERRY - x aritzia ao boat shoe">SPERRY - x aritzia ao boat shoe</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 3125</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            </div></section>
+    <section class="dataset-section" data-dataset-section="H&M Personalized Recommendations">
+        <div class="dataset-header">
+            <div>
+                <div class="dataset-title-block">
+                    <span class="dataset-rank">#2 Recommandé</span>
+                    <h2 class="dataset-name">H&M Personalized Recommendations</h2>
+                </div>
+                <p class="dataset-meta-specs">Catalogue officiel H&M mondial (105k articles). Métadonnées exemplaires (couleur, type, coupe, transactions). Résolutions ~1166x1750. Packshots pack / ghost mannequin.</p>
+            </div>
+            <div class="dataset-score-badge">Score Pondéré : 87.5 / 100</div>
+        </div>
+    <div class="product-grid">
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_0.jpg', 'solid black jersey top with narrow shoulder straps', '1166x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_0.jpg" alt="solid black jersey top with narrow shoulder straps" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1166x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="solid black jersey top with narrow shoulder straps">solid black jersey top with narrow shoulder straps</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_0</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_2.jpg', 'solid dark blue fitted top in soft stretch jersey with a wide neckline and ', '1531x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_2.jpg" alt="solid dark blue fitted top in soft stretch jersey with a wide neckline and " loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1531x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="solid dark blue fitted top in soft stretch jersey with a wide neckline and ">solid dark blue fitted top in soft stretch jersey with a wide neckline and </div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_2</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_3.jpg', 'melange dark grey trousers in sweatshirt fabric with an elasticated drawstr', '772x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_3.jpg" alt="melange dark grey trousers in sweatshirt fabric with an elasticated drawstr" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">772x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="melange dark grey trousers in sweatshirt fabric with an elasticated drawstr">melange dark grey trousers in sweatshirt fabric with an elasticated drawstr</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_3</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_4.jpg', 'solid black leggings in soft jersey with a wide panel at the waist for best', '1166x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_4.jpg" alt="solid black leggings in soft jersey with a wide panel at the waist for best" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1166x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="solid black leggings in soft jersey with a wide panel at the waist for best">solid black leggings in soft jersey with a wide panel at the waist for best</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_4</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_6.jpg', 'solid black 34-length leggings in stretch jersey with an elasticated waist', '1166x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_6.jpg" alt="solid black 34-length leggings in stretch jersey with an elasticated waist" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1166x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="solid black 34-length leggings in stretch jersey with an elasticated waist">solid black 34-length leggings in stretch jersey with an elasticated waist</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_6</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_8.jpg', 'solid black opaque matt leggings with an elasticated waist 200 denier', '1166x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_8.jpg" alt="solid black opaque matt leggings with an elasticated waist 200 denier" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1166x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="solid black opaque matt leggings with an elasticated waist 200 denier">solid black opaque matt leggings with an elasticated waist 200 denier</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_8</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_12.jpg', 'solid black high-waisted tights that lift the bum and shape the waist and t', '1166x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_12.jpg" alt="solid black high-waisted tights that lift the bum and shape the waist and t" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1166x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="solid black high-waisted tights that lift the bum and shape the waist and t">solid black high-waisted tights that lift the bum and shape the waist and t</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_12</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_13.jpg', 'solid black short padded jacket with a jersey-lined hood and stand-up colla', '1166x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_13.jpg" alt="solid black short padded jacket with a jersey-lined hood and stand-up colla" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1166x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="solid black short padded jacket with a jersey-lined hood and stand-up colla">solid black short padded jacket with a jersey-lined hood and stand-up colla</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_13</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_32.jpg', 'melange dark grey cardigan in a boucle knit made from a wool blend with a s', '1166x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_32.jpg" alt="melange dark grey cardigan in a boucle knit made from a wool blend with a s" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1166x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="melange dark grey cardigan in a boucle knit made from a wool blend with a s">melange dark grey cardigan in a boucle knit made from a wool blend with a s</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_32</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_37.jpg', 'solid black running jacket with front and shoulder sections in windproof fu', '1412x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_37.jpg" alt="solid black running jacket with front and shoulder sections in windproof fu" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1412x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="solid black running jacket with front and shoulder sections in windproof fu">solid black running jacket with front and shoulder sections in windproof fu</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_37</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_hm_bo2/hm_64.jpg', 'solid black shaping jeans in washed denim with technical stretch that holds', '1166x1750', 'H&M Personalized Recommendations')">
+                    <img class="product-img" src="images_hm_bo2/hm_64.jpg" alt="solid black shaping jeans in washed denim with technical stretch that holds" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1166x1750</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="solid black shaping jeans in washed denim with technical stretch that holds">solid black shaping jeans in washed denim with technical stretch that holds</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: hm_cap_64</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            </div></section>
+    <section class="dataset-section" data-dataset-section="Fashion LookMatch">
+        <div class="dataset-header">
+            <div>
+                <div class="dataset-title-block">
+                    <span class="dataset-rank">#3 Synthétique</span>
+                    <h2 class="dataset-name">Fashion LookMatch</h2>
+                </div>
+                <p class="dataset-meta-specs">1 000 images 100% synthétiques générées par Stable Diffusion XL (SDXL). Vêtements centrés sur fond neutre. Format 1024x1024. Licence : MIT.</p>
+            </div>
+            <div class="dataset-score-badge">Score Pondéré : 82.0 / 100</div>
+        </div>
+    <div class="product-grid">
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_0.jpg', 'jacket in casual, vintage style (spring), product photo on plain backg', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_0.jpg" alt="jacket in casual, vintage style (spring), product photo on plain backg" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="jacket in casual, vintage style (spring), product photo on plain backg">jacket in casual, vintage style (spring), product photo on plain backg</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_0</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_1.jpg', 'beige jacket in casual style, product photo on plain background.', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_1.jpg" alt="beige jacket in casual style, product photo on plain background." loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="beige jacket in casual style, product photo on plain background.">beige jacket in casual style, product photo on plain background.</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_1</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_2.jpg', 'brown jacket in formal style (summer), product photo on plain backgrou', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_2.jpg" alt="brown jacket in formal style (summer), product photo on plain backgrou" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="brown jacket in formal style (summer), product photo on plain backgrou">brown jacket in formal style (summer), product photo on plain backgrou</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_2</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_83.jpg', 'white t shirt in formal, smart casual style, product photo on plain ba', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_83.jpg" alt="white t shirt in formal, smart casual style, product photo on plain ba" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="white t shirt in formal, smart casual style, product photo on plain ba">white t shirt in formal, smart casual style, product photo on plain ba</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_83</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_84.jpg', 'beige t shirt in smart casual style (summer), product photo on plain b', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_84.jpg" alt="beige t shirt in smart casual style (summer), product photo on plain b" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="beige t shirt in smart casual style (summer), product photo on plain b">beige t shirt in smart casual style (summer), product photo on plain b</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_84</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_85.jpg', 'blue t shirt in smart casual, casual style (spring), product photo on ', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_85.jpg" alt="blue t shirt in smart casual, casual style (spring), product photo on " loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="blue t shirt in smart casual, casual style (spring), product photo on ">blue t shirt in smart casual, casual style (spring), product photo on </div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_85</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_332.jpg', 'jeans in formal, smart casual style (winter), product photo on plain b', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_332.jpg" alt="jeans in formal, smart casual style (winter), product photo on plain b" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="jeans in formal, smart casual style (winter), product photo on plain b">jeans in formal, smart casual style (winter), product photo on plain b</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_332</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_333.jpg', 'jeans in casual style (summer), product photo on plain background.', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_333.jpg" alt="jeans in casual style (summer), product photo on plain background." loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="jeans in casual style (summer), product photo on plain background.">jeans in casual style (summer), product photo on plain background.</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_333</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_334.jpg', 'jeans in formal, minimal style (summer), product photo on plain backgr', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_334.jpg" alt="jeans in formal, minimal style (summer), product photo on plain backgr" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="jeans in formal, minimal style (summer), product photo on plain backgr">jeans in formal, minimal style (summer), product photo on plain backgr</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_334</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="shoes">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_664.jpg', 'white sneakers in streetwear, casual style (spring), product photo on ', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_664.jpg" alt="white sneakers in streetwear, casual style (spring), product photo on " loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">shoes</span>
+                    <div class="card-title" title="white sneakers in streetwear, casual style (spring), product photo on ">white sneakers in streetwear, casual style (spring), product photo on </div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_664</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="shoes">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_665.jpg', 'sneakers in casual style, product photo on plain background.', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_665.jpg" alt="sneakers in casual style, product photo on plain background." loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">shoes</span>
+                    <div class="card-title" title="sneakers in casual style, product photo on plain background.">sneakers in casual style, product photo on plain background.</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_665</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="shoes">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_666.jpg', 'sneakers in vintage style (fall), product photo on plain background.', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_666.jpg" alt="sneakers in vintage style (fall), product photo on plain background." loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">shoes</span>
+                    <div class="card-title" title="sneakers in vintage style (fall), product photo on plain background.">sneakers in vintage style (fall), product photo on plain background.</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_666</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_830.jpg', 'green bag in smart casual style, product photo on plain background.', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_830.jpg" alt="green bag in smart casual style, product photo on plain background." loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="green bag in smart casual style, product photo on plain background.">green bag in smart casual style, product photo on plain background.</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_830</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_lookmatch_bo2/lookmatch_831.jpg', 'blue bag in streetwear style, product photo on plain background.', '1024x1024', 'Fashion LookMatch')">
+                    <img class="product-img" src="images_lookmatch_bo2/lookmatch_831.jpg" alt="blue bag in streetwear style, product photo on plain background." loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1024x1024</span>
+                        <div>
+                            <span class="pill-badge pill-pres synthetic">isolated product</span>
+                            <span class="pill-badge pill-pres synthetic" style="margin-left:4px;">SDXL AI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="blue bag in streetwear style, product photo on plain background.">blue bag in streetwear style, product photo on plain background.</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: sdxl_831</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            </div></section>
+    <section class="dataset-section" data-dataset-section="Fashion-1K">
+        <div class="dataset-header">
+            <div>
+                <div class="dataset-title-block">
+                    <span class="dataset-rank">#4 Flatlay Niche</span>
+                    <h2 class="dataset-name">Fashion-1K</h2>
+                </div>
+                <p class="dataset-meta-specs">1 000 compositions vêtements à plat (Flat Lay) et ghost mannequins sans aucun visage ni membre humain. Format 1124x1124. Licence : OpenRAIL.</p>
+            </div>
+            <div class="dataset-score-badge">Score Pondéré : 74.0 / 100</div>
+        </div>
+    <div class="product-grid">
+            <div class="product-card" data-category="shoes">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0001.jpg', 'Fashion-1K Shoes (f1k_0001.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0001.jpg" alt="Fashion-1K Shoes (f1k_0001.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">shoes</span>
+                    <div class="card-title" title="Fashion-1K Shoes (f1k_0001.jpg)">Fashion-1K Shoes (f1k_0001.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0001</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="dresses">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0002.jpg', 'Fashion-1K Dresses (f1k_0002.jpg)', '1060x1060', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0002.jpg" alt="Fashion-1K Dresses (f1k_0002.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1060x1060</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">dresses</span>
+                    <div class="card-title" title="Fashion-1K Dresses (f1k_0002.jpg)">Fashion-1K Dresses (f1k_0002.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0002</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0003.jpg', 'Fashion-1K Accessories (f1k_0003.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0003.jpg" alt="Fashion-1K Accessories (f1k_0003.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="Fashion-1K Accessories (f1k_0003.jpg)">Fashion-1K Accessories (f1k_0003.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0003</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0004.jpg', 'Fashion-1K Accessories (f1k_0004.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0004.jpg" alt="Fashion-1K Accessories (f1k_0004.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="Fashion-1K Accessories (f1k_0004.jpg)">Fashion-1K Accessories (f1k_0004.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0004</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="dresses">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0005.jpg', 'Fashion-1K Dresses (f1k_0005.jpg)', '1088x1088', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0005.jpg" alt="Fashion-1K Dresses (f1k_0005.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1088x1088</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">dresses</span>
+                    <div class="card-title" title="Fashion-1K Dresses (f1k_0005.jpg)">Fashion-1K Dresses (f1k_0005.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0005</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0006.jpg', 'Fashion-1K Accessories (f1k_0006.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0006.jpg" alt="Fashion-1K Accessories (f1k_0006.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="Fashion-1K Accessories (f1k_0006.jpg)">Fashion-1K Accessories (f1k_0006.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0006</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0007.jpg', 'Fashion-1K Accessories (f1k_0007.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0007.jpg" alt="Fashion-1K Accessories (f1k_0007.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="Fashion-1K Accessories (f1k_0007.jpg)">Fashion-1K Accessories (f1k_0007.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0007</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="dresses">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0008.jpg', 'Fashion-1K Dresses (f1k_0008.jpg)', '1104x1104', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0008.jpg" alt="Fashion-1K Dresses (f1k_0008.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1104x1104</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">dresses</span>
+                    <div class="card-title" title="Fashion-1K Dresses (f1k_0008.jpg)">Fashion-1K Dresses (f1k_0008.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0008</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="dresses">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0009.jpg', 'Fashion-1K Dresses (f1k_0009.jpg)', '1096x1096', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0009.jpg" alt="Fashion-1K Dresses (f1k_0009.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1096x1096</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">dresses</span>
+                    <div class="card-title" title="Fashion-1K Dresses (f1k_0009.jpg)">Fashion-1K Dresses (f1k_0009.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0009</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="dresses">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0010.jpg', 'Fashion-1K Dresses (f1k_0010.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0010.jpg" alt="Fashion-1K Dresses (f1k_0010.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">dresses</span>
+                    <div class="card-title" title="Fashion-1K Dresses (f1k_0010.jpg)">Fashion-1K Dresses (f1k_0010.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0010</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="dresses">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0011.jpg', 'Fashion-1K Dresses (f1k_0011.jpg)', '1072x1072', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0011.jpg" alt="Fashion-1K Dresses (f1k_0011.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1072x1072</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">dresses</span>
+                    <div class="card-title" title="Fashion-1K Dresses (f1k_0011.jpg)">Fashion-1K Dresses (f1k_0011.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0011</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="dresses">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0012.jpg', 'Fashion-1K Dresses (f1k_0012.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0012.jpg" alt="Fashion-1K Dresses (f1k_0012.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">dresses</span>
+                    <div class="card-title" title="Fashion-1K Dresses (f1k_0012.jpg)">Fashion-1K Dresses (f1k_0012.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0012</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="dresses">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0013.jpg', 'Fashion-1K Dresses (f1k_0013.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0013.jpg" alt="Fashion-1K Dresses (f1k_0013.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">dresses</span>
+                    <div class="card-title" title="Fashion-1K Dresses (f1k_0013.jpg)">Fashion-1K Dresses (f1k_0013.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0013</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_f1k_bo2/f1k_0014.jpg', 'Fashion-1K Outerwear (f1k_0014.jpg)', '1124x1124', 'Fashion-1K')">
+                    <img class="product-img" src="images_f1k_bo2/f1k_0014.jpg" alt="Fashion-1K Outerwear (f1k_0014.jpg)" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">1124x1124</span>
+                        <div>
+                            <span class="pill-badge pill-pres flat-lay">flat-lay</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="Fashion-1K Outerwear (f1k_0014.jpg)">Fashion-1K Outerwear (f1k_0014.jpg)</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 0014</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            </div></section>
+    <section class="dataset-section" data-dataset-section="Baseline BO2 (ashraq / Myntra)">
+        <div class="dataset-header">
+            <div>
+                <div class="dataset-title-block">
+                    <span class="dataset-rank">Baseline Actuel</span>
+                    <h2 class="dataset-name">Baseline BO2 (ashraq / Myntra)</h2>
+                </div>
+                <p class="dataset-meta-specs">Collection Qdrant dressme_garments_bo2 actuelle (919 articles). E-commerce Myntra classique, vignettes 60x80 indexées par CLIP, 13 originaux haute résolution 900x1200.</p>
+            </div>
+            <div class="dataset-score-badge">Score Pondéré : 68.0 / 100</div>
+        </div>
+    <div class="product-grid">
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_2288.jpg', 'Nike Women Black T-shirt', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_2288.jpg" alt="Nike Women Black T-shirt" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="Nike Women Black T-shirt">Nike Women Black T-shirt</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 2288</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_2049.jpg', 'ADIDAS Men&#x27;s Slim Fit White T-shirt', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_2049.jpg" alt="ADIDAS Men&#x27;s Slim Fit White T-shirt" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="ADIDAS Men&#x27;s Slim Fit White T-shirt">ADIDAS Men&#x27;s Slim Fit White T-shirt</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 2049</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_39727.jpg', 'Arrow Woman Blue Shirt', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_39727.jpg" alt="Arrow Woman Blue Shirt" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="Arrow Woman Blue Shirt">Arrow Woman Blue Shirt</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 39727</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tops">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_21173.jpg', 's.Oliver Women Grey Shirt', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_21173.jpg" alt="s.Oliver Women Grey Shirt" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres person">person</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">tops</span>
+                    <div class="card-title" title="s.Oliver Women Grey Shirt">s.Oliver Women Grey Shirt</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 21173</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_20232.jpg', 'Wrangler Women Felt Blue Sweater', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_20232.jpg" alt="Wrangler Women Felt Blue Sweater" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres person">person</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="Wrangler Women Felt Blue Sweater">Wrangler Women Felt Blue Sweater</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 20232</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="outerwear">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_19342.jpg', 'United Colors of Benetton Women Solid Black Jacket', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_19342.jpg" alt="United Colors of Benetton Women Solid Black Jacket" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres person">person</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">outerwear</span>
+                    <div class="card-title" title="United Colors of Benetton Women Solid Black Jacket">United Colors of Benetton Women Solid Black Jacket</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 19342</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_7193.jpg', 'Jealous 21 Women Black Jegging', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_7193.jpg" alt="Jealous 21 Women Black Jegging" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="Jealous 21 Women Black Jegging">Jealous 21 Women Black Jegging</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 7193</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_44581.jpg', 'Lee Rinse Navy Blue Slim Fit Jeans', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_44581.jpg" alt="Lee Rinse Navy Blue Slim Fit Jeans" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="Lee Rinse Navy Blue Slim Fit Jeans">Lee Rinse Navy Blue Slim Fit Jeans</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 44581</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="bottoms">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_57139.jpg', 'Elle Women Black Etra Slim Fit Trousers', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_57139.jpg" alt="Elle Women Black Etra Slim Fit Trousers" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">bottoms</span>
+                    <div class="card-title" title="Elle Women Black Etra Slim Fit Trousers">Elle Women Black Etra Slim Fit Trousers</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 57139</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="shoes">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_2629.jpg', 'Carlton London Women Four Strapped Black Sandal', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_2629.jpg" alt="Carlton London Women Four Strapped Black Sandal" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">shoes</span>
+                    <div class="card-title" title="Carlton London Women Four Strapped Black Sandal">Carlton London Women Four Strapped Black Sandal</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 2629</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="shoes">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_50784.jpg', 'Clarks Women Cream Coloured Onslow Beat Leather Wedges', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_50784.jpg" alt="Clarks Women Cream Coloured Onslow Beat Leather Wedges" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">shoes</span>
+                    <div class="card-title" title="Clarks Women Cream Coloured Onslow Beat Leather Wedges">Clarks Women Cream Coloured Onslow Beat Leather Wedges</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 50784</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_3391.jpg', 'Murcia Women White With Stitch Bag', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_3391.jpg" alt="Murcia Women White With Stitch Bag" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="Murcia Women White With Stitch Bag">Murcia Women White With Stitch Bag</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 3391</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="accessories">
+                <div class="image-wrapper" onclick="openModal('images_baseline_bo2/baseline_14869.jpg', 'United Colors of Benetton Men Solid Black Wallets', '900x1200', 'Baseline BO2 (ashraq / Myntra)')">
+                    <img class="product-img" src="images_baseline_bo2/baseline_14869.jpg" alt="United Colors of Benetton Men Solid Black Wallets" loading="lazy">
+                    <div class="card-badges">
+                        <span class="pill-badge pill-res">900x1200</span>
+                        <div>
+                            <span class="pill-badge pill-pres isolated">isolated product</span>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <span class="card-category">accessories</span>
+                    <div class="card-title" title="United Colors of Benetton Men Solid Black Wallets">United Colors of Benetton Men Solid Black Wallets</div>
+                    <div class="card-footer">
+                        <span class="card-id">ID: 14869</span>
+                        <span>representative</span>
+                    </div>
+                </div>
+            </div>
+            </div></section>
+    <section class="dataset-section" data-dataset-section="Garments2Look (Mytheresa/Polyvore)">
+        <div class="dataset-header">
+            <div>
+                <div class="dataset-title-block">
+                    <span class="dataset-rank">Gated / Inaccessible</span>
+                    <h2 class="dataset-name">Garments2Look (Mytheresa/Polyvore)</h2>
+                </div>
+                <p class="dataset-meta-specs">Dataset CVPR 2026 de 98k tenues multi-références Mytheresa & Polyvore. REQUIS ACCÈS & TOKEN HF (HTTP 401 Gated Repo). Aucune donnée publique téléchargeable sans authentification.</p>
+            </div>
+            <div class="dataset-score-badge">Score Pondéré : N/A (Restreint)</div>
+        </div>
+    
+        <div class="gated-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <div>
+                <strong>Accès Restreint (Gated Dataset) :</strong> Le dépôt Hugging Face <code>ArtmeScienceLab/Garments2Look</code> renvoie une erreur <code>401 Client Error</code>. Conformément aux consignes de sécurité, aucun contournement d'authentification n'a été effectué et aucune image externe n'a été substituée.
+            </div>
+        </div>
+        </section>
+</main>
+
+<!-- Lightbox Modal -->
+<div class="modal" id="imageModal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <img class="modal-img" id="modalImg" src="" alt="Zoom">
+        <div class="modal-info">
+            <div>
+                <strong id="modalTitle" style="color:#fff;">Titre</strong>
+                <div id="modalMeta" style="color:var(--text-muted); font-size:0.8rem; margin-top:4px;">Specs</div>
+            </div>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab switching (by Dataset)
+    const tabs = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.dataset-section');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const targetDs = tab.getAttribute('data-ds');
+
+            sections.forEach(sec => {
+                const secDs = sec.getAttribute('data-dataset-section');
+                if (targetDs === 'all' || secDs.includes(targetDs)) {
+                    sec.style.display = 'block';
+                } else {
+                    sec.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Category filtering
+    const catFilters = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.product-card');
+
+    catFilters.forEach(btn => {
+        btn.addEventListener('click', () => {
+            catFilters.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const targetCat = btn.getAttribute('data-cat');
+
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (targetCat === 'all' || cardCat === targetCat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Lightbox modal logic
+    function openModal(imgSrc, title, res, ds) {
+        document.getElementById('modalImg').src = imgSrc;
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalMeta').innerText = `Dataset: ${ds} | Résolution: ${res}`;
+        document.getElementById('imageModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('imageModal').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+</script>
+</body>
+</html>

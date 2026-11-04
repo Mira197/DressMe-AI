@@ -1,0 +1,156 @@
+{
+  "pilot_name": "DressMe BO2 - Phase 2F CatVTON Controlled Experiment Testbed",
+  "description": "5 representative upper-body garments prepared across 3 quality tiers with official CatVTON preprocessing and licensed reference models.",
+  "garments": [
+    {
+      "id": 2288,
+      "name": "Nike Women Black T-shirt",
+      "type": "Dark T-shirt (packshot)",
+      "archetype": "packshot",
+      "target_person_image": "scratch/vto_pilot_assets/targets/female_model_8.png",
+      "versions": {
+        "version_a_60x80": {
+          "source_path": "scratch/pilot_images/original/2288.jpg",
+          "source_dimensions": "60x80",
+          "filesize_bytes": 1871,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\2288_version_a_60x80_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_b_realesrgan_240x320": {
+          "source_path": "scratch/pilot_images/upscaled_realesrgan/2288.png",
+          "source_dimensions": "240x320",
+          "filesize_bytes": 38951,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\2288_version_b_realesrgan_240x320_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_c_hires_900x1200": {
+          "source_path": "scratch/phase2e_images/original_hires/2288.jpg",
+          "source_dimensions": "900x1200",
+          "filesize_bytes": 114241,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\2288_version_c_hires_900x1200_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        }
+      }
+    },
+    {
+      "id": 2049,
+      "name": "ADIDAS Men's Slim Fit White T-shirt",
+      "type": "White T-shirt (packshot)",
+      "archetype": "packshot",
+      "target_person_image": "scratch/vto_pilot_assets/targets/male_model_5.png",
+      "versions": {
+        "version_a_60x80": {
+          "source_path": "scratch/pilot_images/original/2049.jpg",
+          "source_dimensions": "60x80",
+          "filesize_bytes": 2198,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\2049_version_a_60x80_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_b_realesrgan_240x320": {
+          "source_path": "scratch/pilot_images/upscaled_realesrgan/2049.png",
+          "source_dimensions": "240x320",
+          "filesize_bytes": 60130,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\2049_version_b_realesrgan_240x320_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_c_hires_900x1200": {
+          "source_path": "scratch/phase2e_images/original_hires/2049.jpg",
+          "source_dimensions": "900x1200",
+          "filesize_bytes": 140910,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\2049_version_c_hires_900x1200_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        }
+      }
+    },
+    {
+      "id": 39727,
+      "name": "Arrow Woman Blue Shirt",
+      "type": "Blue shirt (packshot)",
+      "archetype": "packshot",
+      "target_person_image": "scratch/vto_pilot_assets/targets/female_model_8.png",
+      "versions": {
+        "version_a_60x80": {
+          "source_path": "scratch/pilot_images/original/39727.jpg",
+          "source_dimensions": "60x80",
+          "filesize_bytes": 2155,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\39727_version_a_60x80_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_b_realesrgan_240x320": {
+          "source_path": "scratch/pilot_images/upscaled_realesrgan/39727.png",
+          "source_dimensions": "240x320",
+          "filesize_bytes": 58832,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\39727_version_b_realesrgan_240x320_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_c_hires_900x1200": {
+          "source_path": "scratch/phase2e_images/original_hires/39727.jpg",
+          "source_dimensions": "900x1200",
+          "filesize_bytes": 148359,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\39727_version_c_hires_900x1200_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        }
+      }
+    },
+    {
+      "id": 20232,
+      "name": "Wrangler Women Felt Blue Sweater",
+      "type": "Sweater (model-worn)",
+      "archetype": "model_worn",
+      "target_person_image": "scratch/vto_pilot_assets/targets/female_model_8.png",
+      "versions": {
+        "version_a_60x80": {
+          "source_path": "scratch/pilot_images/original/20232.jpg",
+          "source_dimensions": "60x80",
+          "filesize_bytes": 2307,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\20232_version_a_60x80_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_b_realesrgan_240x320": {
+          "source_path": "scratch/pilot_images/upscaled_realesrgan/20232.png",
+          "source_dimensions": "240x320",
+          "filesize_bytes": 63303,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\20232_version_b_realesrgan_240x320_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_c_hires_900x1200": {
+          "source_path": "scratch/phase2e_images/original_hires/20232.jpg",
+          "source_dimensions": "900x1200",
+          "filesize_bytes": 204054,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\20232_version_c_hires_900x1200_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        }
+      }
+    },
+    {
+      "id": 19342,
+      "name": "UCB Women Solid Black Jacket",
+      "type": "Jacket (model-worn)",
+      "archetype": "model_worn",
+      "target_person_image": "scratch/vto_pilot_assets/targets/female_model_8.png",
+      "versions": {
+        "version_a_60x80": {
+          "source_path": "scratch/pilot_images/original/19342.jpg",
+          "source_dimensions": "60x80",
+          "filesize_bytes": 2114,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\19342_version_a_60x80_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_b_realesrgan_240x320": {
+          "source_path": "scratch/pilot_images/upscaled_realesrgan/19342.png",
+          "source_dimensions": "240x320",
+          "filesize_bytes": 55727,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\19342_version_b_realesrgan_240x320_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        },
+        "version_c_hires_900x1200": {
+          "source_path": "scratch/phase2e_images/original_hires/19342.jpg",
+          "source_dimensions": "900x1200",
+          "filesize_bytes": 185206,
+          "preprocessed_catvton_path": "scratch/vto_pilot_assets/preprocessed_inputs\\19342_version_c_hires_900x1200_padded_768x1024.jpg",
+          "preprocessed_dimensions": "768x1024"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "vto_target_size": [
+    768,
+    1024
+  ],
+  "tested_count": 8,
+  "vto_ready_count": 8,
+  "packshot_count": 5,
+  "results": [
+    {
+      "garment_id": 900000003,
+      "name": "kathlen cropped cardigan",
+      "category": "tops",
+      "source_dataset": "zooclaw",
+      "original_size": [
+        1000,
+        1334
+      ],
+      "processed_size": [
+        768,
+        1024
+      ],
+      "dimensions_correct": true,
+      "background_type": "clean_packshot",
+      "vto_ready": true,
+      "output_file": "vto_zooclaw_900000003.jpg"
+    },
+    {
+      "garment_id": 900000004,
+      "name": "fringed bralette top",
+      "category": "tops",
+      "source_dataset": "zooclaw",
+      "original_size": [
+        1000,
+        1335
+      ],
+      "processed_size": [
+        768,
+        1024
+      ],
+      "dimensions_correct": true,
+      "background_type": "clean_packshot",
+      "vto_ready": true,
+      "output_file": "vto_zooclaw_900000004.jpg"
+    },
+    {
+      "garment_id": 900000008,
+      "name": "asu fork em devils zip hoodie - gold",
+      "category": "tops",
+      "source_dataset": "zooclaw",
+      "original_size": [
+        2500,
+        2500
+      ],
+      "processed_size": [
+        768,
+        1024
+      ],
+      "dimensions_correct": true,
+      "background_type": "clean_packshot",
+      "vto_ready": true,
+      "output_file": "vto_zooclaw_900000008.jpg"
+    },
+    {
+      "garment_id": 900000010,
+      "name": "ribbed bralette bikini top",
+      "category": "tops",
+      "source_dataset": "zooclaw",
+      "original_size": [
+        1000,
+        1335
+      ],
+      "processed_size": [
+        768,
+        1024
+      ],
+      "dimensions_correct": true,
+      "background_type": "clean_packshot",
+      "vto_ready": true,
+      "output_file": "vto_zooclaw_900000010.jpg"
+    },
+    {
+      "garment_id": 108775015,
+      "name": "Strap top",
+      "category": "tops",
+      "source_dataset": "hm",
+      "original_size": [
+        1166,
+        1750
+      ],
+      "processed_size": [
+        768,
+        1024
+      ],
+      "dimensions_correct": true,
+      "background_type": "studio_background",
+      "vto_ready": true,
+      "output_file": "vto_hm_108775015.jpg"
+    },
+    {
+      "garment_id": 116379047,
+      "name": "Frugan longsleeve",
+      "category": "tops",
+      "source_dataset": "hm",
+      "original_size": [
+        1531,
+        1750
+      ],
+      "processed_size": [
+        768,
+        1024
+      ],
+      "dimensions_correct": true,
+      "background_type": "clean_packshot",
+      "vto_ready": true,
+      "output_file": "vto_hm_116379047.jpg"
+    },
+    {
+      "garment_id": 145872001,
+      "name": "Dorian l/s basic",
+      "category": "tops",
+      "source_dataset": "hm",
+      "original_size": [
+        1166,
+        1750
+      ],
+      "processed_size": [
+        768,
+        1024
+      ],
+      "dimensions_correct": true,
+      "background_type": "studio_background",
+      "vto_ready": true,
+      "output_file": "vto_hm_145872001.jpg"
+    },
+    {
+      "garment_id": 176209023,
+      "name": "Mr Harrington w/hood",
+      "category": "outerwear",
+      "source_dataset": "hm",
+      "original_size": [
+        1166,
+        1750
+      ],
+      "processed_size": [
+        768,
+        1024
+      ],
+      "dimensions_correct": true,
+      "background_type": "studio_background",
+      "vto_ready": true,
+      "output_file": "vto_hm_176209023.jpg"
+    }
+  ]
+}

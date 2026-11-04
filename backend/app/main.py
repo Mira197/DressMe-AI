@@ -1,6 +1,8 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
+from backend.app.api.bo2.router import router as bo2_router
 from backend.app.database.database import engine
 
 
@@ -8,6 +10,18 @@ app = FastAPI(
     title="DressMe API",
     version="1.0.0"
 )
+
+# Enable CORS for frontend development
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Register API routers
+app.include_router(bo2_router)
 
 
 @app.get("/")

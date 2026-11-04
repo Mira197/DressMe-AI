@@ -1,0 +1,53 @@
+{
+  "user_id": "usr_nour_001",
+  "name": "Nour",
+  "gender": "Women",
+  "style_dna": [
+    "Minimal",
+    "Casual chic",
+    "Soft neutrals"
+  ],
+  "preferred_colors": [
+    "Beige",
+    "White",
+    "Navy Blue",
+    "Black",
+    "Cream",
+    "Grey",
+    "Blue"
+  ],
+  "disliked_colors": [
+    "Neon",
+    "Yellow",
+    "Orange",
+    "Magenta"
+  ],
+  "preferred_occasions": [
+    "University",
+    "Work",
+    "Casual",
+    "Evening"
+  ],
+  "preferred_categories": [
+    "tops",
+    "bottoms",
+    "footwear",
+    "outerwear",
+    "accessories"
+  ],
+  "current_season": "Fall",
+  "favorite_article_types": [
+    "Shirts",
+    "Jeans",
+    "Trousers",
+    "Blazers",
+    "Casual Shoes",
+    "Handbags"
+  ],
+  "notes": "Prefers understated elegance, comfortable university fits, and balanced neutral palettes.",
+  "lifestyle": "University Student",
+  "body_shape": "Hourglass",
+  "height_cm": null,
+  "preferred_fit": null,
+  "hair_color": "Brown"
+}

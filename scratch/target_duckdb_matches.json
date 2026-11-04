@@ -1,0 +1,67 @@
+[
+  {
+    "id":44581,
+    "productDisplayName":"Lee Rinse Navy Blue Slim Fit Jeans",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":2288,
+    "productDisplayName":"Nike Women Black T-shirt",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":7193,
+    "productDisplayName":"Jealous 21 Women Black Jegging",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":14869,
+    "productDisplayName":"United Colors of Benetton Men Solid Black Wallets",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":3391,
+    "productDisplayName":"Murcia Women White With Stitch Bag",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":2049,
+    "productDisplayName":"ADIDAS Men's Slim Fit White T-shirt",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":21173,
+    "productDisplayName":"s.Oliver Women Grey Shirt",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":39727,
+    "productDisplayName":"Arrow Woman Blue Shirt",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":2629,
+    "productDisplayName":"Carlton London Women Four Strapped Black Sandal",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":50784,
+    "productDisplayName":"Clarks Women Cream Coloured Onslow Beat Leather Wedges",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":19342,
+    "productDisplayName":"United Colors of Benetton Women Solid Black Jacket",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00000-of-00014.parquet"
+  },
+  {
+    "id":57139,
+    "productDisplayName":"Elle Women Black Etra Slim Fit Trousers",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00001-of-00014.parquet"
+  },
+  {
+    "id":20232,
+    "productDisplayName":"Wrangler Women Felt Blue Sweater",
+    "filename":"https:\/\/huggingface.co\/datasets\/benitomartin\/fashion-product-images-small-900x1200\/resolve\/main\/data\/train-00001-of-00014.parquet"
+  }
+]

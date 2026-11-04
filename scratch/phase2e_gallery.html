@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DressMe BO2 — Phase 2E High-Resolution Image Comparison Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #fff9f5;
+      --surface: #ffffff;
+      --blush: #f9e3e5;
+      --rose: #c98193;
+      --burgundy: #790d35;
+      --wine: #411a2b;
+      --taupe: #7a686c;
+      --border: #eedfe2;
+      --gold: #d4af37;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--ivory);
+      color: var(--wine);
+      padding: 40px 24px 80px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1440px; margin: 0 auto; }
+    
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.7rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .lead {
+      color: var(--taupe);
+      font-size: 1.02rem;
+      max-width: 950px;
+      line-height: 1.6;
+    }
+
+    /* Key Findings Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(65, 26, 43, 0.03);
+    }
+    .summary-card h4 {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--taupe);
+      margin-bottom: 6px;
+    }
+    .summary-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.1;
+    }
+    .summary-desc {
+      font-size: 0.76rem;
+      color: var(--taupe);
+      margin-top: 4px;
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 12px 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(65, 26, 43, 0.06);
+      margin-bottom: 36px;
+    }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toolbar-title { font-size: 0.8rem; font-weight: 700; color: var(--wine); }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--wine);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover, .btn.active {
+      background: var(--burgundy);
+      color: white;
+      border-color: var(--burgundy);
+    }
+    .btn-group { display: inline-flex; gap: 6px; }
+
+    /* Section Styling */
+    section { margin-bottom: 56px; }
+    .section-header { margin-bottom: 24px; }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      color: var(--taupe);
+      font-size: 0.9rem;
+      max-width: 900px;
+    }
+
+    /* Comparison Card */
+    .garment-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 20px rgba(65, 26, 43, 0.03);
+    }
+    .garment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .garment-title { font-size: 1.15rem; font-weight: 700; color: var(--wine); }
+    .garment-meta { font-size: 0.76rem; color: var(--taupe); margin-top: 3px; }
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--blush);
+      color: var(--burgundy);
+    }
+    .tag.model { background: #fbeae5; color: #b33924; }
+    .tag.packshot { background: #e8f4ed; color: #206d44; }
+
+    /* 3-Column Image Grid */
+    .img-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .img-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .img-col-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+    .img-label { font-size: 0.74rem; font-weight: 700; color: var(--burgundy); }
+    .img-badge {
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--blush);
+      color: var(--burgundy);
+    }
+    .img-badge.hires { background: #e3f3ff; color: #0b62a4; font-weight: 700; }
+    
+    .img-frame {
+      width: 100%;
+      height: 340px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+      position: relative;
+      cursor: zoom-in;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .img-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .img-frame:hover img {
+      transform: scale(1.04);
+    }
+    .img-frame.zoomed img {
+      transform: scale(2.2);
+      cursor: zoom-out;
+    }
+    .img-specs {
+      font-size: 0.72rem;
+      color: var(--taupe);
+      text-align: center;
+      margin-top: 4px;
+    }
+    .img-notes {
+      font-size: 0.74rem;
+      color: var(--wine);
+      line-height: 1.45;
+      background: #faf6f4;
+      padding: 10px 12px;
+      border-radius: 8px;
+      width: 100%;
+      min-height: 64px;
+    }
+    .hallucination-warning {
+      background: #fdf2f0;
+      border-left: 3px solid #d9534f;
+      padding: 8px 12px;
+      font-size: 0.72rem;
+      color: #942b26;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    /* Background Modes */
+    .bg-white-mode { background: #ffffff !important; }
+    .bg-ivory-mode { background: #faf6f2 !important; }
+    .bg-dark-mode  { background: #1a1618 !important; }
+    .bg-check-mode {
+      background-color: #f7f7f7 !important;
+      background-image: linear-gradient(45deg,#e5e5e5 25%,transparent 25%),linear-gradient(-45deg,#e5e5e5 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e5e5e5 75%),linear-gradient(-45deg,transparent 75%,#e5e5e5 75%) !important;
+      background-size: 16px 16px !important;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px !important;
+    }
+
+    /* Editorial Collage Showcase */
+    .collage-comparison-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+    .collage-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(65, 26, 43, 0.04);
+    }
+    .collage-box-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+    .collage-box-subtitle {
+      font-size: 0.74rem;
+      color: var(--taupe);
+      margin-bottom: 20px;
+    }
+
+    /* Editorial Flat-Lay Layout */
+    .flatlay-board {
+      width: 100%;
+      height: 480px;
+      background: var(--ivory);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .flatlay-slot {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      mix-blend-mode: multiply;
+      transition: transform 0.25s ease;
+    }
+    .flatlay-slot:hover {
+      transform: scale(1.05) translateZ(0);
+      z-index: 10;
+    }
+    .flatlay-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(65, 26, 43, 0.09));
+    }
+
+    /* Slots Placement */
+    .slot-top    { top: 20px; left: 40px; width: 220px; height: 260px; z-index: 2; }
+    .slot-bottom { top: 140px; right: 40px; width: 230px; height: 300px; z-index: 1; }
+    .slot-shoe   { bottom: 25px; left: 50px; width: 140px; height: 140px; z-index: 3; }
+    .slot-bag    { top: 35px; right: 60px; width: 130px; height: 130px; z-index: 3; }
+
+    /* Zoom modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 16, 26, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .modal-header {
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-body {
+      padding: 20px;
+      overflow: auto;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-body img { max-height: 75vh; object-fit: contain; }
+
+    @media (max-width: 950px) {
+      .img-grid-3 { grid-template-columns: 1fr; }
+      .collage-comparison-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="eyebrow">DressMe BO2 &middot; Phase 2E High-Resolution Image Retrieval</span>
+    <h1>Garment Quality Comparison: Thumbnails vs. AI-Upscaling vs. High-Resolution Source</h1>
+    <p class="lead">
+      Evaluating 13 pilot garments across three quality levels: <strong>Original Cloudinary 60&times;80 thumbnails</strong>, 
+      <strong>Real-ESRGAN x4 (240&times;320)</strong>, and <strong>Original High-Resolution (900&times;1200)</strong> retrieved from the dataset source.
+    </p>
+  </header>
+
+  <!-- Metric Summaries -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h4>Garments Evaluated</h4>
+      <div class="summary-val">13 / 13</div>
+      <div class="summary-desc">100% successful direct retrieval via DuckDB httpfs</div>
+    </div>
+    <div class="summary-card">
+      <h4>Resolution Leap</h4>
+      <div class="summary-val">225&times;</div>
+      <div class="summary-desc">From 4,800 pixels (60&times;80) to 1,080,000 pixels (900&times;1200)</div>
+    </div>
+    <div class="summary-card">
+      <h4>Real-ESRGAN Artifacts</h4>
+      <div class="summary-val">10 / 13</div>
+      <div class="summary-desc">Items exhibited plastic texture smoothing or blurred logos</div>
+    </div>
+    <div class="summary-card">
+      <h4>Dataset Access Efficiency</h4>
+      <div class="summary-val">0.0%</div>
+      <div class="summary-desc">Zero Kaggle downloads required; retrieved via selective parquet shards</div>
+    </div>
+  </div>
+
+  <!-- Sticky Controls -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-title">Background Tone:</span>
+      <div class="btn-group">
+        <button class="btn active" onclick="setBg('ivory')">Editorial Ivory</button>
+        <button class="btn" onclick="setBg('white')">Pure White</button>
+        <button class="btn" onclick="setBg('dark')">Dark Slate</button>
+        <button class="btn" onclick="setBg('check')">Checkerboard</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <span class="toolbar-title">Jump to:</span>
+      <a href="#collages" class="btn">Editorial Collages</a>
+      <a href="#garments" class="btn">Individual Garments</a>
+      <a href="#vto" class="btn">VTO Manifest</a>
+    </div>
+  </div>
+
+  <!-- SECTION: COLLAGE COMPARISON -->
+  <section id="collages">
+    <div class="section-header">
+      <span class="eyebrow">Side-by-Side Editorial Collage</span>
+      <h2 class="section-title">Outfit Collage Comparison: 60&times;80 Thumbnails vs. 900&times;1200 Source</h2>
+      <p class="section-desc">
+        Both collages use identical editorial flat-lay layouts, layering, and CSS styles (<code>mix-blend-mode: multiply</code>). 
+        Observe how the 60&times;80 thumbnails suffer from pixelation when enlarged in editorial containers, while the 900&times;1200 source renders with pristine catalog sharpness.
+      </p>
+    </div>
+
+    <div class="collage-comparison-wrap">
+      <!-- Collage A: Original Thumbnails -->
+      <div class="collage-box">
+        <h3 class="collage-box-title">Collage A &middot; Original Cloudinary (60&times;80)</h3>
+        <p class="collage-box-subtitle">Using current production thumbnails (~1.8 KB per garment)</p>
+        
+        <div class="flatlay-board">
+          <!-- Top: 39727 Arrow Blue Shirt -->
+          <div class="flatlay-slot slot-top">
+            <img src="pilot_images/original/39727.jpg" alt="Arrow Blue Shirt">
+          </div>
+          <!-- Bottom: 44581 Lee Jeans -->
+          <div class="flatlay-slot slot-bottom">
+            <img src="pilot_images/original/44581.jpg" alt="Lee Navy Jeans">
+          </div>
+          <!-- Shoe: 50784 Clarks Wedges -->
+          <div class="flatlay-slot slot-shoe">
+            <img src="pilot_images/original/50784.jpg" alt="Clarks Wedges">
+          </div>
+          <!-- Bag: 3391 Murcia Bag -->
+          <div class="flatlay-slot slot-bag">
+            <img src="pilot_images/original/3391.jpg" alt="Murcia White Bag">
+          </div>
+        </div>
+      </div>
+
+      <!-- Collage B: 900x1200 High-Res -->
+      <div class="collage-box">
+        <h3 class="collage-box-title">Collage B &middot; Original High-Resolution (900&times;1200)</h3>
+        <p class="collage-box-subtitle">Using source high-resolution imagery (~140 KB per garment)</p>
+        
+        <div class="flatlay-board">
+          <!-- Top: 39727 Arrow Blue Shirt -->
+          <div class="flatlay-slot slot-top">
+            <img src="phase2e_images/original_hires/39727.jpg" alt="Arrow Blue Shirt">
+          </div>
+          <!-- Bottom: 44581 Lee Jeans -->
+          <div class="flatlay-slot slot-bottom">
+            <img src="phase2e_images/original_hires/44581.jpg" alt="Lee Navy Jeans">
+          </div>
+          <!-- Shoe: 50784 Clarks Wedges -->
+          <div class="flatlay-slot slot-shoe">
+            <img src="phase2e_images/original_hires/50784.jpg" alt="Clarks Wedges">
+          </div>
+          <!-- Bag: 3391 Murcia Bag -->
+          <div class="flatlay-slot slot-bag">
+            <img src="phase2e_images/original_hires/3391.jpg" alt="Murcia White Bag">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: 13 GARMENT COMPARISONS -->
+  <section id="garments">
+    <div class="section-header">
+      <span class="eyebrow">Tri-Level Visual Quality Audit</span>
+      <h2 class="section-title">13 Pilot Garments: Original vs. Real-ESRGAN x4 vs. High-Resolution</h2>
+      <p class="section-desc">Click any image to toggle 2.2&times; inspection zoom. Examine fabric textures, branding logos, stitching, and background noise.</p>
+    </div>
+
+    <div class="garment-card" id="garment-2288">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#2288 &middot; Nike Women Black T-shirt</div>
+          <div class="garment-meta">Topwear packshot &bull; Category: tops / Tshirts</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/2288.jpg" alt="Nike Women Black T-shirt thumbnail">
+          </div>
+          <div class="img-specs">1.83 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/2288.png" alt="Nike Women Black T-shirt ESRGAN">
+          </div>
+          <div class="img-specs">38.04 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Crisp contour, but Nike swoosh logo and neckline tag are slightly softened/smoothed; fabric weave is synthesized as smooth plastic-like texture.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/2288.jpg" alt="Nike Women Black T-shirt High-Res">
+          </div>
+          <div class="img-specs">111.56 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Authentic knit fabric texture clearly visible. Nike swoosh and printed inner collar sizing/label ('DRI-FIT') are fully legible. Authentic cotton-poly sheen.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> ESRGAN smoothed out inner neckline print into indistinct grey smudges; synthetic contrast enhancement around crewneck collar.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-2049">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#2049 &middot; ADIDAS Men's Slim Fit White T-shirt</div>
+          <div class="garment-meta">White-on-white packshot &bull; Category: tops / Tshirts</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/2049.jpg" alt="ADIDAS Men's Slim Fit White T-shirt thumbnail">
+          </div>
+          <div class="img-specs">2.15 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/2049.png" alt="ADIDAS Men's Slim Fit White T-shirt ESRGAN">
+          </div>
+          <div class="img-specs">58.72 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Sharp edges, but white fabric tone shifted slightly warmer; subtle jersey ribbing on crewneck lost.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/2049.jpg" alt="ADIDAS Men's Slim Fit White T-shirt High-Res">
+          </div>
+          <div class="img-specs">137.61 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Genuine pure cotton jersey weave, delicate stitching around shoulders and sleeve hems cleanly delineated, true neutral studio white.</div>
+        </div>
+      </div>
+
+      
+    </div>
+    
+    <div class="garment-card" id="garment-39727">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#39727 &middot; Arrow Woman Blue Shirt</div>
+          <div class="garment-meta">Structured shirt packshot &bull; Category: tops / Shirts</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/39727.jpg" alt="Arrow Woman Blue Shirt thumbnail">
+          </div>
+          <div class="img-specs">2.1 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/39727.png" alt="Arrow Woman Blue Shirt ESRGAN">
+          </div>
+          <div class="img-specs">57.45 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Button placket and collar shape enhanced, but buttonholes and weave patterns appear blurry/wavy.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/39727.jpg" alt="Arrow Woman Blue Shirt High-Res">
+          </div>
+          <div class="img-specs">144.88 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Buttons have clear 4-hole stitching, fine Oxford cloth weave texture is razor sharp, collar stays and crisp fold lines authentic.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Button outlines synthesized with slightly distorted circular symmetry; fabric grain replaced with flat gradient.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-21173">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#21173 &middot; s.Oliver Women Grey Shirt</div>
+          <div class="garment-meta">Model topwear &bull; Category: tops / Shirts</div>
+        </div>
+        <span class="tag model">Model Worn</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/21173.jpg" alt="s.Oliver Women Grey Shirt thumbnail">
+          </div>
+          <div class="img-specs">1.92 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/21173.png" alt="s.Oliver Women Grey Shirt ESRGAN">
+          </div>
+          <div class="img-specs">49.37 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Sharp model face and hair, but grey shirt heathering is turned into blotchy noise; model eyes look slightly plastic/uncanny.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/21173.jpg" alt="s.Oliver Women Grey Shirt High-Res">
+          </div>
+          <div class="img-specs">115.58 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Photographic portrait quality: individual strands of hair, genuine heather grey marl fabric texture, authentic skin pores and lighting specular highlights.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Facial features (pupils, teeth) over-sharpened with uncanny valley effect; heather marl pattern turned into unnatural clumped artifacts.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-20232">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#20232 &middot; Wrangler Women Felt Blue Sweater</div>
+          <div class="garment-meta">Model knitwear &bull; Category: outerwear / Sweaters</div>
+        </div>
+        <span class="tag model">Model Worn</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/20232.jpg" alt="Wrangler Women Felt Blue Sweater thumbnail">
+          </div>
+          <div class="img-specs">2.25 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/20232.png" alt="Wrangler Women Felt Blue Sweater ESRGAN">
+          </div>
+          <div class="img-specs">61.82 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Blue horizontal stripes are sharp, but knit ribbing texture is heavily smeared into solid color blocks.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/20232.jpg" alt="Wrangler Women Felt Blue Sweater High-Res">
+          </div>
+          <div class="img-specs">199.27 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Intricate fine-gauge knit loops visible on close-up; stripe transition boundaries show authentic yarn interlocking rather than razor-hard vector edges.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Knit ribs converted into smooth plastic bands; neckline seam lines simplified.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-19342">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#19342 &middot; United Colors of Benetton Women Solid Black Jacket</div>
+          <div class="garment-meta">Model outerwear &bull; Category: outerwear / Jackets</div>
+        </div>
+        <span class="tag model">Model Worn</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/19342.jpg" alt="United Colors of Benetton Women Solid Black Jacket thumbnail">
+          </div>
+          <div class="img-specs">2.06 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/19342.png" alt="United Colors of Benetton Women Solid Black Jacket ESRGAN">
+          </div>
+          <div class="img-specs">54.42 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Black jacket silhouette is sharp, but black fabric texture is completely crushed into near-zero shadow detail.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/19342.jpg" alt="United Colors of Benetton Women Solid Black Jacket High-Res">
+          </div>
+          <div class="img-specs">180.87 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Rich dynamic range in deep shadows: zipper teeth, metal pull tab, lapel stitching, and pockets are clearly defined against the dark jacket fabric.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Lost dark zipper and seam details due to low-bitrate 60x80 source compression.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-7193">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#7193 &middot; Jealous 21 Women Black Jegging</div>
+          <div class="garment-meta">Bottoms jegging on legs &bull; Category: bottoms / Jeans</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/7193.jpg" alt="Jealous 21 Women Black Jegging thumbnail">
+          </div>
+          <div class="img-specs">1.94 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/7193.png" alt="Jealous 21 Women Black Jegging ESRGAN">
+          </div>
+          <div class="img-specs">39.97 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Smooth outline, but denim/twill weave is missing; waistband elastic texture is blurred.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/7193.jpg" alt="Jealous 21 Women Black Jegging High-Res">
+          </div>
+          <div class="img-specs">144.8 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Clear stretch-twill denim texture, visible seam double-stitching along outer legs, authentic denim wash highlights.</div>
+        </div>
+      </div>
+
+      
+    </div>
+    
+    <div class="garment-card" id="garment-44581">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#44581 &middot; Lee Rinse Navy Blue Slim Fit Jeans</div>
+          <div class="garment-meta">Bottoms jeans packshot &bull; Category: bottoms / Jeans</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/44581.jpg" alt="Lee Rinse Navy Blue Slim Fit Jeans thumbnail">
+          </div>
+          <div class="img-specs">1.91 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/44581.png" alt="Lee Rinse Navy Blue Slim Fit Jeans ESRGAN">
+          </div>
+          <div class="img-specs">65.93 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Dark blue denim silhouette looks clean, but copper rivets and Lee leather waistband patch are illegible.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/44581.jpg" alt="Lee Rinse Navy Blue Slim Fit Jeans High-Res">
+          </div>
+          <div class="img-specs">208.59 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Authentic denim twill diagonal grain, yellow topstitching on pockets, embossed 'Lee' logo clearly readable on leather back patch, metallic sheen on rivets.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Leather patch text blurred into flat brown rectangle in ESRGAN; diagonal denim twill grain completely missing.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-57139">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#57139 &middot; Elle Women Black Etra Slim Fit Trousers</div>
+          <div class="garment-meta">Tailored trousers packshot &bull; Category: bottoms / Trousers</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/57139.jpg" alt="Elle Women Black Etra Slim Fit Trousers thumbnail">
+          </div>
+          <div class="img-specs">2.06 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/57139.png" alt="Elle Women Black Etra Slim Fit Trousers ESRGAN">
+          </div>
+          <div class="img-specs">68.52 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Crease line along front leg is sharp, but tailored wool-blend weave is absent.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/57139.jpg" alt="Elle Women Black Etra Slim Fit Trousers High-Res">
+          </div>
+          <div class="img-specs">165.6 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Impeccable tailored drape, pressed front crease, subtle suiting sheen, belt loops and pocket welt construction sharp.</div>
+        </div>
+      </div>
+
+      
+    </div>
+    
+    <div class="garment-card" id="garment-2629">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#2629 &middot; Carlton London Women Four Strapped Black Sandal</div>
+          <div class="garment-meta">Footwear on grey vignette &bull; Category: footwear / Flats</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/2629.jpg" alt="Carlton London Women Four Strapped Black Sandal thumbnail">
+          </div>
+          <div class="img-specs">2.05 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/2629.png" alt="Carlton London Women Four Strapped Black Sandal ESRGAN">
+          </div>
+          <div class="img-specs">99.97 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Straps are defined, but grey background vignette shows stepped banding; buckle hardware is soft.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/2629.jpg" alt="Carlton London Women Four Strapped Black Sandal High-Res">
+          </div>
+          <div class="img-specs">213.17 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Smooth continuous-tone studio lighting gradient, genuine patent/matte leather contrast, individual strap buckle prongs and insole branding clearly legible.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Compression artifacts in grey background amplified into noisy halo around delicate footwear straps.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-50784">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#50784 &middot; Clarks Women Cream Coloured Onslow Beat Leather Wedges</div>
+          <div class="garment-meta">Footwear cream wedges &bull; Category: footwear / Heels</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/50784.jpg" alt="Clarks Women Cream Coloured Onslow Beat Leather Wedges thumbnail">
+          </div>
+          <div class="img-specs">1.48 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/50784.png" alt="Clarks Women Cream Coloured Onslow Beat Leather Wedges ESRGAN">
+          </div>
+          <div class="img-specs">37.33 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Cream leather straps distinct, but braided wedge sole texture is blurred and flattened.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/50784.jpg" alt="Clarks Women Cream Coloured Onslow Beat Leather Wedges High-Res">
+          </div>
+          <div class="img-specs">126.29 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Braided jute/espadrille or cork wedge texture exquisitely visible, perforated strap detailing and Clarks gold foil insole stamping razor sharp.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Intricate wedge sole texture smoothed into generic tan block in ESRGAN.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-3391">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#3391 &middot; Murcia Women White With Stitch Bag</div>
+          <div class="garment-meta">Accessory handbag packshot &bull; Category: accessories / Handbags</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/3391.jpg" alt="Murcia Women White With Stitch Bag thumbnail">
+          </div>
+          <div class="img-specs">1.08 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/3391.png" alt="Murcia Women White With Stitch Bag ESRGAN">
+          </div>
+          <div class="img-specs">18.88 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">White bag outline clean, but contrast topstitching is blurred into dashed fuzzy lines.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/3391.jpg" alt="Murcia Women White With Stitch Bag High-Res">
+          </div>
+          <div class="img-specs">70.12 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Every individual saddle stitch thread in contrasting brown thread is crisp and countable; pebbled leather grain clearly evident.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Pebbled leather texture smoothed out; fine handle stitching turned into irregular dotted artifacts.
+        </div>
+        
+    </div>
+    
+    <div class="garment-card" id="garment-14869">
+      <div class="garment-header">
+        <div>
+          <div class="garment-title">#14869 &middot; United Colors of Benetton Men Solid Black Wallets</div>
+          <div class="garment-meta">Accessory wallet packshot &bull; Category: accessories / Wallets</div>
+        </div>
+        <span class="tag packshot">Product Packshot</span>
+      </div>
+
+      <div class="img-grid-3">
+        <!-- A. Original Cloudinary -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">A. Cloudinary Thumbnail</span>
+            <span class="img-badge">60x80</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/original/14869.jpg" alt="United Colors of Benetton Men Solid Black Wallets thumbnail">
+          </div>
+          <div class="img-specs">1.17 KB &bull; Native low-res dataset thumbnail</div>
+          <div class="img-notes">Original low-resolution representation currently stored in Cloudinary. Notice severe blur and lack of fabric detail when rendered at display scale.</div>
+        </div>
+
+        <!-- B. Real-ESRGAN x4 -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">B. Real-ESRGAN x4</span>
+            <span class="img-badge">240x320</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="pilot_images/upscaled_realesrgan/14869.png" alt="United Colors of Benetton Men Solid Black Wallets ESRGAN">
+          </div>
+          <div class="img-specs">16.17 KB &bull; 4&times; Super-Resolution upscale</div>
+          <div class="img-notes">Rectangular wallet outline clean, but leather grain and embossed Benetton logo are faint smudges.</div>
+        </div>
+
+        <!-- C. Original High-Res -->
+        <div class="img-col">
+          <div class="img-col-header">
+            <span class="img-label">C. Source High-Resolution</span>
+            <span class="img-badge hires">900x1200</span>
+          </div>
+          <div class="img-frame bg-canvas" onclick="toggleZoom(this)">
+            <img src="phase2e_images/original_hires/14869.jpg" alt="United Colors of Benetton Men Solid Black Wallets High-Res">
+          </div>
+          <div class="img-specs">62.25 KB &bull; True photographic source (225.0&times; pixel count)</div>
+          <div class="img-notes">Rich nappa leather grain, crisp perimeter stitching, embossed Benetton emblem and card slot folds distinct.</div>
+        </div>
+      </div>
+
+      
+        <div class="hallucination-warning">
+          <strong>AI Synthesis Artifact:</strong> Embossed branding blurred beyond recognition in ESRGAN; leather grain replaced by flat surface.
+        </div>
+        
+    </div>
+    
+  </section>
+
+  <!-- SECTION: VTO READINESS -->
+  <section id="vto">
+    <div class="section-header">
+      <span class="eyebrow">Virtual Try-On Planning</span>
+      <h2 class="section-title">Virtual Try-On (CatVTON / IDM-VTON) Pilot Readiness</h2>
+      <p class="section-desc">Summary of preprocessing recommendations and compatibility status across all 13 garments.</p>
+    </div>
+
+    <div style="background: white; border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; padding: 20px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--border); text-align: left; color: var(--burgundy);">
+            <th style="padding: 10px;">ID</th>
+            <th style="padding: 10px;">Garment Name</th>
+            <th style="padding: 10px;">Target Region</th>
+            <th style="padding: 10px;">VTO Eligible</th>
+            <th style="padding: 10px;">CatVTON Recommendation</th>
+            <th style="padding: 10px;">IDM-VTON Recommendation</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#2288</td>
+            <td style="padding: 10px;">Nike Women Black T-shirt</td>
+            <td style="padding: 10px;"><code>upper_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed: Resize 900x1200 to 768x1024 with white padding. Clean packshot on white requires zero pre-segmentation.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed: Pad/center on 768x1024 canvas with pure #FFFFFF background. Excellent candidate for SDXL cross-attention.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#2049</td>
+            <td style="padding: 10px;">ADIDAS Men's Slim Fit White T-shirt</td>
+            <td style="padding: 10px;"><code>upper_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed: Resize 900x1200 to 768x1024 with white padding. Clean packshot on white requires zero pre-segmentation.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed: Pad/center on 768x1024 canvas with pure #FFFFFF background. Excellent candidate for SDXL cross-attention.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#39727</td>
+            <td style="padding: 10px;">Arrow Woman Blue Shirt</td>
+            <td style="padding: 10px;"><code>upper_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed: Resize 900x1200 to 768x1024 with white padding. Clean packshot on white requires zero pre-segmentation.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed: Pad/center on 768x1024 canvas with pure #FFFFFF background. Excellent candidate for SDXL cross-attention.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#21173</td>
+            <td style="padding: 10px;">s.Oliver Women Grey Shirt</td>
+            <td style="padding: 10px;"><code>upper_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Model-worn: CatVTON can process model-worn reference, but applying SCHP Upper-clothes cutout removes donor model skin/hair contamination.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Mandatory preprocessing: Run SCHP semantic parser to isolate Upper-clothes (class 4). Mask model head/arms; composite on white canvas before inpainting.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#20232</td>
+            <td style="padding: 10px;">Wrangler Women Felt Blue Sweater</td>
+            <td style="padding: 10px;"><code>upper_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Model-worn: CatVTON can process model-worn reference, but applying SCHP Upper-clothes cutout removes donor model skin/hair contamination.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Mandatory preprocessing: Run SCHP semantic parser to isolate Upper-clothes (class 4). Mask model head/arms; composite on white canvas before inpainting.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#19342</td>
+            <td style="padding: 10px;">United Colors of Benetton Women Solid Black Jacket</td>
+            <td style="padding: 10px;"><code>upper_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Model-worn: CatVTON can process model-worn reference, but applying SCHP Upper-clothes cutout removes donor model skin/hair contamination.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Mandatory preprocessing: Run SCHP semantic parser to isolate Upper-clothes (class 4). Mask model head/arms; composite on white canvas before inpainting.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#7193</td>
+            <td style="padding: 10px;">Jealous 21 Women Black Jegging</td>
+            <td style="padding: 10px;"><code>lower_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed for full-body / lower-body CatVTON: Pad to 768x1024 on white canvas.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">IDM-VTON is primarily tuned for upper-body; lower-body requires custom agnostic mask targeting pants/legs region.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#44581</td>
+            <td style="padding: 10px;">Lee Rinse Navy Blue Slim Fit Jeans</td>
+            <td style="padding: 10px;"><code>lower_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed for full-body / lower-body CatVTON: Pad to 768x1024 on white canvas.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">IDM-VTON is primarily tuned for upper-body; lower-body requires custom agnostic mask targeting pants/legs region.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#57139</td>
+            <td style="padding: 10px;">Elle Women Black Etra Slim Fit Trousers</td>
+            <td style="padding: 10px;"><code>lower_body</code></td>
+            <td style="padding: 10px;"><span style='color: #206d44; font-weight:700;'>YES</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Direct feed for full-body / lower-body CatVTON: Pad to 768x1024 on white canvas.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">IDM-VTON is primarily tuned for upper-body; lower-body requires custom agnostic mask targeting pants/legs region.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#2629</td>
+            <td style="padding: 10px;">Carlton London Women Four Strapped Black Sandal</td>
+            <td style="padding: 10px;"><code>accessory / footwear (not supported by standard 2D VTON)</code></td>
+            <td style="padding: 10px;"><span style='color: #a04030;'>No (Accessory)</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Standard 2D diffusion VTON (CatVTON/IDM-VTON) does NOT support footwear/bags directly. Keep for editorial collage only.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Unsupported by apparel inpainting models. Use 2D editorial collage layer rather than diffusion try-on.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#50784</td>
+            <td style="padding: 10px;">Clarks Women Cream Coloured Onslow Beat Leather Wedges</td>
+            <td style="padding: 10px;"><code>accessory / footwear (not supported by standard 2D VTON)</code></td>
+            <td style="padding: 10px;"><span style='color: #a04030;'>No (Accessory)</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Standard 2D diffusion VTON (CatVTON/IDM-VTON) does NOT support footwear/bags directly. Keep for editorial collage only.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Unsupported by apparel inpainting models. Use 2D editorial collage layer rather than diffusion try-on.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#3391</td>
+            <td style="padding: 10px;">Murcia Women White With Stitch Bag</td>
+            <td style="padding: 10px;"><code>accessory / footwear (not supported by standard 2D VTON)</code></td>
+            <td style="padding: 10px;"><span style='color: #a04030;'>No (Accessory)</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Standard 2D diffusion VTON (CatVTON/IDM-VTON) does NOT support footwear/bags directly. Keep for editorial collage only.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Unsupported by apparel inpainting models. Use 2D editorial collage layer rather than diffusion try-on.</td>
+          </tr>
+    
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 10px; font-weight: 700;">#14869</td>
+            <td style="padding: 10px;">United Colors of Benetton Men Solid Black Wallets</td>
+            <td style="padding: 10px;"><code>accessory / footwear (not supported by standard 2D VTON)</code></td>
+            <td style="padding: 10px;"><span style='color: #a04030;'>No (Accessory)</span></td>
+            <td style="padding: 10px; font-size: 0.74rem;">Standard 2D diffusion VTON (CatVTON/IDM-VTON) does NOT support footwear/bags directly. Keep for editorial collage only.</td>
+            <td style="padding: 10px; font-size: 0.74rem;">Unsupported by apparel inpainting models. Use 2D editorial collage layer rather than diffusion try-on.</td>
+          </tr>
+    
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+  function setBg(mode) {
+    const frames = document.querySelectorAll('.bg-canvas');
+    frames.forEach(f => {
+      f.classList.remove('bg-white-mode', 'bg-ivory-mode', 'bg-dark-mode', 'bg-check-mode');
+      if (mode === 'white') f.classList.add('bg-white-mode');
+      else if (mode === 'ivory') f.classList.add('bg-ivory-mode');
+      else if (mode === 'dark') f.classList.add('bg-dark-mode');
+      else if (mode === 'check') f.classList.add('bg-check-mode');
+    });
+
+    document.querySelectorAll('.btn-group .btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  function toggleZoom(frame) {
+    frame.classList.toggle('zoomed');
+  }
+</script>
+</body>
+</html>

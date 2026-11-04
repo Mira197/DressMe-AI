@@ -150,3 +150,5 @@ htmlcov/
 *.db
 *.sqlite
 *.sqlite3
+# BO2 agent secrets
+.env.bo2

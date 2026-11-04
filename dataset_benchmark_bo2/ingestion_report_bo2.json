@@ -1,0 +1,30 @@
+{
+  "pilot_collection": "dressme_garments_pilot_bo2",
+  "ingestion": {
+    "ingested": 78,
+    "skipped_no_image": 0,
+    "errors": 0,
+    "category_distribution": {
+      "tops": 28,
+      "bottoms": 22,
+      "footwear": 2,
+      "outerwear": 20,
+      "accessories": 6
+    }
+  },
+  "verification": {
+    "total_points": 78,
+    "scrolled_count": 78,
+    "category_distribution": {
+      "tops": 28,
+      "bottoms": 22,
+      "outerwear": 20,
+      "accessories": 6,
+      "footwear": 2
+    },
+    "source_distribution": {
+      "hm": 34,
+      "zooclaw": 44
+    }
+  }
+}

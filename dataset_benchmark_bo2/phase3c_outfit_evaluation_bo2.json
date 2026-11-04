@@ -1,0 +1,3581 @@
+{
+  "timestamp": "2026-10-28 23:18:04",
+  "profile": {
+    "user_id": "usr_nour_001",
+    "name": "Nour",
+    "gender": "Women",
+    "style_dna": [
+      "Minimal",
+      "Casual chic",
+      "Soft neutrals"
+    ],
+    "preferred_colors": [
+      "Beige",
+      "White",
+      "Navy Blue",
+      "Black",
+      "Cream",
+      "Grey",
+      "Blue"
+    ]
+  },
+  "collections_evaluated": {
+    "baseline_prod": {
+      "collection_key": "baseline_prod",
+      "collection_name": "dressme_garments_bo2",
+      "scenarios": {
+        "University": {
+          "candidates_count": {
+            "tops": 6,
+            "bottoms": 6,
+            "footwear": 6,
+            "outerwear": 6,
+            "accessories": 6
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 42248,
+                "name": "Sepia Women Pink Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "Pink",
+                "usage": "Casual",
+                "score": 0.2881,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/42248.jpg"
+              },
+              {
+                "garment_id": 39729,
+                "name": "Arrow Woman Olive Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "Olive",
+                "usage": "Casual",
+                "score": 0.2777,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39729.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 57138,
+                "name": "Elle Women Brown Trousers",
+                "category": "bottoms",
+                "article_type": "Trousers",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2976,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/57138.jpg"
+              },
+              {
+                "garment_id": 30832,
+                "name": "Fabindia Women Printed Blue & Red Churidar",
+                "category": "bottoms",
+                "article_type": "Churidar",
+                "color": "Blue",
+                "usage": "Ethnic",
+                "score": 0.2927,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/30832.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 2888,
+                "name": "Catwalk Women Wedding Heeled Bronze Heels",
+                "category": "footwear",
+                "article_type": "Heels",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2534,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2888.jpg"
+              },
+              {
+                "garment_id": 57303,
+                "name": "Rocia Women Brown Wedges",
+                "category": "footwear",
+                "article_type": "Heels",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2439,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/57303.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 20233,
+                "name": "Wrangler Women Felt Grey Sweater",
+                "category": "outerwear",
+                "article_type": "Sweaters",
+                "color": "Red",
+                "usage": "Casual",
+                "score": 0.2734,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20233.jpg"
+              },
+              {
+                "garment_id": 46411,
+                "name": "ADIDAS Men Black Sweatshirt",
+                "category": "outerwear",
+                "article_type": "Sweatshirts",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2718,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/46411.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 25188,
+                "name": "Lino Perros Women Leatherite Brown Handbag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2581,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/25188.jpg"
+              },
+              {
+                "garment_id": 25947,
+                "name": "Femella Women Brown Scarf",
+                "category": "accessories",
+                "article_type": "Scarves",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2546,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/25947.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_university_1",
+              "title": "Campus Polished Edit",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7833,
+                "profile_alignment": 0.7667,
+                "season_suitability": 0.65,
+                "final_score": 0.8542,
+                "match_percentage": 85
+              },
+              "explanation": "Pairs the ALayna Women Off White  Kurta effortlessly with Scullers Men Beige Trousers and Enroute Women Casual White Heels. The Off White, Beige, White color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 85% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 58719,
+                  "name": "ALayna Women Off White  Kurta",
+                  "category": "tops",
+                  "article_type": "Kurtas",
+                  "color": "Off White",
+                  "usage": "Ethnic",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/58719.jpg"
+                },
+                {
+                  "garment_id": 27614,
+                  "name": "Scullers Men Beige Trousers",
+                  "category": "bottoms",
+                  "article_type": "Trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/27614.jpg"
+                },
+                {
+                  "garment_id": 14409,
+                  "name": "Enroute Women Casual White Heels",
+                  "category": "footwear",
+                  "article_type": "Heels",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/14409.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_university_2",
+              "title": "Casual Lecture Tailoring",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.8875,
+                "profile_alignment": 0.6,
+                "season_suitability": 0.65,
+                "final_score": 0.8469,
+                "match_percentage": 85
+              },
+              "explanation": "Pairs the Arrow Woman Olive Top effortlessly with Scullers Men Beige Trousers and Enroute Women Casual White Heels. The Olive, Beige, White color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 85% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 39729,
+                  "name": "Arrow Woman Olive Top",
+                  "category": "tops",
+                  "article_type": "Tops",
+                  "color": "Olive",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39729.jpg"
+                },
+                {
+                  "garment_id": 27614,
+                  "name": "Scullers Men Beige Trousers",
+                  "category": "bottoms",
+                  "article_type": "Trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/27614.jpg"
+                },
+                {
+                  "garment_id": 14409,
+                  "name": "Enroute Women Casual White Heels",
+                  "category": "footwear",
+                  "article_type": "Heels",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/14409.jpg"
+                },
+                {
+                  "garment_id": 25188,
+                  "name": "Lino Perros Women Leatherite Brown Handbag",
+                  "category": "accessories",
+                  "article_type": "Handbags",
+                  "color": "Brown",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/25188.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_university_3",
+              "title": "Effortless Library Layers",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.9,
+                "occasion_suitability": 0.85,
+                "profile_alignment": 0.62,
+                "season_suitability": 0.65,
+                "final_score": 0.8315,
+                "match_percentage": 83
+              },
+              "explanation": "Combines the Wrangler Women Felt Grey Sweater layered over the ALayna Women Off White  Kurta with Scullers Men Beige Trousers and Enroute Women Casual White Heels. The Off White, Beige, White color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 83% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 58719,
+                  "name": "ALayna Women Off White  Kurta",
+                  "category": "tops",
+                  "article_type": "Kurtas",
+                  "color": "Off White",
+                  "usage": "Ethnic",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/58719.jpg"
+                },
+                {
+                  "garment_id": 27614,
+                  "name": "Scullers Men Beige Trousers",
+                  "category": "bottoms",
+                  "article_type": "Trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/27614.jpg"
+                },
+                {
+                  "garment_id": 14409,
+                  "name": "Enroute Women Casual White Heels",
+                  "category": "footwear",
+                  "article_type": "Heels",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/14409.jpg"
+                },
+                {
+                  "garment_id": 20233,
+                  "name": "Wrangler Women Felt Grey Sweater",
+                  "category": "outerwear",
+                  "article_type": "Sweaters",
+                  "color": "Red",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20233.jpg"
+                },
+                {
+                  "garment_id": 25188,
+                  "name": "Lino Perros Women Leatherite Brown Handbag",
+                  "category": "accessories",
+                  "article_type": "Handbags",
+                  "color": "Brown",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/25188.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Work": {
+          "candidates_count": {
+            "tops": 6,
+            "bottoms": 6,
+            "footwear": 6,
+            "outerwear": 6,
+            "accessories": 6
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 39727,
+                "name": "Arrow Woman Blue Shirt",
+                "category": "tops",
+                "article_type": "Shirts",
+                "color": "Blue",
+                "usage": "Formal",
+                "score": 0.286,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39727.jpg"
+              },
+              {
+                "garment_id": 22395,
+                "name": "Mark Taylor Men Striped Blue Shirt",
+                "category": "tops",
+                "article_type": "Shirts",
+                "color": "Blue",
+                "usage": "Casual",
+                "score": 0.2753,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22395.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 44581,
+                "name": "Lee Rinse Navy Blue Slim Fit Jeans",
+                "category": "bottoms",
+                "article_type": "Jeans",
+                "color": "Navy Blue",
+                "usage": "Casual",
+                "score": 0.3073,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/44581.jpg"
+              },
+              {
+                "garment_id": 15120,
+                "name": "Arrow Men Wooltouch Charcoal Trousers",
+                "category": "bottoms",
+                "article_type": "Trousers",
+                "color": "Charcoal",
+                "usage": "Formal",
+                "score": 0.3051,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/15120.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 59435,
+                "name": "Arrow Men Black Formal Shoes",
+                "category": "footwear",
+                "article_type": "Formal Shoes",
+                "color": "Black",
+                "usage": "Formal",
+                "score": 0.3092,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59435.jpg"
+              },
+              {
+                "garment_id": 45603,
+                "name": "Arrow Men Black Formal Shoes",
+                "category": "footwear",
+                "article_type": "Formal Shoes",
+                "color": "Black",
+                "usage": "Formal",
+                "score": 0.3072,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/45603.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 8580,
+                "name": "Scullers Men  Grey Waistcoat",
+                "category": "outerwear",
+                "article_type": "Waistcoat",
+                "color": "Grey",
+                "usage": "Casual",
+                "score": 0.284,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/8580.jpg"
+              },
+              {
+                "garment_id": 8581,
+                "name": "Scullers Men Black Waistcoat",
+                "category": "outerwear",
+                "article_type": "Waistcoat",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2805,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/8581.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 59432,
+                "name": "Spice Art Women Black Handbag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2495,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59432.jpg"
+              },
+              {
+                "garment_id": 38291,
+                "name": "Reid & Taylor Men Black Wallet",
+                "category": "accessories",
+                "article_type": "Wallets",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2489,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/38291.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_work_1",
+              "title": "Executive Minimalist",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.85,
+                "season_suitability": 0.65,
+                "final_score": 0.9125,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the Arrow Woman Blue Shirt effortlessly with Arrow Men TR Finish Grey Trousers and Arrow Men Black Formal Shoes. The Blue, Grey, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 39727,
+                  "name": "Arrow Woman Blue Shirt",
+                  "category": "tops",
+                  "article_type": "Shirts",
+                  "color": "Blue",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39727.jpg"
+                },
+                {
+                  "garment_id": 15116,
+                  "name": "Arrow Men TR Finish Grey Trousers",
+                  "category": "bottoms",
+                  "article_type": "Trousers",
+                  "color": "Grey",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/15116.jpg"
+                },
+                {
+                  "garment_id": 59435,
+                  "name": "Arrow Men Black Formal Shoes",
+                  "category": "footwear",
+                  "article_type": "Formal Shoes",
+                  "color": "Black",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59435.jpg"
+                },
+                {
+                  "garment_id": 59432,
+                  "name": "Spice Art Women Black Handbag",
+                  "category": "accessories",
+                  "article_type": "Handbags",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59432.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_work_2",
+              "title": "Modern Monday Tailored",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.85,
+                "season_suitability": 0.65,
+                "final_score": 0.9125,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the Arrow Woman Blue Shirt effortlessly with John Miller Men Striped Black Trousers and Arrow Men Black Formal Shoes. The Blue, Black, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 39727,
+                  "name": "Arrow Woman Blue Shirt",
+                  "category": "tops",
+                  "article_type": "Shirts",
+                  "color": "Blue",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39727.jpg"
+                },
+                {
+                  "garment_id": 26153,
+                  "name": "John Miller Men Striped Black Trousers",
+                  "category": "bottoms",
+                  "article_type": "Trousers",
+                  "color": "Black",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/26153.jpg"
+                },
+                {
+                  "garment_id": 45603,
+                  "name": "Arrow Men Black Formal Shoes",
+                  "category": "footwear",
+                  "article_type": "Formal Shoes",
+                  "color": "Black",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/45603.jpg"
+                },
+                {
+                  "garment_id": 59432,
+                  "name": "Spice Art Women Black Handbag",
+                  "category": "accessories",
+                  "article_type": "Handbags",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59432.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_work_3",
+              "title": "Quiet Luxury Office",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.85,
+                "season_suitability": 0.65,
+                "final_score": 0.9125,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the Arrow Woman Blue Shirt effortlessly with John Miller Men Striped Grey Trousers and Lee Cooper Men Black Formal Shoes. The Blue, Grey, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 39727,
+                  "name": "Arrow Woman Blue Shirt",
+                  "category": "tops",
+                  "article_type": "Shirts",
+                  "color": "Blue",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39727.jpg"
+                },
+                {
+                  "garment_id": 26155,
+                  "name": "John Miller Men Striped Grey Trousers",
+                  "category": "bottoms",
+                  "article_type": "Trousers",
+                  "color": "Grey",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/26155.jpg"
+                },
+                {
+                  "garment_id": 22154,
+                  "name": "Lee Cooper Men Black Formal Shoes",
+                  "category": "footwear",
+                  "article_type": "Formal Shoes",
+                  "color": "Black",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22154.jpg"
+                },
+                {
+                  "garment_id": 59432,
+                  "name": "Spice Art Women Black Handbag",
+                  "category": "accessories",
+                  "article_type": "Handbags",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59432.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Casual": {
+          "candidates_count": {
+            "tops": 6,
+            "bottoms": 6,
+            "footwear": 6,
+            "outerwear": 6,
+            "accessories": 6
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 22392,
+                "name": "ADIDAS Women Whalf Striper White Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "White",
+                "usage": "Casual",
+                "score": 0.2424,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22392.jpg"
+              },
+              {
+                "garment_id": 43538,
+                "name": "French Connection Women Blue Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "Blue",
+                "usage": "Casual",
+                "score": 0.24,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/43538.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 12333,
+                "name": "Spykar Women Ep Jeans Blue Jeans",
+                "category": "bottoms",
+                "article_type": "Jeans",
+                "color": "Blue",
+                "usage": "Casual",
+                "score": 0.2833,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12333.jpg"
+              },
+              {
+                "garment_id": 27029,
+                "name": "Jealous 21 Women Blue Capris",
+                "category": "bottoms",
+                "article_type": "Capris",
+                "color": "Blue",
+                "usage": "Casual",
+                "score": 0.283,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/27029.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 59056,
+                "name": "Carlton London Women Blue & Cream Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Blue",
+                "usage": "Casual",
+                "score": 0.2859,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg"
+              },
+              {
+                "garment_id": 4147,
+                "name": "Nike Women Glide White Grey Shoe",
+                "category": "footwear",
+                "article_type": "Sports Shoes",
+                "color": "White",
+                "usage": "Sports",
+                "score": 0.2798,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/4147.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 20233,
+                "name": "Wrangler Women Felt Grey Sweater",
+                "category": "outerwear",
+                "article_type": "Sweaters",
+                "color": "Red",
+                "usage": "Casual",
+                "score": 0.2463,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20233.jpg"
+              },
+              {
+                "garment_id": 20232,
+                "name": "Wrangler Women Felt Blue Sweater",
+                "category": "outerwear",
+                "article_type": "Sweaters",
+                "color": "Blue",
+                "usage": "Casual",
+                "score": 0.2447,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20232.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 25940,
+                "name": "Femella Women Yellow & Blue Scarf",
+                "category": "accessories",
+                "article_type": "Scarves",
+                "color": "Yellow",
+                "usage": "Casual",
+                "score": 0.244,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/25940.jpg"
+              },
+              {
+                "garment_id": 47957,
+                "name": "Murcia Women Blue Handbag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Blue",
+                "usage": "Casual",
+                "score": 0.2317,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47957.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_casual_1",
+              "title": "Weekend Ease",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.9,
+                "season_suitability": 0.65,
+                "final_score": 0.9225,
+                "match_percentage": 92
+              },
+              "explanation": "Pairs the Arrow Woman Blue Shirt effortlessly with Spykar Women Ep Jeans Blue Jeans and Carlton London Women Blue & Cream Shoes. The Blue, Blue, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 39727,
+                  "name": "Arrow Woman Blue Shirt",
+                  "category": "tops",
+                  "article_type": "Shirts",
+                  "color": "Blue",
+                  "usage": "Formal",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39727.jpg"
+                },
+                {
+                  "garment_id": 12333,
+                  "name": "Spykar Women Ep Jeans Blue Jeans",
+                  "category": "bottoms",
+                  "article_type": "Jeans",
+                  "color": "Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12333.jpg"
+                },
+                {
+                  "garment_id": 59056,
+                  "name": "Carlton London Women Blue & Cream Shoes",
+                  "category": "footwear",
+                  "article_type": "Casual Shoes",
+                  "color": "Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_casual_2",
+              "title": "Minimal Street Silhouette",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.8333,
+                "season_suitability": 0.65,
+                "final_score": 0.9092,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the ADIDAS Women Whalf Striper White Top effortlessly with United Colors of Benetton Women Washed Blue Jeans and Carlton London Women Blue & Cream Shoes. The White, Blue, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 22392,
+                  "name": "ADIDAS Women Whalf Striper White Top",
+                  "category": "tops",
+                  "article_type": "Tops",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22392.jpg"
+                },
+                {
+                  "garment_id": 29178,
+                  "name": "United Colors of Benetton Women Washed Blue Jeans",
+                  "category": "bottoms",
+                  "article_type": "Jeans",
+                  "color": "Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/29178.jpg"
+                },
+                {
+                  "garment_id": 59056,
+                  "name": "Carlton London Women Blue & Cream Shoes",
+                  "category": "footwear",
+                  "article_type": "Casual Shoes",
+                  "color": "Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_casual_3",
+              "title": "Everyday Chic",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.8333,
+                "season_suitability": 0.65,
+                "final_score": 0.9092,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the French Connection Women Blue Top effortlessly with Jealous 21 Women Black Jegging and Carlton London Women Blue & Cream Shoes. The Blue, Black, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 43538,
+                  "name": "French Connection Women Blue Top",
+                  "category": "tops",
+                  "article_type": "Tops",
+                  "color": "Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/43538.jpg"
+                },
+                {
+                  "garment_id": 7193,
+                  "name": "Jealous 21 Women Black Jegging",
+                  "category": "bottoms",
+                  "article_type": "Jeans",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/7193.jpg"
+                },
+                {
+                  "garment_id": 59056,
+                  "name": "Carlton London Women Blue & Cream Shoes",
+                  "category": "footwear",
+                  "article_type": "Casual Shoes",
+                  "color": "Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Evening": {
+          "candidates_count": {
+            "tops": 6,
+            "bottoms": 6,
+            "footwear": 6,
+            "outerwear": 6,
+            "accessories": 6
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 58719,
+                "name": "ALayna Women Off White  Kurta",
+                "category": "tops",
+                "article_type": "Kurtas",
+                "color": "Off White",
+                "usage": "Ethnic",
+                "score": 0.2489,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/58719.jpg"
+              },
+              {
+                "garment_id": 31312,
+                "name": "W Women Peach Kurta",
+                "category": "tops",
+                "article_type": "Kurtas",
+                "color": "Peach",
+                "usage": "Ethnic",
+                "score": 0.2415,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/31312.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 49654,
+                "name": "Mineral Women Grey Skirt",
+                "category": "bottoms",
+                "article_type": "Skirts",
+                "color": "Grey",
+                "usage": "Casual",
+                "score": 0.2558,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/49654.jpg"
+              },
+              {
+                "garment_id": 49636,
+                "name": "Mineral Blue & White Skirt",
+                "category": "bottoms",
+                "article_type": "Skirts",
+                "color": "Blue",
+                "usage": "Casual",
+                "score": 0.2459,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/49636.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 59051,
+                "name": "Carlton London Women Black & Gold Toned Flats",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2313,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59051.jpg"
+              },
+              {
+                "garment_id": 2618,
+                "name": "Carlton London Women Silver Wedge Sandal",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Silver",
+                "usage": "Casual",
+                "score": 0.2304,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2618.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 6886,
+                "name": "Forever New Women Puff Sleeve Tux Black Jacket",
+                "category": "outerwear",
+                "article_type": "Jackets",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2579,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/6886.jpg"
+              },
+              {
+                "garment_id": 8581,
+                "name": "Scullers Men Black Waistcoat",
+                "category": "outerwear",
+                "article_type": "Waistcoat",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2428,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/8581.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 31924,
+                "name": "Fabindia Women Black Silk Handbag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2526,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/31924.jpg"
+              },
+              {
+                "garment_id": 37640,
+                "name": "Wills Lifestyle Women Red Clutch",
+                "category": "accessories",
+                "article_type": "Clutches",
+                "color": "Red",
+                "usage": "Casual",
+                "score": 0.2462,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/37640.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_evening_1",
+              "title": "Dinner in the City",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.9,
+                "profile_alignment": 0.74,
+                "season_suitability": 0.65,
+                "final_score": 0.878,
+                "match_percentage": 88
+              },
+              "explanation": "Combines the Forever New Women Puff Sleeve Tux Black Jacket layered over the ALayna Women Off White  Kurta with Mineral Women Grey Skirt and Enroute Women Casual White Heels. The Off White, Grey, White color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 88% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 58719,
+                  "name": "ALayna Women Off White  Kurta",
+                  "category": "tops",
+                  "article_type": "Kurtas",
+                  "color": "Off White",
+                  "usage": "Ethnic",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/58719.jpg"
+                },
+                {
+                  "garment_id": 49654,
+                  "name": "Mineral Women Grey Skirt",
+                  "category": "bottoms",
+                  "article_type": "Skirts",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/49654.jpg"
+                },
+                {
+                  "garment_id": 14409,
+                  "name": "Enroute Women Casual White Heels",
+                  "category": "footwear",
+                  "article_type": "Heels",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/14409.jpg"
+                },
+                {
+                  "garment_id": 6886,
+                  "name": "Forever New Women Puff Sleeve Tux Black Jacket",
+                  "category": "outerwear",
+                  "article_type": "Jackets",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/6886.jpg"
+                },
+                {
+                  "garment_id": 31924,
+                  "name": "Fabindia Women Black Silk Handbag",
+                  "category": "accessories",
+                  "article_type": "Handbags",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/31924.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_evening_2",
+              "title": "Twilight Elegance",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.9,
+                "profile_alignment": 0.74,
+                "season_suitability": 0.65,
+                "final_score": 0.878,
+                "match_percentage": 88
+              },
+              "explanation": "Combines the Forever New Women Puff Sleeve Tux Black Jacket layered over the ALayna Women Off White  Kurta with Mineral Blue & White Skirt and Rocia Women Black Heels. The Off White, Blue, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 88% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 58719,
+                  "name": "ALayna Women Off White  Kurta",
+                  "category": "tops",
+                  "article_type": "Kurtas",
+                  "color": "Off White",
+                  "usage": "Ethnic",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/58719.jpg"
+                },
+                {
+                  "garment_id": 49636,
+                  "name": "Mineral Blue & White Skirt",
+                  "category": "bottoms",
+                  "article_type": "Skirts",
+                  "color": "Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/49636.jpg"
+                },
+                {
+                  "garment_id": 54127,
+                  "name": "Rocia Women Black Heels",
+                  "category": "footwear",
+                  "article_type": "Heels",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/54127.jpg"
+                },
+                {
+                  "garment_id": 6886,
+                  "name": "Forever New Women Puff Sleeve Tux Black Jacket",
+                  "category": "outerwear",
+                  "article_type": "Jackets",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/6886.jpg"
+                },
+                {
+                  "garment_id": 31924,
+                  "name": "Fabindia Women Black Silk Handbag",
+                  "category": "accessories",
+                  "article_type": "Handbags",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/31924.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_evening_3",
+              "title": "Midnight Monochrome",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.9,
+                "profile_alignment": 0.74,
+                "season_suitability": 0.65,
+                "final_score": 0.878,
+                "match_percentage": 88
+              },
+              "explanation": "Combines the Forever New Women Puff Sleeve Tux Black Jacket layered over the Aurelia Women Black Kurta with Mineral Women Grey Skirt and Rocia Women Black Heels. The Black, Grey, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 88% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 50322,
+                  "name": "Aurelia Women Black Kurta",
+                  "category": "tops",
+                  "article_type": "Kurtas",
+                  "color": "Black",
+                  "usage": "Ethnic",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/50322.jpg"
+                },
+                {
+                  "garment_id": 49654,
+                  "name": "Mineral Women Grey Skirt",
+                  "category": "bottoms",
+                  "article_type": "Skirts",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/49654.jpg"
+                },
+                {
+                  "garment_id": 54127,
+                  "name": "Rocia Women Black Heels",
+                  "category": "footwear",
+                  "article_type": "Heels",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/54127.jpg"
+                },
+                {
+                  "garment_id": 6886,
+                  "name": "Forever New Women Puff Sleeve Tux Black Jacket",
+                  "category": "outerwear",
+                  "article_type": "Jackets",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/6886.jpg"
+                },
+                {
+                  "garment_id": 31924,
+                  "name": "Fabindia Women Black Silk Handbag",
+                  "category": "accessories",
+                  "article_type": "Handbags",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/31924.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "summary": {
+        "total_scenarios": 4,
+        "scenarios_with_complete_outfits": 4,
+        "total_outfits_generated": 12,
+        "avg_match_percentage": 88.7,
+        "avg_final_score": 0.8871,
+        "avg_visual_harmony": 1.0,
+        "avg_color_harmony": 0.9458,
+        "category_coverage_totals": {
+          "tops": 24,
+          "bottoms": 24,
+          "footwear": 24,
+          "outerwear": 24,
+          "accessories": 24
+        }
+      }
+    },
+    "pilot_v1": {
+      "collection_key": "pilot_v1",
+      "collection_name": "dressme_garments_pilot_bo2",
+      "scenarios": {
+        "University": {
+          "candidates_count": {
+            "tops": 3,
+            "bottoms": 6,
+            "footwear": 2,
+            "outerwear": 1,
+            "accessories": 6
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 900000026,
+                "name": "roll-neck knitwear",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2581,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+              },
+              {
+                "garment_id": 900000015,
+                "name": "fine-knit sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Grey",
+                "usage": "Casual",
+                "score": 0.2401,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 900000028,
+                "name": "fitness club track pants",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2515,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+              },
+              {
+                "garment_id": 900000021,
+                "name": "ribbed trousers",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2355,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 900003125,
+                "name": "x aritzia ao boat shoe",
+                "category": "footwear",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2046,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222282/dressme_pilot_bo2/pilot_zoo_3125.jpg"
+              },
+              {
+                "garment_id": 900000203,
+                "name": "cheri wedge",
+                "category": "footwear",
+                "article_type": "tops",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.1704,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 900000164,
+                "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2404,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 900000009,
+                "name": "bow tie small satin clutch",
+                "category": "accessories",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2401,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222298/dressme_pilot_bo2/pilot_zoo_9.jpg"
+              },
+              {
+                "garment_id": 900000017,
+                "name": "carol top handle crescent shoulder bag",
+                "category": "accessories",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2281,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222300/dressme_pilot_bo2/pilot_zoo_17.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_university_1",
+              "title": "Campus Polished Edit",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.7667,
+                "season_suitability": 1.0,
+                "final_score": 0.9308,
+                "match_percentage": 93
+              },
+              "explanation": "Pairs the roll-neck knitwear effortlessly with fitness club track pants and cheri wedge. The Beige, Beige, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000026,
+                  "name": "roll-neck knitwear",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+                },
+                {
+                  "garment_id": 900000028,
+                  "name": "fitness club track pants",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_university_2",
+              "title": "Casual Lecture Tailoring",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.7667,
+                "season_suitability": 1.0,
+                "final_score": 0.9308,
+                "match_percentage": 93
+              },
+              "explanation": "Pairs the fine-knit sweater effortlessly with ribbed trousers and cheri wedge. The Grey, Beige, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000021,
+                  "name": "ribbed trousers",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_university_3",
+              "title": "Effortless Library Layers",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.75,
+                "season_suitability": 1.0,
+                "final_score": 0.9275,
+                "match_percentage": 93
+              },
+              "explanation": "Combines the otelie hand embroidered cardigan in baby alpaca-merino wool knit layered over the roll-neck knitwear with ribbed trousers and cheri wedge. The Beige, Beige, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000026,
+                  "name": "roll-neck knitwear",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+                },
+                {
+                  "garment_id": 900000021,
+                  "name": "ribbed trousers",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                },
+                {
+                  "garment_id": 900000164,
+                  "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                  "category": "outerwear",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Work": {
+          "candidates_count": {
+            "tops": 3,
+            "bottoms": 6,
+            "footwear": 2,
+            "outerwear": 1,
+            "accessories": 6
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 900000015,
+                "name": "fine-knit sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Grey",
+                "usage": "Casual",
+                "score": 0.2305,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+              },
+              {
+                "garment_id": 900000026,
+                "name": "roll-neck knitwear",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2236,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 120129001,
+                "name": "Babette long",
+                "category": "bottoms",
+                "article_type": "track pants",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2537,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222307/dressme_pilot_bo2/pilot_hm_120129001.jpg"
+              },
+              {
+                "garment_id": 900000023,
+                "name": "cropped trousers",
+                "category": "bottoms",
+                "article_type": "tops",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2492,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222278/dressme_pilot_bo2/pilot_zoo_23.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 900000203,
+                "name": "cheri wedge",
+                "category": "footwear",
+                "article_type": "tops",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2593,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+              },
+              {
+                "garment_id": 900003125,
+                "name": "x aritzia ao boat shoe",
+                "category": "footwear",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2379,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222282/dressme_pilot_bo2/pilot_zoo_3125.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 900000164,
+                "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2433,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 900000011,
+                "name": "buckle saddle mini bag",
+                "category": "accessories",
+                "article_type": "tops",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2247,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222299/dressme_pilot_bo2/pilot_zoo_11.jpg"
+              },
+              {
+                "garment_id": 900000009,
+                "name": "bow tie small satin clutch",
+                "category": "accessories",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2232,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222298/dressme_pilot_bo2/pilot_zoo_9.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_work_1",
+              "title": "Executive Minimalist",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7,
+                "profile_alignment": 0.7667,
+                "season_suitability": 1.0,
+                "final_score": 0.8683,
+                "match_percentage": 87
+              },
+              "explanation": "Pairs the fine-knit sweater effortlessly with logo-patch jeans and cheri wedge. The Grey, White, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 87% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000032,
+                  "name": "logo-patch jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_work_2",
+              "title": "Modern Monday Tailored",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7,
+                "profile_alignment": 0.75,
+                "season_suitability": 1.0,
+                "final_score": 0.865,
+                "match_percentage": 86
+              },
+              "explanation": "Pairs the roll-neck knitwear effortlessly with logo-patch jeans and cheri wedge. The Beige, White, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 86% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000026,
+                  "name": "roll-neck knitwear",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+                },
+                {
+                  "garment_id": 900000032,
+                  "name": "logo-patch jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                },
+                {
+                  "garment_id": 900000011,
+                  "name": "buckle saddle mini bag",
+                  "category": "accessories",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222299/dressme_pilot_bo2/pilot_zoo_11.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_work_3",
+              "title": "Quiet Luxury Office",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7,
+                "profile_alignment": 0.74,
+                "season_suitability": 1.0,
+                "final_score": 0.863,
+                "match_percentage": 86
+              },
+              "explanation": "Combines the otelie hand embroidered cardigan in baby alpaca-merino wool knit layered over the fine-knit sweater with logo-patch jeans and cheri wedge. The Grey, White, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 86% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000032,
+                  "name": "logo-patch jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                },
+                {
+                  "garment_id": 900000164,
+                  "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                  "category": "outerwear",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+                },
+                {
+                  "garment_id": 900000011,
+                  "name": "buckle saddle mini bag",
+                  "category": "accessories",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222299/dressme_pilot_bo2/pilot_zoo_11.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Casual": {
+          "candidates_count": {
+            "tops": 6,
+            "bottoms": 6,
+            "footwear": 2,
+            "outerwear": 2,
+            "accessories": 4
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 900000029,
+                "name": "v-neck sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Multicolor",
+                "usage": "Casual",
+                "score": 0.2294,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222268/dressme_pilot_bo2/pilot_zoo_29.jpg"
+              },
+              {
+                "garment_id": 116379047,
+                "name": "Frugan longsleeve",
+                "category": "tops",
+                "article_type": "top",
+                "color": "Dark Blue",
+                "usage": "Casual",
+                "score": 0.2292,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222305/dressme_pilot_bo2/pilot_hm_116379047.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 900000020,
+                "name": "courtney jeans",
+                "category": "bottoms",
+                "article_type": "jeans",
+                "color": "Light Blue",
+                "usage": "Casual",
+                "score": 0.2595,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222275/dressme_pilot_bo2/pilot_zoo_20.jpg"
+              },
+              {
+                "garment_id": 900000032,
+                "name": "logo-patch jeans",
+                "category": "bottoms",
+                "article_type": "jeans",
+                "color": "White",
+                "usage": "Casual",
+                "score": 0.2496,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 900003125,
+                "name": "x aritzia ao boat shoe",
+                "category": "footwear",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2406,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222282/dressme_pilot_bo2/pilot_zoo_3125.jpg"
+              },
+              {
+                "garment_id": 900000203,
+                "name": "cheri wedge",
+                "category": "footwear",
+                "article_type": "tops",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2059,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 900000477,
+                "name": "the bobbi cropped jacket - infinite flower",
+                "category": "outerwear",
+                "article_type": "tops",
+                "color": "Light Blue",
+                "usage": "Casual",
+                "score": 0.215,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222291/dressme_pilot_bo2/pilot_zoo_477.jpg"
+              },
+              {
+                "garment_id": 900000164,
+                "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.215,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 900000011,
+                "name": "buckle saddle mini bag",
+                "category": "accessories",
+                "article_type": "tops",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2067,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222299/dressme_pilot_bo2/pilot_zoo_11.jpg"
+              },
+              {
+                "garment_id": 900000017,
+                "name": "carol top handle crescent shoulder bag",
+                "category": "accessories",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.1972,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222300/dressme_pilot_bo2/pilot_zoo_17.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_casual_1",
+              "title": "Weekend Ease",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.8333,
+                "season_suitability": 1.0,
+                "final_score": 0.9442,
+                "match_percentage": 94
+              },
+              "explanation": "Pairs the Theron effortlessly with courtney jeans and cheri wedge. The Black, Light Blue, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 94% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 237347004,
+                  "name": "Theron",
+                  "category": "tops",
+                  "article_type": "sweatshirts",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222332/dressme_pilot_bo2/pilot_hm_237347004.jpg"
+                },
+                {
+                  "garment_id": 900000020,
+                  "name": "courtney jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "Light Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222275/dressme_pilot_bo2/pilot_zoo_20.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_casual_2",
+              "title": "Minimal Street Silhouette",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.8333,
+                "season_suitability": 1.0,
+                "final_score": 0.9442,
+                "match_percentage": 94
+              },
+              "explanation": "Pairs the Nora tee effortlessly with logo-patch jeans and cheri wedge. The Light Blue, White, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 94% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 189955076,
+                  "name": "Nora tee",
+                  "category": "tops",
+                  "article_type": "tshirts",
+                  "color": "Light Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222321/dressme_pilot_bo2/pilot_hm_189955076.jpg"
+                },
+                {
+                  "garment_id": 900000032,
+                  "name": "logo-patch jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_casual_3",
+              "title": "Everyday Chic",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.95,
+                "profile_alignment": 0.8,
+                "season_suitability": 1.0,
+                "final_score": 0.9375,
+                "match_percentage": 94
+              },
+              "explanation": "Pairs the Theron effortlessly with logo-patch jeans and cheri wedge. The Black, White, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 94% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 237347004,
+                  "name": "Theron",
+                  "category": "tops",
+                  "article_type": "sweatshirts",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222332/dressme_pilot_bo2/pilot_hm_237347004.jpg"
+                },
+                {
+                  "garment_id": 900000032,
+                  "name": "logo-patch jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                },
+                {
+                  "garment_id": 900000011,
+                  "name": "buckle saddle mini bag",
+                  "category": "accessories",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222299/dressme_pilot_bo2/pilot_zoo_11.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Evening": {
+          "candidates_count": {
+            "tops": 3,
+            "bottoms": 6,
+            "footwear": 2,
+            "outerwear": 1,
+            "accessories": 6
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 900000015,
+                "name": "fine-knit sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Grey",
+                "usage": "Casual",
+                "score": 0.2215,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+              },
+              {
+                "garment_id": 900000029,
+                "name": "v-neck sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Multicolor",
+                "usage": "Casual",
+                "score": 0.2078,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222268/dressme_pilot_bo2/pilot_zoo_29.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 146730001,
+                "name": "200 den 1p leggings",
+                "category": "bottoms",
+                "article_type": "track pants",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2411,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222311/dressme_pilot_bo2/pilot_hm_146730001.jpg"
+              },
+              {
+                "garment_id": 148033001,
+                "name": "Nouvelle 1p Stay Up",
+                "category": "bottoms",
+                "article_type": "track pants",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2242,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222312/dressme_pilot_bo2/pilot_hm_148033001.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 900000203,
+                "name": "cheri wedge",
+                "category": "footwear",
+                "article_type": "tops",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2228,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+              },
+              {
+                "garment_id": 900003125,
+                "name": "x aritzia ao boat shoe",
+                "category": "footwear",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.1971,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222282/dressme_pilot_bo2/pilot_zoo_3125.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 900000164,
+                "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2145,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 900000009,
+                "name": "bow tie small satin clutch",
+                "category": "accessories",
+                "article_type": "tops",
+                "color": "Brown",
+                "usage": "Casual",
+                "score": 0.2376,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222298/dressme_pilot_bo2/pilot_zoo_9.jpg"
+              },
+              {
+                "garment_id": 900000007,
+                "name": "nano moon shoulder bag",
+                "category": "accessories",
+                "article_type": "handbags",
+                "color": "Green",
+                "usage": "Casual",
+                "score": 0.2265,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222297/dressme_pilot_bo2/pilot_zoo_7.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_evening_1",
+              "title": "Dinner in the City",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7833,
+                "profile_alignment": 0.7667,
+                "season_suitability": 1.0,
+                "final_score": 0.8892,
+                "match_percentage": 89
+              },
+              "explanation": "Pairs the fine-knit sweater effortlessly with fitness club track pants and cheri wedge. The Grey, Beige, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 89% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000028,
+                  "name": "fitness club track pants",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_evening_2",
+              "title": "Twilight Elegance",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7625,
+                "profile_alignment": 0.75,
+                "season_suitability": 1.0,
+                "final_score": 0.8806,
+                "match_percentage": 88
+              },
+              "explanation": "Combines the otelie hand embroidered cardigan in baby alpaca-merino wool knit layered over the roll-neck knitwear with fitness club track pants and cheri wedge. The Beige, Beige, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 88% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000026,
+                  "name": "roll-neck knitwear",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+                },
+                {
+                  "garment_id": 900000028,
+                  "name": "fitness club track pants",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+                },
+                {
+                  "garment_id": 900000203,
+                  "name": "cheri wedge",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg"
+                },
+                {
+                  "garment_id": 900000164,
+                  "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                  "category": "outerwear",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_evening_3",
+              "title": "Midnight Monochrome",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7625,
+                "profile_alignment": 0.65,
+                "season_suitability": 1.0,
+                "final_score": 0.8606,
+                "match_percentage": 86
+              },
+              "explanation": "Combines the otelie hand embroidered cardigan in baby alpaca-merino wool knit layered over the fine-knit sweater with fitness club track pants and x aritzia ao boat shoe. The Grey, Beige, Brown color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 86% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000028,
+                  "name": "fitness club track pants",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+                },
+                {
+                  "garment_id": 900003125,
+                  "name": "x aritzia ao boat shoe",
+                  "category": "footwear",
+                  "article_type": "tops",
+                  "color": "Brown",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222282/dressme_pilot_bo2/pilot_zoo_3125.jpg"
+                },
+                {
+                  "garment_id": 900000164,
+                  "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                  "category": "outerwear",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "summary": {
+        "total_scenarios": 4,
+        "scenarios_with_complete_outfits": 4,
+        "total_outfits_generated": 12,
+        "avg_match_percentage": 90.2,
+        "avg_final_score": 0.9035,
+        "avg_visual_harmony": 1.0,
+        "avg_color_harmony": 0.95,
+        "category_coverage_totals": {
+          "tops": 15,
+          "bottoms": 24,
+          "footwear": 8,
+          "outerwear": 5,
+          "accessories": 22
+        }
+      }
+    },
+    "pilot_v2": {
+      "collection_key": "pilot_v2",
+      "collection_name": "dressme_garments_pilot_v2_bo2",
+      "scenarios": {
+        "University": {
+          "candidates_count": {
+            "tops": 3,
+            "bottoms": 6,
+            "footwear": 2,
+            "outerwear": 1,
+            "accessories": 3
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 900000026,
+                "name": "roll-neck knitwear",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2581,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+              },
+              {
+                "garment_id": 900000015,
+                "name": "fine-knit sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Grey",
+                "usage": "Casual",
+                "score": 0.2401,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 900000028,
+                "name": "fitness club track pants",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2515,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+              },
+              {
+                "garment_id": 900000021,
+                "name": "ribbed trousers",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2355,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 800002886,
+                "name": "Catwalk Women Leather Brown Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "brown",
+                "usage": "Casual",
+                "score": 0.2047,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225186/dressme_pilot_v2_bo2/pilot_v2_ashraq_2886.jpg"
+              },
+              {
+                "garment_id": 800059051,
+                "name": "Carlton London Women Black & Gold Toned Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "black",
+                "usage": "Casual",
+                "score": 0.1919,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 900000164,
+                "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2404,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 800021977,
+                "name": "Murcia Women Casual Brown Handbag",
+                "category": "accessories",
+                "article_type": "handbags",
+                "color": "brown",
+                "usage": "Casual",
+                "score": 0.2274,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225183/dressme_pilot_v2_bo2/pilot_v2_ashraq_21977.jpg"
+              },
+              {
+                "garment_id": 800059263,
+                "name": "Titan Women Silver Watch",
+                "category": "accessories",
+                "article_type": "watches",
+                "color": "silver",
+                "usage": "Casual",
+                "score": 0.1993,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225175/dressme_pilot_v2_bo2/pilot_v2_ashraq_59263.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_university_1",
+              "title": "Campus Polished Edit",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.8875,
+                "profile_alignment": 0.75,
+                "season_suitability": 1.0,
+                "final_score": 0.9119,
+                "match_percentage": 91
+              },
+              "explanation": "Combines the otelie hand embroidered cardigan in baby alpaca-merino wool knit layered over the roll-neck knitwear with fitness club track pants and Carlton London Women Black & Gold Toned Flats. The Beige, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000026,
+                  "name": "roll-neck knitwear",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+                },
+                {
+                  "garment_id": 900000028,
+                  "name": "fitness club track pants",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                },
+                {
+                  "garment_id": 900000164,
+                  "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                  "category": "outerwear",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_university_2",
+              "title": "Casual Lecture Tailoring",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.8875,
+                "profile_alignment": 0.75,
+                "season_suitability": 1.0,
+                "final_score": 0.9119,
+                "match_percentage": 91
+              },
+              "explanation": "Combines the otelie hand embroidered cardigan in baby alpaca-merino wool knit layered over the fine-knit sweater with ribbed trousers and Carlton London Women Black & Gold Toned Flats. The Grey, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000021,
+                  "name": "ribbed trousers",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                },
+                {
+                  "garment_id": 900000164,
+                  "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                  "category": "outerwear",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_university_3",
+              "title": "Effortless Library Layers",
+              "occasion": "University",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.9,
+                "profile_alignment": 0.7,
+                "season_suitability": 1.0,
+                "final_score": 0.905,
+                "match_percentage": 90
+              },
+              "explanation": "Combines the otelie hand embroidered cardigan in baby alpaca-merino wool knit layered over the roll-neck knitwear with ribbed trousers and Carlton London Women Black & Gold Toned Flats. The Beige, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 90% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for University"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000026,
+                  "name": "roll-neck knitwear",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+                },
+                {
+                  "garment_id": 900000021,
+                  "name": "ribbed trousers",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                },
+                {
+                  "garment_id": 900000164,
+                  "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                  "category": "outerwear",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+                },
+                {
+                  "garment_id": 800021977,
+                  "name": "Murcia Women Casual Brown Handbag",
+                  "category": "accessories",
+                  "article_type": "handbags",
+                  "color": "brown",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225183/dressme_pilot_v2_bo2/pilot_v2_ashraq_21977.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Work": {
+          "candidates_count": {
+            "tops": 3,
+            "bottoms": 6,
+            "footwear": 2,
+            "outerwear": 1,
+            "accessories": 3
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 900000015,
+                "name": "fine-knit sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Grey",
+                "usage": "Casual",
+                "score": 0.2305,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+              },
+              {
+                "garment_id": 900000026,
+                "name": "roll-neck knitwear",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2236,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 120129001,
+                "name": "Babette long",
+                "category": "bottoms",
+                "article_type": "track pants",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2537,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222307/dressme_pilot_bo2/pilot_hm_120129001.jpg"
+              },
+              {
+                "garment_id": 900000023,
+                "name": "cropped trousers",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.2492,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222278/dressme_pilot_bo2/pilot_zoo_23.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 800059051,
+                "name": "Carlton London Women Black & Gold Toned Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "black",
+                "usage": "Casual",
+                "score": 0.2653,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+              },
+              {
+                "garment_id": 800002886,
+                "name": "Catwalk Women Leather Brown Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "brown",
+                "usage": "Casual",
+                "score": 0.2486,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225186/dressme_pilot_v2_bo2/pilot_v2_ashraq_2886.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 900000164,
+                "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2433,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 800059263,
+                "name": "Titan Women Silver Watch",
+                "category": "accessories",
+                "article_type": "watches",
+                "color": "silver",
+                "usage": "Casual",
+                "score": 0.2386,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225175/dressme_pilot_v2_bo2/pilot_v2_ashraq_59263.jpg"
+              },
+              {
+                "garment_id": 800021977,
+                "name": "Murcia Women Casual Brown Handbag",
+                "category": "accessories",
+                "article_type": "handbags",
+                "color": "brown",
+                "usage": "Casual",
+                "score": 0.2359,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225183/dressme_pilot_v2_bo2/pilot_v2_ashraq_21977.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_work_1",
+              "title": "Executive Minimalist",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.8667,
+                "profile_alignment": 0.7667,
+                "season_suitability": 1.0,
+                "final_score": 0.91,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the fine-knit sweater effortlessly with cropped trousers and Carlton London Women Black & Gold Toned Flats. The Grey, Black, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000023,
+                  "name": "cropped trousers",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222278/dressme_pilot_bo2/pilot_zoo_23.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_work_2",
+              "title": "Modern Monday Tailored",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.8667,
+                "profile_alignment": 0.7667,
+                "season_suitability": 1.0,
+                "final_score": 0.91,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the roll-neck knitwear effortlessly with ribbed trousers and Carlton London Women Black & Gold Toned Flats. The Beige, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000026,
+                  "name": "roll-neck knitwear",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+                },
+                {
+                  "garment_id": 900000021,
+                  "name": "ribbed trousers",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_work_3",
+              "title": "Quiet Luxury Office",
+              "occasion": "Work",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.825,
+                "profile_alignment": 0.75,
+                "season_suitability": 1.0,
+                "final_score": 0.8962,
+                "match_percentage": 90
+              },
+              "explanation": "Combines the otelie hand embroidered cardigan in baby alpaca-merino wool knit layered over the fine-knit sweater with ribbed trousers and Carlton London Women Black & Gold Toned Flats. The Grey, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 90% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Work"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000021,
+                  "name": "ribbed trousers",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                },
+                {
+                  "garment_id": 900000164,
+                  "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                  "category": "outerwear",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Casual": {
+          "candidates_count": {
+            "tops": 6,
+            "bottoms": 6,
+            "footwear": 2,
+            "outerwear": 2,
+            "accessories": 6
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 900000029,
+                "name": "v-neck sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Multicolor",
+                "usage": "Casual",
+                "score": 0.2294,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222268/dressme_pilot_bo2/pilot_zoo_29.jpg"
+              },
+              {
+                "garment_id": 116379047,
+                "name": "Frugan longsleeve",
+                "category": "tops",
+                "article_type": "top",
+                "color": "Dark Blue",
+                "usage": "Casual",
+                "score": 0.2292,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222305/dressme_pilot_bo2/pilot_hm_116379047.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 900000020,
+                "name": "courtney jeans",
+                "category": "bottoms",
+                "article_type": "jeans",
+                "color": "Light Blue",
+                "usage": "Casual",
+                "score": 0.2595,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222275/dressme_pilot_bo2/pilot_zoo_20.jpg"
+              },
+              {
+                "garment_id": 900000032,
+                "name": "logo-patch jeans",
+                "category": "bottoms",
+                "article_type": "jeans",
+                "color": "White",
+                "usage": "Casual",
+                "score": 0.2496,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 800002886,
+                "name": "Catwalk Women Leather Brown Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "brown",
+                "usage": "Casual",
+                "score": 0.2389,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225186/dressme_pilot_v2_bo2/pilot_v2_ashraq_2886.jpg"
+              },
+              {
+                "garment_id": 800059051,
+                "name": "Carlton London Women Black & Gold Toned Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "black",
+                "usage": "Casual",
+                "score": 0.227,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 900000477,
+                "name": "the bobbi cropped jacket - infinite flower",
+                "category": "outerwear",
+                "article_type": "jackets",
+                "color": "Light Blue",
+                "usage": "Casual",
+                "score": 0.215,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222291/dressme_pilot_bo2/pilot_zoo_477.jpg"
+              },
+              {
+                "garment_id": 900000164,
+                "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.215,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 800047957,
+                "name": "Murcia Women Blue Handbag",
+                "category": "accessories",
+                "article_type": "handbags",
+                "color": "blue",
+                "usage": "Casual",
+                "score": 0.235,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225178/dressme_pilot_v2_bo2/pilot_v2_ashraq_47957.jpg"
+              },
+              {
+                "garment_id": 800029742,
+                "name": "Kiara Women Teal Handbag",
+                "category": "accessories",
+                "article_type": "handbags",
+                "color": "teal",
+                "usage": "Casual",
+                "score": 0.2081,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225185/dressme_pilot_v2_bo2/pilot_v2_ashraq_29742.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_casual_1",
+              "title": "Weekend Ease",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.8667,
+                "profile_alignment": 0.8333,
+                "season_suitability": 0.8833,
+                "final_score": 0.9117,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the Theron effortlessly with courtney jeans and Carlton London Women Black & Gold Toned Flats. The Black, Light Blue, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 237347004,
+                  "name": "Theron",
+                  "category": "tops",
+                  "article_type": "sweatshirts",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222332/dressme_pilot_bo2/pilot_hm_237347004.jpg"
+                },
+                {
+                  "garment_id": 900000020,
+                  "name": "courtney jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "Light Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222275/dressme_pilot_bo2/pilot_zoo_20.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_casual_2",
+              "title": "Minimal Street Silhouette",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.8667,
+                "profile_alignment": 0.8333,
+                "season_suitability": 0.8833,
+                "final_score": 0.9117,
+                "match_percentage": 91
+              },
+              "explanation": "Pairs the Nora tee effortlessly with logo-patch jeans and Carlton London Women Black & Gold Toned Flats. The Light Blue, White, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 189955076,
+                  "name": "Nora tee",
+                  "category": "tops",
+                  "article_type": "tshirts",
+                  "color": "Light Blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222321/dressme_pilot_bo2/pilot_hm_189955076.jpg"
+                },
+                {
+                  "garment_id": 900000032,
+                  "name": "logo-patch jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_casual_3",
+              "title": "Everyday Chic",
+              "occasion": "Casual",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.825,
+                "profile_alignment": 0.85,
+                "season_suitability": 0.825,
+                "final_score": 0.8988,
+                "match_percentage": 90
+              },
+              "explanation": "Pairs the Theron effortlessly with logo-patch jeans and Carlton London Women Black & Gold Toned Flats. The Black, White, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 90% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Casual"
+              ],
+              "items": [
+                {
+                  "garment_id": 237347004,
+                  "name": "Theron",
+                  "category": "tops",
+                  "article_type": "sweatshirts",
+                  "color": "Black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222332/dressme_pilot_bo2/pilot_hm_237347004.jpg"
+                },
+                {
+                  "garment_id": 900000032,
+                  "name": "logo-patch jeans",
+                  "category": "bottoms",
+                  "article_type": "jeans",
+                  "color": "White",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                },
+                {
+                  "garment_id": 800047957,
+                  "name": "Murcia Women Blue Handbag",
+                  "category": "accessories",
+                  "article_type": "handbags",
+                  "color": "blue",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225178/dressme_pilot_v2_bo2/pilot_v2_ashraq_47957.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        "Evening": {
+          "candidates_count": {
+            "tops": 3,
+            "bottoms": 6,
+            "footwear": 2,
+            "outerwear": 1,
+            "accessories": 3
+          },
+          "candidates_sample": {
+            "tops": [
+              {
+                "garment_id": 900000015,
+                "name": "fine-knit sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Grey",
+                "usage": "Casual",
+                "score": 0.2215,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+              },
+              {
+                "garment_id": 900000029,
+                "name": "v-neck sweater",
+                "category": "tops",
+                "article_type": "sweaters",
+                "color": "Multicolor",
+                "usage": "Casual",
+                "score": 0.2078,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222268/dressme_pilot_bo2/pilot_zoo_29.jpg"
+              }
+            ],
+            "bottoms": [
+              {
+                "garment_id": 900000012,
+                "name": "lightweight georgette wide leg pant with pockets",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2223,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222274/dressme_pilot_bo2/pilot_zoo_12.jpg"
+              },
+              {
+                "garment_id": 129085001,
+                "name": "Pirate Leggings (1)",
+                "category": "bottoms",
+                "article_type": "track pants",
+                "color": "Black",
+                "usage": "Casual",
+                "score": 0.215,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222309/dressme_pilot_bo2/pilot_hm_129085001.jpg"
+              }
+            ],
+            "footwear": [
+              {
+                "garment_id": 800059051,
+                "name": "Carlton London Women Black & Gold Toned Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "black",
+                "usage": "Casual",
+                "score": 0.2247,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+              },
+              {
+                "garment_id": 800002886,
+                "name": "Catwalk Women Leather Brown Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "brown",
+                "usage": "Casual",
+                "score": 0.2004,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225186/dressme_pilot_v2_bo2/pilot_v2_ashraq_2886.jpg"
+              }
+            ],
+            "outerwear": [
+              {
+                "garment_id": 900000164,
+                "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "usage": "Casual",
+                "score": 0.2145,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222286/dressme_pilot_bo2/pilot_zoo_164.jpg"
+              }
+            ],
+            "accessories": [
+              {
+                "garment_id": 800021977,
+                "name": "Murcia Women Casual Brown Handbag",
+                "category": "accessories",
+                "article_type": "handbags",
+                "color": "brown",
+                "usage": "Casual",
+                "score": 0.2295,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225183/dressme_pilot_v2_bo2/pilot_v2_ashraq_21977.jpg"
+              },
+              {
+                "garment_id": 800048311,
+                "name": "Pitaraa Women Bronze Beaded Bracelet",
+                "category": "accessories",
+                "article_type": "bracelet",
+                "color": "bronze",
+                "usage": "Casual",
+                "score": 0.2057,
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225182/dressme_pilot_v2_bo2/pilot_v2_ashraq_48311.jpg"
+              }
+            ]
+          },
+          "missing_core_slots": [],
+          "outfits_count": 3,
+          "outfits": [
+            {
+              "outfit_id": "bo2_outfit_evening_1",
+              "title": "Dinner in the City",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7833,
+                "profile_alignment": 0.7667,
+                "season_suitability": 1.0,
+                "final_score": 0.8892,
+                "match_percentage": 89
+              },
+              "explanation": "Pairs the fine-knit sweater effortlessly with lightweight georgette wide leg pant with pockets and Carlton London Women Black & Gold Toned Flats. The Grey, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 89% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000012,
+                  "name": "lightweight georgette wide leg pant with pockets",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222274/dressme_pilot_bo2/pilot_zoo_12.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_evening_2",
+              "title": "Twilight Elegance",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.7833,
+                "profile_alignment": 0.7667,
+                "season_suitability": 1.0,
+                "final_score": 0.8892,
+                "match_percentage": 89
+              },
+              "explanation": "Pairs the roll-neck knitwear effortlessly with fitness club track pants and Carlton London Women Black & Gold Toned Flats. The Beige, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 89% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000026,
+                  "name": "roll-neck knitwear",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222267/dressme_pilot_bo2/pilot_zoo_26.jpg"
+                },
+                {
+                  "garment_id": 900000028,
+                  "name": "fitness club track pants",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                }
+              ]
+            },
+            {
+              "outfit_id": "bo2_outfit_evening_3",
+              "title": "Midnight Monochrome",
+              "occasion": "Evening",
+              "scores": {
+                "visual_harmony": 1.0,
+                "color_harmony": 0.95,
+                "occasion_suitability": 0.825,
+                "profile_alignment": 0.7,
+                "season_suitability": 1.0,
+                "final_score": 0.8862,
+                "match_percentage": 89
+              },
+              "explanation": "Pairs the fine-knit sweater effortlessly with fitness club track pants and Carlton London Women Black & Gold Toned Flats. The Grey, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 89% style match, balanced for comfort and polished style.",
+              "chips": [
+                "Your signature neutral palette",
+                "High visual silhouette coherence",
+                "Ideal for Evening"
+              ],
+              "items": [
+                {
+                  "garment_id": 900000015,
+                  "name": "fine-knit sweater",
+                  "category": "tops",
+                  "article_type": "sweaters",
+                  "color": "Grey",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222263/dressme_pilot_bo2/pilot_zoo_15.jpg"
+                },
+                {
+                  "garment_id": 900000028,
+                  "name": "fitness club track pants",
+                  "category": "bottoms",
+                  "article_type": "trousers",
+                  "color": "Beige",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg"
+                },
+                {
+                  "garment_id": 800059051,
+                  "name": "Carlton London Women Black & Gold Toned Flats",
+                  "category": "footwear",
+                  "article_type": "flats",
+                  "color": "black",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg"
+                },
+                {
+                  "garment_id": 800021977,
+                  "name": "Murcia Women Casual Brown Handbag",
+                  "category": "accessories",
+                  "article_type": "handbags",
+                  "color": "brown",
+                  "usage": "Casual",
+                  "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225183/dressme_pilot_v2_bo2/pilot_v2_ashraq_21977.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "summary": {
+        "total_scenarios": 4,
+        "scenarios_with_complete_outfits": 4,
+        "total_outfits_generated": 12,
+        "avg_match_percentage": 90.2,
+        "avg_final_score": 0.9026,
+        "avg_visual_harmony": 1.0,
+        "avg_color_harmony": 0.95,
+        "category_coverage_totals": {
+          "tops": 15,
+          "bottoms": 24,
+          "footwear": 8,
+          "outerwear": 5,
+          "accessories": 15
+        }
+      }
+    }
+  },
+  "comparative_summary": {
+    "baseline_prod": {
+      "collection_name": "dressme_garments_bo2",
+      "scenarios_completed": "4/4",
+      "total_outfits": 12,
+      "avg_match_pct": 88.7,
+      "avg_final_score": 0.8871,
+      "avg_visual_harmony": 1.0,
+      "avg_color_harmony": 0.9458,
+      "total_candidates": 120,
+      "candidates_per_cat": {
+        "tops": 24,
+        "bottoms": 24,
+        "footwear": 24,
+        "outerwear": 24,
+        "accessories": 24
+      }
+    },
+    "pilot_v1": {
+      "collection_name": "dressme_garments_pilot_bo2",
+      "scenarios_completed": "4/4",
+      "total_outfits": 12,
+      "avg_match_pct": 90.2,
+      "avg_final_score": 0.9035,
+      "avg_visual_harmony": 1.0,
+      "avg_color_harmony": 0.95,
+      "total_candidates": 74,
+      "candidates_per_cat": {
+        "tops": 15,
+        "bottoms": 24,
+        "footwear": 8,
+        "outerwear": 5,
+        "accessories": 22
+      }
+    },
+    "pilot_v2": {
+      "collection_name": "dressme_garments_pilot_v2_bo2",
+      "scenarios_completed": "4/4",
+      "total_outfits": 12,
+      "avg_match_pct": 90.2,
+      "avg_final_score": 0.9026,
+      "avg_visual_harmony": 1.0,
+      "avg_color_harmony": 0.95,
+      "total_candidates": 67,
+      "candidates_per_cat": {
+        "tops": 15,
+        "bottoms": 24,
+        "footwear": 8,
+        "outerwear": 5,
+        "accessories": 15
+      }
+    }
+  }
+}

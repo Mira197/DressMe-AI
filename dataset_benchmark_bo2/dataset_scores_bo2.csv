@@ -1,0 +1,7 @@
+Dataset,Status,Samples_Collected,Fashion_Aesthetics_30pct,Image_Quality_25pct,Without_People_20pct,Category_Diversity_15pct,Metadata_Quality_10pct,Weighted_Score_100,License,Recommended_Rank
+ZooClaw-Fashion (srpone/zooclaw-fashion-eval),Accessible,14,5.0,5.0,4.5,4.5,3.5,93.5,CC BY-NC 4.0,1 (Top Pick - Visual & Modernity)
+H&M Personalized Recommendations (Kaggle/tomytjandra),Accessible,11,4.0,4.5,4.0,5.0,5.0,87.5,Kaggle Competition Rules,2 (Top Pick - Metadata & Scale)
+Fashion LookMatch (orianrivlin/fashion-lookmatch-dataset),Accessible,14,3.5,4.0,5.0,4.0,4.5,82.0,MIT,3 (Synthetic SDXL Alternative)
+Fashion-1K (Humanbased-AI/Fashion-1K),Accessible,14,3.5,4.0,5.0,3.0,2.0,74.0,OpenRAIL,4 (Human-Free Flatlay Niche)
+Baseline BO2 (ashraq / Myntra 919 items),Baseline,13,3.0,2.5,3.5,4.5,5.0,68.0,Open / Academic,5 (Current Baseline)
+Garments2Look (ArtmeScienceLab/Garments2Look),Inaccessible (Gated 401),0,N/A,N/A,N/A,N/A,N/A,N/A (Access Restricted),Apache 2.0 / Gated,N/A (Requires HF Approval)

@@ -1,0 +1,26 @@
+# ========================================
+# BO2 — Personalized AI Stylist Agent
+# Dependencies extending shared requirements
+# ========================================
+
+-r requirements.txt
+
+# LangGraph agent orchestration
+langgraph>=0.2.0
+
+# Groq LLM integration
+langchain-groq>=0.2.0
+groq>=0.11.0
+
+# Lightweight dataset streaming (ashraq/fashion-product-images-small)
+datasets>=2.19.0
+
+# SQLAlchemy asyncio requirement
+greenlet>=3.0.0
+
+# Cloudinary centralized image storage
+cloudinary>=1.38.0
+
+# Perceptual hashing for duplicate detection (Phase 5)
+imagehash>=4.3.0
+

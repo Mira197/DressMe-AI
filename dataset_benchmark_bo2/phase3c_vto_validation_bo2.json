@@ -1,0 +1,243 @@
+{
+  "phase": "3C",
+  "step": "vto_validation",
+  "timestamp": "2026-10-28 23:18:42",
+  "total_evaluated": 8,
+  "passed_count": 8,
+  "pass_rate_pct": 100.0,
+  "target_size": [
+    768,
+    1024
+  ],
+  "items": [
+    {
+      "garment_id": 900000003,
+      "name": "kathlen cropped cardigan",
+      "source_dataset": "zooclaw",
+      "category": "tops",
+      "original_dimensions": [
+        1000,
+        1334
+      ],
+      "processed_dimensions": [
+        768,
+        1024
+      ],
+      "target_dimensions": [
+        768,
+        1024
+      ],
+      "dimensions_match": true,
+      "aspect_ratio_preserved": true,
+      "background_analysis": {
+        "avg_corner_brightness": 255.0,
+        "avg_corner_std": 0.0,
+        "background_type": "clean_white_packshot",
+        "vto_ready": true
+      },
+      "vto_ready": true,
+      "processed_filename": "vto_p3c_zooclaw_900000003.jpg"
+    },
+    {
+      "garment_id": 900000004,
+      "name": "fringed bralette top",
+      "source_dataset": "zooclaw",
+      "category": "tops",
+      "original_dimensions": [
+        1000,
+        1335
+      ],
+      "processed_dimensions": [
+        768,
+        1024
+      ],
+      "target_dimensions": [
+        768,
+        1024
+      ],
+      "dimensions_match": true,
+      "aspect_ratio_preserved": true,
+      "background_analysis": {
+        "avg_corner_brightness": 255.0,
+        "avg_corner_std": 0.0,
+        "background_type": "clean_white_packshot",
+        "vto_ready": true
+      },
+      "vto_ready": true,
+      "processed_filename": "vto_p3c_zooclaw_900000004.jpg"
+    },
+    {
+      "garment_id": 900000008,
+      "name": "asu fork em devils zip hoodie - gold",
+      "source_dataset": "zooclaw",
+      "category": "tops",
+      "original_dimensions": [
+        2500,
+        2500
+      ],
+      "processed_dimensions": [
+        768,
+        1024
+      ],
+      "target_dimensions": [
+        768,
+        1024
+      ],
+      "dimensions_match": true,
+      "aspect_ratio_preserved": true,
+      "background_analysis": {
+        "avg_corner_brightness": 255.0,
+        "avg_corner_std": 0.0,
+        "background_type": "clean_white_packshot",
+        "vto_ready": true
+      },
+      "vto_ready": true,
+      "processed_filename": "vto_p3c_zooclaw_900000008.jpg"
+    },
+    {
+      "garment_id": 900000013,
+      "name": "dropped shoulder hoodie",
+      "source_dataset": "zooclaw",
+      "category": "tops",
+      "original_dimensions": [
+        1000,
+        1334
+      ],
+      "processed_dimensions": [
+        768,
+        1024
+      ],
+      "target_dimensions": [
+        768,
+        1024
+      ],
+      "dimensions_match": true,
+      "aspect_ratio_preserved": true,
+      "background_analysis": {
+        "avg_corner_brightness": 255.0,
+        "avg_corner_std": 0.0,
+        "background_type": "clean_white_packshot",
+        "vto_ready": true
+      },
+      "vto_ready": true,
+      "processed_filename": "vto_p3c_zooclaw_900000013.jpg"
+    },
+    {
+      "garment_id": 108775015,
+      "name": "Strap top",
+      "source_dataset": "hm",
+      "category": "tops",
+      "original_dimensions": [
+        1166,
+        1750
+      ],
+      "processed_dimensions": [
+        768,
+        1024
+      ],
+      "target_dimensions": [
+        768,
+        1024
+      ],
+      "dimensions_match": true,
+      "aspect_ratio_preserved": true,
+      "background_analysis": {
+        "avg_corner_brightness": 224.8,
+        "avg_corner_std": 1.1,
+        "background_type": "light_studio_background",
+        "vto_ready": true
+      },
+      "vto_ready": true,
+      "processed_filename": "vto_p3c_hm_108775015.jpg"
+    },
+    {
+      "garment_id": 116379047,
+      "name": "Frugan longsleeve",
+      "source_dataset": "hm",
+      "category": "tops",
+      "original_dimensions": [
+        1531,
+        1750
+      ],
+      "processed_dimensions": [
+        768,
+        1024
+      ],
+      "target_dimensions": [
+        768,
+        1024
+      ],
+      "dimensions_match": true,
+      "aspect_ratio_preserved": true,
+      "background_analysis": {
+        "avg_corner_brightness": 255.0,
+        "avg_corner_std": 0.0,
+        "background_type": "clean_white_packshot",
+        "vto_ready": true
+      },
+      "vto_ready": true,
+      "processed_filename": "vto_p3c_hm_116379047.jpg"
+    },
+    {
+      "garment_id": 145872001,
+      "name": "Dorian l/s basic",
+      "source_dataset": "hm",
+      "category": "tops",
+      "original_dimensions": [
+        1166,
+        1750
+      ],
+      "processed_dimensions": [
+        768,
+        1024
+      ],
+      "target_dimensions": [
+        768,
+        1024
+      ],
+      "dimensions_match": true,
+      "aspect_ratio_preserved": true,
+      "background_analysis": {
+        "avg_corner_brightness": 218.6,
+        "avg_corner_std": 1.4,
+        "background_type": "light_studio_background",
+        "vto_ready": true
+      },
+      "vto_ready": true,
+      "processed_filename": "vto_p3c_hm_145872001.jpg"
+    },
+    {
+      "garment_id": 176209023,
+      "name": "Mr Harrington w/hood",
+      "source_dataset": "hm",
+      "category": "outerwear",
+      "original_dimensions": [
+        1166,
+        1750
+      ],
+      "processed_dimensions": [
+        768,
+        1024
+      ],
+      "target_dimensions": [
+        768,
+        1024
+      ],
+      "dimensions_match": true,
+      "aspect_ratio_preserved": true,
+      "background_analysis": {
+        "avg_corner_brightness": 230.1,
+        "avg_corner_std": 2.1,
+        "background_type": "light_studio_background",
+        "vto_ready": true
+      },
+      "vto_ready": true,
+      "processed_filename": "vto_p3c_hm_176209023.jpg"
+    }
+  ],
+  "summary": {
+    "zooclaw_pass_rate": "4/4",
+    "hm_pass_rate": "4/4",
+    "conclusion": "All tested tops and outerwear conform to CatVTON 768x1024 padded input format without aspect ratio distortion."
+  }
+}
