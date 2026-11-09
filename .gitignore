@@ -150,3 +150,19 @@ htmlcov/
 *.db
 *.sqlite
 *.sqlite3
+
+# =========================
+# Agent runtime artifacts
+# =========================
+ai/agents/**/bo4_farah.env
+ai/agents/**/*.log
+ai/agents/**/bo4_farah_agent_venv/
+ai/agents/**/bo4_farah_browser_integrity_*/
+ai/agents/**/test_debug_*/
+ai/agents/**/data/
+ai/agents/**/evaluation/
+ai/agents/**/hf_cache/
+ai/agents/**/bo4_farah_frontend_build/
+ai/agents/**/bo4_farah_install_tmp/
+ai/agents/**/bo4_farah_test_artifacts/
+ai/agents/**/bo4_farah_tmp/

@@ -1,3 +1,4 @@
+import BO4FarahShoppingPage from "./pages/bo4_farah_ShoppingPage"
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import {
   Bell, CalendarDays, Camera, Check, ChevronLeft, ChevronRight, CircleUserRound,
@@ -5,7 +6,7 @@ import {
   Palette, Plus, Search, Send, Shirt, ShoppingBag, Sparkles, Sun, Trash2, Upload,
   WandSparkles, X,
 } from "lucide-react"
-import { initialWardrobe, looks, palette, photos, sampleProducts, stylistLooks, type Garment, type Look } from "./data"
+import { initialWardrobe, looks, palette, photos, stylistLooks, type Garment, type Look } from "./data"
 
 type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner"
 type EventItem = { id: string; date: string; day: string; occasion: string; outfit: string; temp: number }
@@ -224,26 +225,6 @@ function ColorsPage({ favorites, setFavorites, tryOn, notify }: { favorites: str
   </div>
 }
 
-function ShoppingPage({ wishlist, setWishlist, tryOn, notify }: { wishlist: string[]; setWishlist: (x: string[]) => void; tryOn: (x: TryOnItem) => void; notify: (x: string) => void }) {
-  const [productIndex, setProductIndex] = useState(0)
-  const [budget, setBudget] = useState(180)
-  const [link, setLink] = useState("")
-  const [upload, setUpload] = useState("")
-  const [loading, setLoading] = useState(false)
-  const product = sampleProducts[productIndex]
-  const evaluate = () => { setLoading(true); setTimeout(() => { setLoading(false); notify(link ? "Sample evaluation shown — links aren't fetched in this prototype" : "Sample product evaluation ready") }, 650) }
-  return <div className="page">
-    <PageTitle eyebrow="Smart Shopping" title="Buy less. Choose better." subtitle="A considered second opinion before you buy." />
-    <div className="shopping-search"><Field icon={<Search />} value={link} onChange={(e) => setLink(e.target.value)} placeholder="Paste a product link" aria-label="Product link" /><label className="icon-upload" title="Upload a product photo"><ImagePlus /><input type="file" accept="image/*" onChange={(e) => filePreview(e, setUpload)} /></label><Button onClick={evaluate}>{loading ? "Checking..." : "Check This Item"} <ChevronRight /></Button></div>
-    <div className="sample-switch"><span>Try a demo product</span>{sampleProducts.map((x, i) => <button type="button" className={i === productIndex ? "active" : ""} onClick={() => setProductIndex(i)} key={x.id}>{x.name}</button>)}</div>
-    <div className="shopping-layout">
-      <section className="product-showcase"><div className="product-photo"><img src={upload || product.image} alt={product.name} /><span>{upload ? "Uploaded preview" : "Demo product"}</span></div><div className="product-copy"><span className="eyebrow">The considered edit</span><h2>{product.name}</h2><p>{product.color}</p><strong>{product.price} TND</strong><div className="product-points"><span>Tailored silhouette</span><span>All-season styling</span><span>Versatile with neutrals</span></div></div></section>
-      <aside className="evaluation panel"><div className="score">{product.match}%</div><h2>{product.match > 85 ? "A thoughtful addition" : "Worth considering"}</h2><p>This piece fits beautifully with your personal palette and wardrobe.</p><ul><li><Check /> Works with {product.works} pieces</li><li><Check /> {product.price <= budget ? `Within your ${budget} TND budget` : `${product.price - budget} TND over your budget`}</li><li><Check /> {product.duplicate ? "One similar accessory found" : "No close duplicate found"}</li></ul><Button className="full" onClick={() => tryOn({ name: product.name, image: upload || product.image, details: `${product.color} · ${product.price} TND` })}>Try It On</Button><Button variant="outline" className="full" onClick={() => { setWishlist(wishlist.includes(product.id) ? wishlist.filter((x) => x !== product.id) : [...wishlist, product.id]); notify(wishlist.includes(product.id) ? "Removed from wishlist" : "Saved to wishlist") }}><Heart fill={wishlist.includes(product.id) ? "currentColor" : "none"} />{wishlist.includes(product.id) ? "Saved to Wishlist" : "Save to Wishlist"}</Button></aside>
-    </div>
-    <div className="shopping-bottom"><section className="panel compatible"><div className="section-head"><div><span className="eyebrow">Styles this piece pairs with</span><h2>Already in your wardrobe</h2></div></div><div>{initialWardrobe.slice(1, 5).map((x) => <article key={x.id}><img src={x.image} alt={x.name} /><span>{x.name}</span><small>In your wardrobe</small></article>)}</div></section><aside className="panel budget"><div className="section-head"><h3>Monthly budget</h3><b>{product.price} / {budget} TND</b></div><input type="range" min="100" max="400" value={budget} onChange={(e) => setBudget(Number(e.target.value))} aria-label="Monthly budget" /><p>{product.price <= budget ? `You will have ${budget - product.price} TND left this month.` : `This is ${product.price - budget} TND above your current budget.`}</p><label>Set budget <input type="number" min="1" value={budget} onChange={(e) => setBudget(Number(e.target.value))} /> TND</label>{product.duplicate && <div className="duplicate"><strong>Similar item you own</strong><span>Taupe Handbag · similar structure, different color</span></div>}</aside></div>
-  </div>
-}
-
 function DiscoverPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSaved: (x: Look[]) => void; tryOn: (x: TryOnItem) => void; notify: (x: string) => void }) {
   const [selected, setSelected] = useState(looks[0])
   const [mode, setMode] = useState<"My Wardrobe" | "Explore Catalog">("My Wardrobe")
@@ -317,7 +298,7 @@ export default function App() {
     {route === "wardrobe" && <WardrobePage wardrobe={wardrobe} setWardrobe={setWardrobe} favorites={favorites} setFavorites={setFavorites} saved={saved} navigate={navigate} tryOn={setTryOn} notify={notify} />}
     {route === "stylist" && <StylistPage {...props} />}
     {route === "colors" && <ColorsPage favorites={favorites} setFavorites={setFavorites} tryOn={setTryOn} notify={notify} />}
-    {route === "shopping" && <ShoppingPage wishlist={wishlist} setWishlist={setWishlist} tryOn={setTryOn} notify={notify} />}
+    {route === "shopping" && <BO4FarahShoppingPage wishlist={wishlist} setWishlist={setWishlist} tryOn={setTryOn} notify={notify} ui={{ Button, Field, PageTitle }} />}
     {route === "discover" && <DiscoverPage {...props} />}
     {route === "planner" && <PlannerPage events={events} setEvents={setEvents} saved={saved} tryOn={setTryOn} notify={notify} />}
     {tryOn && <TryOnModal item={tryOn} onClose={() => setTryOn(null)} onSave={() => setSaved(saved.some((x) => x.name === tryOn.name) ? saved : [...saved, { id: `try-${Date.now()}`, name: tryOn.name, subtitle: "Saved from try-on", image: tryOn.image, items: [] }])} notify={notify} />}
