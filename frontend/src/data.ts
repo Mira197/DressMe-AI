@@ -1,3 +1,5 @@
+import type { OutfitPiece } from './OutfitBoard'
+
 export type Garment = {
   id: string
   name: string
@@ -36,7 +38,7 @@ export const initialWardrobe: Garment[] = [
   { id: "trousers", name: "Black Tailored Trousers", category: "Bottoms", color: "Black", season: "All season", image: photos.suit },
 ]
 
-export type Look = { id: string; name: string; subtitle: string; image: string; items: string[] }
+export type Look = { id: string; name: string; subtitle: string; image: string; items: string[]; outfitPieces?: OutfitPiece[]; createdAt?: string }
 
 export const looks: Look[] = [
   { id: "minimal", name: "Minimal Chic", subtitle: "Polished neutrals for every day", image: photos.discover, items: ["blazer", "shirt", "jeans", "sneakers", "bag"] },

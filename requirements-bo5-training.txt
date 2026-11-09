@@ -1,0 +1,2 @@
+-r requirements-bo5.txt
+ijson>=3.3,<4

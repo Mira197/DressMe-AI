@@ -1,0 +1,87 @@
+const { chromium } = require(process.env.DRESSME_PLAYWRIGHT || 'playwright')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+
+async function main() {
+  const browser = await chromium.launch({ channel: 'msedge', headless: true })
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+    page.setDefaultTimeout(30000)
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    const upload = async () => {
+      await page.goto('http://127.0.0.1:8443/discover')
+      await page.getByLabel('Upload inspiration', { exact: true }).setInputFiles(path.resolve(__dirname, '../../work/watch-reference.png'))
+      await page.getByLabel('Outfit catalogue target').waitFor({ timeout: 120000 })
+    }
+    await upload()
+    assert.equal(await page.getByLabel('Piece 1 type', { exact: true }).inputValue(), 'watches')
+    await page.getByRole('button', { name: 'Search all selected pieces' }).click()
+    await page.getByRole('heading', { name: /^Watch · blue/ }).waitFor({ timeout: 120000 })
+    assert(await page.getByRole('button', { name: 'Choose for outfit', exact: true }).count() > 0)
+    await page.locator('.bo5-outfit-results > section').nth(1).screenshot({ path: path.resolve(__dirname, '../../outputs/watch-search-results.png') })
+    await page.getByLabel('Required color', { exact: true }).selectOption('white')
+    assert.equal(await page.locator('.bo5-outfit-results').count(), 0, 'Changing color must remove stale results')
+    assert.equal(await page.getByLabel('Piece 1 color', { exact: true }).inputValue(), 'white')
+    const whiteRequest = page.waitForResponse(response => response.url().endsWith('/api/discovery/search-outfit'))
+    await page.getByRole('button', { name: 'Search all selected pieces' }).click()
+    const white = await (await whiteRequest).json()
+    assert(white.groups[0].results.length > 0)
+    assert(white.groups[0].results.every(product => /white/i.test(product.color) && !/black/i.test(product.color)))
+    await page.getByRole('heading', { name: /^Watch · white/ }).waitFor()
+    await page.locator('.bo5-outfit-results > section').nth(1).screenshot({ path: path.resolve(__dirname, '../../outputs/watch-white-results.png') })
+    // An unsupported type must not silently select the first option (Jacket).
+    await page.route('**/api/discovery/analyze-outfit', route => route.fulfill({ json: { items: [{ id: '0', kind: 'unsupported-watch-label', color: 'blue', box: [0, 0, 1, 1], preview: '' }] } }))
+    await upload()
+    assert.equal(await page.getByLabel('Piece 1 type', { exact: true }).inputValue(), '')
+    await page.getByRole('button', { name: 'Search all selected pieces' }).click()
+    await page.getByRole('alert').filter({ hasText: 'Choose a supported type' }).waitFor()
+    await page.unroute('**/api/discovery/analyze-outfit')
+    // Simulate a missed detection; the user can still search their watch.
+    await page.route('**/api/discovery/analyze-outfit', route => route.fulfill({ json: { items: [] } }))
+    await upload()
+    await page.getByText('No clothing or supported accessory was detected', { exact: false }).waitFor()
+    await page.getByRole('button', { name: 'Add a piece manually' }).click()
+    assert.equal(await page.getByLabel('Piece 1 type', { exact: true }).inputValue(), 'watches')
+    assert.equal(await page.getByLabel('Piece 1 color', { exact: true }).inputValue(), '')
+    await page.getByRole('button', { name: 'Search all selected pieces' }).click()
+    await page.getByRole('heading', { name: /^Watch · Any color/ }).waitFor({ timeout: 120000 })
+    assert(await page.getByRole('button', { name: 'Choose for outfit', exact: true }).count() > 0)
+    await page.goto('http://127.0.0.1:8443/discover')
+    await page.getByLabel('Required color', { exact: true }).selectOption('white')
+    await page.getByLabel('Describe a garment', { exact: true }).fill('black watch')
+    const textRequest = page.waitForResponse(response => response.url().endsWith('/api/discovery/search'))
+    await page.getByRole('button', { name: 'Search', exact: true }).click()
+    const textResult = await (await textRequest).json()
+    assert.deepEqual(textResult.applied_filters.colors, ['white'])
+    assert(textResult.results.length > 0)
+    assert(textResult.results.every(product => /white/i.test(product.color) && !/black/i.test(product.color)))
+    await page.unroute('**/api/discovery/analyze-outfit')
+    await page.goto('http://127.0.0.1:8443/discover')
+    await page.getByLabel('Upload inspiration', { exact: true }).setInputFiles(path.resolve(__dirname, '../../work/wrist-watch-reference.png'))
+    const type = page.getByLabel('Piece 1 type', { exact: true })
+    await type.waitFor({ timeout: 120000 })
+    assert.equal(await type.inputValue(), 'watches')
+    // Reproduce a stale/manual Jacket selection, then explicitly re-analyze.
+    await type.selectOption('jackets')
+    await page.evaluate(() => {
+      const originalFetch = window.fetch
+      window.fetch = (input, options) => {
+        if (String(input).includes('analyze-outfit') && options?.body instanceof FormData) window.__lastRefresh = options.body.get('refresh')
+        return originalFetch(input, options)
+      }
+    })
+    const refreshed = page.waitForResponse(response => response.url().endsWith('/api/discovery/analyze-outfit'))
+    await page.getByRole('button', { name: 'Re-detect image', exact: true }).click()
+    const refreshedResponse = await refreshed
+    assert.equal(await page.evaluate(() => window.__lastRefresh), 'true')
+    assert.equal((await refreshedResponse.json()).items[0].kind, 'watches')
+    await type.waitFor()
+    assert.equal(await type.inputValue(), 'watches')
+    assert.equal(await page.locator('.bo5-detected-pieces article').count(), 1, 'A corrected overlapping watch must not appear twice')
+    await page.locator('.bo5-detected-pieces').screenshot({ path: path.resolve(__dirname, '../../outputs/wrist-watch-redetected.png') })
+    assert.deepEqual(errors, [])
+    console.log('PASS: watch detection/search, strict white filtering, stale result clearing, manual fallback, and re-detecting the reported wristwatch after a Jacket selection.')
+  } finally { await browser.close() }
+}
+main().catch(error => { console.error(error); process.exitCode = 1 })

@@ -1,0 +1,1 @@
+export const productColors = ['black', 'white', 'blue', 'navy', 'grey', 'brown', 'beige', 'red', 'green', 'yellow', 'pink', 'purple', 'orange', 'cream', 'silver', 'gold', 'multicolor', 'charcoal', 'khaki', 'magenta', 'teal', 'maroon', 'olive']
