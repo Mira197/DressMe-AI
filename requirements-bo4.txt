@@ -3,3 +3,4 @@ langchain-core>=0.3,<2
 langgraph>=0.3,<2
 langchain-groq>=0.3,<2
 safetensors>=0.4,<1
+pyarrow>=15,<25

@@ -10,6 +10,12 @@ Démarrer les services BO6 et le workflow selon les instructions ci-dessous. Pui
 
 BO4 prend en charge l'analyse locale ; le fournisseur Groq est facultatif et exige sa configuration privée et le consentement explicite dans l'interface. Voir `ai/agents/bo4_farah_smart_shopping/bo4_farah_docs/bo4_farah_FRONTEND_API_GUIDE.md`. Ne jamais versionner les clés.
 
+### Échantillon Polyvore pour BO4
+
+L'échantillon visuel se place dans `ai/agents/bo4_farah_smart_shopping/data/bo4_farah_polyvore_compatibility_sample/` et ses métadonnées dans `data/bo4_farah_polyvore/bo4_farah_polyvore_item_metadata.json` sous le même dossier BO4. Ces données locales sont ignorées par Git. Les photos peuvent être chargées manuellement dans Smart Shopping pour essayer l'analyse ; elles constituent des articles de référence, pas une garde-robe personnelle.
+
+Pour activer les cinq cas FITB via `/bo4/polyvore/cases`, l'index exige en plus `bo4_farah_valid.json`, `bo4_farah_fill_in_blank_valid.json` et `bo4_farah_validation.parquet` dans `data/bo4_farah_polyvore/`. Ces fichiers doivent correspondre aux empreintes de l'index. Le lecteur Parquet est inclus dans `requirements-bo4.txt`. La source Hugging Face référencée est soumise à autorisation ; obtenir les fichiers auprès de leur propriétaire ou par un accès autorisé. Les fonctionnalités Smart Shopping avec photos téléversées restent utilisables sans ces trois fichiers.
+
 Le planner propose une tenue pour un événement, répartit des tenues sur une semaine et optimise une valise. La V1 fonctionne pour un utilisateur local avec **8 vêtements de démonstration et 12 combinaisons**. Les autres écrans du projet gardent leurs données de prototype.
 
 Depuis le 14 octobre, le sélecteur « Garde-robe utilisée » propose par défaut **34 pièces et 53 combinaisons de démonstration** : 30 photos de produits et 4 illustrations IA inspirées de vêtements tunisiens, identifiées comme telles. Les occasions incluent Aïd, Ramadan, mariage, henna, diplôme, sport et bord de mer. Styles, occasions et températures restent des hypothèses à relire. Chaque nouveau job conserve un snapshot de son catalogue ; les anciens résultats gardent leurs données et preuves initiales. Voir [les exemples tunisiens](docs/EXEMPLES-TUNISIENS.md).

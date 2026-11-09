@@ -175,6 +175,8 @@ ai/agents/**/bo4_farah_storage/
 ai/agents/**/bo4_farah_pip_cache/
 !ai/agents/**/data/
 !ai/agents/**/data/*.py
+/ai/agents/bo4_farah_smart_shopping/data/bo4_farah_polyvore/
+/ai/agents/bo4_farah_smart_shopping/data/bo4_farah_polyvore_compatibility_sample/
 !ai/agents/**/bo4_farah_models/
 !ai/agents/**/bo4_farah_models/bo4_farah_compatibility_model_v1/
 !ai/agents/**/bo4_farah_models/bo4_farah_compatibility_model_v1/bo4_farah_ranker.safetensors
