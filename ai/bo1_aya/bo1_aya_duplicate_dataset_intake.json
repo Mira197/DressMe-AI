@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "document_type": "pre_annotation_intake_not_pair_manifest",
+  "status": "blocked_pending_rights_identity_and_annotation",
+  "target_pair_count": {"minimum": 60, "maximum": 120},
+  "candidate_sources": [
+    {
+      "location": ".cache/bo1_aya_dataset_cache",
+      "accessible_image_count": 113,
+      "provenance": "ashraq/fashion-product-images-small via the BO1 dataset loader; 113 distinct cached row IDs",
+      "identity_status": "row IDs recorded; independent product identity and multiple views not verified",
+      "usage_rights": "unverified",
+      "annotation_status": "pending"
+    },
+    {
+      "location": ".cache/bo1_aya_demo/bo1_aya_images",
+      "accessible_image_count": 1,
+      "provenance": "local BO1 demo image; original creator and rights not documented here",
+      "identity_status": "unverified",
+      "usage_rights": "unverified",
+      "annotation_status": "pending"
+    },
+    {
+      "location": ".cache/bo1_aya_dev_api/bo1_aya_images",
+      "accessible_image_count": 2,
+      "provenance": "BO1 development API storage; original creator and rights not documented here",
+      "identity_status": "unverified",
+      "usage_rights": "unverified",
+      "annotation_status": "pending"
+    }
+  ],
+  "annotated_pairs": 0,
+  "pending_pair_rows": 0,
+  "verified_independent_product_identities": 0,
+  "pair_manifest_ready": false
+}

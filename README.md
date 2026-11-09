@@ -176,3 +176,7 @@ La [recherche de datasets et les tests sur de vraies photos](docs/datasets-et-te
 Les trois parcours ont été exécutés avec l'IA et n8n réels. Voir [les mesures du 10 octobre](docs/validation-10-octobre.md) et [la fiche pour le suivi](docs/suivi-15-octobre.md). Sur le CPU de cette machine, prévoir environ six à sept minutes par demande complète.
 
 
+# BO1, BO4 and BO6 integration
+
+For independent service startup, ports, separate Python environments, validation and known missing datasets, see [BO1_BO4_BO6_INTEGRATION.md](BO1_BO4_BO6_INTEGRATION.md).
+

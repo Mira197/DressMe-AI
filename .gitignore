@@ -150,6 +150,90 @@ htmlcov/
 *.db
 *.sqlite
 *.sqlite3
+
+# =========================
+# Codex scratch files (not source/notebooks)
+# =========================
+.codex_cell_*.txt
+
+# Additional Python environments and caches
+*_venv/
+venv-*/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+.hypothesis/
+*.egg
+.coverage.*
+coverage.xml
+
+# Local temporary files and logs
+*.log.*
+*.pid
+*.pid.lock
+*.tmp.*
+*.temp.*
+.tmp/
+tmp/
+temp/
+
+# SQLite sidecars
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# BO1 runtime/test storage only; preserve source, tests, JSON configs and notebooks
+ai/bo1_aya/**/bo1_aya_qdrant_data/
+ai/bo1_aya/**/bo1_aya_qdrant_storage/
+ai/bo1_aya/bo1_aya_qdrant_data/
+ai/bo1_aya/bo1_aya_qdrant_storage/
+ai/bo1_aya/bo1_aya_api_????????/
+ai/bo1_aya/bo1_aya_6d_????????/
+
+# Large exported model weights; keep processors/tokenizers/configuration files
+*.gguf
+*.ggml
+*.tflite
+ai/bo1_aya/bo1_aya_models/**/*.bin
+ai/bo1_aya/bo1_aya_models/**/*.bin.index.json
+
+# BO1 exploratory Colab notebooks retained locally, excluded from GitHub
+/bo1_aya_Single_Image_Garment_3D_Exploration (1).ipynb
+/bo1_aya_Single_Image_Garment_3D_Exploration_CORRIGE.ipynb
+
+# BO1 Fashion Studio generated 3D assets (keep sources/configs/documentation)
+/ai/bo1_aya/**/bo1_aya_3d_studio/
+/ai/bo1_aya/bo1_aya_models/**/*.glb
+/ai/bo1_aya/bo1_aya_models/**/*.gltf
+
+# BO1 exported reconstruction archives (retain existing source/config files)
+/ai/bo1_aya/bo1_aya_models/**/*.zip
+
+# BO1 V9-X reference: binary/embedded assets stay local; retain metadata/docs
+/ai/bo1_aya/bo1_aya_models/BO1_AYA_COMPLETE_MODEL/*.png
+/ai/bo1_aya/bo1_aya_models/BO1_AYA_COMPLETE_MODEL/*.html
+
+# BO1 local experiments, personal outputs and model payloads (never integration source)
+/ai/bo1_aya/outputs/
+/ai/bo1_aya/scratch/
+/ai/bo1_aya/BO1_AYA_*.zip
+/ai/bo1_aya/bo1_aya_fashion_http_*/
+/ai/bo1_aya/bo1_aya_triposr_v9_full_deploy/dependencies/
+/ai/bo1_aya/bo1_aya_triposr_v9_full_deploy/ai/
+/frontend/bo1_aya_copy_audit/bo1_aya_browser_results/
+/frontend/bo1_aya_copy_audit/*.json
+/frontend/bo1_aya_copy_audit/*.txt
+*.pyd
+
+# BO4 and BO6 isolated runtime rules
 # Private BO1 wardrobe import; share the contract, not personal data.
 /data/catalogs/partners.json
 
@@ -181,3 +265,6 @@ ai/agents/**/bo4_farah_pip_cache/
 !ai/agents/**/bo4_farah_models/bo4_farah_compatibility_model_v1/
 !ai/agents/**/bo4_farah_models/bo4_farah_compatibility_model_v1/bo4_farah_ranker.safetensors
 !ai/agents/**/bo4_farah_models/bo4_farah_compatibility_model_v1/bo4_farah_ranker_metadata.json
+
+# Temporary dependency cache for this worktree
+bo1_aya_npm_cache/

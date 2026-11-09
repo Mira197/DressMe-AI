@@ -1,0 +1,38 @@
+.bo1-aya-view-toggle { flex-wrap: wrap; max-width: 100%; }
+.bo1-aya-insights { color: var(--burgundy); background: linear-gradient(135deg, #fffaf7, #f9e9ed); border: 1px solid var(--border); border-radius: 26px; padding: clamp(18px, 3vw, 38px); }
+.bo1-aya-insights-hero { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 26px; }
+.bo1-aya-insights-kicker { color: #9b5470; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .17em; }
+.bo1-aya-insights-hero h2 { margin: 7px 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; }
+.bo1-aya-insights-hero h2 em { color: #b76c88; font-weight: 400; }
+.bo1-aya-insights-hero p, .bo1-aya-insights-note, .bo1-aya-insights-muted { color: var(--taupe); }
+.bo1-aya-insights-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.bo1-aya-insights-controls label { font-size: .82rem; }
+.bo1-aya-insights-controls select, .bo1-aya-insights button { min-height: 40px; border: 1px solid #d9b9c4; border-radius: 12px; padding: 8px 12px; background: #fff; color: var(--burgundy); font: inherit; cursor: pointer; }
+.bo1-aya-insights button:disabled { cursor: wait; opacity: .6; }
+.bo1-aya-insights button:focus-visible, .bo1-aya-insights select:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+.bo1-aya-insights-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+.bo1-aya-insights-total, .bo1-aya-insights-ring-card, .bo1-aya-insights-card { background: rgba(255,255,255,.88); border: 1px solid rgba(121,13,53,.11); border-radius: 18px; padding: 18px; box-shadow: 0 12px 28px rgba(78,25,49,.05); }
+.bo1-aya-insights-total { display: grid; gap: 5px; align-content: center; }
+.bo1-aya-insights-total strong { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.7rem; line-height: 1; }
+.bo1-aya-insights-total small, .bo1-aya-insights-ring-card small, .bo1-aya-insights-card small { color: var(--taupe); }
+.bo1-aya-insights-ring-card { display: flex; align-items: center; gap: 12px; }
+.bo1-aya-insights-ring-card svg { width: 84px; flex: none; }
+.bo1-aya-insights-ring-card div { display: grid; gap: 3px; }
+.bo1-aya-insights-ring-card strong { font-size: 1.2rem; }
+.bo1-aya-insights-columns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr); gap: 26px; }
+.bo1-aya-insights-section-title { margin: 0 0 12px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; }
+.bo1-aya-insights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bo1-aya-insights-card h3 { margin: 0 0 14px; font-size: 1rem; }
+.bo1-aya-insights-bars, .bo1-aya-insights-missing { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+.bo1-aya-insights-bar-heading, .bo1-aya-insights-missing li { display: flex; justify-content: space-between; gap: 10px; text-transform: capitalize; font-size: .85rem; }
+.bo1-aya-insights-track { height: 7px; border-radius: 99px; overflow: hidden; background: #f3e3e6; margin-top: 5px; }
+.bo1-aya-insights-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a32859, #d797ad); }
+.bo1-aya-insights-note { font-size: .77rem; margin-top: 14px; }
+.bo1-aya-insights-xray { margin-bottom: 12px; }
+.bo1-aya-insights-xray div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1e3e7; }
+.bo1-aya-insights-xray p, .bo1-aya-insights-card li, .bo1-aya-insights-card p { font-size: .83rem; line-height: 1.5; }
+.bo1-aya-insights-columns > div:last-child > .bo1-aya-insights-card { margin-bottom: 12px; }
+.bo1-aya-insights-state { padding: 22px; border-radius: 15px; background: #fff; }
+@media (max-width: 900px) { .bo1-aya-insights-columns { grid-template-columns: 1fr; } .bo1-aya-insights-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .bo1-aya-insights-hero { align-items: start; flex-direction: column; } .bo1-aya-insights-summary, .bo1-aya-insights-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .bo1-aya-insights * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
