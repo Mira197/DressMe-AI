@@ -152,3 +152,30 @@ htmlcov/
 *.sqlite3
 # Private BO1 wardrobe import; share the contract, not personal data.
 /data/catalogs/partners.json
+
+# =========================
+# Agent runtime artifacts
+# =========================
+ai/agents/**/bo4_farah.env
+ai/agents/**/*.log
+ai/agents/**/bo4_farah_agent_venv/
+ai/agents/**/bo4_farah_browser_integrity_*/
+ai/agents/**/test_debug_*/
+ai/agents/**/data/
+ai/agents/**/evaluation/
+ai/agents/**/hf_cache/
+ai/agents/**/bo4_farah_frontend_build/
+ai/agents/**/bo4_farah_install_tmp/
+ai/agents/**/bo4_farah_test_artifacts/
+ai/agents/**/bo4_farah_tmp/
+ai/agents/**/bo4_farah_hf_cache/
+ai/agents/**/bo4_farah_image_uploads/
+ai/agents/**/bo4_farah_models/
+ai/agents/**/bo4_farah_storage/
+ai/agents/**/bo4_farah_pip_cache/
+!ai/agents/**/data/
+!ai/agents/**/data/*.py
+!ai/agents/**/bo4_farah_models/
+!ai/agents/**/bo4_farah_models/bo4_farah_compatibility_model_v1/
+!ai/agents/**/bo4_farah_models/bo4_farah_compatibility_model_v1/bo4_farah_ranker.safetensors
+!ai/agents/**/bo4_farah_models/bo4_farah_compatibility_model_v1/bo4_farah_ranker_metadata.json

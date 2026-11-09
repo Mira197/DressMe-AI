@@ -1,5 +1,15 @@
 # DressMe — Life & Style Planner (BO6 / DSO6)
 
+## BO4 + BO6 : installation et lancement
+
+Cette branche réunit le planner BO6 et Smart Shopping BO4 dans la même interface. BO4 fonctionne avec son propre service local et ses propres images et données ; les garde-robes BO4 et BO6 ne sont pas encore synchronisées. Les deux modules sont des démonstrations locales à utilisateur unique.
+
+Prérequis : Windows, Python 3.12, Node compatible avec Vite 8, Docker Desktop. Depuis la racine, créer `.venv` avec `python -m venv .venv`, puis installer les dépendances communes et BO4 avec `.venv\Scripts\python.exe -m pip install -r requirements-bo4.txt`. Installer l'interface avec `npm.cmd --prefix frontend ci`. Si nécessaire pour le CPU, installer d'abord PyTorch CPU suivant la procédure ci-dessous. Les données d'entraînement et poids locaux ne sont pas téléchargés par pip ; pour préparer le CLIP de BO4, exécuter `.venv\Scripts\python.exe -m scripts.setup_bo4_models` (téléchargement réseau). Les modèles BO6 sont préparés par `scripts.prepare_ai` comme indiqué plus bas.
+
+Démarrer les services BO6 et le workflow selon les instructions ci-dessous. Puis ouvrir trois terminaux depuis la racine : `./scripts/start-backend.ps1`, `./scripts/start-bo4.ps1` et `./scripts/start-frontend.ps1`. L'interface est sur http://localhost:8543 ; BO6 utilise le port 8000 et BO4 le port 8764. Si le port frontend change, utiliser le même numéro avec `./scripts/start-frontend.ps1 -Port 8443` et `./scripts/start-bo4.ps1 -FrontendPort 8443` pour autoriser cette origine. Les services BO4 restent destinés à un usage local sans authentification.
+
+BO4 prend en charge l'analyse locale ; le fournisseur Groq est facultatif et exige sa configuration privée et le consentement explicite dans l'interface. Voir `ai/agents/bo4_farah_smart_shopping/bo4_farah_docs/bo4_farah_FRONTEND_API_GUIDE.md`. Ne jamais versionner les clés.
+
 Le planner propose une tenue pour un événement, répartit des tenues sur une semaine et optimise une valise. La V1 fonctionne pour un utilisateur local avec **8 vêtements de démonstration et 12 combinaisons**. Les autres écrans du projet gardent leurs données de prototype.
 
 Depuis le 14 octobre, le sélecteur « Garde-robe utilisée » propose par défaut **34 pièces et 53 combinaisons de démonstration** : 30 photos de produits et 4 illustrations IA inspirées de vêtements tunisiens, identifiées comme telles. Les occasions incluent Aïd, Ramadan, mariage, henna, diplôme, sport et bord de mer. Styles, occasions et températures restent des hypothèses à relire. Chaque nouveau job conserve un snapshot de son catalogue ; les anciens résultats gardent leurs données et preuves initiales. Voir [les exemples tunisiens](docs/EXEMPLES-TUNISIENS.md).
