@@ -243,3 +243,32 @@ Based on user review and the target layout mockup, Phase 6.4.1 achieved pixel-le
 - Frontend Production Build (`vite build`): **SUCCESS** (3.14s, 0 errors)
 - Strict non-regression: Recommendation scoring, CLIP similarity, Style DNA, and Qdrant catalog remained 100% untouched.
 
+---
+
+## 10. Phase 6.4.3 — Final AI Stylist Conversation Polish
+
+### 10.1 Key Targeted Refinements
+1. **Elimination of Technical Language**:
+   - Cleaned `recommend_outfits_bo2_tool` docstring in `tools_bo2.py` removing terms like "BO2 multi-factor scoring engine", "occasion suitability", and "profile alignment" from the LLM tool definition.
+   - Refined `SYSTEM_PROMPT` in `agent_bo2.py` explicitly prohibiting technical jargon ("BO2 engine", "multi-factor engine", "algorithm", "occasion suitability", "profile alignment", "season fit", "visual harmony", "sub-scores", or percentages).
+   - Added regex safety sanitizer in `bo2_service.py` to translate any accidental technical terms into customer-facing fashion phrasing.
+2. **Natural & Non-Repetitive Stylist Persona**:
+   - Aimed at 80–120 words with fluid, conversational flow.
+   - Introduces the 3 curated looks in *AI Stylist Picks* without repeating full garment tables or generating separate repetitive mini-audits for each look.
+   - Focuses on the top-ranked recommendation (#1), grounding the specific top, bottom, and footwear in natural fashion advice.
+   - Explains Style DNA alignment with 2–3 checkmarks (`✓`), gives 1 actionable styling tip, and closes with a natural follow-up.
+3. **Removal of Orphaned Headings & Stray Dots**:
+   - Filtered out truly orphaned empty headings ("Garment Details", "Outfit Details", "Look Breakdown") in both `bo2_service.py` and `StylistChat_bo2.tsx`.
+   - Filtered out isolated punctuation and stray `·` lines (`^[\s·\-•:*|.·]+$`).
+   - Replaced pipes with clean spaces rather than middle dots to prevent stray dot artifacts.
+4. **Token Efficiency Compliance**:
+   - 0 additional LLM calls, 0 additional agents or retries.
+   - Prompt size preserved (~275 words / ~300 tokens).
+
+### 10.2 Final Validation Results
+- `scripts/test_phase6_4_3_polish_bo2.py`: **4/4 PASSED** (7.20s)
+- `scripts/test_phase6_4_chat_integration_bo2.py`: **4/4 PASSED** (53.38s)
+- `scripts/test_catalog_v3_bo2.py`: **14/14 PASSED** (5.77s)
+- Frontend Production Build (`vite build`): **SUCCESS** (1.78s, 0 errors)
+- Non-regression: All recommendation algorithms, Style DNA preferences, persistence, and Qdrant catalog remained 100% untouched.
+

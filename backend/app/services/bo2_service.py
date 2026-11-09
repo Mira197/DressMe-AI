@@ -246,7 +246,7 @@ def _extract_recommendation_data(new_messages: List[BaseMessage]) -> Optional[Re
 
 
 def _clean_stylist_response(text: str) -> str:
-    """Sanitize stylist response to strip raw markdown tables, HTML tags, and table syntax."""
+    """Sanitize stylist response to strip raw markdown tables, HTML tags, stray punctuation, and technical jargon."""
     if not text:
         return ""
     # Normalize <br> tags and strip HTML tags
@@ -258,23 +258,53 @@ def _clean_stylist_response(text: str) -> str:
     filtered_lines = []
     for line in lines:
         t = line.strip()
+        if not t:
+            filtered_lines.append("")
+            continue
+
         # Skip table separator rows like |---|---| or +---+---+
         if re.match(r"^\|?[-:\s|+]+\|?$", t) and ("-" in t or "+" in t):
             continue
         # Skip full table rows (starts and ends with pipe, or multiple pipes)
-        if t.startswith("|") and t.endswith("|"):
-            continue
-        if t.count("|") >= 2:
+        if (t.startswith("|") and t.endswith("|")) or t.count("|") >= 2:
             continue
         # Skip ASCII table lines like +--------+--------+
         if t.startswith("+") and t.endswith("+"):
             continue
+
+        # Drop truly orphaned empty headings (e.g. "### Garment Details" with no text)
+        clean_header = re.sub(r"[*#_:]", "", t).strip().lower()
+        if clean_header in (
+            "garment details",
+            "outfit details",
+            "look details",
+            "garment breakdown",
+            "look breakdown",
+            "outfits",
+            "details",
+        ):
+            continue
+
+        # Drop isolated punctuation or stray bullet/dot lines
+        if re.match(r"^[\s·\-•:*|.·]+$", t):
+            continue
+
         # Clean header markers: convert ### Header or **### Header** or ###**Header** to clean text
         t = re.sub(r"^\*{0,2}#{1,6}\s*", "", t)
         t = re.sub(r"#{1,6}\*{0,2}$", "", t)
         t = re.sub(r"#{1,6}", "", t)
-        # Replace any remaining single pipe with bullet or dash
-        filtered_lines.append(t.replace("|", "·"))
+
+        # Remove stray pipes without introducing middle dots
+        t = re.sub(r"\s*\|\s*", " · ", t).strip() if "·" not in t and len(t) > 20 else t.replace("|", " ").strip()
+
+        # Sanitize any accidental internal technical jargon into customer-facing fashion phrasing
+        t = re.sub(r"\bBO2 (?:scoring )?(?:multi-factor )?engine\b", "styling recommendations", t, flags=re.IGNORECASE)
+        t = re.sub(r"\bmulti-factor (?:scoring )?engine\b", "styling recommendations", t, flags=re.IGNORECASE)
+        t = re.sub(r"\boccasion suitability\b", "occasion fit", t, flags=re.IGNORECASE)
+        t = re.sub(r"\bprofile alignment\b", "style alignment", t, flags=re.IGNORECASE)
+        t = re.sub(r"\bseason(?:al)? suitability\b", "seasonal fit", t, flags=re.IGNORECASE)
+
+        filtered_lines.append(t)
 
     return "\n".join(filtered_lines).strip()
 

@@ -47,7 +47,7 @@ function FormattedMessage({ text }: { text: string }) {
 
   const rawLines = sanitized.split('\n')
 
-  // Filter out raw markdown table lines completely (pipes, separators, rows, ASCII tables)
+  // Filter out raw markdown table lines completely (pipes, separators, rows, ASCII tables, orphaned headings, stray punctuation)
   const lines = rawLines.filter((line) => {
     const trimmed = line.trim()
     if (!trimmed) return true
@@ -59,19 +59,34 @@ function FormattedMessage({ text }: { text: string }) {
     if (trimmed.startsWith('+') && trimmed.endsWith('+')) return false
     // Skip table header remnants
     if (/^\|?\s*(rank|outfit|item|garment|score|match|piece)\b/i.test(trimmed) && trimmed.includes('|')) return false
+
+    // Skip truly orphaned empty headings (e.g. "### Garment Details" with no text)
+    const cleanHeader = trimmed.replace(/[*#_:]/g, '').trim().toLowerCase()
+    if (['garment details', 'outfit details', 'look details', 'garment breakdown', 'look breakdown', 'outfits', 'details'].includes(cleanHeader)) {
+      return false
+    }
+
+    // Skip lines that consist only of isolated punctuation or stray dots/bullets
+    if (/^[\s·\-•:*|.·]+$/.test(trimmed)) {
+      return false
+    }
+
     return true
   })
 
   return (
     <div style={{ display: 'grid', gap: '6px' }}>
       {lines.map((line, idx) => {
-        // Strip any remaining stray pipe characters from prose
-        const trimmed = line.trim().replace(/\|/g, '·')
+        // Strip any remaining stray pipe characters from prose without introducing stray dots
+        const trimmed = line.trim().replace(/\|/g, ' ')
         if (!trimmed) return <div key={idx} style={{ height: '4px' }} />
 
-        // Section Label: "Why it works for you:" (with or without markdown bold or headers)
-        if (/^(\*{0,2}#{0,4}\s*)Why it works for you:?/i.test(trimmed)) {
-          const after = trimmed.replace(/^(\*{0,2}#{0,4}\s*)Why it works for you:?\*?\*?\s*/i, '').trim()
+        // Skip if line became isolated punctuation
+        if (/^[\s·\-•:*|.·]+$/.test(trimmed)) return null
+
+        // Section Label: "Why it works for you:" or "Why it suits you:"
+        if (/^(\*{0,2}#{0,4}\s*)Why it (works|suits)( for)? you:?/i.test(trimmed)) {
+          const after = trimmed.replace(/^(\*{0,2}#{0,4}\s*)Why it (works|suits)( for)? you:?\*?\*?\s*/i, '').trim()
           return (
             <div key={idx} style={{ margin: '6px 0 2px' }}>
               <div
@@ -81,7 +96,7 @@ function FormattedMessage({ text }: { text: string }) {
                   fontWeight: 600,
                 }}
               >
-                Why it works for you:
+                Why it suits you:
               </div>
               {after && (
                 <p style={{ margin: '2px 0 0', fontSize: '0.82rem', lineHeight: 1.5 }}>
@@ -205,7 +220,7 @@ function FormattedMessage({ text }: { text: string }) {
  * and strip any unclosed/dangling asterisks or hashtags so raw syntax never leaks.
  */
 function renderInlineFormatting(content: string) {
-  let text = content.replace(/\|/g, '·').replace(/#{1,6}\s*/g, '')
+  let text = content.replace(/\|/g, ' ').replace(/#{1,6}\s*/g, '')
 
   // If there's an odd count of **, strip the dangling unclosed **
   const boldMatches = text.match(/\*\*/g) || []
