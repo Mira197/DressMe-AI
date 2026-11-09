@@ -1,3 +1,4 @@
+import { customerText } from "../../services/bo1_aya_englishCopy"
 import { useEffect, useRef, useState } from "react"
 import { Network, Shirt } from "lucide-react"
 import type {
@@ -107,7 +108,7 @@ export default function BO1AyaDuplicateRadar({
         )
         if (!bo1AyaRadarSourceMatchesCurrent(source, currentSource)) {
           throw new BO1AyaApiError(
-            "Le vêtement source a changé pendant la recherche. Relancez le Radar.",
+            "The selected item changed during your search. Search again for the current item.",
             409,
           )
         }
@@ -147,7 +148,7 @@ export default function BO1AyaDuplicateRadar({
         setError(
           status === 409 &&
             failure instanceof Error &&
-            failure.message.includes("a changé")
+            failure.message.includes("changed")
             ? failure.message
             : bo1AyaRadarErrorMessage(status),
         )
@@ -177,32 +178,32 @@ export default function BO1AyaDuplicateRadar({
     >
       <header className="bo1-aya-radar-heading">
         <div>
-          <span className="bo1-aya-gallery-kicker">DANS VOTRE DRESSING</span>
+          <span className="bo1-aya-gallery-kicker">IN YOUR WARDROBE</span>
           <h2>
-            <Network aria-hidden="true" /> Articles similaires
+            <Network aria-hidden="true" /> Similar Items
           </h2>
           <p>
-            Des ressemblances à explorer, pas des doublons confirmés.
+            Similar items to explore, not confirmed duplicates.
           </p>
         </div>
         <button type="button" className="bo1-aya-radar-close" onClick={onClose}>
-          Revenir à la galerie
+          Back to Gallery
         </button>
       </header>
 
       {loading && (
         <p className="bo1-aya-radar-status" role="status">
-          Recherche de pièces ressemblantes…
+          Finding similar items…
         </p>
       )}
       {error && (
         <div className="bo1-aya-radar-error" role="alert">
-          <p>{error}</p>
+          <p>{customerText(error)}</p>
           <button
             type="button"
             onClick={() => setAttempt((value) => value + 1)}
           >
-            Réessayer
+            Try Again
           </button>
         </div>
       )}
@@ -307,8 +308,8 @@ export default function BO1AyaDuplicateRadar({
                       {relationLabel(selectedCandidate.relation)}
                     </span>
                     <h3>{label(selectedCandidate.garment)}</h3>
-                    <details className="bo1-ux-advanced"><summary>Détails de la ressemblance</summary><p>
-                      Cosine similarity:{" "}
+                    <details className="bo1-ux-advanced"><summary>Why these items look alike</summary><p>
+                      Visual match score:{" "}
                       <strong>
                         {selectedCandidate.visual_similarity.toFixed(3)}
                       </strong>
@@ -343,7 +344,7 @@ export default function BO1AyaDuplicateRadar({
                                 {comparison.candidate_value} ·{" "}
                                 {comparison.matches ? "match" : "differs"}
                                 {comparison.reliable
-                                  ? " · confirmed metadata"
+                                  ? " · confirmed details"
                                   : " · unconfirmed"}
                               </dd>
                             </div>
@@ -352,7 +353,7 @@ export default function BO1AyaDuplicateRadar({
                     </dl>
                     <ul>
                       {selectedCandidate.reasons.map((reason, index) => (
-                        <li key={`${index}-${reason}`}>{reason}</li>
+                        <li key={`${index}-${reason}`}>{customerText(reason, "Please review this possible match before confirming.")}</li>
                       ))}
                     </ul>
                     <p className="bo1-aya-radar-caveat">
@@ -362,8 +363,8 @@ export default function BO1AyaDuplicateRadar({
                   </div>
                 </aside>
               )}
-              <details className="bo1-aya-radar-footnote"><summary>À propos de cette comparaison</summary><p>
-                {radar.interpretation} {radar.score_note}
+              <details className="bo1-aya-radar-footnote"><summary>About this comparison</summary><p>
+                {customerText(radar.interpretation, "Suggested matches are not confirmed duplicates.")} {customerText(radar.score_note, "Visual match scores indicate resemblance, not certainty.")}
               </p></details>
             </>
           )}

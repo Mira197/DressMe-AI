@@ -5,12 +5,14 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 const urls = new Map()
 function moduleUrl(name) {
   if (urls.has(name)) return urls.get(name)
   let compiled = ts.transpileModule(readFileSync(new URL(name, import.meta.url), "utf8"), {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
-  }).outputText.replace(/^import ["'][^"']+\.css["'];?\s*$/gm, "")
+  }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl).replace(/^import ["'][^"']+\.css["'];?\s*$/gm, "")
   for (const external of ["react/jsx-runtime", "react", "lucide-react", "three"]) {
     compiled = compiled.replaceAll(`from "${external}"`, `from "${import.meta.resolve(external)}"`)
   }
@@ -89,13 +91,13 @@ test("2D fallback uses only real supplied metadata, including an empty wardrobe"
   const { default: Fallback } = await import(moduleUrl("./bo1_aya_3DFallback.tsx"))
   const props = { garments: [garment], reason: "WebGL indisponible", onReturnToClassic() {}, onOpenPassport() {} }
   const html = renderToStaticMarkup(createElement(Fallback, props))
-  assert.match(html, /Veste/)
-  assert.match(html, /Noir/)
-  assert.match(html, /Ouvrir le passeport/)
-  assert.match(html, /Revenir à Classic View/)
+  assert.match(html, /Jacket/)
+  assert.match(html, /Black/)
+  assert.match(html, /View Item Details/)
+  assert.match(html, /Back to Classic View/)
   assert.ok(!html.replace(/<[^>]*>/g, "").includes(id))
-  assert.match(renderToStaticMarkup(createElement(Fallback, { ...props, garments: [] })), /dressing est vide/)
-  assert.match(renderToStaticMarkup(createElement(Fallback, { ...props, garments: [{ ...garment, image_url: "" }] })), /Photographie indisponible/)
+  assert.match(renderToStaticMarkup(createElement(Fallback, { ...props, garments: [] })), /wardrobe is empty/)
+  assert.match(renderToStaticMarkup(createElement(Fallback, { ...props, garments: [{ ...garment, image_url: "" }] })), /Photo unavailable/)
   assert.equal(policy.bo1AyaImmersiveFeatured([garment]), garment)
   assert.equal(policy.bo1AyaImmersiveFeatured([]), null)
 })
@@ -104,9 +106,9 @@ test("accessible HTML information survives before any scene or WebGL initializat
   const { default: Immersive } = await import(moduleUrl("./bo1_aya_ImmersiveWardrobe3D.tsx"))
   const props = { garments: [garment], paused: false, onOpenPassport() {}, onReturnToClassic() {} }
   const html = renderToStaticMarkup(createElement(Immersive, props))
-  for (const text of ["Veste", "Noir", "Automne", "Rapprocher", "Réinitialiser", "Voir la fiche"]) assert.ok(html.includes(text))
+  for (const text of ["Jacket", "Black", "Autumn", "Zoom In", "Reset", "View Item Details"]) assert.ok(html.includes(text))
   assert.ok(!html.replace(/<[^>]*>/g, "").includes(id))
-  assert.match(renderToStaticMarkup(createElement(Immersive, { ...props, garments: [] })), /Votre dressing est vide/)
+  assert.match(renderToStaticMarkup(createElement(Immersive, { ...props, garments: [] })), /Your wardrobe is empty/)
 })
 
 test("texture downsizing preserves ratio and disposes both bitmap and Three texture", async () => {

@@ -17,6 +17,8 @@ export const BO1_ATTRIBUTE_CHOICES = {
     "yellow",
     "purple",
     "orange",
+    "gold",
+    "silver",
   ],
   style: ["casual", "formal", "sporty", "streetwear"],
   season: ["spring", "summer", "autumn", "winter", "all_seasons"],
@@ -70,6 +72,16 @@ export function bo1AyaIsClosureApplicable(
   return BO1_CLOSURE_CATEGORIES.has(bo1AyaNormalizeCategory(category))
 }
 
+/** Automatic suggestions only: manual values remain available in existing controls. */
+export function bo1AyaAutomaticAttributeApplicable(key: string, category: string | null | undefined): boolean {
+  const value = bo1AyaNormalizeCategory(category)
+  const clothing = new Set(["t_shirt","shirt","sweater","sweatshirt","jacket","blazer","coat","trousers","jeans","skirt","dress","shorts"])
+  if (key === "season") return clothing.has(value) || value === "shoes"
+  if (key === "style" || key === "pattern") return clothing.has(value) || value === "shoes" || value === "bag"
+  if (key === "color") return !new Set(["perfume","face_cream","serum","mascara"]).has(value)
+  return true
+}
+
 export function bo1AyaCategoryTop1(analysis: BO1AyaAnalysis): string {
   const matchCat = analysis.category_matches?.[0]?.category
   if (typeof matchCat === "string" && matchCat.trim()) {
@@ -90,6 +102,7 @@ export function bo1AyaAttributeTop1(
   categoryContext?: string,
 ): string | null {
   const category = categoryContext ?? bo1AyaCategoryTop1(analysis)
+  if (!bo1AyaAutomaticAttributeApplicable(key, category)) return null
 
   if (key === "sleeve_length") {
     if (
@@ -114,7 +127,7 @@ export function bo1AyaAttributeTop1(
   if (!suggestion) return null
 
   if (suggestion.method === "not_applicable") {
-    return "not_applicable"
+    return null
   }
 
   const candidate =
@@ -134,7 +147,9 @@ export function bo1AyaAttributeTop1(
 export function bo1AyaInitialAttributes(
   analysis: BO1AyaAnalysis,
 ): BO1AyaReviewedAttributes {
-  const category = bo1AyaCategoryTop1(analysis)
+  // An abstention requires an actual human category choice. The genuine Top-1
+  // remains available via bo1AyaCategoryTop1, not silently approved or hidden.
+  const category = analysis.abstained ? "" : bo1AyaCategoryTop1(analysis)
   return {
     category,
     color: bo1AyaAttributeTop1(analysis, "color", category),
@@ -193,7 +208,7 @@ export function bo1AyaGetUncertaintyMap(
       !analysis.ambiguous &&
       analysis.predicted_category === attributes.category,
     scoreMargin: categoryMargin,
-    warning: categoryUncertain ? "Suggestion IA — à confirmer" : undefined,
+    warning: categoryUncertain ? "Suggested — please review" : undefined,
   }
 
   return {
@@ -289,9 +304,9 @@ function getAttrInfo(
 
   let warning: string | undefined
   if (isUncertain) {
-    warning = "Suggestion IA — à confirmer"
+    warning = "Suggested — please review"
     if (typeof scoreMargin === "number" && scoreMargin < 0.03) {
-      warning = "Suggestion IA — à confirmer (marge faible)"
+      warning = "Uncertain suggestion — please review"
     }
   }
 

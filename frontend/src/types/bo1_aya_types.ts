@@ -50,6 +50,7 @@ export type BO1AyaFashionDecision = {
 }
 
 export type BO1AyaGarment = {
+  addition_outcome?: "created" | "restored" | "existing"
   metadata: {
     garment_id: string
     category: string

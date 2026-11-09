@@ -5,12 +5,16 @@ from __future__ import annotations
 from math import isclose, isfinite, sqrt
 from pathlib import Path
 from typing import Literal
+from dataclasses import replace
 
 from pydantic import Field, model_validator
 
 from ai.bo1_aya.bo1_aya_clip_classifier import BO1ClipClassifier, CategoryClassification
 from ai.bo1_aya.bo1_aya_attribute_classifier import BO1AttributeClassifier
 from ai.bo1_aya.bo1_aya_contracts import AttributeProvenance, BO1Contract
+from ai.bo1_aya.bo1_aya_clip_runtime import BO1ClipRuntime, get_bo1_clip_runtime
+from ai.bo1_aya.bo1_aya_fashion_universe import BO1FashionUniverse
+from ai.bo1_aya.bo1_aya_article_policy import article_family, CORNER_FAMILIES
 
 
 ACCEPTED_FORMATS = frozenset({"JPEG", "PNG", "WEBP"})
@@ -75,13 +79,20 @@ class BO1VisualAnalysis(BO1Contract):
 
 
 class BO1VisualAnalyzer:
-    def __init__(self, classifier: BO1ClipClassifier | None = None) -> None:
-        self._classifier = classifier if classifier is not None else BO1ClipClassifier()
+    def __init__(self, classifier: BO1ClipClassifier | None = None, *,
+                 runtime: BO1ClipRuntime | None = None,
+                 fashion_classifier: BO1FashionUniverse | None = None) -> None:
+        self._runtime = runtime if runtime is not None else (classifier.runtime if classifier is not None else get_bo1_clip_runtime())
+        if classifier is not None and classifier.runtime is not self._runtime:
+            raise ValueError("Detailed classifier must use the analyzer's BO1 runtime")
+        self._classifier = classifier if classifier is not None else BO1ClipClassifier(runtime=self._runtime)
+        if fashion_classifier is not None and fashion_classifier.runtime is not self._runtime:
+            raise ValueError("Fashion classifier must use the analyzer's BO1 runtime")
+        self._fashion = fashion_classifier if fashion_classifier is not None else BO1FashionUniverse(self._runtime)
         self._attributes = BO1AttributeClassifier(self._classifier)
-        self._shared_encoder_unsupported = False
 
     def suggest_attributes(self, path: Path, embedding: list[float], category: str | None) -> dict[str, BO1AttributeSuggestion]:
-        """Rank visual attributes; only four reviewed fields are persisted by BO1."""
+        """Rank applicable visual attributes; all values remain human-reviewable."""
         suggestions = {}
         for attribute in ("color", "style", "season", "pattern", "sleeve_length", "closure"):
             result = self._attributes.rank(embedding, attribute, category=category, image_path=path)
@@ -117,21 +128,27 @@ class BO1VisualAnalyzer:
     def analyze(self, image_path: str | Path) -> BO1VisualAnalysis:
         path = Path(image_path)
         self._validate_image(path)
-        from ai.vision.image_encoder import encode_image
-
-        if self._shared_encoder_unsupported:
-            embedding = self._encode_image_compat(path)
-        else:
-            try:
-                embedding = encode_image(str(path))
-            except AttributeError as error:
-                # Shared encoder assumes get_image_features returns a Tensor.
-                # Transformers 5.19 returns BaseModelOutputWithPooling instead.
-                if "BaseModelOutputWithPooling" not in str(error) or "norm" not in str(error):
-                    raise
-                self._shared_encoder_unsupported = True
-                embedding = self._encode_image_compat(path)
+        # Exactly one image encoding for both rankings. No shared model access,
+        # tool invocation, Fashion confirmation or persistent assignment here.
+        rows = self._runtime.encode_images([path])
+        if len(rows) != 1:
+            raise ValueError("Expected one BO1 image embedding")
+        embedding = rows[0]
         classification: CategoryClassification = self._classifier.classify_embedding(embedding)
+        orientation = self._fashion.classify_embedding(embedding)
+        families = set(CORNER_FAMILIES[orientation.prediction.corner])
+        if orientation.ambiguous:
+            families.update(CORNER_FAMILIES[orientation.second_prediction.corner])
+        family = article_family(classification.top_categories[0].category)
+        # A weak/ambiguous Fashion orientation is not a hard family filter.
+        conflict = not orientation.ambiguous and family is not None and family not in families
+        # Keep genuine cosine scores/ranking unchanged. A family disagreement
+        # requires human choice, never a fabricated detailed category or boost.
+        classification = replace(
+            classification,
+            ambiguous=classification.ambiguous or conflict or orientation.ambiguous,
+            abstained=classification.abstained or conflict,
+        )
         predicted = None if classification.abstained else classification.top_categories[0].category
         return BO1VisualAnalysis(
             image_path=str(path),
@@ -146,22 +163,5 @@ class BO1VisualAnalyzer:
 
     @staticmethod
     def _encode_image_compat(path: Path) -> list[float]:
-        """Use only the shared public CLIP accessors for Transformers 5 outputs."""
-        import torch
-        from PIL import Image
-
-        from ai.vision.clip_model import get_clip_model, get_clip_processor, get_device
-
-        with Image.open(path) as image:
-            inputs = get_clip_processor()(images=image.convert("RGB"), return_tensors="pt")
-        device = get_device()
-        inputs = {name: value.to(device) for name, value in inputs.items()}
-        with torch.inference_mode():
-            features = get_clip_model().get_image_features(**inputs)
-            if hasattr(features, "pooler_output"):
-                features = features.pooler_output
-            embedding = torch.nn.functional.normalize(features, p=2, dim=-1)
-        vector = embedding[0].detach().cpu().tolist()
-        if len(vector) != 512:
-            raise ValueError(f"Unexpected CLIP image dimension: {len(vector)} (expected 512)")
-        return vector
+        """Compatibility entry point retained; projected outputs handled locally."""
+        return list(get_bo1_clip_runtime().encode_images([path])[0])

@@ -135,7 +135,7 @@ def _public_garment(item: Any) -> dict[str, Any]:
 
 
 def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = None,
-               principal: AuthenticatedUser | None = None) -> FastAPI:
+               principal: AuthenticatedUser | None = None, studio_service: Any = None) -> FastAPI:
     """Create one isolated API; injected model/analyzer are for offline tests only."""
     if os.environ.get("BO1_ENABLE_DEV_API") != "1":
         raise RuntimeError("Set BO1_ENABLE_DEV_API=1 to enable the isolated BO1 development API")
@@ -196,6 +196,8 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
     runner = BO1AgentRunner(principal, settings=settings, database_path=business_path,
                             memory_path=memory_path, image_resolver=resolve_image_ref, llm=llm,
                             garment_image_resolver=resolve_article_image)
+    from ai.bo1_aya.bo1_aya_3d_studio_api import StudioJobs
+    studio_jobs = StudioJobs(base, principal, studio_service)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -215,6 +217,7 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
             yield
         finally:
             drafts.clear()
+            studio_jobs.close()
             runner.close()
 
     app = FastAPI(title="BO1 Aya development API", lifespan=lifespan, docs_url=None, redoc_url=None)
@@ -340,16 +343,24 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
             if draft is None:
                 raise HTTPException(404, "Analysis not found or already confirmed")
             workflow = draft.workflow
+            # Report the durable pre-save state, not a guess based on the UI.
+            staged = workflow.pending
+            prior = None
+            if staged is not None:
+                identity = uuid5(principal.user_id, f"bo1_aya_image:{staged.sha256_hex}")
+                prior = workflow.wardrobe.garments.get_by_request(
+                    principal, uuid5(identity, "bo1_aya_reviewed_add"))
+            disposition = "restored" if prior is not None and prior.deleted_at is not None else "existing" if prior is not None else "created"
             try:
                 item = workflow.save(**body.model_dump())
             except (ValueError, PermissionError) as error:
-                raise HTTPException(409, type(error).__name__) from error
+                raise HTTPException(409, str(error)) from error
             if workflow.pending is None:
                 source = next(image_root.glob(f"bo1_aya_draft_{analysis_id}.*"))
                 target = image_root / f"bo1_aya_{item.metadata.garment_id}{source.suffix}"
                 source.replace(target)
                 del drafts[analysis_id]
-            return _public_garment(item)
+            return {**_public_garment(item), "addition_outcome": disposition}
 
     @app.post("/api/bo1-aya/search/text")
     def search_text(body: TextSearch, request: Request):
@@ -493,4 +504,6 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
     from ai.bo1_aya.bo1_aya_fashion_api import register_fashion_routes
     register_fashion_routes(app, runner=runner, principal=principal, lock=lock,
                             image_resolver=resolve_article_image)
+    from ai.bo1_aya.bo1_aya_3d_studio_api import register_3d_studio_routes
+    register_3d_studio_routes(app, jobs=studio_jobs, image_body=image_body)
     return app

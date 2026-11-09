@@ -5,16 +5,19 @@ import { dirname, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { test } from "node:test"
 import ts from "typescript"
+
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
 import React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
 const dir = dirname(fileURLToPath(import.meta.url)), require = createRequire(import.meta.url), modules = new Map()
 function load(file) {
   if (modules.has(file)) return modules.get(file)
-  let js = ts.transpileModule(readFileSync(file,"utf8"),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText
+  let js = ts.transpileModule(readFileSync(file,"utf8"),{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
   js = js.replace(/import\s+["'][^"']+\.css["'];?/g,"").replace(/(from\s+|import\s*\()(["'])([^"']+)\2/g,(_,prefix,q,spec)=>{
+    if(spec.startsWith("data:"))return prefix+q+spec+q
     const dep = spec.startsWith(".") ? ["",".ts",".tsx"].map(ext=>resolve(dirname(file),spec+ext)).find(existsSync) : null
-    return prefix+q+(dep?load(dep):pathToFileURL(require.resolve(spec)).href)+q
+    return prefix+q+(dep?load(dep):(spec.startsWith("data:") ? spec : pathToFileURL(require.resolve(spec)).href))+q
   })
   const url = "data:text/javascript;base64,"+Buffer.from(js).toString("base64");modules.set(file,url);return url
 }
@@ -24,7 +27,7 @@ const Rooms = (await import(load(resolve(dir,"bo1_aya_FashionRooms.tsx")))).defa
 const corners = policy.BO1_AYA_FASHION_ROOMS.flatMap(r=>r.corners.map(c=>c[0]))
 const item = id => ({metadata:{garment_id:id,category:"jacket",color:"black"},image_url:"",updated_at:"2026-01-01"})
 const consumed = (id,corner="Outerwear Lab") => ({garment_id:id,status:"consumed",final_corner:corner,final_universe:["Perfume Bar","Makeup Artist Studio","Skincare Spa","Nail Bar","Hair Accessories","Bag Boutique","Jewelry Box","Watch & Shades"].includes(corner)?"Vanity Lounge":"Wardrobe Studio",confirmed_at:"2026-01-01T00:00:00Z"})
-const groups = (items,records) => policy.bo1AyaRoomsGroups(items,new Map(records))
+const groups = (items,records) => policy.bo1AyaRoomsGroups(items,new Map(records), { includeProvisional: false })
 
 test("exact fifteen existing corners in four primary rooms, Sport included once",()=>{
  const old = readFileSync(resolve(dir,"bo1_aya_fashionUniversePolicy.ts"),"utf8")
@@ -46,6 +49,33 @@ test("only matching consumed assignments count; predictions and all unresolved s
  const rows=["a","b","c","d","e"].map(item)
  const map=groups(rows,rows.map((r,i)=>[r.metadata.garment_id,{...consumed(r.metadata.garment_id),status:["consumed","pending","expired","rejected","predicted_unverified"][i]}]))
  assert.deepEqual(map.get("Outerwear Lab").map(r=>r.metadata.garment_id),["a"])
+})
+
+test("earrings are available to arrange, never counted as Jewelry Box before consumed server classification",()=>{
+ const article={...item("earrings"),metadata:{garment_id:"earrings",category:"earrings",color:"gold"},image_url:"/api/bo1-aya/garments/earrings/image"}
+ const assignments=new Map([["earrings",null]])
+ assert.equal(groups([article],[...assignments]).get("Jewelry Box").length,0)
+ assert.deepEqual(policy.bo1AyaRoomsUnassigned([article],assignments,[],{includeProvisional:false}),[article])
+ const room=policy.bo1AyaRoomForCorner("Jewelry Box");assert.equal(room.id,"accessories")
+ assignments.set("earrings",consumed("earrings","Jewelry Box"))
+ assert.deepEqual(policy.bo1AyaRoomsUnassigned([article],assignments,[],{includeProvisional:false}),[])
+ assert.equal(policy.bo1AyaRoomsGroups([article],assignments).get("Jewelry Box")[0].image_url,article.image_url)
+})
+
+test("unverified or failed reads are not treated as unassigned; null confirmed is distinct from pending review",()=>{
+ const rows=[item("a"),item("b"),item("c")]
+ assert.deepEqual(policy.bo1AyaRoomsUnassigned(rows,new Map([["a",null],["b",null]]),["b"],{includeProvisional:false}),[rows[0]])
+ for(const status of ["pending","rejected","expired"]){
+   assert.equal(groups([rows[0]],[["a",{...consumed("a"),status}]]).get("Outerwear Lab").length,0)
+ }
+})
+
+test("rooms expose photographs and direct arrange action for server-verified unassigned pieces",()=>{
+ const article={...item("a"),metadata:{garment_id:"a",category:"unknown_custom",color:"black"},image_url:"/api/bo1-aya/garments/a/image"}
+ const props={items:[article],assignments:new Map([["a",null]]),failures:[],loading:false,error:null,active:true,onArticle(){},onArrange(){},onRefresh(){}}
+ const html=renderToStaticMarkup(React.createElement(Rooms,props))
+ assert.match(html,/Pieces Looking for a Home/);assert.match(html,/garments\/a\/image/);assert.match(html,/Choose a Collection/)
+ assert.doesNotMatch(html,/>a</)
 })
 test("absent, mismatched, duplicate and invalid universe identities never inflate galleries",()=>{
  const map=groups([item("a"),item("a"),item("b"),item("c"),item("d")],[
@@ -84,14 +114,14 @@ test("sneaker niches use the actual confirmed article image and passport callbac
 })
 test("room covers are decorative and never nest buttons inside their parent room card",()=>{
  const html=renderToStaticMarkup(React.createElement(Stage,{room:policy.BO1_AYA_FASHION_ROOMS[0],groups:groups([],[])}))
- assert.doesNotMatch(html,/<button/);assert.match(html,/aria-hidden="true"/);assert.match(html,/Décor illustratif/)
+ assert.doesNotMatch(html,/<button/);assert.match(html,/aria-hidden="true"/);assert.match(html,/Illustrated setting/)
 })
 test("React rooms show confirmed counts and errors without fabrication",()=>{
  const props={items:[item("a")],assignments:new Map([["a",consumed("a")]]),failures:[],loading:false,error:null,active:true,onArticle(){},onArrange(){},onRefresh(){}}
  const html=renderToStaticMarkup(React.createElement(Rooms,props))
- assert.equal((html.match(/data-room="/g)||[]).length,4);assert.match(html,/1 pièce\(s\) confirmée/);assert.doesNotMatch(html,/Aperçu local|PHOTO TEST/)
+ assert.equal((html.match(/data-room="/g)||[]).length,4);assert.match(html,/1 item\(s\) confirmed/);assert.doesNotMatch(html,/Preview local|PHOTO TEST/)
  const offline=renderToStaticMarkup(React.createElement(Rooms,{...props,error:"offline",assignments:new Map()}))
- assert.match(offline,/role="alert"/);assert.doesNotMatch(offline,/smart-empty|0 pièce\(s\) confirmée/)
+ assert.match(offline,/role="alert"/);assert.doesNotMatch(offline,/smart-empty|0 item\(s\) confirmée/)
 })
 test("styles are scoped and preserve furniture, mobile, keyboard and reduced motion",()=>{
  const css=readFileSync(resolve(dir,"bo1_aya_FashionRooms.css"),"utf8")
@@ -109,3 +139,64 @@ test("one existing hook/chat/passport and strict decision mapper remain the inte
  assert.match(universe,/prepared.current.has/);assert.doesNotMatch(universe,/state.decide\("approve"\)/)
 })
 
+
+
+test('default room grouping never substitutes category guesses for saved choices',()=>{
+ const rows=[item('a'),item('b'),item('c'),item('d')]
+ const assignments=new Map([['a',null],['b',{...consumed('b'),status:'expired'}],['d',consumed('d')]])
+ const map=policy.bo1AyaRoomsGroups(rows,assignments)
+ assert.deepEqual(map.get('Outerwear Lab').map(i=>i.metadata.garment_id),['d'])
+ assert.deepEqual(policy.bo1AyaRoomsUnassigned(rows,assignments,[]).map(i=>i.metadata.garment_id),['a'])
+ // Deleted garments are absent from the supplied active wardrobe; old assignments cannot resurrect them.
+ assert.equal([...policy.bo1AyaRoomsGroups([],assignments).values()].flat().length,0)
+})
+
+test('failed checks have an item-specific retry and are never presented as unsorted',()=>{
+ const props={items:[item('a'),item('b')],assignments:new Map([['a',null]]),failures:['b'],loading:false,error:null,active:true,onArticle(){},onArrange(){},onRefresh(){},verificationErrors:new Map([['b','Check your connection.']])}
+ const html=renderToStaticMarkup(React.createElement(Rooms,props))
+ assert.match(html,/Pieces Looking for a Home/)
+ assert.match(html,/We couldn&#x27;t check this item&#x27;s collection/)
+ assert.match(html,/Check your connection/)
+ assert.match(html,/Try Again/)
+ assert.doesNotMatch(html,/partially verified/)
+ assert.equal((html.match(/Choose a Collection for/g)||[]).length,1)
+})
+
+test('null wardrobe error stays null instead of producing a fabricated service outage',()=>{
+ const universe=readFileSync(resolve(dir,'bo1_aya_FashionUniverse.tsx'),'utf8')
+ assert(universe.includes('error={error ? customerText(error) : null}'))
+ const wardrobe=readFileSync(resolve(dir,'../../pages/bo1_aya_WardrobePage.tsx'),'utf8')
+ assert(wardrobe.includes('loading={loading} error={error ? customerText(error) : null}'))
+ const html=renderToStaticMarkup(React.createElement(Rooms,{items:[],assignments:new Map(),failures:[],loading:false,error:null,active:true,onArticle(){},onArrange(){},onRefresh(){}}))
+ assert(!html.includes('Check Again'))
+ assert(html.includes('Your collections are ready for your first piece.'))
+})
+
+
+test('organized and unsorted are disjoint even with a legacy provisional option',()=>{
+ const rows=['shirt','jacket','jeans','earrings','perfume','bracelet','bag'].map(item)
+ const assignments=new Map(rows.map(row=>[row.metadata.garment_id,null]))
+ assignments.set('bag',consumed('bag','Bag Boutique'))
+ const grouped=policy.bo1AyaRoomsGroups(rows,assignments,{includeProvisional:true})
+ const organized=new Set([...grouped.values()].flat().map(row=>row.metadata.garment_id))
+ const unsorted=policy.bo1AyaRoomsUnassigned(rows,assignments,[])
+ assert.deepEqual([...organized],['bag'])
+ assert(unsorted.every(row=>!organized.has(row.metadata.garment_id)))
+ assignments.set('earrings',consumed('earrings','Jewelry Box'))
+ assert.equal(policy.bo1AyaRoomsGroups(rows,assignments).get('Jewelry Box')[0].metadata.garment_id,'earrings')
+ assert(!policy.bo1AyaRoomsUnassigned(rows,assignments,[]).some(row=>row.metadata.garment_id==='earrings'))
+})
+
+
+test('a valid organized piece is displayed without an item-specific organization request',()=>{
+ const row=item('organized'), assignments=new Map([['organized',consumed('organized')]])
+ const html=renderToStaticMarkup(React.createElement(Rooms,{items:[row],assignments,failures:[],loading:false,error:null,active:true,onArticle(){},onArrange(){},onRefresh(){}}))
+ assert(!html.includes('Pieces Looking for a Home'))
+ assert(html.includes('Every piece has a place'))
+ assert(!html.includes('Choose a Collection for Jacket'))
+ const postAdd=readFileSync(resolve(dir,'bo1_aya_PostAddFashion.tsx'),'utf8')
+ const check=postAdd.indexOf('state.assignments.get(id)?.status === "consumed"')
+ const classify=postAdd.indexOf('void state.classify()')
+ assert(check>0 && check<classify)
+ assert(postAdd.includes('!state.assignments.has(id)'))
+})

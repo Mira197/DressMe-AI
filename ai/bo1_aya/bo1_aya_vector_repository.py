@@ -75,19 +75,11 @@ class BO1VectorRepository:
 
 
 def encode_text_query(description: str) -> list[float]:
-    """Encode free text with the same shared projected CLIP model as BO1 images."""
+    """Encode free text with the same isolated local runtime as BO1 images."""
     if not description.strip() or len(description) > 1000:
         raise ValueError("description must contain 1 to 1000 non-whitespace characters")
-    import torch
-    from ai.vision.clip_model import get_clip_model, get_clip_processor, get_device
-
-    inputs = get_clip_processor()(text=[description], padding=True, truncation=True, return_tensors="pt")
-    inputs = {name: value.to(get_device()) for name, value in inputs.items()}
-    with torch.inference_mode():
-        features = get_clip_model().get_text_features(**inputs)
-        if hasattr(features, "pooler_output"):
-            features = features.pooler_output  # Transformers 5 projected output.
-        rows = features.detach().cpu().tolist()
+    from ai.bo1_aya.bo1_aya_clip_runtime import get_bo1_clip_runtime
+    rows = get_bo1_clip_runtime().encode_text([description])
     if len(rows) != 1:
         raise ValueError("CLIP returned an unexpected number of text vectors")
     return validated_vector(rows[0])

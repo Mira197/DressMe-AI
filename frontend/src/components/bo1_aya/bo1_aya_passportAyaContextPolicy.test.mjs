@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 const source = readFileSync(
   new URL("./bo1_aya_passportAyaContextPolicy.ts", import.meta.url),
   "utf8",
@@ -10,13 +12,13 @@ const source = readFileSync(
 const displaySource = readFileSync(new URL("./bo1_aya_passportPolicy.ts", import.meta.url), "utf8")
 const display = ts.transpileModule(displaySource, { compilerOptions: {
   module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022,
-} }).outputText
+} }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const compiled = ts.transpileModule(source, {
   compilerOptions: {
     module: ts.ModuleKind.ESNext,
     target: ts.ScriptTarget.ES2022,
   },
-}).outputText.replace("./bo1_aya_passportPolicy", `data:text/javascript;base64,${Buffer.from(display).toString("base64")}`)
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl).replace("./bo1_aya_passportPolicy", `data:text/javascript;base64,${Buffer.from(display).toString("base64")}`)
 const {
   bo1AyaBuildTargetLabel,
   bo1AyaValidateTargetId,
@@ -56,14 +58,14 @@ function makeGarment(overrides = {}) {
 
 test("label uses color + category when both are meaningful", () => {
   const label = bo1AyaBuildTargetLabel(makeGarment())
-  assert.equal(label, "Veste · Noir")
+  assert.equal(label, "Jacket · Black")
   assert.ok(!label.includes(UUID_1))
 })
 
 test("label falls back to category when color is unknown or absent", () => {
-  assert.equal(bo1AyaBuildTargetLabel(makeGarment({ color: null })), "Veste")
-  assert.equal(bo1AyaBuildTargetLabel(makeGarment({ color: "unknown" })), "Veste")
-  assert.equal(bo1AyaBuildTargetLabel(makeGarment({ color: "not_applicable" })), "Veste")
+  assert.equal(bo1AyaBuildTargetLabel(makeGarment({ color: null })), "Jacket")
+  assert.equal(bo1AyaBuildTargetLabel(makeGarment({ color: "unknown" })), "Jacket")
+  assert.equal(bo1AyaBuildTargetLabel(makeGarment({ color: "not_applicable" })), "Jacket")
 })
 
 // --- ID validation ---
@@ -83,7 +85,7 @@ test("buildPassportTarget returns a valid target for a correct garment", () => {
   const target = bo1AyaBuildPassportTarget(makeGarment())
   assert.ok(target !== null)
   assert.equal(target.garmentId, UUID_1.toLowerCase())
-  assert.equal(target.label, "Veste · Noir")
+  assert.equal(target.label, "Jacket · Black")
   assert.ok(!target.label.includes(UUID_1))
 })
 

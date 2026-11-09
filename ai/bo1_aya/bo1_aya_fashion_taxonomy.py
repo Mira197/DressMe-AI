@@ -27,6 +27,23 @@ FASHION_CATEGORIES: tuple[FashionCategory, ...] = (
     FashionCategory("shoes", ("a photo of a pair of shoes", "a catalog photo of footwear")),
     FashionCategory("bag", ("a photo of a bag", "a catalog photo of a handbag")),
     FashionCategory("accessory", ("a photo of a fashion accessory", "a catalog photo of a belt, scarf, or hat")),
+    FashionCategory("earrings", ("a product photo of a pair of earrings", "a close-up catalog photo of earrings worn on the ears")),
+    FashionCategory("necklace", ("a product photo of a necklace", "a catalog photo of a pendant necklace worn around the neck")),
+    FashionCategory("bracelet", ("a product photo of a bracelet", "a close-up catalog photo of jewelry worn around the wrist")),
+    FashionCategory("ring", ("a product photo of a finger ring", "a close-up catalog photo of a jewelry ring")),
+    FashionCategory("perfume", ("a product photo of a perfume bottle", "a catalog photo of a fragrance spray bottle")),
+    FashionCategory("lipstick", ("a product photo of a lipstick tube", "a catalog photo of a lipstick cosmetic")),
+    FashionCategory("lip_gloss", ("a product photo of lip gloss", "a catalog photo of a lip gloss tube with an applicator")),
+    FashionCategory("makeup_palette", ("a product photo of an eyeshadow makeup palette", "a catalog photo of a palette of makeup colors")),
+    FashionCategory("mascara", ("a product photo of mascara", "a catalog photo of a mascara tube and brush")),
+    FashionCategory("face_cream", ("a product photo of face cream", "a catalog photo of a facial moisturizer jar")),
+    FashionCategory("serum", ("a product photo of facial skincare serum", "a catalog photo of a skincare serum dropper bottle")),
+    FashionCategory("nail_polish", ("a product photo of nail polish", "a catalog photo of a nail lacquer bottle")),
+    FashionCategory("watch", ("a product photo of a wristwatch", "a catalog photo of a watch with a dial and wrist strap")),
+    FashionCategory("sunglasses", ("a product photo of sunglasses", "a catalog photo of a pair of tinted sunglasses")),
+    FashionCategory("hair_clip", ("a product photo of a hair clip", "a catalog photo of a hair barrette or claw clip")),
+    FashionCategory("headband", ("a product photo of a hair headband", "a catalog photo of a band worn over the hair")),
+    FashionCategory("scrunchie", ("a product photo of a hair scrunchie", "a catalog photo of a fabric elastic hair tie")),
 )
 
 # Adjacent classes can be visually indistinguishable from a single image.

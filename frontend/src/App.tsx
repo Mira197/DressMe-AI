@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react"
+import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react"
 
 import {
   Bell,
@@ -41,8 +41,9 @@ import {
 } from "./data"
 
 import BO1AyaWardrobePage from "./pages/bo1_aya_WardrobePage"
+const BO1AyaClosetPage = lazy(() => import("./pages/bo1_aya_My3DClosetPage"))
 
-type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner"
+type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner" | "my-3d-closet"
 
 type EventItem = {
   id: string
@@ -1661,7 +1662,7 @@ export default function App() {
   const fromPath = () => {
     const value = location.pathname.replace("/", "") as Route
 
-    return nav.some((x) => x.id === value) ? value : "wardrobe"
+    return value === "my-3d-closet" || nav.some((x) => x.id === value) ? value : "wardrobe"
   }
 
   const [route, setRoute] = useState<Route>(fromPath)
@@ -1740,6 +1741,9 @@ export default function App() {
         />
       )}
       {route === "stylist" && <StylistPage {...props} />}
+      {route === "my-3d-closet" && <Suspense fallback={<p role="status">Opening your closet…</p>}>
+        <BO1AyaClosetPage onBack={() => navigate("wardrobe")} />
+      </Suspense>}
       {route === "colors" && (
         <ColorsPage
           favorites={favorites}

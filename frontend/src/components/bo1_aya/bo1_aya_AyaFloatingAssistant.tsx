@@ -15,10 +15,10 @@ export default function BO1AyaFloatingAssistant({ open, obstructed, onToggle, ch
     return () => panel.current?.removeEventListener("keydown", key)
   }, [visible])
   return <div className="bo1-ux-assistant" hidden={obstructed}>
-    <section ref={panel} className="bo1-ux-assistant-panel" role="dialog" aria-modal="false" aria-label="Conversation avec Aya" hidden={!visible}>
-      <header><span>Votre assistante personnelle</span><button type="button" aria-label="Réduire Aya" onClick={() => { onToggle(); launcher.current?.focus() }}><X /></button></header>
+    <section ref={panel} className="bo1-ux-assistant-panel" role="dialog" aria-modal="false" aria-label="Conversation with Aya" hidden={!visible}>
+      <header><span>Your personal style assistant</span><button type="button" aria-label="Minimize Aya" onClick={() => { onToggle(); launcher.current?.focus() }}><X /></button></header>
       {children}
     </section>
-    <button ref={launcher} type="button" className="bo1-ux-assistant-launcher" aria-expanded={visible} onClick={onToggle}><MessageCircle aria-hidden="true" />{visible ? "Réduire Aya" : "Demander à Aya"}</button>
+    <button ref={launcher} type="button" className="bo1-ux-assistant-launcher" aria-expanded={visible} aria-label={visible ? "Minimize personal stylist chat" : "Ask my stylist"} onClick={onToggle}><MessageCircle aria-hidden="true" />{visible ? "Minimize" : "Ask My Stylist ✨"}</button>
   </div>
 }

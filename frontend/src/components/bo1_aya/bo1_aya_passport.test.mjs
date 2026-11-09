@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 const source = readFileSync(
   new URL("./bo1_aya_passportPolicy.ts", import.meta.url),
   "utf8",
@@ -12,7 +14,7 @@ const compiled = ts.transpileModule(source, {
     module: ts.ModuleKind.ESNext,
     target: ts.ScriptTarget.ES2022,
   },
-}).outputText
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const {
   bo1AyaPassportFields,
   bo1AyaPassportAcceptDetail,
@@ -62,12 +64,12 @@ test("real detail policy covers seven stored attributes and distinct provenance"
     ],
   )
   assert.equal(fields[0].provenance, "confirmed")
-  assert.equal(fields[0].value, "Veste")
+  assert.equal(fields[0].value, "Jacket")
   assert.equal(fields[1].provenance, "predicted")
-  assert.equal(fields[1].value, "Noir")
-  assert.equal(fields[3].value, "Toutes saisons")
+  assert.equal(fields[1].value, "Black")
+  assert.equal(fields[3].value, "All Seasons")
   assert.equal(fields[3].provenance, "unrecorded")
-  assert.equal(fields[6].value, "Fermeture éclair")
+  assert.equal(fields[6].value, "Zipper")
   assert.ok(fields.every((field) => !field.value.includes(id)))
 })
 
@@ -91,9 +93,9 @@ test("unknown, not applicable and absent dates do not become invented facts", ()
   ])
   assert.equal(
     fields.find((field) => field.key === "sleeve_length").value,
-    "Sans objet",
+    "Not applicable",
   )
-  assert.ok(fields[0].value.includes("[identifiant masqué]"))
+  assert.ok(fields[0].value.includes("[reference hidden]"))
   assert.equal(bo1AyaPassportDate(undefined), null)
   assert.equal(bo1AyaPassportDate("invalid"), null)
   assert.match(bo1AyaPassportDate(sample.metadata.created_at), /2025/)
@@ -143,7 +145,7 @@ test("page owns one passport selection; Classic and Gallery use the same verifie
     gallery,
     /onOpenPassport=\{\(\) => onOpenPassport\(selectedId\)\}/,
   )
-  assert.match(detail, /Voir la fiche/)
+  assert.match(detail, /View Item Details/)
   assert.match(
     passport,
     /bo1AyaWardrobeApi\.getGarment\(garmentId, controller\.signal\)/,
@@ -162,27 +164,27 @@ test("page owns one passport selection; Classic and Gallery use the same verifie
   assert.match(css, /max-width:650px/)
   assert.match(page, /BO1AyaWardrobeNavigation/)
   assert.match(page, /BO1AyaAIWardrobeGallery/)
-  assert.match(page, /Trouver des pièces similaires/)
+  assert.match(page, /Find Similar Items/)
 })
 
-test("attribute translations map English terms to French while preserving unknown or custom values", () => {
-  assert.equal(bo1AyaTranslateAttributeValue("jacket"), "Veste")
-  assert.equal(bo1AyaTranslateAttributeValue("shirt"), "Chemise")
-  assert.equal(bo1AyaTranslateAttributeValue("black"), "Noir")
-  assert.equal(bo1AyaTranslateAttributeValue("white"), "Blanc")
-  assert.equal(bo1AyaTranslateAttributeValue("autumn"), "Automne")
-  assert.equal(bo1AyaTranslateAttributeValue("spring"), "Printemps")
-  assert.equal(bo1AyaTranslateAttributeValue("zipper"), "Fermeture éclair")
-  assert.equal(bo1AyaTranslateAttributeValue("buttons"), "Boutons")
-  assert.equal(bo1AyaTranslateAttributeValue("long"), "Manches longues")
+test("attribute translations present stored terms in English while preserving unknown or custom values", () => {
+  assert.equal(bo1AyaTranslateAttributeValue("jacket"), "Jacket")
+  assert.equal(bo1AyaTranslateAttributeValue("shirt"), "Shirt")
+  assert.equal(bo1AyaTranslateAttributeValue("black"), "Black")
+  assert.equal(bo1AyaTranslateAttributeValue("white"), "White")
+  assert.equal(bo1AyaTranslateAttributeValue("autumn"), "Autumn")
+  assert.equal(bo1AyaTranslateAttributeValue("spring"), "Spring")
+  assert.equal(bo1AyaTranslateAttributeValue("zipper"), "Zipper")
+  assert.equal(bo1AyaTranslateAttributeValue("buttons"), "Buttons")
+  assert.equal(bo1AyaTranslateAttributeValue("long"), "Long Sleeves")
   assert.equal(bo1AyaTranslateAttributeValue("custom_unseen_term"), "custom unseen term")
 })
 
 test("remaining BO1 taxonomy values are translated without changing stored attributes", () => {
   const original = structuredClone(sample)
   for (const [value, expected] of Object.entries({
-    checked: "À carreaux", polka_dot: "À pois", open_front: "Ouvert sur le devant",
-    sporty: "Sportif", streetwear: "Mode urbaine", trousers: "Pantalon", accessory: "Accessoire",
+    checked: "Checked", polka_dot: "Polka Dot", open_front: "Open Front",
+    sporty: "Sporty", streetwear: "Streetwear", trousers: "Trousers", accessory: "Accessory",
   })) assert.equal(bo1AyaTranslateAttributeValue(value), expected)
   bo1AyaPassportFields(sample)
   assert.deepEqual(sample, original)

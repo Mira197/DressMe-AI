@@ -33,17 +33,17 @@ export default function BO1AyaFashionRoomStage({ room, interactive = false, grou
       if (!interactive) return <div key={corner[0]} className={`${className} decor-zone`} style={style}>{decor}</div>
       return <button key={corner[0]} type="button" className={className} style={style} data-room-corner={corner[0]}
         aria-label={`Explorer ${corner[1]} — ${corner[2]}`} aria-pressed={selectedCorner === corner[0]} onClick={() => onCorner?.(corner[0])}>
-        {decor}{photo && room.id !== "sneaker" && <span className="zone-photo" aria-hidden="true"><BO1AyaFashionImage key={photo.image_url} item={photo} /></span>}
+        {decor}{photo && room.id !== "sneaker" && <span className="zone-photo" data-confirmed-article={photo.metadata.garment_id} aria-hidden="true"><BO1AyaFashionImage key={photo.image_url} item={photo} /></span>}
         <span className="zone-label"><span>{corner[1]}</span><b aria-hidden="true">↗</b></span>
       </button>
     })}
     {interactive && room.id === "sneaker" && room.corners.flatMap((corner,group) => (groups.get(corner[0]) || []).slice(0,group ? 2 : 6).map((item,index) =>
-      <button key={item.metadata.garment_id} type="button" data-room-article={item.metadata.garment_id}
+      <button key={item.metadata.garment_id} type="button" data-room-article={item.metadata.garment_id} data-confirmed-article={item.metadata.garment_id}
         className={`stage-product${selectedId === item.metadata.garment_id ? " is-selected" : ""}`}
         style={{left:`${group ? 72 : 13 + index % 3 * 16.6}%`,top:`${25 + (group ? index : Math.floor(index / 3)) * 31}%`,width:`${group ? 16 : 13}%`,height:"22%"}}
-        aria-label={`Ouvrir ${bo1AyaFashionLabel(item)} — collection confirmée ${corner[1]}`} onClick={() => onArticle?.(item.metadata.garment_id)}>
-        <BO1AyaFashionImage key={item.image_url} item={item} /><span>Consulter ↗</span>
+        aria-label={`Ouvrir ${bo1AyaFashionLabel(item)} — confirmed collection ${corner[1]}`} onClick={() => onArticle?.(item.metadata.garment_id)}>
+        <BO1AyaFashionImage key={item.image_url} item={item} /><span>Explore ↗</span>
       </button>))}
-    <span className="scene-caption">Décor illustratif · photos issues de vos collections confirmées</span>
+    <span className="scene-caption">Illustrated setting · photos from your confirmed collections</span>
   </div>
 }

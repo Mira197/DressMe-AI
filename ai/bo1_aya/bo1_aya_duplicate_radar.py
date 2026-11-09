@@ -11,6 +11,7 @@ from typing import Mapping
 
 from ai.bo1_aya.bo1_aya_contracts import AttributeProvenance, GarmentMetadata, SimilaritySearchResult
 from ai.bo1_aya.bo1_aya_tool_contracts import AttributeComparison, DuplicateCandidate
+from ai.bo1_aya.bo1_aya_article_policy import article_family
 
 
 class BO1DuplicateRadar:
@@ -63,9 +64,17 @@ class BO1DuplicateRadar:
                                 if not comparison.reliable and not comparison.matches]
         if unverified_conflicts:
             reasons.append("Unconfirmed attribute differences (not decisive): " + ", ".join(unverified_conflicts) + ".")
+        left_family = article_family(incoming.get("category"))
+        right_family = article_family(candidate.category)
+        different_families = left_family is not None and right_family is not None and left_family != right_family
         if reliable_conflicts:
             reasons.append("Confirmed metadata conflicts: " + ", ".join(reliable_conflicts) + ".")
             relation = "uncertain"
+        elif different_families:
+            # Keep the hit/warning: a predicted category must not hard-filter
+            # retrieval. But visual proximity alone cannot establish identity.
+            relation = "uncertain"
+            reasons.append("Article families differ; this is a visual neighbour, not a plausible duplicate without human verification.")
         elif hit.score < self.very_similar_at:
             relation = "distinct"
             reasons.append("Cosine score is below the provisional very-similar heuristic.")

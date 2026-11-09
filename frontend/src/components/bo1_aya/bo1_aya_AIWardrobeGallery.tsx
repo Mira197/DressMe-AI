@@ -89,20 +89,20 @@ export default function BO1AyaAIWardrobeGallery({
     : null
   const modeOptions: { value: BO1AyaGalleryMode; label: string }[] = [
     { value: "overview", label: "Vue d’ensemble" },
-    { value: "color", label: "Par couleur" },
-    { value: "season", label: "Par saison" },
-    { value: "category", label: "Par catégorie" },
+    { value: "color", label: "By Color" },
+    { value: "season", label: "By Season" },
+    { value: "category", label: "By category" },
   ]
 
   return (
     <section className="bo1-aya-gallery" aria-label="AI Wardrobe Gallery">
       <header className="bo1-aya-gallery-intro">
         <span className="bo1-aya-gallery-kicker">
-          VOS PIÈCES SOUS UN AUTRE ANGLE
+          YOUR WARDROBE, FROM A NEW ANGLE
         </span>
-        <h2>Votre dressing, autrement.</h2>
+        <h2>A fresh perspective on your wardrobe.</h2>
         <p>
-          Choisissez une pièce pour la découvrir et retrouver ses détails.
+          Choose an item to explore its details.
         </p>
       </header>
       <nav className="bo1-aya-gallery-modes" aria-label="Gallery modes">
@@ -123,7 +123,7 @@ export default function BO1AyaAIWardrobeGallery({
       </nav>
       {spotlight?.status === "searching" && (
         <div className="bo1-aya-gallery-spotlight" role="status">
-          Aya recherche dans votre dressing…
+          Aya is searching your wardrobe…
         </div>
       )}
       {selection && (
@@ -135,26 +135,24 @@ export default function BO1AyaAIWardrobeGallery({
           <div>
             <strong>
               {selection.match_count === 0
-                ? "Aucun vêtement correspondant."
-                : "Les trouvailles d’Aya"}
+                ? "No matching items."
+                : "Aya's Finds"}
             </strong>
             {spotlightCounts && selection.match_count > 0 && (
-              <p>{spotlightCounts.visibleCount} vêtement(s) sur {selection.match_count} sont visibles dans ce mode et ce filtre.</p>
+              <p>{spotlightCounts.visibleCount} item(s) of {selection.match_count} are visible with your current view and filters.</p>
             )}
             {spotlightCounts?.hiddenCount ? (
               <p>
-                Les autres résultats sont masqués par le filtre actuel de la
-                galerie.
+                Other results are hidden by your current gallery filter.
               </p>
             ) : null}
             {spotlightCounts?.missingCount ? (
               <p>
-                {spotlightCounts.missingCount} résultat(s) ne sont plus dans le
-                dressing chargé.
+                {spotlightCounts.missingCount} result(s) are no longer in the loaded wardrobe.
               </p>
             ) : null}
             {selection.source === "search_wardrobe" && (
-              <small>Pièces proposées par la recherche.</small>
+              <small>Items suggested by your search.</small>
             )}
           </div>
           <button
@@ -164,7 +162,7 @@ export default function BO1AyaAIWardrobeGallery({
               onClearSpotlight()
             }}
           >
-            Tout afficher
+            Show All
           </button>
         </div>
       )}

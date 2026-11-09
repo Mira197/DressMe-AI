@@ -38,13 +38,15 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
   const [needsExpiryClose, setNeedsExpiryClose] = useState(false)
   const [assignments, setAssignments] = useState(new Map<string, BO1AyaFashionReview | null>())
   const [failures, setFailures] = useState<string[]>([])
+  const [verificationErrors, setVerificationErrors] = useState(new Map<string, string>())
+  const refreshLock = useRef(false)
   const [loading, setLoading] = useState(false)
   const [refresh, setRefresh] = useState(0)
   useEffect(() => {
     if (!creationUnknown) return
     const timer = window.setTimeout(() => {
       setCreationUnknown(false); setProposal(null)
-      setNotice("Le délai de cinq minutes est écoulé. Relancez une analyse ; le serveur vérifiera l’expiration de toute ancienne demande.")
+      setNotice("The five-minute review period ended. Start a new analysis; any earlier request will be checked for expiry.")
     }, 5 * 60_000)
     return () => window.clearTimeout(timer)
   }, [creationUnknown])
@@ -64,7 +66,7 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
     if (previous.id !== selectedId || previous.value === value) return
     request.current?.abort(); token.current++; setAck(false)
     if (review?.status !== "pending") { setProposal(null); setChoice(null) }
-    setNotice("L’article a changé ou n’est plus visible. Sa proposition doit être revalidée côté serveur ; aucune ancienne réponse d’analyse ne sera réutilisée.")
+    setNotice("This item changed or is no longer available. Its suggestion must be checked again before you continue.")
   }, [items, selectedId])
   useEffect(() => { alive.current = true; return () => { alive.current = false; request.current?.abort() } }, [])
   const current = (id: string, stamp: number) => alive.current && selection.current === id && token.current === stamp
@@ -78,6 +80,7 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
     const epoch = cacheEpoch.current
     let cursor = 0
     const errors: string[] = []
+    const reasons = new Map<string, string>()
     const results = new Map<string, BO1AyaFashionReview | null>()
     const snapshot = items
     const activeIds = new Set(snapshot.map(i => i.metadata.garment_id))
@@ -86,7 +89,7 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
       const saved = cache.current.get(item.metadata.garment_id)
       return saved && saved.revision === item.updated_at && saved.until > Date.now() ? [[item.metadata.garment_id, saved.value] as const] : []
     })))
-    setLoading(true); setFailures([])
+    setLoading(true); setFailures([]); setVerificationErrors(new Map())
     const worker = async () => {
       while (cursor < snapshot.length && !controller.signal.aborted) {
         const item = snapshot[cursor++], id = item.metadata.garment_id
@@ -95,19 +98,28 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
           if (!saved || saved.revision !== item.updated_at || saved.until <= Date.now()) {
             const raw = await api.fashionConfirmed(id, controller.signal)
             const value = raw === null ? null : checkedReview(raw, id)
-            if (value && value.status !== "consumed") throw new BO1AyaApiError("Classement non confirmé", 502)
+            if (value && value.status !== "consumed") throw new BO1AyaApiError("Collection not confirmed", 502)
             if (controller.signal.aborted || cacheEpoch.current !== epoch) return
             saved = { value, revision: item.updated_at, until: Date.now() + TTL }
             cache.current.set(id, saved)
           }
           results.set(id, saved.value)
-        } catch { if (!controller.signal.aborted) { cache.current.delete(id); errors.push(id) } }
+        } catch (failure) { if (!controller.signal.aborted) {
+          cache.current.delete(id); errors.push(id)
+          const status = failure instanceof BO1AyaApiError ? failure.status : 0
+          reasons.set(id, status === 401 || status === 403 ? "Your session does not allow this collection lookup. Check your access and try again."
+            : status === 404 ? "This item is no longer available. Refresh your wardrobe."
+            : status === 409 ? "This item's saved collection needs a fresh review. Refresh and check it again."
+            : status === 502 ? "We could not read this item's collection response. Try again; if it continues, contact support."
+            : status === 0 ? "We could not connect to check this item's collection. Check your connection and try again."
+            : "The collection service could not complete this lookup. Try again in a moment.")
+        } }
       }
     }
     void Promise.all(Array.from({ length: Math.min(3, snapshot.length) }, worker)).then(() => {
-      if (!controller.signal.aborted && cacheEpoch.current === epoch) { setAssignments(new Map(results)); setFailures(errors); setLoading(false) }
+      if (!controller.signal.aborted && cacheEpoch.current === epoch) { setAssignments(new Map(results)); setFailures(errors); setVerificationErrors(reasons); setLoading(false); refreshLock.current = false }
     })
-    return () => controller.abort()
+    return () => { controller.abort(); refreshLock.current = false }
   }, [items, active, refresh])
   useEffect(() => {
     if (!active) return
@@ -120,7 +132,8 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
   const remember = (value: BO1AyaFashionReview) => {
     if (value.status === "pending") write(pendingKey, JSON.stringify({ sessionId, id: value.garment_id, confirmationId: value.confirmation_id }))
   }
-  const rereadConfirmed = async (id: string) => {
+  const rereadConfirmed = async (id: string, expectedConfirmation?: string) => {
+    const revision = itemsRef.current.find(i => i.metadata.garment_id === id)?.updated_at
     cacheEpoch.current++
     cache.current.delete(id)
     setAssignments(old => { const next = new Map(old); next.delete(id); return next })
@@ -128,15 +141,23 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
     try {
       const raw = await api.fashionConfirmed(id)
       value = raw === null ? null : checkedReview(raw, id)
-      if (value && value.status !== "consumed") throw new BO1AyaApiError("Classement non confirmé", 502)
+      if (value && value.status !== "consumed") throw new BO1AyaApiError("Collection not confirmed", 502)
+      if (expectedConfirmation && value?.confirmation_id !== expectedConfirmation)
+        throw new BO1AyaApiError("Confirmed collection not found", 502)
     } catch (failure) {
       if (alive.current) { setFailures(old => [...new Set([...old, id])]); setLoading(false) }
       throw failure
     }
     const item = itemsRef.current.find(i => i.metadata.garment_id === id)
+    if (item?.updated_at !== revision) {
+      if (alive.current) setRefresh(v => v + 1)
+      return
+    }
     if (alive.current && item) {
       cache.current.set(id, { value, revision: item.updated_at, until: Date.now() + TTL })
       setAssignments(old => new Map(old).set(id, value))
+      setFailures(old => old.filter(failed => failed !== id))
+      setVerificationErrors(old => { const next = new Map(old); next.delete(id); return next })
       setRefresh(v => v + 1)
     }
   }
@@ -182,14 +203,14 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
   })
   const createReview = () => creationUnknown ? Promise.resolve() : execute(async (id, stamp) => {
     if (!proposal || creationUnknown || needsRecovery || review?.status === "pending") return
-    if (Date.parse(proposal.expires_at) <= Date.now()) throw new BO1AyaApiError("Proposition expirée", 410)
+    if (Date.parse(proposal.expires_at) <= Date.now()) throw new BO1AyaApiError("Suggestion expired", 410)
     checkedProposal(await api.fashionProposal(id, proposal.analysis_id, sessionId), id, sessionId)
     let value: BO1AyaFashionReview
     try { value = checkedReview(await api.fashionRequestConfirmation(id, proposal.analysis_id, sessionId), id, sessionId) }
     catch (failure) {
       if (failure instanceof BO1AyaApiError && [0, 502, 503].includes(failure.status)) {
         setCreationUnknown(true)
-        setNotice("La création a peut-être abouti mais son identifiant n’a pas été reçu. Ne renvoyez pas la demande. Attendez l’expiration (5 minutes) avant une nouvelle tentative ; l’API ne permet pas de retrouver une demande sans identifiant.")
+        setNotice("Your request may have been received, but its reference was not returned. Do not submit it again. Wait five minutes before trying again to avoid duplicate requests.")
       }
       throw failure
     }
@@ -203,8 +224,8 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
     setReview(value); remember(value)
     setNeedsExpiryClose(value.status === "expired" && read(pendingKey) !== null)
     if (value.status === "pending" || value.status === "expired") setNeedsRecovery(false)
-    if (value.status === "consumed") await rereadConfirmed(id)
-    setNotice("État relu depuis le serveur.")
+    if (value.status === "consumed") await rereadConfirmed(id, value.confirmation_id)
+    setNotice("Status checked.")
   })
   const decide = (decision: "approve" | "reject" | "cancel") => execute(async (id, stamp) => {
     if (!review || !["pending", "expired"].includes(review.status) || creationUnknown || needsRecovery) return
@@ -214,8 +235,8 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
       const value = checkedReview(raw, id, sessionId)
       if (!current(id, stamp)) return
       setReview(value); write(pendingKey, null); setAck(false); setNeedsExpiryClose(false)
-      await rereadConfirmed(id)
-      setNotice(value.status === "consumed" ? "Classement confirmé relu depuis le serveur." : "Proposition refusée. Aucun nouveau classement enregistré.")
+      await rereadConfirmed(id, value.status === "consumed" ? value.confirmation_id : undefined)
+      setNotice(value.status === "consumed" ? "Confirmed collection checked." : "Suggestion declined. No new collection was saved.")
     } catch (failure) {
       // Read authority first: NEVER replay approval or automatically recover.
       try {
@@ -227,28 +248,29 @@ export function useBO1AyaFashionUniverse(items: BO1AyaGarment[], active: boolean
           setNeedsRecovery(value.status !== "pending" && !expiredAndDelivered)
           setNeedsExpiryClose(false)
           if (expiredAndDelivered) write(pendingKey, null)
-          setNotice("État serveur vérifié après l’erreur. Aucune décision n’a été renvoyée automatiquement.")
-          if (value.status === "consumed") await rereadConfirmed(id)
+          setNotice("Status checked after the error. Your decision was not submitted again.")
+          if (value.status === "consumed") await rereadConfirmed(id, value.confirmation_id)
         }
-      } catch { if (current(id, stamp)) { setNeedsRecovery(true); setNotice("État serveur non vérifié. Relisez son état avant toute autre action.") } }
+      } catch { if (current(id, stamp)) { setNeedsRecovery(true); setNotice("We could not verify the status. Check it before taking another action.") } }
       throw failure
     }
   })
   const recover = () => execute(async (id, stamp) => {
     if (!review) return
     const before = checkedReview(await api.fashionConfirmation(id, review.confirmation_id, sessionId), id, sessionId)
-    if (before.status === "pending") { setReview(before); setNeedsRecovery(false); setNotice("La décision n’est pas enregistrée. Vérifiez votre choix avant de la soumettre à nouveau."); return }
+    if (before.status === "pending") { setReview(before); setNeedsRecovery(false); setNotice("Your decision was not saved. Review your choice before submitting it again."); return }
     try { checkedReview(await api.fashionRecover(id, before.confirmation_id, sessionId), id, sessionId) }
     catch (failure) {
       // A 409 can mean the graph is already resumed. Do not claim recovery success.
       if (!(failure instanceof BO1AyaApiError) || failure.status !== 409) throw failure
-      setNotice("Aucune reprise disponible : la décision SQL reste enregistrée ; le serveur indique un conflit ou un thread déjà repris.")
+      setNotice("This decision cannot be resumed. Your saved choice has not been submitted again.")
     }
     if (!current(id, stamp)) return
     setReview(before); write(pendingKey, null); setNeedsRecovery(false); setNeedsExpiryClose(false); await rereadConfirmed(id)
   })
-  const refreshAll = useCallback(() => { cacheEpoch.current++; cache.current.clear(); setRefresh(v => v + 1) }, [])
+  const refreshAll = useCallback(() => { if (refreshLock.current) return; refreshLock.current = true; setLoading(true); cacheEpoch.current++; cache.current.clear(); setRefresh(v => v + 1) }, [])
+  const invalidateArticle = useCallback((id: string) => { if (refreshLock.current) return; refreshLock.current = true; setLoading(true); cacheEpoch.current++; cache.current.delete(id); setRefresh(v => v + 1) }, [])
   return { selectedId, select, proposal, review, choice, setChoice, ack, setAck, error, notice, busy,
-    creationUnknown, needsRecovery, needsExpiryClose, assignments, failures, loading, classify, createReview, decide,
-    readStatus, recover, refreshAll }
+    creationUnknown, needsRecovery, needsExpiryClose, assignments, failures, verificationErrors, loading, classify, createReview, decide,
+    readStatus, recover, refreshAll, invalidateArticle }
 }

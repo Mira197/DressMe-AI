@@ -5,17 +5,17 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{1
 const uuidMaskRegex = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi
 
 export const BO1_AYA_FINGERPRINT_DISCLAIMER =
-  "La similarité CLIP mesure une proximité visuelle. Elle ne prouve pas que deux vêtements sont identiques."
+  "Visual similarity does not prove that two items are identical."
 
 export const bo1AyaFingerprintRelationLabels: Record<string, string> = {
-  probable_duplicate: "Doublon visuel probable · à vérifier",
-  very_similar: "Très similaire",
+  probable_duplicate: "Possible duplicate · please review",
+  very_similar: "Very similar",
   distinct: "Distinct",
-  uncertain: "Similarité incertaine",
+  uncertain: "Uncertain match",
 }
 
 export function bo1AyaFingerprintRelationLabel(relation: string): string {
-  return bo1AyaFingerprintRelationLabels[relation] ?? "Relation non qualifiée"
+  return bo1AyaFingerprintRelationLabels[relation] ?? "Match not assessed"
 }
 
 /** Formats only verified numeric cosine similarity; never converts to a probability or percentage. */
@@ -28,31 +28,31 @@ export function bo1AyaFingerprintFormatScore(score: unknown): string | null {
 
 export function bo1AyaFingerprintErrorMessage(status: number): string {
   if (status === 409) {
-    return "La recherche est indisponible pour cette pièce : son indexation est incomplète ou son vecteur est absent."
+    return "This item is not ready for visual search yet."
   }
   if (status === 503) {
-    return "Le service vectoriel Qdrant est temporairement indisponible."
+    return "Visual search is temporarily unavailable."
   }
   if (status === 404) {
-    return "Ce vêtement n’a pas été retrouvé dans le dressing actif."
+    return "This item could not be found in your current wardrobe."
   }
   if (status === 0) {
-    return "Connexion à l’API BO1 impossible. Vérifiez que le service local est démarré."
+    return "We could not connect. Please try again when the service is available."
   }
-  return "Impossible de charger les voisins visuels de cette pièce."
+  return "We could not load similar items for this piece."
 }
 
 export function bo1AyaFingerprintCandidateLabel(garment: {
   category: string
   color: string | null
 }): string {
-  const cat = bo1AyaTranslateAttributeValue(garment.category?.trim() || "Vêtement")
+  const cat = bo1AyaTranslateAttributeValue(garment.category?.trim() || "Item ")
   const rawColor = garment.color?.trim()
   const col = rawColor && rawColor.toLowerCase() !== "unknown" && rawColor.toLowerCase() !== "not_applicable"
     ? bo1AyaTranslateAttributeValue(rawColor)
     : ""
   const raw = col ? `${cat} · ${col}` : cat
-  return raw.replace(uuidMaskRegex, "[identifiant masqué]")
+  return raw.replace(uuidMaskRegex, "[reference hidden]")
 }
 
 export function bo1AyaFingerprintSafeImagePath(garmentId: string): string | null {
@@ -66,56 +66,56 @@ export function bo1AyaFingerprintCategoryNotice(
 ): string | null {
   if (sameCategory) return null
   const cleaned = bo1AyaTranslateAttributeValue(candidateCategory)
-  return `Catégorie différente (${cleaned}) : la proximité visuelle ne démontre pas l'identité.`
+  return `Different category (${cleaned}): looking alike does not make these the same item.`
 }
 
 export function bo1AyaFingerprintTranslateReason(reason: string): string {
   if (typeof reason !== "string") return ""
   let text = reason.trim()
   const attributes: Record<string, string> = {
-    category: "catégorie", color: "couleur", style: "style", season: "saison",
-    pattern: "motif", sleeve_length: "longueur des manches", closure: "fermeture",
+    category: "category", color: "color", style: "style", season: "season",
+    pattern: "pattern", sleeve_length: "sleeve length", closure: "closure",
   }
   const attributeList = (list: string) => list.split(",").map((value) => attributes[value.trim()] ?? value.trim()).join(", ")
   text = text.replace(
     /CLIP cosine similarity is a visual-neighbour signal, not proof of identity\./gi,
-    "La similarité cosinus CLIP est un signal de voisinage visuel, pas une preuve d'identité.",
+    "Visual similarity is a guide, not proof of identity.",
   )
   text = text.replace(
     /Confirmed metadata conflicts:\s*([^.]+)\./gi,
-    (_, attrs) => `Conflits de métadonnées confirmées : ${attributeList(attrs)}.`,
+    (_, attrs) => `Confirmed details differ: ${attributeList(attrs)}.`,
   )
   text = text.replace(
     /Unconfirmed attribute differences \(not decisive\):\s*([^.]+)\./gi,
-    (_, attrs) => `Différences d'attributs non confirmées (non décisives) : ${attributeList(attrs)}.`,
+    (_, attrs) => `Unconfirmed details differ: ${attributeList(attrs)}.`,
   )
   text = text.replace(
     /Cosine score is below the provisional very-similar heuristic\./gi,
-    "Le score cosinus est inférieur au seuil heuristique provisoire de grande similarité.",
+    "The visual match is below the current similarity guideline.",
   )
   text = text.replace(
     /High visual similarity and at least two matching confirmed attributes, including category\./gi,
-    "Forte similarité visuelle et au moins deux attributs confirmés concordants, dont la catégorie.",
+    "Strong visual match with at least two matching confirmed details, including category.",
   )
   text = text.replace(
     /High visual similarity, but confirmed metadata is insufficient for a probable-duplicate label\./gi,
-    "Forte similarité visuelle, mais les métadonnées confirmées sont insuffisantes pour qualifier un doublon probable.",
+    "Strong visual match, but not enough confirmed details to suggest a likely duplicate.",
   )
   text = text.replace(
     /Visual similarity exceeds the provisional neighbour heuristic; identity remains unverified\./gi,
-    "La similarité visuelle dépasse le seuil heuristique de voisinage ; l'identité reste non vérifiée.",
+    "These items look similar, but their identity has not been verified.",
   )
   text = text.replace(
     /Visual similarity is elevated, but category metadata is unavailable\./gi,
-    "La similarité visuelle est élevée, mais les métadonnées de catégorie sont indisponibles.",
+    "Strong visual match, but category information is unavailable.",
   )
   text = text.replace(
     /Candidates are advisory visual neighbours, not proven duplicates\./gi,
-    "Les candidats sont des voisins visuels à titre indicatif, pas des doublons avérés.",
+    "These are suggested matches, not confirmed duplicates.",
   )
   text = text.replace(
     /Cosine similarity is a visual-neighbour score, not a probability\./gi,
-    "La similarité cosinus est un score de proximité visuelle, pas une probabilité.",
+    "A visual match score measures resemblance, not certainty.",
   )
   return bo1AyaMaskPassportIds(text)
 }

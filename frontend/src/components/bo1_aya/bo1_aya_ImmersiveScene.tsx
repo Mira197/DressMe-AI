@@ -85,7 +85,7 @@ export default function BO1AyaImmersiveScene(props: Props) {
   return <Canvas aria-hidden="true" frameloop="demand" dpr={[1, 1.5]}
     camera={{ position: [0, 2.2, 5.8], fov: 42, near: 0.1, far: 35 }}
     gl={{ antialias: true, alpha: false, powerPreference: "low-power" }}
-    fallback={<p>Le rendu 3D est indisponible. Utilisez le panneau 2D.</p>}>
+    fallback={<p>The 3D view is unavailable. Your item details are still available below.</p>}>
     <color attach="background" args={["#f7ece7"]} />
     <ambientLight intensity={1.2} /><directionalLight position={[3, 6, 4]} intensity={2} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>

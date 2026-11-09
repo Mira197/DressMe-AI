@@ -4,11 +4,13 @@ import { createRequire } from "node:module"
 import { pathToFileURL } from "node:url"
 import { test } from "node:test"
 import ts from "typescript"
+
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
 import React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8")
-const compile = text => ts.transpileModule(text, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText
+const compile = text => ts.transpileModule(text, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const url = text => `data:text/javascript;base64,${Buffer.from(text).toString("base64")}`
 const uxPolicyUrl = url(compile(read("./bo1_aya_wardrobeUXPolicy.ts")))
 const passportPolicyUrl = url(compile(read("./bo1_aya_passportPolicy.ts")))
@@ -30,7 +32,7 @@ const review = (key, session, status = "pending") => ({ ...proposal(key, session
 const tick = async () => { for (let i = 0; i < 8; i++) await new Promise(resolve => setImmediate(resolve)) }
 
 /** Deterministic hook-state harness, not a browser/DOM accessibility simulation. */
-function harness(api, initial = [garment()], seed = []) {
+function harness(api, initial = [garment()], seed = [], renderExtra = null) {
   const storage = new Map(seed), listeners = new Map()
   globalThis.localStorage = { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) }
   globalThis.window = { addEventListener: (k, fn) => listeners.set(k, fn), removeEventListener: k => listeners.delete(k), setInterval: () => 0, clearInterval() {}, setTimeout: () => 0, clearTimeout() {} }
@@ -43,7 +45,7 @@ function harness(api, initial = [garment()], seed = []) {
     useEffect(fn, deps) { const key = index++, old = cells[key]; if (!old || deps.some((v, i) => !Object.is(v, old.deps[i]))) { cells[key] = { deps, cleanup: old?.cleanup }; effects.push(() => { old?.cleanup?.(); cells[key].cleanup = fn() }) } },
     useCallback(fn) { index++; return fn },
   }
-  function render() { globalThis.__bo1FashionHooks = runtime; index = 0; output = hook.useBO1AyaFashionUniverse(items, active); const todo = effects; effects = []; todo.forEach(fn => fn()) }
+  function render() { globalThis.__bo1FashionHooks = runtime; index = 0; output = renderExtra ? renderExtra(items) : hook.useBO1AyaFashionUniverse(items, active); const todo = effects; effects = []; todo.forEach(fn => fn()) }
   render()
   return { get state() { return output }, storage, listeners, props(nextItems, nextActive) { items = nextItems; active = nextActive; render() }, close() { disposed = true; cells.forEach(cell => cell?.cleanup?.()) } }
 }
@@ -58,6 +60,47 @@ test("hook caches valid confirmed reads across view switches; explicit refresh i
   h.props(list, false); await tick(); h.props(list, true); await tick(); assert.equal(calls, 1)
   h.state.refreshAll(); await tick(); assert.equal(calls, 2)
   h.close()
+})
+
+test("Jewelry approval invalidates only its cached record and updates the server-read collection immediately", async () => {
+ const calls=new Map(); let saved=null
+ const h=harness(methods({fashionConfirmed:async key=>{calls.set(key,(calls.get(key)||0)+1);return key===id?saved:null},
+   fashionDecide:async body=>{saved={...review(id,body.session_id,"consumed"),final_universe:"Vanity Lounge",final_corner:"Jewelry Box"};return saved}}),[garment(),garment(id2)])
+ await ready(h);h.state.setChoice({universe:"Vanity Lounge",corner:"Jewelry Box"});h.state.setAck(true);await tick()
+ await h.state.decide("approve");await tick()
+ assert.equal(h.state.assignments.get(id).final_corner,"Jewelry Box");assert.equal(calls.get(id),2);assert.equal(calls.get(id2),1)
+ h.props([garment(),garment(id2)],false);await tick();h.props([garment(),garment(id2)],true);await tick()
+ assert.equal(h.state.assignments.get(id).final_corner,"Jewelry Box");assert.equal(calls.get(id),2)
+ h.close()
+})
+
+test("expired cache and browser restart reread confirmations instead of persisting assignment truth", async () => {
+ const original=Date.now; let now=original(), calls=0, saved=null
+ Date.now=()=>now
+ try {
+  const api={fashionConfirmed:async()=>{calls++;return saved}}
+  const h=harness(api);await tick();assert.equal(h.state.assignments.get(id),null)
+  saved=review(id,id,"consumed");now+=61000;h.listeners.get("focus")();await tick()
+  assert.equal(calls,2);assert.equal(h.state.assignments.get(id).status,"consumed");h.close()
+  const fresh=harness(api);await tick();assert.equal(calls,3);assert.equal(fresh.state.assignments.get(id).status,"consumed");fresh.close()
+ } finally {Date.now=original}
+})
+
+test("changed image revision during post-decision reread cannot cache the old assignment for the new image", async () => {
+ let reads=0, release
+ const h=harness(methods({fashionConfirmed:async()=>{reads++;if(reads===2)return new Promise(resolve=>{release=()=>resolve(review(id,id,"consumed"))});return null},
+   fashionDecide:async body=>review(id,body.session_id,"consumed")}))
+ await ready(h);h.state.setAck(true);await tick();const decision=h.state.decide("approve");await tick()
+ h.props([{...garment(),updated_at:"2026-12-01"}],true);await tick();release();await decision;await tick()
+ assert.equal(h.state.assignments.get(id),null);assert.ok(reads>=3)
+ h.close()
+})
+
+test("decision success without the expected confirmed read remains a visible failure, never a filled collection", async () => {
+ const h=harness(methods({fashionDecide:async body=>review(id,body.session_id,"consumed"),fashionConfirmation:async()=>review(id,id,"consumed")}))
+ await ready(h);h.state.setAck(true);await tick();await h.state.decide("approve");await tick()
+ assert.ok(h.state.error);assert.ok(h.state.failures.includes(id));assert.equal(h.state.assignments.has(id),false)
+ h.close()
 })
 test("confirmed fetch concurrency is capped at three and failures remain partial", async () => {
   let live = 0, max = 0
@@ -167,7 +210,7 @@ test("lost creation response blocks blind retry and retains an explicit uncertai
   let calls = 0
   const h = harness(methods({ fashionRequestConfirmation: async () => { calls++; throw new mockApi.BO1AyaApiError("offline", 0) } }))
   await ready(h); assert.equal(h.state.creationUnknown, true)
-  await h.state.createReview(); assert.equal(calls, 1); assert.match(h.state.notice || h.state.error, /identifiant|Connexion/)
+  await h.state.createReview(); assert.equal(calls, 1); assert.match(h.state.notice || h.state.error, /reference|Connection/)
   h.close()
 })
 test("pending references survive restart and are revalidated through the server", async () => {
@@ -218,8 +261,8 @@ test("real React render: ambiguity, explicit acknowledgment, no technical IDs, a
   const r = review(id, id)
   const state = { review: r, proposal: null, selectedId: id, choice: r.classification.prediction, ack: false, busy: false }
   const html = renderToStaticMarkup(React.createElement(panel, { items: [garment()], state }))
-  assert.match(html, /Deux collections semblent possibles/); assert.match(html, /pas des probabilités/); assert.match(html, /checkbox/)
-  assert.match(html, /disabled="">Enregistrer dans cette collection/)
+  assert.match(html, /Two collections may suit/); assert.match(html, /not certainty/); assert.match(html, /checkbox/)
+  assert.match(html, /disabled="">Save to This Collection/)
   assert.equal((html.match(/<optgroup/g) || []).length, 2)
   assert.doesNotMatch(html, new RegExp(`>${id}<`))
   for (const corner of Object.values(policy.BO1_AYA_FASHION_CORNERS).flat()) assert.ok(html.includes(corner.replaceAll("&", "&amp;")))
@@ -227,16 +270,16 @@ test("real React render: ambiguity, explicit acknowledgment, no technical IDs, a
 test("real React render: empty gallery and confirmed status do not masquerade as predictions", async () => {
   const Gallery = (await import(galleryUrl)).default
   const html = renderToStaticMarkup(React.createElement(Gallery, { corner: "Outerwear Lab", items: [], partial: true, onBack() {}, onSelect() {} }))
-  assert.match(html, /n’est pas exhaustive/); assert.match(html, /Aucun article confirmé chargé/)
-  const state = { review: review(id, id, "consumed"), selectedId: id, choice: classification.prediction, busy: false }
+  assert.match(html, /may be incomplete/); assert.match(html, /No confirmed items/)
+  const state = { review: review(id, id, "consumed"), assignments: new Map([[id, review(id, id, "consumed")]]), selectedId: id, choice: classification.prediction, busy: false }
   const confirmed = renderToStaticMarkup(React.createElement(panel, { items: [garment()], state }))
-  assert.match(confirmed, /Pièce rangée/); assert.doesNotMatch(confirmed, /type="checkbox"/)
+  assert.match(confirmed, /Item added to/); assert.doesNotMatch(confirmed, /type="checkbox"/)
 })
 test("real React render: all fifteen distinct corner cards use real counts", async () => {
   const Card = (await import(url(dependencies(read("./bo1_aya_FashionCornerCard.tsx"))))).default
   const html = renderToStaticMarkup(React.createElement("div", null, Object.values(policy.BO1_AYA_FASHION_CORNERS).flat().map((corner, index) => React.createElement(Card, { key: corner, corner, index, count: index === 0 ? 2 : 0, partial: true, onOpen() {} }))))
   assert.equal((html.match(/<button/g) || []).length, 15)
-  assert.match(html, /2 pièces/); assert.match(html, /décompte partiel/)
+  assert.match(html, /2 items/); assert.match(html, /partial count/)
   for (let i = 0; i < 15; i++) assert.ok(html.includes(`bo1-fu-tone-${i}`))
 })
 test("isolated fifth view stays mounted, legacy modes remain, scoped responsive/reduced-motion styling", () => {
@@ -246,4 +289,60 @@ test("isolated fifth view stays mounted, legacy modes remain, scoped responsive/
   assert.match(page, /BO1AyaAddPieceFlow/); assert.match(page, /BO1AyaAgentChat/)
   assert.match(css, /:focus-visible/); assert.match(css, /max-width: 700px/); assert.match(css, /prefers-reduced-motion: reduce/)
   assert.match(css, /\.bo1-fu\[hidden\]/)
+})
+
+const postHookUrl = url('export const useBO1AyaFashionUniverse=(...args)=>globalThis.__bo1PostUse(...args);')
+const panelStubUrl = url('export default function Panel(){return null}')
+const PostAdd = (await import(url(compile(read('./bo1_aya_PostAddFashion.tsx'))
+  .replace('"react"', JSON.stringify(fakeHooksUrl))
+  .replace('"react/jsx-runtime"', JSON.stringify(pathToFileURL(require.resolve('react/jsx-runtime')).href))
+  .replace('"../../hooks/bo1_aya_useFashionUniverse"', JSON.stringify(postHookUrl))
+  .replace('"./bo1_aya_FashionReviewPanel"', JSON.stringify(panelStubUrl))
+  .replace(/import\s+["'][^"']+\.css["'];?/g, '')))).default
+
+function postHarness(extra={}, items=[garment()]) {
+ const handled=[],confirmed=[],classified=[],created=[];let saved=new Map(),latest
+ globalThis.__bo1PostUse=(...args)=>latest=hook.useBO1AyaFashionUniverse(...args)
+ const api=methods({fashionConfirmed:async key=>saved.get(key)||null,
+  fashionClassify:async(key,s)=>{classified.push(key);return {...proposal(key,s),analysis_id:key===id?id2:id}},
+  fashionRequestConfirmation:async(key,_,s)=>{created.push(key);return review(key,s)},
+  fashionDecide:async body=>{const result=review(body.garment_id,body.session_id,body.decision==='approve'?'consumed':'rejected');if(result.status==='consumed')saved.set(body.garment_id,result);return result},...extra})
+ const h=harness(api,items,[],rows=>{PostAdd({items:rows,onConfirmed:id=>confirmed.push(id),onHandled:id=>handled.push(id),onBack(){},onClose(){}});return latest})
+ return {h,handled,confirmed,classified,created}
+}
+
+test('post-add single saved article automatically prepares exactly one review and never approves',async()=>{
+ const {h,classified,created,confirmed}=postHarness();await tick()
+ assert.deepEqual(classified,[id]);assert.deepEqual(created,[id]);assert.equal(h.state.review.status,'pending');assert.deepEqual(confirmed,[])
+ h.state.setAck(true);await tick();await h.state.decide('approve');await tick()
+ assert.deepEqual(confirmed,[id]);assert.deepEqual(classified,[id]);h.close()
+})
+
+test('post-add batch advances independently after refusal and confirmed read, never an add request',async()=>{
+ const {h,classified,created,handled,confirmed}=postHarness({},[garment(),garment(id2)]);await tick()
+ await h.state.decide('reject');await tick()
+ assert.deepEqual(handled,[id]);assert.equal(h.state.selectedId,id2);assert.deepEqual(classified,[id,id2]);assert.deepEqual(created,[id,id2])
+ h.state.setAck(true);await tick();await h.state.decide('approve');await tick()
+ assert.deepEqual(confirmed,[id2]);assert.deepEqual(handled,[id,id2]);h.close()
+})
+
+test('post-add Fashion failure never retries automatically and does not advance or repeat the saved add',async()=>{
+ let count=0
+ const {h,handled}=postHarness({fashionClassify:async()=>{count++;throw new mockApi.BO1AyaApiError('unavailable',503)}})
+ await tick();await tick();assert.equal(count,1);assert.ok(h.state.error);assert.deepEqual(handled,[])
+ await h.state.classify();await tick();assert.equal(count,2);h.close()
+})
+
+test('post-add expiration blocks approval and supports explicit closure without advancing automatically',async()=>{
+ const {h,handled}=postHarness({fashionRequestConfirmation:async(key,_,s)=>({...review(key,s),expires_at:'2000-01-01T00:00:00Z'})})
+ await tick();h.state.setAck(true);await tick();await h.state.decide('approve');await tick()
+ assert.deepEqual(handled,[]);assert.equal(h.state.review.status,'pending')
+ await h.state.decide('reject');await tick();assert.deepEqual(handled,[id]);h.close()
+})
+
+test('compact review has no article selector, retains acknowledgment and folds correction/technical details',()=>{
+ const r=review(id,id),state={review:r,selectedId:id,choice:r.classification.prediction,ack:false,busy:false}
+ const html=renderToStaticMarkup(React.createElement(panel,{items:[garment()],state,compact:true}))
+ assert.doesNotMatch(html,/Wardrobe item/);assert.match(html,/Confirm Collection/);assert.match(html,/Later/)
+ assert.match(html,/Choose Another Collection/);assert.match(html,/type="checkbox"/);assert.match(html,/disabled="">Confirm Collection/)
 })

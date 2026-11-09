@@ -16,16 +16,26 @@ import type {
   BO1AyaWardrobeInsights,
 } from "../types/bo1_aya_types"
 import { bo1AyaParseWardrobeInsights } from "./bo1_aya_insightsPolicy"
+import { englishError } from "./bo1_aya_englishCopy"
+import { bo1AyaStudioJob, bo1AyaStudioStatus, bo1AyaStudioRefinement, bo1AyaStudioDemo } from "../components/bo1_aya/bo1_aya_studio3dPolicy"
 
 export const BO1_AYA_API_ORIGIN = "http://127.0.0.1:8761"
 const base = `${BO1_AYA_API_ORIGIN}/api/bo1-aya`
 
 export class BO1AyaApiError extends Error {
+  readonly existingGarmentId?: string
+
   constructor(
     message: string,
     readonly status: number,
+    readonly technicalDetail?: unknown,
   ) {
     super(message)
+    const detail = typeof technicalDetail === "string" ? technicalDetail : ""
+    const match = detail.match(
+      /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i,
+    )
+    this.existingGarmentId = match?.[0]
   }
 }
 
@@ -193,7 +203,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     response = await fetch(`${base}${path}`, init)
   } catch {
     throw new BO1AyaApiError(
-      "API BO1 inaccessible. Démarrez FastAPI sur 127.0.0.1:8761.",
+      "We could not connect to your wardrobe. Please try again later.",
       0,
     )
   }
@@ -203,12 +213,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       body && typeof body === "object" && "detail" in body
         ? String(body.detail)
         : `HTTP ${response.status}`
-    throw new BO1AyaApiError(detail, response.status)
+    throw new BO1AyaApiError(englishError(response.status, detail), response.status, detail)
   }
   try {
     return (await response.json()) as T
   } catch {
-    throw new BO1AyaApiError("Réponse JSON BO1 invalide.", 502)
+    throw new BO1AyaApiError("We could not read the response. Please try again.", 502)
   }
 }
 
@@ -222,9 +232,9 @@ function json(body: unknown): RequestInit {
 
 function image(file: File, signal?: AbortSignal): RequestInit {
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
-    throw new BO1AyaApiError("Choisissez une image JPEG, PNG ou WEBP.", 415)
+    throw new BO1AyaApiError("Choose a JPEG, PNG, or WEBP image.", 415)
   if (!file.size || file.size > 25 * 1024 * 1024)
-    throw new BO1AyaApiError("L’image doit faire au plus 25 Mo.", 413)
+    throw new BO1AyaApiError("Choose an image under 25 MB.", 413)
   return {
     method: "POST",
     headers: { "Content-Type": file.type },
@@ -234,6 +244,11 @@ function image(file: File, signal?: AbortSignal): RequestInit {
 }
 
 export const bo1AyaWardrobeApi = {
+  studioStatus: (signal?: AbortSignal) => request<unknown>("/3d-studio/status", { signal }).then(bo1AyaStudioStatus),
+  studioDemo: (signal?: AbortSignal) => request<unknown>("/3d-studio/demo", {signal}).then(bo1AyaStudioDemo),
+  studioGenerate: (file: File) => request<unknown>("/3d-studio/reconstruct", image(file)).then(bo1AyaStudioJob),
+  studioJob: (id: string, signal?: AbortSignal) => request<unknown>(`/3d-studio/jobs/${encodeURIComponent(id)}`, { signal }).then(bo1AyaStudioJob),
+  studioSmooth: (id: string) => request<unknown>(`/3d-studio/jobs/${encodeURIComponent(id)}/smooth`, { method: "POST" }).then(value => bo1AyaStudioRefinement(value, id)),
   fashionClassify: (id: string, sessionId: string, signal?: AbortSignal) =>
     request<BO1AyaFashionProposal>(`/garments/${encodeURIComponent(id)}/fashion/classify`,
       { ...json({ session_id: sessionId }), signal }),
@@ -278,7 +293,7 @@ export const bo1AyaWardrobeApi = {
     const result = bo1AyaParseWardrobeInsights(value)
     if (!result)
       throw new BO1AyaApiError(
-        "Statistiques BO1 incohérentes ou incomplètes.",
+        "We could not verify your wardrobe overview.",
         502,
       )
     return result
@@ -316,7 +331,7 @@ export const bo1AyaWardrobeApi = {
     )
     const result = bo1AyaNormalizeDuplicateRadarResponse(value)
     if (!result)
-      throw new BO1AyaApiError("Réponse Duplicate Radar BO1 invalide.", 502)
+      throw new BO1AyaApiError("We could not verify the similarity results.", 502)
     return result
   },
   async chat(
@@ -335,7 +350,7 @@ export const bo1AyaWardrobeApi = {
     }
     const response = await request<unknown>("/chat", json(body))
     if (!response || typeof response !== "object")
-      throw new BO1AyaApiError("Réponse de chat BO1 invalide.", 502)
+      throw new BO1AyaApiError("We could not verify Aya's reply.", 502)
     const rawBody = response as Record<string, unknown>
     return {
       ...rawBody,

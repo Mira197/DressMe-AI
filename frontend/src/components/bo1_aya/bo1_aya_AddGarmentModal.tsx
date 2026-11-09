@@ -1,3 +1,4 @@
+import { customerText, developerCopyEnabled } from "../../services/bo1_aya_englishCopy"
 import {
   useEffect,
   useRef,
@@ -193,7 +194,7 @@ export default function BO1AyaAddGarmentModal({
     )
     if (unconfirmed.length > 0) {
       setError(
-        "Veuillez valider ou modifier toutes les suggestions IA incertaines avant de confirmer l’ajout.",
+        "Review or edit the highlighted suggestions before adding this item.",
       )
       return
     }
@@ -214,7 +215,7 @@ export default function BO1AyaAddGarmentModal({
       setSavedGarmentId(saved.metadata.garment_id)
       if (saved.indexing_status !== "indexed") {
         setError(
-          `Vêtement enregistré dans SQLite ; indexation Qdrant : ${saved.indexing_status}. Vérifiez le service avant une recherche.`,
+          `Item saved. Search availability: ${saved.indexing_status}. Please check again before searching.`,
         )
         await onAdded()
         return
@@ -223,7 +224,7 @@ export default function BO1AyaAddGarmentModal({
         saved.metadata.garment_id,
       )
       if (checked.indexing_status !== "indexed")
-        throw new Error("Indexation Qdrant non confirmée par l’API")
+        throw new Error("Search availability has not been confirmed")
       await onAdded()
       onClose()
     } catch (failure) {
@@ -296,7 +297,7 @@ export default function BO1AyaAddGarmentModal({
           {choices[key].map((value) => (
             <option key={value} value={value}>
               {value === "all_seasons"
-                ? "All Seasons / Toutes saisons"
+                ? "All Seasons"
                 : value === "not_applicable"
                   ? "Not applicable"
                   : value}
@@ -321,7 +322,7 @@ export default function BO1AyaAddGarmentModal({
               }}
               role="status"
             >
-              {info?.warning ?? "Suggestion IA — à confirmer"}
+              {customerText(info?.warning, "Suggested — please review")}
             </small>
             <button
               type="button"
@@ -337,28 +338,28 @@ export default function BO1AyaAddGarmentModal({
                 cursor: "pointer",
               }}
             >
-              Confirmer
+              Confirm
             </button>
           </div>
         )}
         {info?.isUncertain && isConfirmed && (
           <div style={{ marginTop: "3px" }}>
             <small style={{ color: "#2e7d32", fontSize: "0.68rem" }}>
-              ✓ Confirmé
+              ✓ Confirmed
             </small>
           </div>
         )}
         {info?.backendValidated && (
           <div style={{ marginTop: "3px" }}>
             <small style={{ color: "#2e7d32", fontSize: "0.68rem" }}>
-              ✓ Validé par l’analyse
+              ✓ Suggested
             </small>
           </div>
         )}
         {!info?.isApplicable && (
           <div style={{ marginTop: "3px" }}>
             <small style={{ color: "var(--taupe)", fontSize: "0.68rem" }}>
-              Non applicable pour cette catégorie
+              Not applicable to this category
             </small>
           </div>
         )}
@@ -372,7 +373,7 @@ export default function BO1AyaAddGarmentModal({
         {preview ? (
           <img
             src={preview}
-            alt="Aperçu complet du vêtement sélectionné"
+            alt="Full preview of your selected item"
             style={{ objectFit: "contain" }}
           />
         ) : (
@@ -388,8 +389,8 @@ export default function BO1AyaAddGarmentModal({
           onChange={(event) => void select(event.target.files?.[0])}
         />
       </label>
-      {busy && <p role="status">Analyse ou enregistrement en cours…</p>}
-      {error && <p role="alert">{error}</p>}
+      {busy && <p role="status">Analyzing or saving your item…</p>}
+      {error && <p role="alert">{customerText(error)}</p>}
       {savedGarmentId && (
         <p role="status">
           Garment saved. Refresh the wardrobe if the update is not visible yet.
@@ -417,14 +418,13 @@ export default function BO1AyaAddGarmentModal({
               {hasUnconfirmedUncertain ? (
                 <>
                   <strong>
-                    {unconfirmedKeys.length} suggestion(s) IA à confirmer :
+                    {unconfirmedKeys.length} suggestion(s) to review:
                   </strong>{" "}
-                  vérifiez les champs signalés ou validez-les en bloc.
+                  Review the highlighted fields or confirm them together.
                 </>
               ) : (
                 <>
-                  <strong>Toutes les suggestions sont vérifiées.</strong> Vous
-                  pouvez confirmer l’ajout au dressing.
+                  <strong>All suggestions have been reviewed.</strong> You can now confirm this addition to your wardrobe.
                 </>
               )}
             </span>
@@ -444,7 +444,7 @@ export default function BO1AyaAddGarmentModal({
                   fontWeight: 500,
                 }}
               >
-                Tout valider
+                Confirm All Suggestions
               </button>
             )}
           </div>
@@ -478,8 +478,8 @@ export default function BO1AyaAddGarmentModal({
                       }}
                       role="status"
                     >
-                      {uncertaintyMap.category.warning ??
-                        "Suggestion IA — à confirmer"}
+                      {customerText(uncertaintyMap.category.warning,
+                        "Suggested — please review")}
                     </small>
                     <button
                       type="button"
@@ -495,7 +495,7 @@ export default function BO1AyaAddGarmentModal({
                         cursor: "pointer",
                       }}
                     >
-                      Confirmer
+                      Confirm
                     </button>
                   </div>
                 )}
@@ -503,14 +503,14 @@ export default function BO1AyaAddGarmentModal({
                 confirmedFields.has("category") && (
                   <div style={{ marginTop: "3px" }}>
                     <small style={{ color: "#2e7d32", fontSize: "0.68rem" }}>
-                      ✓ Catégorie confirmée
+                      ✓ Category confirmed
                     </small>
                   </div>
                 )}
               {uncertaintyMap?.category?.backendValidated && (
                 <div style={{ marginTop: "3px" }}>
                   <small style={{ color: "#2e7d32", fontSize: "0.68rem" }}>
-                    ✓ Validé par l’analyse
+                    ✓ Suggested
                   </small>
                 </div>
               )}
@@ -523,10 +523,10 @@ export default function BO1AyaAddGarmentModal({
             {renderField("closure", "Closure")}
           </div>
 
-          <details>
-            <summary>CLIP technical details</summary>
+          <details hidden={!developerCopyEnabled()}>
+            <summary>Suggestion Details</summary>
             <small>
-              Cosine similarities, not probabilities. Top‑3 categories:{" "}
+              Three suggested categories, ranked by visual match:{" "}
               {analysis.category_matches
                 .map((match) => `${match.category} ${match.score.toFixed(3)}`)
                 .join(" · ")}
@@ -561,8 +561,7 @@ export default function BO1AyaAddGarmentModal({
                 margin: "8px 0 2px",
               }}
             >
-              Veuillez valider ou corriger les suggestions IA incertaines
-              ci-dessus avant de confirmer l’ajout.
+              Review or edit the highlighted suggestions before adding this item.
             </p>
           )}
 

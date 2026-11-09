@@ -6,115 +6,115 @@ export const BO1_AYA_FASHION_ROOMS = [
   {
     "id": "wardrobe",
     "name": "The Wardrobe Room",
-    "short": "Votre vestiaire",
-    "subtitle": "Les pièces que vous aimez. L’espace qu’elles méritent.",
-    "note": "Portants, mailles & silhouettes",
+    "short": "Your Wardrobe",
+    "subtitle": "The pieces you love. A space of their own.",
+    "note": "Rails, Knitwear & Everyday Favorites",
     "accent": "#865968",
     "corners": [
       [
         "Knit & Tops",
         "Tops & Knitwear",
-        "Portant des hauts"
+        "Tops rail"
       ],
       [
         "Dress Avenue",
         "Dresses",
-        "Portant des robes"
+        "Dress rail"
       ],
       [
         "Outerwear Lab",
         "Jackets & Coats",
-        "Vestiaire des manteaux"
+        "Outerwear collection"
       ],
       [
         "Denim & Bottoms",
         "Jeans & Bottoms",
-        "Étagère des pantalons"
+        "Trouser shelf"
       ],
       [
         "Sport Corner",
         "Sportswear",
-        "Zone sportswear"
+        "Sportswear display"
       ]
     ]
   },
   {
     "id": "beauty",
     "name": "The Beauty Room",
-    "short": "Vos rituels",
-    "subtitle": "Une coiffeuse pour les petits rituels, rien qu’à vous.",
-    "note": "Parfums, soins & petits rituels",
+    "short": "Your Rituals",
+    "subtitle": "A space for your everyday beauty rituals.",
+    "note": "Fragrance, Skincare & Everyday Rituals",
     "accent": "#bb807c",
     "corners": [
       [
         "Perfume Bar",
-        "Parfums",
-        "Étagère à parfums"
+        "Fragrances",
+        "Fragrance shelf"
       ],
       [
         "Makeup Artist Studio",
-        "Maquillage",
-        "Tiroir de maquillage"
+        "Makeup",
+        "Makeup drawer"
       ],
       [
         "Skincare Spa",
-        "Soins",
-        "Produits de soin"
+        "Skincare",
+        "Skincare products"
       ],
       [
         "Nail Bar",
-        "Manucure",
-        "Présentoir de vernis"
+        "Nails",
+        "Nail polish display"
       ],
       [
         "Hair Accessories",
-        "Accessoires cheveux",
-        "Accessoires cheveux"
+        "Hair Accessories",
+        "Hair Accessories"
       ]
     ]
   },
   {
     "id": "sneaker",
     "name": "The Sneaker Room",
-    "short": "À chaque pas",
-    "subtitle": "Les belles paires ne restent pas dans leurs boîtes.",
-    "note": "Sneaker wall & belles paires",
+    "short": "Every step, considered",
+    "subtitle": "Your favorite pairs deserve a place on display.",
+    "note": "Sneakers & Favorite Pairs",
     "accent": "#667365",
     "corners": [
       [
         "Sneaker Station",
         "Sneakers",
-        "Niches sneakers"
+        "Sneaker shelves"
       ],
       [
         "Shoe Gallery",
-        "Chaussures",
-        "Présentoir chaussures"
+        "Shoes",
+        "Shoe display"
       ]
     ]
   },
   {
     "id": "accessories",
     "name": "The Accessories Room",
-    "short": "Les détails précieux",
-    "subtitle": "Les détails qui transforment une silhouette.",
-    "note": "Sacs, bijoux & objets précieux",
+    "short": "The finishing touches",
+    "subtitle": "Small details. A personal signature.",
+    "note": "Bags, Jewelry & Accessories",
     "accent": "#9a7954",
     "corners": [
       [
         "Bag Boutique",
-        "Sacs",
-        "Étagères à sacs"
+        "Bags",
+        "Bag shelves"
       ],
       [
         "Jewelry Box",
-        "Bijoux",
-        "Vitrine à bijoux"
+        "Jewelry",
+        "Jewelry display"
       ],
       [
         "Watch & Shades",
-        "Montres & lunettes",
-        "Présentoir montres et lunettes"
+        "Watches & Sunglasses",
+        "Watches and sunglasses display"
       ]
     ]
   }
@@ -145,19 +145,77 @@ export function bo1AyaRoomsNavigate(state: BO1AyaRoomsNavigation, action: BO1Aya
   const selections = { ...state.selections }; delete selections[state.room]
   return { ...state, selections }
 }
-/** Only authoritative consumed assignments for currently visible articles enter a room. */
+/** Default corner inference from category when confirmed corner is not yet registered on server. */
+export const BO1_AYA_CATEGORY_DEFAULT_CORNER: Record<string, string> = {
+  // Wardrobe Studio
+  t_shirt: "Knit & Tops", shirt: "Knit & Tops", sweater: "Knit & Tops", sweatshirt: "Knit & Tops",
+  dress: "Dress Avenue",
+  jacket: "Outerwear Lab", blazer: "Outerwear Lab", coat: "Outerwear Lab",
+  trousers: "Denim & Bottoms", jeans: "Denim & Bottoms", shorts: "Denim & Bottoms", skirt: "Denim & Bottoms",
+  sportswear: "Sport Corner",
+  // The Sneaker Room
+  sneakers: "Sneaker Station", shoes: "Shoe Gallery", boots: "Shoe Gallery",
+  // The Beauty Room
+  perfume: "Perfume Bar",
+  lipstick: "Makeup Artist Studio", lip_gloss: "Makeup Artist Studio", makeup_palette: "Makeup Artist Studio", mascara: "Makeup Artist Studio",
+  face_cream: "Skincare Spa", serum: "Skincare Spa",
+  nail_polish: "Nail Bar",
+  hair_clip: "Hair Accessories", headband: "Hair Accessories", scrunchie: "Hair Accessories",
+  // The Accessories Room
+  bag: "Bag Boutique", handbag: "Bag Boutique", tote: "Bag Boutique",
+  earrings: "Jewelry Box", necklace: "Jewelry Box", bracelet: "Jewelry Box", ring: "Jewelry Box", jewelry: "Jewelry Box",
+  watch: "Watch & Shades", sunglasses: "Watch & Shades", glasses: "Watch & Shades",
+}
+
+export function bo1AyaInferCornerForGarment(garment: BO1AyaGarment): { corner: string; provisional: boolean } | null {
+  const cat = (garment.metadata.category || "").trim().toLowerCase().replace(/[- ]/g, "_")
+  const corner = BO1_AYA_CATEGORY_DEFAULT_CORNER[cat]
+  if (corner && bo1AyaRoomForCorner(corner)) {
+    return { corner, provisional: true }
+  }
+  return null
+}
+
+export type BO1AyaDisplayGarment = {
+  garment: BO1AyaGarment
+  isProvisional: boolean
+  corner: string
+}
+
+/** Authoritative consumed assignments for currently visible articles enter a room. */
 export function bo1AyaRoomsGroups(items: BO1AyaGarment[], assignments: ReadonlyMap<string, BO1AyaFashionReview | null>) {
   const groups = new Map<string, BO1AyaGarment[]>(BO1_AYA_FASHION_ROOMS.flatMap(r => r.corners.map(c => [c[0], []] as [string, BO1AyaGarment[]])))
   const seen = new Set<string>()
+
+  // 1. First pass: authoritative confirmed pieces
   for (const item of items) {
     const id = item.metadata.garment_id, result = assignments.get(id)
     if (seen.has(id) || result?.status !== "consumed" || result.garment_id !== id || !result.confirmed_at ||
       !bo1AyaFashionChoice(result.final_universe, result.final_corner) || !groups.has(result.final_corner!)) continue
     groups.get(result.final_corner!)!.push(item); seen.add(id)
   }
+
   return groups
 }
+
+/** Confirmed items in this corner */
+export function bo1AyaCornerConfirmedCount(corner: string, items: readonly BO1AyaGarment[], assignments: ReadonlyMap<string, BO1AyaFashionReview | null>): number {
+  return items.filter(item => {
+    const res = assignments.get(item.metadata.garment_id)
+    return res?.status === "consumed" && res.final_corner === corner
+  }).length
+}
+
 export type BO1AyaRoomsStatus = "loading" | "error" | "partial" | "ready"
+/** A successful null lookup is unassigned; category guesses never establish ownership of a collection. */
+export function bo1AyaRoomsUnassigned(items: BO1AyaGarment[], assignments: ReadonlyMap<string, BO1AyaFashionReview | null>, failures: readonly string[]) {
+  const failed = new Set(failures)
+  return items.filter(item => {
+    const id = item.metadata.garment_id
+    if (failed.has(id)) return false
+    return assignments.has(id) && assignments.get(id) === null
+  })
+}
 export function bo1AyaRoomsStatus(items: BO1AyaGarment[], assignments: ReadonlyMap<string, BO1AyaFashionReview | null>, failures: string[], loading: boolean, error: string | null): BO1AyaRoomsStatus {
   if (error) return "error"
   if (loading) return "loading"

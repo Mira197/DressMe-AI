@@ -83,7 +83,7 @@ export default function BO1AyaWardrobeCard({
         )}
       </button>
       <Button variant="soft" onClick={onTry}>
-        <Shirt /> Essayer cette pièce
+        <Shirt /> Try This On
       </Button>
     </article>
   )

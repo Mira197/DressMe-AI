@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 function load(path) {
   const source = readFileSync(new URL(path, import.meta.url), "utf8")
   const compiled = ts.transpileModule(source, {
@@ -10,7 +12,7 @@ function load(path) {
       module: ts.ModuleKind.ESNext,
       target: ts.ScriptTarget.ES2022,
     },
-  }).outputText
+  }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
   return import(
     `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
   )
@@ -126,7 +128,7 @@ test("valid empty selection remains distinct from a missing response in the gall
     "utf8",
   )
   assert.match(page, /responseReceived|resolveGalleryRequest/)
-  assert.match(gallery, /Aucun vêtement correspondant/)
+  assert.match(gallery, /No matching items/)
   assert.match(gallery, /selection.match_count === 0/)
 })
 
@@ -147,7 +149,7 @@ test("all four modes receive Spotlight state; classic mode and authenticated con
     (gallery.match(/spotlightIds=\{spotlightIds\}/g) || []).length,
     4,
   )
-  assert.match(gallery, /Tout afficher/)
+  assert.match(gallery, /Show All/)
   assert.match(page, /viewMode === "classic"/)
   assert.match(page, /BO1AyaAIWardrobeGallery/)
   assert.match(chat, /bo1AyaWardrobeApi.decide/)
@@ -162,6 +164,6 @@ test("Spotlight UI never renders garment identifiers as labels", () => {
   assert.doesNotMatch(gallery, /garment_ids\.map\([^)]*=>[^)]*\)/)
   assert.match(
     gallery,
-    /visibleCount} vêtement\(s\) sur \{selection\.match_count\}/,
+    /visibleCount} item\(s\) of \{selection\.match_count\}/,
   )
 })

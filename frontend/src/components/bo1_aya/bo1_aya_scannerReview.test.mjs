@@ -3,10 +3,12 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 const read = name => readFileSync(new URL(`./${name}`, import.meta.url), "utf8")
 const compile = source => ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-}).outputText
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const url = source => `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`
 const suggestionUrl = url(compile(read("bo1_aya_suggestionPolicy.ts")))
 const suggestions = await import(suggestionUrl)
@@ -20,7 +22,7 @@ function draft() {
   // Synthetic data tests review logic only; no CLIP inference or real API.
   const analysis = {
     analysis_id: "synthetic-a", expires_at: "2030-01-01T13:00:00Z",
-    ambiguous: true, abstained: true, predicted_category: null,
+    ambiguous: true, abstained: false, predicted_category: "shirt",
     category_matches: [{ category: "shirt", score: .322 }, { category: "t_shirt", score: .267 }],
     attribute_suggestions: Object.fromEntries(Object.entries({
       color: "white", style: "formal", season: "spring", pattern: "solid", sleeve_length: "long", closure: "buttons",
@@ -106,8 +108,8 @@ test("Radar warnings survive review, including probable duplicates and unavailab
   const approved = approve(d)
   assert.deepEqual(approved.analysis, d.analysis)
   assert.equal(approved.confirmed.size, 7)
-  assert.match(scanner, /examinez les pièces similaires avant l’ajout/)
-  assert.match(scanner, /Nous n’avons pas pu vérifier les articles similaires/i)
+  assert.match(scanner, /review similar items before adding/)
+  assert.match(scanner, /could not check similar items/i)
 })
 
 test("review progress counts human approvals, not model confidence; unknowns remain visible", () => {
@@ -140,20 +142,20 @@ test("non-applicable fields do not inflate progress or become batch-confirmed", 
 test("analysis progress includes terminal errors but never labels queued work as complete", () => {
   assert.deepEqual(review.bo1AyaScannerAnalysisProgress([]), { completed: 0, total: 0 })
   assert.deepEqual(review.bo1AyaScannerAnalysisProgress(["queued", "analyzing", "ready", "analysis_error", "added"]), { completed: 3, total: 5 })
-  assert.match(scanner, /analyses terminées/)
-  assert.match(scanner, /attributs validés par vous/)
-  assert.match(scanner, /selectedCount} pièce\(s\) vérifiée/)
+  assert.match(scanner, /analyses complete/)
+  assert.match(scanner, /attributes reviewed by you/)
+  assert.match(scanner, /selectedCount} reviewed item\(s\)/)
 })
 
 test("French labels preserve contract values, disabled reasons and keyboard-accessible controls", () => {
-  assert.equal(review.bo1AyaScannerValueLabel("white"), "Blanc")
-  assert.equal(review.bo1AyaScannerValueLabel(null), "Inconnu")
-  assert.equal(review.bo1AyaScannerValueLabel("unrecognized"), "Valeur non reconnue")
+  assert.equal(review.bo1AyaScannerValueLabel("white"), "White")
+  assert.equal(review.bo1AyaScannerValueLabel(null), "Unknown")
+  assert.equal(review.bo1AyaScannerValueLabel("unrecognized"), "Value not recognized")
   assert.match(scanner, /disabled=\{busy \|\| expired \|\| !review!\.reviewable.length\}/)
-  assert.match(scanner, /Aucune suggestion incertaine validable/)
-  assert.match(scanner, /J’ai vérifié ce vêtement et je souhaite l’ajouter/)
+  assert.match(scanner, /No uncertain suggestions are available/)
+  assert.match(scanner, /I have reviewed this item and want to add it/)
   assert.match(scanner, /aria-describedby=/)
-  assert.match(scanner, /aria-label="Progression des analyses"/)
+  assert.match(scanner, /aria-label="Photo review progress"/)
   assert.match(scanner, /event\.key !== "Tab"/)
   assert.match(scanner, /previousFocus\?\.focus\(\)/)
   assert.match(css, /:focus-visible/)

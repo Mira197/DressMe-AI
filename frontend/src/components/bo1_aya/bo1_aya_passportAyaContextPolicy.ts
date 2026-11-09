@@ -32,7 +32,7 @@ export type BO1AyaPassportAyaTarget = {
 export function bo1AyaBuildTargetLabel(garment: BO1AyaGarment): string {
   const fields = bo1AyaPassportFields(garment)
   return fields.filter((field) => (field.key === "category" || field.key === "color") && field.state === "known")
-    .map((field) => field.value).join(" · ") || "Vêtement sélectionné"
+    .map((field) => field.value).join(" · ") || "Selected item"
 }
 
 /**
@@ -91,9 +91,9 @@ export function bo1AyaChatPlaceholder(
   hasPending: boolean,
   target: BO1AyaPassportAyaTarget | null,
 ): string {
-  if (hasPending) return "Résolvez d'abord la confirmation"
-  if (target) return `Posez une question sur « ${bo1AyaMaskPassportIds(target.label)} »`
-  return "Posez une question à Aya sur votre dressing"
+  if (hasPending) return "Resolve the pending confirmation first"
+  if (target) return `Ask about “ ${bo1AyaMaskPassportIds(target.label)} »`
+  return "Ask My Stylist ✨ about your wardrobe"
 }
 
 /** Selection changes invalidate presentation of an older turn, not its trusted confirmation. */

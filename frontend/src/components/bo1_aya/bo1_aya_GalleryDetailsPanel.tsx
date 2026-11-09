@@ -20,14 +20,14 @@ export default function BO1AyaGalleryDetailsPanel({
   const label = [metadata.color, metadata.category].filter(Boolean).join(" ")
   const season =
     metadata.season === "all_seasons"
-      ? "All Saisons / Toutes saisons"
-      : metadata.season || "Non renseigné"
+      ? "All Seasons"
+      : metadata.season || "Not provided"
   return (
     <aside
       className="bo1-aya-gallery-details"
       aria-label="Selected garment details"
     >
-      <span className="bo1-aya-gallery-kicker">Votre sélection</span>
+      <span className="bo1-aya-gallery-kicker">Your Selection</span>
       <div className="bo1-aya-gallery-details-art">
         {garment.image_url ? (
           <img src={imageUrl(garment.image_url)} alt={label} />
@@ -38,20 +38,20 @@ export default function BO1AyaGalleryDetailsPanel({
       <h2>{label}</h2>
       <dl>
         <div>
-          <dt>Catégorie</dt>
+          <dt>Category</dt>
           <dd>{metadata.category}</dd>
         </div>
         <div>
-          <dt>Couleur</dt>
-          <dd>{metadata.color || "Non renseigné"}</dd>
+          <dt>Color</dt>
+          <dd>{metadata.color || "Not provided"}</dd>
         </div>
         <div>
-          <dt>Saison</dt>
+          <dt>Season</dt>
           <dd>{season}</dd>
         </div>
         <div>
           <dt>Style</dt>
-          <dd>{metadata.style || "Non renseigné"}</dd>
+          <dd>{metadata.style || "Not provided"}</dd>
         </div>
       </dl>
       {garment.image_url && (
@@ -60,7 +60,7 @@ export default function BO1AyaGalleryDetailsPanel({
           className="bo1-aya-gallery-try-on"
           onClick={() => onTryOn(label, imageUrl(garment.image_url))}
         >
-          Essayer cette pièce
+          Try This On
         </button>
       )}
       <button
@@ -68,14 +68,14 @@ export default function BO1AyaGalleryDetailsPanel({
         className="bo1-aya-radar-launch"
         onClick={onOpenPassport}
       >
-        Voir la fiche
+        View Item Details
       </button>
       <button
         type="button"
         className="bo1-aya-radar-launch"
         onClick={onExploreSimilarities}
       >
-        Articles similaires
+        Similar Items
       </button>
     </aside>
   )

@@ -89,10 +89,12 @@ class FashionReviewRepository:
                 raise FashionReviewConflict("article changed before review")
             self._verify_image(principal, prepared.garment_id, prepared.source_image_sha256)
             session.execute(update(FashionReview).where(FashionReview.user_id == principal.user_id,
-                FashionReview.garment_id == prepared.garment_id, FashionReview.status == "pending",
-                FashionReview.expires_at <= now).values(status="expired", decided_at=now))
+                FashionReview.garment_id == prepared.garment_id, FashionReview.status == "pending").where(
+                    (FashionReview.expires_at <= now) | (FashionReview.expected_version != garment.version)
+                ).values(status="expired", decided_at=now))
             active = session.scalar(select(FashionReview).where(FashionReview.user_id == principal.user_id,
-                FashionReview.garment_id == prepared.garment_id, FashionReview.status == "pending"))
+                FashionReview.garment_id == prepared.garment_id, FashionReview.status == "pending",
+                FashionReview.expected_version == garment.version))
             if active is not None:
                 raise FashionReviewConflict("another Fashion review for this article is already pending")
             row = FashionReview(confirmation_id=uuid4(), user_id=principal.user_id,

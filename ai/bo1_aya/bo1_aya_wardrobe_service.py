@@ -62,6 +62,8 @@ class WardrobeService:
         vector = validated_vector(embedding)
         digest = _digest(vector)
         row = self.garments.get_by_request(principal, request_id)
+        if row is not None and row.deleted_at is not None:
+            row = self.garments.restore_deleted_garment(principal, request_id, metadata, digest)
         if row is None:
             try:
                 row = self.garments.create_garment(principal, request_id, metadata, digest)
@@ -69,10 +71,10 @@ class WardrobeService:
                 row = self.garments.get_by_request(principal, request_id)
                 if row is None:
                     raise
-        if row.deleted_at is not None:
-            raise GarmentConflict("replayed request targets a deleted garment")
         if row.garment_id != metadata.garment_id or row.embedding_sha256 != digest or not _same_metadata(_metadata(row), metadata):
-            raise GarmentConflict("replayed request has different garment data")
+            raise GarmentConflict(
+                f"active garment already exists ({row.garment_id}); confirmed attributes differ"
+            )
         if row.indexing_status == IndexingStatus.INDEXED.value and self._verified(principal, row, vector):
             return _snapshot(row)
         if row.indexing_status != IndexingStatus.PENDING.value:

@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 const source = readFileSync(
   new URL("./bo1_aya_galleryIntelligence.ts", import.meta.url),
   "utf8",
@@ -12,7 +14,7 @@ const compiled = ts.transpileModule(source, {
     module: ts.ModuleKind.ESNext,
     target: ts.ScriptTarget.ES2022,
   },
-}).outputText
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const intelligence = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
 )
@@ -165,13 +167,13 @@ test("BO1 view switches and four gallery modes retain accessible button semantic
   const navigation = readFileSync(new URL("./bo1_aya_WardrobeNavigation.tsx", import.meta.url), "utf8")
   assert.match(page, /BO1AyaWardrobeNavigation value=\{viewMode\}/)
   assert.match(navigation, /aria-current=/)
-  assert.match(navigation, /Mon dressing/)
+  assert.match(navigation, /My Wardrobe/)
   assert.match(navigation, /value="gallery"/)
   for (const label of [
     "Vue d’ensemble",
-    "Par couleur",
-    "Par saison",
-    "Par catégorie",
+    "By Color",
+    "By Season",
+    "By category",
   ]) {
     assert.ok(gallery.includes(`label: "${label}"`))
   }

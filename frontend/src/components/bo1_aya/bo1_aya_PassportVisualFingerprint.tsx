@@ -1,3 +1,4 @@
+import { customerText } from "../../services/bo1_aya_englishCopy"
 import { useEffect, useState } from "react"
 import { Shirt } from "lucide-react"
 import {
@@ -42,7 +43,7 @@ function CandidateImage({
     return (
       <div className="bo1-aya-fingerprint-photo-fallback">
         <Shirt aria-hidden="true" />
-        <span>Photographie indisponible</span>
+        <span>Photo unavailable</span>
       </div>
     )
   }
@@ -82,8 +83,8 @@ export default function BO1AyaPassportVisualFingerprint({
       setLoading(false)
       setError(
         indexingStatus === "pending"
-          ? "Ce vêtement est en attente d’indexation. Les voisins visuels seront calculés dès l’indexation terminée."
-          : "L’indexation déclarée dans SQLite a échoué. La recherche de voisins est indisponible ; la présence du vecteur n’est pas vérifiée ici.",
+          ? "This item is still being prepared for visual search. Similar items will be available when it is ready."
+          : "Visual search is currently unavailable for this item.",
       )
       return () => controller.abort()
     }
@@ -148,9 +149,9 @@ export default function BO1AyaPassportVisualFingerprint({
       aria-labelledby={`${titleId}-fingerprint`}
     >
       <div className="bo1-aya-passport-section-head">
-        <span>À DÉCOUVRIR DANS VOTRE DRESSING</span>
+        <span>DISCOVER IN YOUR WARDROBE</span>
         <h3 id={`${titleId}-fingerprint`}>
-          Articles similaires
+          Similar Items
         </h3>
       </div>
 
@@ -160,22 +161,22 @@ export default function BO1AyaPassportVisualFingerprint({
 
       {loading && (
         <p className="bo1-aya-fingerprint-status" role="status">
-          Recherche de pièces ressemblantes…
+          Finding similar items…
         </p>
       )}
 
       {!loading && error && (
         <div className="bo1-aya-fingerprint-error" role="alert">
-          <p>{error}</p>
+          <p>{customerText(error)}</p>
           <button type="button" onClick={() => setAttempt((a) => a + 1)}>
-            Réessayer
+            Try Again
           </button>
         </div>
       )}
 
       {!loading && !error && candidates.length === 0 && (
         <div className="bo1-aya-fingerprint-empty" role="status">
-          <p>Aucun voisin visuel enregistré pour cette pièce dans votre dressing.</p>
+          <p>No similar items were found in your saved wardrobe.</p>
         </div>
       )}
 
@@ -207,8 +208,8 @@ export default function BO1AyaPassportVisualFingerprint({
                     <h4>{label}</h4>
                     <div className="bo1-aya-fingerprint-badges">
                       {score !== null && (
-                        <details className="bo1-aya-fingerprint-score"><summary>Détails de la ressemblance</summary>
-                          Cosinus CLIP : <strong>{score}</strong>
+                        <details className="bo1-aya-fingerprint-score"><summary>Why these items look alike</summary>
+                          Visual match score: <strong>{score}</strong>
                         </details>
                       )}
                       <span
@@ -228,7 +229,7 @@ export default function BO1AyaPassportVisualFingerprint({
                       <ul className="bo1-aya-fingerprint-reasons">
                         {candidate.reasons.map((reason, index) => (
                           <li key={index}>
-                            {bo1AyaFingerprintTranslateReason(reason)}
+                            {customerText(bo1AyaFingerprintTranslateReason(reason), "Review this possible match before confirming.")}
                           </li>
                         ))}
                       </ul>
@@ -241,9 +242,9 @@ export default function BO1AyaPassportVisualFingerprint({
                         onClick={() =>
                           onOpenPassport(candidate.garment.garment_id)
                         }
-                        aria-label={`Ouvrir le passeport numérique de ${label}`}
+                        aria-label={`Open item details for ${label}`}
                       >
-                        Ouvrir son passeport
+                        View Item Details
                       </button>
                     )}
                   </div>
@@ -254,7 +255,7 @@ export default function BO1AyaPassportVisualFingerprint({
 
           <p className="bo1-aya-fingerprint-note">
             {bo1AyaFingerprintTranslateReason(
-              interpretation || scoreNote || "Les relations visuelles sont données à titre indicatif et ne constituent pas une preuve formelle d'identité.",
+              interpretation || scoreNote || "Similarity is a guide, not proof that two items are identical.",
             )}
           </p>
         </>

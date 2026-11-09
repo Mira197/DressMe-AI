@@ -25,9 +25,9 @@ test("DNA and X-Ray mode is additive to Classic View and AI Gallery", () => {
 
 test("dashboard never renders technical garment IDs or invents global duplicates", () => {
   assert.doesNotMatch(component, /garment_id/)
-  assert.match(component, /Aucun doublon global n’est calculé ici/)
-  assert.match(component, /Ce n’est pas une vérification Qdrant en temps réel/)
-  assert.match(component, /Données insuffisantes/)
+  assert.match(component, /No wardrobe-wide duplicate check/)
+  assert.match(component, /Search availability may have changed/)
+  assert.match(component, /Not enough information/)
 })
 
 test("refresh, stale-request cancellation, keyboard and reduced-motion support exist", () => {

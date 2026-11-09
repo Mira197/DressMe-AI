@@ -2,8 +2,10 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
+
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
 const source = readFileSync(new URL("./bo1_aya_fashionUniversePolicy.ts", import.meta.url), "utf8")
-const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
+const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const policy = await import(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`)
 const id = "11111111-1111-4111-8111-111111111111"
 const classification = {
@@ -39,7 +41,7 @@ test("configuration version matches the real backend sha256-prefixed contract, n
   for (const version of ["a".repeat(64), "sha256:" + "a".repeat(63), "sha256:" + "g".repeat(64), "SHA256:" + "a".repeat(64), ""]) {
     assert.equal(policy.bo1AyaFashionClassificationValid({ ...classification, config_version: version }), false)
   }
-  assert.match(policy.bo1AyaFashionError(502), /contrat attendu/)
+  assert.match(policy.bo1AyaFashionError(502), /could not verify/)
 })
 test("only consumed valid assignments enter galleries; pending, null and removed garments excluded", () => {
   const items = [{ metadata: { garment_id: id } }, { metadata: { garment_id: "other" } }]
@@ -58,8 +60,8 @@ test("pending/rejected/expired/consumed contracts and expiry are enforced", () =
 test("HTTP errors distinguish network, expired, conflict and unavailable service", () => {
   const messages = [0, 404, 409, 410, 422, 503].map(policy.bo1AyaFashionError)
   assert.equal(new Set(messages).size, 6)
-  assert.match(messages[0], /Connexion/)
-  assert.match(messages[3], /expiré/)
+  assert.match(messages[0], /Connection/)
+  assert.match(messages[3], /expired/)
 })
 test("strict decision projection preserves explicit consent and excludes prediction-only fields", () => {
   const rawChoice = { ...classification.prediction, unexpected: "must not cross API" }

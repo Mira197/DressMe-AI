@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 async function importTypeScript(path) {
   const source = readFileSync(new URL(path, import.meta.url), "utf8")
   let compiled = ts.transpileModule(source, {
@@ -10,15 +12,17 @@ async function importTypeScript(path) {
       module: ts.ModuleKind.ESNext,
       target: ts.ScriptTarget.ES2022,
     },
-  }).outputText
+  }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
   if (path.endsWith("bo1_aya_passportVisualFingerprintPolicy.ts")) {
     const displaySource = readFileSync(new URL("./bo1_aya_passportPolicy.ts", import.meta.url), "utf8")
     const display = ts.transpileModule(displaySource, { compilerOptions: {
       module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022,
-    } }).outputText
+    } }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
     compiled = compiled.replace("./bo1_aya_passportPolicy", `data:text/javascript;base64,${Buffer.from(display).toString("base64")}`)
   }
   if (path.endsWith("bo1_aya_wardrobeApi.ts")) {
+    const studio = ts.transpileModule(readFileSync(new URL("./bo1_aya_studio3dPolicy.ts", import.meta.url), "utf8"), {compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
+    compiled = compiled.replace("../components/bo1_aya/bo1_aya_studio3dPolicy", `data:text/javascript;base64,${Buffer.from(studio).toString("base64")}`)
     const policy = readFileSync(
       new URL("../../services/bo1_aya_insightsPolicy.ts", import.meta.url),
       "utf8",
@@ -28,7 +32,7 @@ async function importTypeScript(path) {
         module: ts.ModuleKind.ESNext,
         target: ts.ScriptTarget.ES2022,
       },
-    }).outputText
+    }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
     compiled = compiled.replace(
       "./bo1_aya_insightsPolicy",
       `data:text/javascript;base64,${Buffer.from(policyCompiled).toString("base64")}`,
@@ -168,9 +172,9 @@ test("empty radar is valid, malformed contracts fail closed", async () => {
 
 test("HTTP 404, 409 and 503 remain differentiated and human-readable", async () => {
   for (const [status, expected] of [
-    [404, /ne retrouve pas ce vêtement/],
-    [409, /pas encore indexé/],
-    [503, /temporairement indisponible/],
+    [404, /could not find this item/],
+    [409, /not ready/],
+    [503, /temporarily unavailable/],
   ]) {
     globalThis.fetch = async () =>
       Response.json({ detail: `HTTP ${status}` }, { status })
@@ -187,8 +191,8 @@ test("HTTP 404, 409 and 503 remain differentiated and human-readable", async () 
 
 test("network failure is reported as API connectivity, never as a missing garment", () => {
   const message = policy.bo1AyaRadarErrorMessage(0)
-  assert.match(message, /API BO1/)
-  assert.doesNotMatch(message, /ne retrouve pas ce vêtement/)
+  assert.match(message, /connect/)
+  assert.doesNotMatch(message, /could not find this item/)
 })
 
 test("AbortSignal is passed to the API and cancelled fetch is surfaced as cancellable", async () => {
@@ -318,7 +322,7 @@ test("gallery integration keeps existing modes and does not expose IDs or mutate
   for (const mode of ["overview", "color", "season", "category"])
     assert.ok(gallery.includes(`"${mode}"`))
   assert.ok(gallery.includes("onClose={() => setRadarOpen(false)}"))
-  assert.ok(details.includes("Articles similaires"))
+  assert.ok(details.includes("Similar Items"))
   assert.ok(!radar.includes("deleteGarment") && !radar.includes("confirmAdd"))
   assert.ok(gallery.includes("onClearSpotlight"))
 })
@@ -331,19 +335,19 @@ test("Visual Fingerprint reason translations convert technical radar strings to 
     bo1AyaFingerprintTranslateReason(
       "CLIP cosine similarity is a visual-neighbour signal, not proof of identity.",
     ),
-    "La similarité cosinus CLIP est un signal de voisinage visuel, pas une preuve d'identité.",
+    "Visual similarity is a guide, not proof of identity.",
   )
   assert.equal(
     bo1AyaFingerprintTranslateReason(
       "Confirmed metadata conflicts: category, color.",
     ),
-    "Conflits de métadonnées confirmées : catégorie, couleur.",
+    "Confirmed details differ: category, color.",
   )
   assert.equal(
     bo1AyaFingerprintTranslateReason(
       "Candidates are advisory visual neighbours, not proven duplicates.",
     ),
-    "Les candidats sont des voisins visuels à titre indicatif, pas des doublons avérés.",
+    "These are suggested matches, not confirmed duplicates.",
   )
 })
 
@@ -351,9 +355,9 @@ test("fingerprint keeps signed cosine scores and masks IDs in provider explanati
   const policy = await importTypeScript("./bo1_aya_passportVisualFingerprintPolicy.ts")
   assert.equal(policy.bo1AyaFingerprintFormatScore(-0.25), "-0.250")
   assert.equal(policy.bo1AyaFingerprintFormatScore(1.01), null)
-  assert.equal(policy.bo1AyaFingerprintCandidateLabel({ category: "shirt", color: "white" }), "Chemise · Blanc")
+  assert.equal(policy.bo1AyaFingerprintCandidateLabel({ category: "shirt", color: "white" }), "Shirt · White")
   assert.ok(!policy.bo1AyaFingerprintTranslateReason(`Unknown reason ${sourceId}`).includes(sourceId))
-  assert.match(policy.bo1AyaFingerprintTranslateReason("Unconfirmed attribute differences (not decisive): sleeve_length, closure."), /longueur des manches, fermeture/)
-  assert.match(policy.bo1AyaFingerprintTranslateReason("Cosine similarity is a visual-neighbour score, not a probability."), /pas une probabilité/)
+  assert.match(policy.bo1AyaFingerprintTranslateReason("Unconfirmed attribute differences (not decisive): sleeve_length, closure."), /sleeve length, closure/)
+  assert.match(policy.bo1AyaFingerprintTranslateReason("Cosine similarity is a visual-neighbour score, not a probability."), /not certainty/)
 })
 

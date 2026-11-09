@@ -1,13 +1,13 @@
 import type { BO1AyaGarment } from "../../types/bo1_aya_types"
 
 export const passportAttributes = [
-  ["category", "Catégorie"],
-  ["color", "Couleur"],
+  ["category", "Category"],
+  ["color", "Color"],
   ["style", "Style"],
-  ["season", "Saison"],
-  ["pattern", "Motif"],
-  ["sleeve_length", "Longueur des manches"],
-  ["closure", "Fermeture"],
+  ["season", "Season"],
+  ["pattern", "Pattern"],
+  ["sleeve_length", "Sleeve Length"],
+  ["closure", "Closure"],
 ] as const
 
 export type PassportField = {
@@ -25,93 +25,100 @@ const uuidExact =
 
 export const attributeValueTranslations: Record<string, string> = {
   // Catégories
-  jacket: "Veste",
-  coat: "Manteau",
-  shirt: "Chemise",
-  top: "Haut",
+  jacket: "Jacket",
+  coat: "Coat",
+  shirt: "Shirt",
+  top: "Top",
   t_shirt: "T-shirt",
-  dress: "Robe",
-  pants: "Pantalon",
-  bottoms: "Bas",
-  shoes: "Chaussures",
-  accessories: "Accessoires",
-  sweater: "Pull",
-  cardigan: "Gilet",
-  skirt: "Jupe",
-  jeans: "Jean",
-  outerwear: "Vêtements d'extérieur",
+  dress: "Dress",
+  pants: "Trousers",
+  bottoms: "Bottoms",
+  shoes: "Shoes",
+  accessories: "Accessories",
+  sweater: "Sweater",
+  cardigan: "Cardigan",
+  skirt: "Skirt",
+  jeans: "Jeans",
+  outerwear: "Outerwear",
   sweatshirt: "Sweat-shirt",
   blazer: "Blazer",
-  trousers: "Pantalon",
-  shorts: "Short",
-  bag: "Sac",
-  accessory: "Accessoire",
+  trousers: "Trousers",
+  shorts: "Shorts",
+  bag: "Bag",
+  accessory: "Accessory",
+  earrings: "Earrings", necklace: "Necklace", bracelet: "Bracelet", ring: "Ring",
+  perfume: "Fragrance", lipstick: "Lipstick", lip_gloss: "Lip Gloss",
+  makeup_palette: "Makeup Palette", mascara: "Mascara", face_cream: "Face Cream",
+  serum: "Serum", nail_polish: "Nail Polish", watch: "Watch", sunglasses: "Sunglasses",
+  hair_clip: "Hair Clip", headband: "Headband", scrunchie: "Scrunchie",
 
   // Couleurs
-  black: "Noir",
-  white: "Blanc",
-  blue: "Bleu",
-  red: "Rouge",
-  green: "Vert",
-  grey: "Gris",
-  gray: "Gris",
-  yellow: "Jaune",
-  brown: "Marron",
+  black: "Black",
+  white: "White",
+  blue: "Blue",
+  red: "Red",
+  green: "Green",
+  grey: "Gray",
+  gray: "Gray",
+  yellow: "Yellow",
+  gold: "Gold Tone",
+  silver: "Silver Tone",
+  brown: "Brown",
   beige: "Beige",
-  pink: "Rose",
-  purple: "Violet",
+  pink: "Pink",
+  purple: "Purple",
   orange: "Orange",
-  multicolor: "Multicolore",
+  multicolor: "Multicolor",
 
   // Saisons
-  spring: "Printemps",
-  summer: "Été",
-  autumn: "Automne",
-  winter: "Hiver",
-  all_seasons: "Toutes saisons",
+  spring: "Spring",
+  summer: "Summer",
+  autumn: "Autumn",
+  winter: "Winter",
+  all_seasons: "All Seasons",
 
   // Fermetures
-  zipper: "Fermeture éclair",
-  buttons: "Boutons",
-  snap: "Boutons-pression",
-  drawstring: "Cordon de serrage",
+  zipper: "Zipper",
+  buttons: "Buttons",
+  snap: "Snaps",
+  drawstring: "Drawstring",
   velcro: "Velcro",
-  hook: "Agrafe",
-  pullover: "À enfiler",
-  none: "Aucune",
-  open_front: "Ouvert sur le devant",
+  hook: "Hook",
+  pullover: "Pull-on",
+  none: "None",
+  open_front: "Open Front",
 
   // Longueur de manches
-  long: "Manches longues",
-  short: "Manches courtes",
-  sleeveless: "Sans manches",
-  three_quarter: "Manches 3/4",
+  long: "Long Sleeves",
+  short: "Short Sleeves",
+  sleeveless: "Sleeveless",
+  three_quarter: "Three-Quarter Sleeves",
 
   // Motifs
-  solid: "Uni",
-  striped: "Rayé",
-  plaid: "À carreaux",
+  solid: "Solid",
+  striped: "Striped",
+  plaid: "Checked",
   floral: "Floral",
-  dotted: "À pois",
-  printed: "Imprimé",
-  checked: "À carreaux",
-  polka_dot: "À pois",
+  dotted: "Polka Dot",
+  printed: "Printed",
+  checked: "Checked",
+  polka_dot: "Polka Dot",
 
   // Styles
-  casual: "Décontracté",
-  formal: "Formel",
-  business: "Professionnel",
+  casual: "Casual",
+  formal: "Formal",
+  business: "Business",
   sport: "Sportswear",
   chic: "Chic",
   vintage: "Vintage",
-  sporty: "Sportif",
-  streetwear: "Mode urbaine",
-  unknown: "Inconnu",
-  not_applicable: "Sans objet",
+  sporty: "Sporty",
+  streetwear: "Streetwear",
+  unknown: "Unknown",
+  not_applicable: "Not applicable",
 }
 
 export function bo1AyaMaskPassportIds(text: string): string {
-  return text.replace(uuid, "[identifiant masqué]")
+  return text.replace(uuid, "[reference hidden]")
 }
 
 export function bo1AyaTranslateAttributeValue(raw: string): string {
@@ -140,13 +147,13 @@ export function bo1AyaPassportFields(garment: BO1AyaGarment): PassportField[] {
           : "known"
     const value =
       state === "unknown"
-        ? "Inconnu"
+        ? "Unknown"
         : state === "not_applicable"
-          ? "Sans objet"
+          ? "Not applicable"
           : normalized === "all_seasons"
-            ? "Toutes saisons"
+            ? "All Seasons"
             : bo1AyaTranslateAttributeValue(
-                normalized.replace(uuid, "[identifiant masqué]"),
+                normalized.replace(uuid, "[reference hidden]"),
               )
     const source = garment.metadata.attribute_provenance?.[key]
     return {
@@ -194,7 +201,7 @@ export function bo1AyaPassportDate(
   value: string | null | undefined,
 ): string | null {
   if (!value || !Number.isFinite(Date.parse(value))) return null
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat("en-US", {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date(value))

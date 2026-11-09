@@ -70,3 +70,104 @@ def test_unknown_when_clip_and_foreground_disagree(tmp_path: Path, monkeypatch: 
     path = _image(tmp_path / "bo1_aya_white.png", (250, 250, 250), (5, 5, 5))
     suggestion = BO1AttributeClassifier(clip).rank(black, "color", image_path=path)
     assert suggestion.predicted is None and suggestion.ambiguous
+
+
+def test_product_adaptive_colors_across_item_types(tmp_path: Path) -> None:
+    clip = BO1ClipClassifier()
+    classifier = BO1AttributeClassifier(clip)
+
+    # 1. Red lipstick with black tube on white background
+    img_red_lip = Image.new("RGB", (200, 300), "white")
+    d = ImageDraw.Draw(img_red_lip)
+    d.rectangle([70, 140, 130, 280], fill="black")
+    d.polygon([(75, 125), (125, 125), (120, 50), (80, 50)], fill="red")
+    path_red_lip = tmp_path / "bo1_aya_red_lip.png"
+    img_red_lip.save(path_red_lip)
+    emb_red_lip = clip.runtime.encode_images([path_red_lip])[0]
+    res_red_lip = classifier.rank(emb_red_lip, "color", category="lipstick", image_path=path_red_lip)
+    assert res_red_lip.predicted == "red"
+    assert res_red_lip.matches[0].value == "red"
+    assert not res_red_lip.ambiguous
+
+    # 2. Pink lipstick with black tube
+    img_pink_lip = Image.new("RGB", (200, 300), "white")
+    d = ImageDraw.Draw(img_pink_lip)
+    d.rectangle([70, 140, 130, 280], fill="black")
+    d.polygon([(75, 125), (125, 125), (120, 50), (80, 50)], fill="#FF69B4")
+    path_pink_lip = tmp_path / "bo1_aya_pink_lip.png"
+    img_pink_lip.save(path_pink_lip)
+    emb_pink_lip = clip.runtime.encode_images([path_pink_lip])[0]
+    res_pink_lip = classifier.rank(emb_pink_lip, "color", category="lipstick", image_path=path_pink_lip)
+    assert res_pink_lip.predicted == "pink"
+
+    # 3. Nude lipstick with black tube
+    img_nude_lip = Image.new("RGB", (200, 300), "white")
+    d = ImageDraw.Draw(img_nude_lip)
+    d.rectangle([70, 140, 130, 280], fill="black")
+    d.polygon([(75, 125), (125, 125), (120, 50), (80, 50)], fill="#D2B48C")
+    path_nude_lip = tmp_path / "bo1_aya_nude_lip.png"
+    img_nude_lip.save(path_nude_lip)
+    emb_nude_lip = clip.runtime.encode_images([path_nude_lip])[0]
+    res_nude_lip = classifier.rank(emb_nude_lip, "color", category="lipstick", image_path=path_nude_lip)
+    assert res_nude_lip.predicted == "beige"
+
+    # 4. Red nail polish with black cap
+    img_nail = Image.new("RGB", (200, 300), "white")
+    d = ImageDraw.Draw(img_nail)
+    d.rectangle([85, 40, 115, 130], fill="black")
+    d.rectangle([65, 130, 135, 250], fill="red")
+    path_nail = tmp_path / "bo1_aya_nail.png"
+    img_nail.save(path_nail)
+    emb_nail = clip.runtime.encode_images([path_nail])[0]
+    res_nail = classifier.rank(emb_nail, "color", category="nail_polish", image_path=path_nail)
+    assert res_nail.predicted == "red"
+
+    # 5. Beige bag
+    img_bag = Image.new("RGB", (200, 200), "white")
+    d = ImageDraw.Draw(img_bag)
+    d.rectangle([50, 60, 150, 170], fill="#E6D7B8")
+    path_bag = tmp_path / "bo1_aya_bag.png"
+    img_bag.save(path_bag)
+    emb_bag = clip.runtime.encode_images([path_bag])[0]
+    res_bag = classifier.rank(emb_bag, "color", category="bag", image_path=path_bag)
+    assert res_bag.predicted == "beige"
+
+    # 6. Gold jewelry: appearance suggested in matches, but never auto-confirmed (human review required)
+    img_gold = Image.new("RGB", (200, 200), "white")
+    d = ImageDraw.Draw(img_gold)
+    d.ellipse([60, 50, 90, 150], outline="#D4AF37", width=10)
+    d.ellipse([110, 50, 140, 150], outline="#D4AF37", width=10)
+    path_gold = tmp_path / "bo1_aya_gold.png"
+    img_gold.save(path_gold)
+    emb_gold = clip.runtime.encode_images([path_gold])[0]
+    res_gold = classifier.rank(emb_gold, "color", category="earrings", image_path=path_gold)
+    assert res_gold.predicted is None
+    assert res_gold.ambiguous is True
+    assert "gold" in [m.value for m in res_gold.matches]
+
+    # 7. Black jacket
+    img_jacket = Image.new("RGB", (200, 200), "white")
+    d = ImageDraw.Draw(img_jacket)
+    d.rectangle([50, 40, 150, 180], fill="black")
+    path_jacket = tmp_path / "bo1_aya_jacket.png"
+    img_jacket.save(path_jacket)
+    emb_jacket = clip.runtime.encode_images([path_jacket])[0]
+    res_jacket = classifier.rank(emb_jacket, "color", category="jacket", image_path=path_jacket)
+    assert res_jacket.matches[0].value == "black"
+
+    # 8. Perfume: color not automatically inferred (abstention)
+    res_perfume = classifier.rank(emb_jacket, "color", category="perfume", image_path=path_jacket)
+    assert res_perfume.predicted is None
+    assert res_perfume.matches == ()
+
+    # 9. Ambiguous multi-color item (blue/yellow split): remains unknown / ambiguous
+    img_ambig = Image.new("RGB", (200, 200), "white")
+    d = ImageDraw.Draw(img_ambig)
+    d.rectangle([50, 50, 100, 150], fill="blue")
+    d.rectangle([100, 50, 150, 150], fill="yellow")
+    path_ambig = tmp_path / "bo1_aya_ambig.png"
+    img_ambig.save(path_ambig)
+    emb_ambig = clip.runtime.encode_images([path_ambig])[0]
+    res_ambig = classifier.rank(emb_ambig, "color", category="t_shirt", image_path=path_ambig)
+    assert res_ambig.predicted is None
+    assert res_ambig.ambiguous is True

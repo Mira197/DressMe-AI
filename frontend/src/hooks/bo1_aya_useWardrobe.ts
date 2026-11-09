@@ -20,7 +20,7 @@ export function useBO1AyaWardrobe() {
     } catch (failure) {
       if (controller.signal.aborted) return
       setItems([])
-      setError(failure instanceof Error ? failure.message : "Erreur API BO1")
+      setError(failure instanceof Error ? failure.message : "This action is temporarily unavailable")
     } finally {
       if (!controller.signal.aborted) setLoading(false)
     }

@@ -75,12 +75,12 @@ export function bo1AyaRadarRequestIsCurrent(
 
 export function bo1AyaRadarErrorMessage(status: number): string {
   if (status === 404)
-    return "L’API BO1 ne retrouve pas ce vêtement dans le dressing actif. Actualisez la galerie ; s’il reste visible, vérifiez que la page et l’API utilisent le même serveur BO1."
+    return "We could not find this item in your current wardrobe. Refresh your wardrobe and try again."
   if (status === 409)
-    return "Ce vêtement n’est pas encore indexé pour le Duplicate Radar."
+    return "This item is not ready for a similarity search yet."
   if (status === 503)
-    return "Le service de similarité est temporairement indisponible. Réessayez plus tard."
+    return "Similarity search is temporarily unavailable. Please try again later."
   if (status === 0)
-    return "Impossible de joindre l’API BO1. Vérifiez que le service local est démarré."
-  return "Le Duplicate Radar n’a pas pu charger des résultats vérifiés. Réessayez."
+    return "We could not connect. Please try again later."
+  return "We could not load verified results. Please try again."
 }

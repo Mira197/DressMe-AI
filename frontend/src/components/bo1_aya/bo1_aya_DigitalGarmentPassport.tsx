@@ -1,3 +1,4 @@
+import { customerText } from "../../services/bo1_aya_englishCopy"
 import { useEffect, useId, useRef, useState } from "react"
 import { Shirt, Sparkles, X } from "lucide-react"
 import {
@@ -33,9 +34,9 @@ type LoadState = {
   message?: string
 } | { kind: "ready"; garment: BO1AyaGarment }
 const indexingLabels = {
-  pending: "En attente",
-  indexed: "Indexé",
-  failed: "Échec",
+  pending: "Pending",
+  indexed: "Ready for search",
+  failed: "Unavailable",
 } as const
 
 export default function BO1AyaDigitalGarmentPassport({
@@ -106,7 +107,7 @@ export default function BO1AyaDigitalGarmentPassport({
             ? { kind: "ready", garment }
             : {
                 kind: "error",
-                message: "La réponse du vêtement est incohérente.",
+                message: "We could not verify this item's details.",
               },
         )
       })
@@ -117,14 +118,14 @@ export default function BO1AyaDigitalGarmentPassport({
             ? {
                 kind: "unavailable",
                 message:
-                  "Cette fiche n’est plus disponible dans votre dressing.",
+                  "This item is no longer available in your wardrobe.",
               }
             : {
                 kind: "error",
                 message:
                   failure instanceof BO1AyaApiError && failure.status === 0
-                    ? "Connexion à l’API BO1 impossible. Réessayez lorsque le service est disponible."
-                    : "Impossible de charger cette fiche. Réessayez.",
+                    ? "We could not connect. Please try again when the service is available."
+                    : "We could not load this item. Please try again.",
               },
         )
       })
@@ -136,10 +137,10 @@ export default function BO1AyaDigitalGarmentPassport({
   const activeId = garment?.metadata.garment_id ?? null
   const fields = garment ? bo1AyaPassportFields(garment) : []
   const category =
-    fields.find((field) => field.key === "category")?.value ?? "Vêtement"
+    fields.find((field) => field.key === "category")?.value ?? "Item "
   const color = fields.find((field) => field.key === "color")?.value
   const name =
-    color && color !== "Inconnu" && color !== "Sans objet"
+    color && color !== "Unknown" && color !== "Not applicable"
       ? `${category} · ${color}`
       : category
   const imagePath = activeId
@@ -166,33 +167,33 @@ export default function BO1AyaDigitalGarmentPassport({
           type="button"
           className="bo1-aya-passport-close"
           onClick={onClose}
-          aria-label="Fermer le passeport"
+          aria-label="Close item details"
         >
           <X aria-hidden="true" />
         </button>
         <header className="bo1-aya-passport-header">
-          <span>VOTRE PIÈCE, EN DÉTAIL</span>
-          <h2 id={titleId}>{garment ? name : "Votre pièce"}</h2>
+          <span>A CLOSER LOOK</span>
+          <h2 id={titleId}>{garment ? name : "Your item"}</h2>
         </header>
         {state.kind === "loading" && (
           <p className="bo1-aya-passport-state" role="status">
-            Chargement de la fiche…
+            Loading item details…
           </p>
         )}
         {(state.kind === "unavailable" || state.kind === "error") && (
           <div className="bo1-aya-passport-state" role="alert">
-            <p>{state.message}</p>
+            <p>{customerText(state.message)}</p>
             <div className="bo1-aya-passport-actions">
               {state.kind === "error" && (
                 <button
                   type="button"
                   onClick={() => setAttempt((value) => value + 1)}
                 >
-                  Réessayer
+                  Try Again
                 </button>
               )}
               <button type="button" onClick={onClose}>
-                Retour au dressing
+                Back to My Wardrobe
               </button>
             </div>
           </div>
@@ -201,7 +202,7 @@ export default function BO1AyaDigitalGarmentPassport({
           <div className="bo1-aya-passport-content">
             <section
               className="bo1-aya-passport-identity"
-              aria-label="Identité du vêtement"
+              aria-label="Item details"
             >
               <div className="bo1-aya-passport-photo">
                 {imagePath && !photoMissing ? (
@@ -213,25 +214,24 @@ export default function BO1AyaDigitalGarmentPassport({
                 ) : (
                   <div className="bo1-aya-passport-photo-fallback">
                     <Shirt aria-hidden="true" />
-                    <span>Photographie indisponible</span>
+                    <span>Photo unavailable</span>
                   </div>
                 )}
               </div>
               <div className="bo1-aya-passport-identity-copy">
                 <span className="bo1-aya-passport-kicker">
-                  Pièce du dressing
+                  Wardrobe item
                 </span>
                 <h3>{name}</h3>
-                <p>Les informations de votre dressing, réunies au même endroit.</p>
+                <p>Everything about your item, in one place.</p>
                 {fashionReview && bo1AyaFashionReviewValid(fashionReview) && fashionReview.garment_id === activeId && fashionReview.status === "consumed" ?
-                  <p>Collection confirmée : {bo1AyaRoomLabel(fashionReview.final_corner!)}</p> :
-                  <p>{fashionReview === null ? "Aucun classement Fashion confirmé." : "Classement Fashion non vérifié dans cette vue."}</p>}
-                <details className="bo1-aya-passport-index"><summary>État de la recherche visuelle</summary>
-                  <span>Indexation déclarée dans SQLite</span>
+                  <p>Confirmed collection: {bo1AyaRoomLabel(fashionReview.final_corner!)}</p> :
+                  <p>{fashionReview === null ? "No collection has been confirmed yet." : "This item's collection has not been verified."}</p>}
+                <details className="bo1-aya-passport-index"><summary>Visual search availability</summary>
+                  <span>Recorded search status</span>
                   <strong>{indexingLabels[garment.indexing_status]}</strong>
                   <small>
-                    Ce statut ne vérifie pas la présence actuelle du vecteur
-                    dans Qdrant.
+                    This status may not reflect the item's current search availability.
                   </small>
                 </details>
               </div>
@@ -241,8 +241,8 @@ export default function BO1AyaDigitalGarmentPassport({
               aria-labelledby={`${titleId}-attributes`}
             >
               <div className="bo1-aya-passport-section-head">
-                <span>01 / Identité</span>
-                <h3 id={`${titleId}-attributes`}>Attributs enregistrés</h3>
+                <span>01 / Your Item</span>
+                <h3 id={`${titleId}-attributes`}>Saved attributes</h3>
               </div>
               <dl className="bo1-aya-passport-grid">
                 {fields.map((field) => (
@@ -253,44 +253,43 @@ export default function BO1AyaDigitalGarmentPassport({
                     <dt>{field.label}</dt>
                     <dd>{field.value}</dd>
                     {field.state === "unknown" ? (
-                      <small>À renseigner</small>
+                      <small>Not provided</small>
                     ) : field.provenance === "confirmed" ? (
-                      <small>Validé lors de l’enregistrement</small>
+                      <small>Confirmed when added</small>
                     ) : field.provenance === "predicted" ? (
-                      <small>Prédiction à vérifier</small>
+                      <small>Suggested — please review</small>
                     ) : (
-                      <small>Provenance non renseignée</small>
+                      <small>Source not recorded</small>
                     )}
                   </div>
                 ))}
               </dl>
             </section>
-            <details className="bo1-ux-advanced"><summary>Dates et passeport numérique</summary><section
+            <details className="bo1-ux-advanced"><summary>Dates and item history</summary><section
               className="bo1-aya-passport-section"
               aria-labelledby={`${titleId}-lifecycle`}
             >
               <div className="bo1-aya-passport-section-head">
-                <span>02 / Repères</span>
-                <h3 id={`${titleId}-lifecycle`}>Dates disponibles</h3>
+                <span>02 / At a Glance</span>
+                <h3 id={`${titleId}-lifecycle`}>Item Dates</h3>
               </div>
               <dl className="bo1-aya-passport-dates">
                 <div>
-                  <dt>Ajout</dt>
-                  <dd>{added ?? "Date non disponible"}</dd>
+                  <dt>Added</dt>
+                  <dd>{added ?? "Date unavailable"}</dd>
                 </div>
                 <div>
-                  <dt>Dernière modification enregistrée</dt>
-                  <dd>{updated ?? "Date non disponible"}</dd>
+                  <dt>Last updated</dt>
+                  <dd>{updated ?? "Date unavailable"}</dd>
                 </div>
               </dl>
               <p>
-                Le détail des changements précédents n’est pas enregistré dans
-                ce passeport.
+                Earlier changes are not recorded in this item history.
               </p>
             </section>
             </details>
             {activeId && (
-              <details className="bo1-ux-advanced"><summary>Articles similaires à cette pièce</summary>
+              <details className="bo1-ux-advanced"><summary>Similar items</summary>
               <BO1AyaPassportVisualFingerprint
                 garmentId={activeId}
                 indexingStatus={garment.indexing_status}
@@ -300,14 +299,14 @@ export default function BO1AyaDigitalGarmentPassport({
               </details>
             )}
             <div className="bo1-aya-passport-actions">
-              {onArrange && <button type="button" onClick={() => onArrange(garment)}>Ranger dans une collection</button>}
-              {onTryOn && garment.image_url && <button type="button" onClick={() => onTryOn(garment)}>Essayer cette pièce</button>}
-              {onDelete && <button type="button" onClick={() => onDelete(garment)}>Retirer du dressing</button>}
+              {onArrange && <button type="button" onClick={() => onArrange(garment)}>Choose a Collection</button>}
+              {onTryOn && garment.image_url && <button type="button" onClick={() => onTryOn(garment)}>Try This On</button>}
+              {onDelete && <button type="button" onClick={() => onDelete(garment)}>Remove from Wardrobe</button>}
               <button
                 type="button"
                 onClick={() => onOpenExistingActions(garment)}
               >
-                Autres actions et recherche similaire
+                More Actions & Similar Items
               </button>
               {onAskAya && (
                 <button
@@ -317,11 +316,11 @@ export default function BO1AyaDigitalGarmentPassport({
                   onClick={() => onAskAya(garment)}
                 >
                   <Sparkles size={16} aria-hidden="true" />
-                  Demander à Aya
+                  Ask My Stylist ✨
                 </button>
               )}
               <button type="button" onClick={onClose}>
-                Fermer le passeport
+                Close Details
               </button>
             </div>
           </div>

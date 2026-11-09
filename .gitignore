@@ -208,3 +208,27 @@ ai/bo1_aya/bo1_aya_models/**/*.bin.index.json
 # BO1 exploratory Colab notebooks retained locally, excluded from GitHub
 /bo1_aya_Single_Image_Garment_3D_Exploration (1).ipynb
 /bo1_aya_Single_Image_Garment_3D_Exploration_CORRIGE.ipynb
+
+# BO1 Fashion Studio generated 3D assets (keep sources/configs/documentation)
+/ai/bo1_aya/**/bo1_aya_3d_studio/
+/ai/bo1_aya/bo1_aya_models/**/*.glb
+/ai/bo1_aya/bo1_aya_models/**/*.gltf
+
+# BO1 exported reconstruction archives (retain existing source/config files)
+/ai/bo1_aya/bo1_aya_models/**/*.zip
+
+# BO1 V9-X reference: binary/embedded assets stay local; retain metadata/docs
+/ai/bo1_aya/bo1_aya_models/BO1_AYA_COMPLETE_MODEL/*.png
+/ai/bo1_aya/bo1_aya_models/BO1_AYA_COMPLETE_MODEL/*.html
+
+# BO1 local experiments, personal outputs and model payloads (never integration source)
+/ai/bo1_aya/outputs/
+/ai/bo1_aya/scratch/
+/ai/bo1_aya/BO1_AYA_*.zip
+/ai/bo1_aya/bo1_aya_fashion_http_*/
+/ai/bo1_aya/bo1_aya_triposr_v9_full_deploy/dependencies/
+/ai/bo1_aya/bo1_aya_triposr_v9_full_deploy/ai/
+/frontend/bo1_aya_copy_audit/bo1_aya_browser_results/
+/frontend/bo1_aya_copy_audit/*.json
+/frontend/bo1_aya_copy_audit/*.txt
+*.pyd

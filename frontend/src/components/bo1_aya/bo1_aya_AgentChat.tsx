@@ -11,6 +11,7 @@ import type {
 } from "../../types/bo1_aya_types"
 import type { BO1AyaButtonProps } from "./bo1_aya_WardrobeCard"
 import BO1AyaMarkdownView from "./bo1_aya_MarkdownView"
+import { customerText } from "../../services/bo1_aya_englishCopy"
 import type { BO1AyaPassportAyaTarget } from "./bo1_aya_passportAyaContextPolicy"
 import {
   bo1AyaChatPlaceholder,
@@ -159,7 +160,7 @@ export default function BO1AyaAgentChat({
       // The server re-validates ownership on every turn — this is a hint only.
       const response = await bo1AyaWardrobeApi.chat(
         session,
-        message,
+        `${message}\n\nPlease reply in English using clear, customer-friendly language. Keep every safety and confirmation requirement unchanged.`,
         sentTarget.id,
       )
       if (
@@ -172,7 +173,9 @@ export default function BO1AyaAgentChat({
       onGallerySelection(targetIsCurrent() ? response.gallery_selection ?? null : null, session, requestId)
       setMessages((old) => [...old, { from: "agent", text: targetIsCurrent()
         ? response.message
-        : `Réponse à la demande précédente (la sélection a changé) :\n\n${response.message}` }])
+        : `Reply to your previous question (your selection has changed):
+
+${response.message}` }])
       if (
         response.status === "awaiting_confirmation" &&
         response.confirmation
@@ -192,16 +195,16 @@ export default function BO1AyaAgentChat({
             !(verified.status === "expired" && verified.garment_id === target))
         ) {
           setError(
-            "La confirmation n’est pas active pour ce vêtement et cette session.",
+            "This confirmation is not active for the selected item and conversation.",
           )
         } else {
           setPending(verified)
           localStorage.setItem(pendingKey, id)
         }
       } else if (!targetIsCurrent())
-        setError("La sélection a changé pendant la réponse. Posez votre question sur la sélection actuelle.")
+        setError("Your selection changed while Aya was replying. Ask about your current item.")
       else if (response.status === "failed")
-        setError(response.message || "L’agent BO1 n’a pas terminé la demande.")
+        setError(customerText(response.message, "Aya could not finish your request. Please try again."))
       await onWardrobeChanged()
     } catch (failure) {
       if (!responseReceived) onGallerySelection(null, session, requestId)
@@ -209,7 +212,7 @@ export default function BO1AyaAgentChat({
         setError(
           failure instanceof Error
             ? failure.message
-            : "Conversation indisponible",
+            : "Aya is temporarily unavailable",
         )
     } finally {
       if (mounted.current && activeRequest.current === requestId) {
@@ -236,7 +239,7 @@ export default function BO1AyaAgentChat({
           current.garment_id === pending.garment_id
         )
       )
-        throw new Error("Cette confirmation n’est plus active.")
+        throw new Error("This confirmation is no longer active.")
       const outcome = await bo1AyaWardrobeApi.decide(
         pending.confirmation_id,
         session,
@@ -244,14 +247,14 @@ export default function BO1AyaAgentChat({
       )
       setMessages((old) => [
         ...old,
-        { from: "agent", text: `${outcome.status}: ${outcome.message}` },
+        { from: "agent", text: customerText(outcome.message, "Your decision was received. Check your wardrobe for the latest status.") },
       ])
       setPending(null)
       localStorage.removeItem(pendingKey)
       await onWardrobeChanged()
     } catch (failure) {
       setError(
-        failure instanceof Error ? failure.message : "Décision impossible",
+        failure instanceof Error ? failure.message : "Unable to save your decision",
       )
     } finally {
       setBusy(false)
@@ -264,7 +267,7 @@ export default function BO1AyaAgentChat({
         <Sparkles />
         <div>
           <h3>Aya</h3>
-          <p>Votre dressing, vos envies, notre conversation.</p>
+          <p>Your wardrobe. Your style. Let's talk.</p>
         </div>
       </div>
       <div className="messages" aria-live="polite">
@@ -276,9 +279,9 @@ export default function BO1AyaAgentChat({
             }`}
           >
             <strong style={{ display: "block", marginBottom: "4px" }}>
-              {message.from === "user" ? "Vous" : "Aya"}
+              {message.from === "user" ? "You" : "Aya"}
             </strong>
-            <BO1AyaMarkdownView content={message.text} />
+            <BO1AyaMarkdownView content={message.from === "user" ? message.text : customerText(message.text, "Aya's reply is not available in English. Please ask again in English. Check your wardrobe and any pending confirmation for the latest status.")} />
           </div>
         ))}
       </div>
@@ -286,11 +289,11 @@ export default function BO1AyaAgentChat({
         <div className="panel" role="alert">
           <strong>
             {pending.status === "expired"
-              ? "Confirmation expirée"
-              : "Confirmation authentifiée requise"}
+              ? "Confirmation expired"
+              : "Please confirm your decision"}
           </strong>
           <p>
-            Vêtement :{" "}
+            Item:{" "}
             <strong>
               {pendingGarment
                 ? [
@@ -300,28 +303,28 @@ export default function BO1AyaAgentChat({
                       ? `· style ${pendingGarment.metadata.style}`
                       : null,
                     pendingGarment.metadata.season
-                      ? `· saison ${pendingGarment.metadata.season}`
+                      ? `· season ${pendingGarment.metadata.season}`
                       : null,
                   ]
                     .filter(Boolean)
                     .join(" ")
-                : "Vêtement sélectionné"}
+                : "Selected item"}
             </strong>
           </p>
-          <p>Expiration : {new Date(pending.expires_at).toLocaleString()}</p>
-          <p>Une réponse « oui » dans le chat ne confirme rien.</p>
+          <p>Expires: {new Date(pending.expires_at).toLocaleString()}</p>
+          <p>A chat reply does not approve this action. Use the confirmation buttons below.</p>
           {pending.status === "pending" &&
             new Date(pending.expires_at).getTime() > Date.now() && (
               <div className="modal-actions">
                 <Button disabled={busy} onClick={() => void decide("approve")}>
-                  Confirmer le retrait
+                  Confirm Removal
                 </Button>
                 <Button
                   disabled={busy}
                   variant="outline"
                   onClick={() => void decide("reject")}
                 >
-                  Conserver cette pièce
+                  Keep This Item
                 </Button>
               </div>
             )}
@@ -331,13 +334,13 @@ export default function BO1AyaAgentChat({
             onClick={() => void decide("cancel")}
           >
             {pending.status === "expired"
-              ? "Clôturer la demande expirée"
-              : "Annuler"}
+              ? "Close Expired Request"
+              : "Cancel"}
           </Button>
         </div>
       )}
-      {error && <p role="alert">{error}</p>}
-      {busy && <p role="status">Aya est en train de répondre…</p>}
+      {error && <p role="alert">{customerText(error)}</p>}
+      {busy && <p role="status">Aya is replying…</p>}
       <div className="chat-input">
         {ayaTarget && !pending && (
           <div
@@ -349,7 +352,7 @@ export default function BO1AyaAgentChat({
             {onClearTarget && (
               <button
                 type="button"
-                aria-label="Retirer le contexte du vêtement"
+                aria-label="Remove item context"
                 onClick={onClearTarget}
               >
                 <X aria-hidden="true" />
@@ -371,7 +374,7 @@ export default function BO1AyaAgentChat({
           disabled={busy || Boolean(pending) || !text.trim()}
           onClick={() => void send()}
         >
-          <Send /> Envoyer
+          <Send /> Send
         </Button>
       </div>
     </div>

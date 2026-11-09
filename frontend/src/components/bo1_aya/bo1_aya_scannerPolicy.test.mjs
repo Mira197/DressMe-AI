@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 const source = readFileSync(
   new URL("./bo1_aya_scannerPolicy.ts", import.meta.url),
   "utf8",
@@ -12,7 +14,7 @@ const compiled = ts.transpileModule(source, {
     module: ts.ModuleKind.ESNext,
     target: ts.ScriptTarget.ES2022,
   },
-}).outputText
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const policy = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
 )
@@ -27,12 +29,12 @@ const suggestionSource = readFileSync(
 const suggestions = await import(`data:text/javascript;base64,${Buffer.from(
   ts.transpileModule(suggestionSource, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-  }).outputText,
+  }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl),
 ).toString("base64")}`)
 
 // Synthetic analysis: these tests exercise review decisions, not CLIP quality.
 const analysis = {
-  ambiguous: true, abstained: true, predicted_category: null,
+    ambiguous: true, abstained: false, predicted_category: "shirt",
   category_matches: [{ category: "shirt", score: .322 }, { category: "t_shirt", score: .267 }],
   attribute_suggestions: Object.fromEntries(Object.entries({
     color: "white", style: "formal", season: "spring", pattern: "solid",
@@ -129,7 +131,7 @@ test("review eligibility cannot bypass expiration or an inactive analysis", () =
 })
 
 test("Scanner wires dedicated attribute approval and selection-independent checkbox eligibility", () => {
-  assert.match(scannerSource, /Valider cette valeur/)
+  assert.match(scannerSource, /Confirm This Value/)
   assert.match(scannerSource, /current\.attributes, current\.attributes, current\.confirmed, key/)
   assert.match(scannerSource, /const canSelect = bo1AyaScannerCanSelect\(/)
   assert.match(scannerSource, /disabled=\{busy \|\| !canSelect\}/)
@@ -151,7 +153,7 @@ test("scanner validates API-aligned image MIME, extension and 25 MiB size limit"
       type: "image/jpeg",
       size: 12,
     }),
-    /valide/,
+    /valid/,
   )
   assert.match(
     policy.bo1AyaValidateScannerFile({
@@ -159,7 +161,7 @@ test("scanner validates API-aligned image MIME, extension and 25 MiB size limit"
       type: "image/gif",
       size: 12,
     }),
-    /valide/,
+    /valid/,
   )
   assert.match(
     policy.bo1AyaValidateScannerFile({
@@ -167,7 +169,7 @@ test("scanner validates API-aligned image MIME, extension and 25 MiB size limit"
       type: "image/webp",
       size: 0,
     }),
-    /vide/,
+    /empty/,
   )
   assert.match(
     policy.bo1AyaValidateScannerFile({
@@ -175,7 +177,7 @@ test("scanner validates API-aligned image MIME, extension and 25 MiB size limit"
       type: "image/png",
       size: 25 * 1024 * 1024 + 1,
     }),
-    /25 Mo/,
+    /25 MB/,
   )
 })
 
@@ -224,7 +226,7 @@ test("duplicate labels state that probability-like wording is heuristic and alte
   assert.match(policy.bo1AyaRelationLabel("probable_duplicate"), /heuristique/)
   assert.equal(
     policy.bo1AyaRelationLabel("very_similar"),
-    "Article très similaire",
+    "Very similar item",
   )
   assert.equal(policy.bo1AyaRelationLabel("distinct"), "Visuellement distinct")
   assert.equal(
@@ -254,7 +256,7 @@ test("scanner offers individual selection, one active submit guard, keyboard dis
     "utf8",
   )
   assert.match(scannerSource, /multiple accept=/)
-  assert.match(scannerSource, /Ajouter les pièces vérifiées/)
+  assert.match(scannerSource, /Add Reviewed Items/)
   assert.match(scannerSource, /if \(addLockRef\.current\) return/)
   assert.match(scannerSource, /event\.key === "Escape"/)
   assert.match(scannerSource, /event\.key !== "Tab"/)

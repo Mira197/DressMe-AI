@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("./bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 const source = readFileSync(
   new URL("./bo1_aya_wardrobeApi.ts", import.meta.url),
   "utf8",
@@ -16,7 +18,7 @@ const policyCompiled = ts.transpileModule(policySource, {
     module: ts.ModuleKind.ESNext,
     target: ts.ScriptTarget.ES2022,
   },
-}).outputText
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const policyUrl = `data:text/javascript;base64,${Buffer.from(policyCompiled).toString("base64")}`
 const compiled = ts
   .transpileModule(source, {
@@ -25,10 +27,38 @@ const compiled = ts
       target: ts.ScriptTarget.ES2022,
     },
   })
-  .outputText.replace("./bo1_aya_insightsPolicy", policyUrl)
+  .outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl).replace("./bo1_aya_insightsPolicy", policyUrl)
+  .replace("../components/bo1_aya/bo1_aya_studio3dPolicy", `data:text/javascript;base64,${Buffer.from(ts.transpileModule(readFileSync(new URL("../components/bo1_aya/bo1_aya_studio3dPolicy.ts", import.meta.url), "utf8"), {compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)).toString("base64")}`)
 const api = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
 )
+
+test("server errors keep their status and diagnostic detail while customer copy is English", async () => {
+  globalThis.fetch=async()=>Response.json({detail:"Erreur SQLite: vêtement indisponible"},{status:409})
+  await assert.rejects(()=>api.bo1AyaWardrobeApi.getGarment("11111111-1111-4111-8111-111111111111"),error=>{
+    assert.equal(error.status,409)
+    assert.match(error.message,/current status/)
+    assert.equal(error.technicalDetail,"Erreur SQLite: vêtement indisponible")
+    return true
+  })
+})
+
+test("active garment conflicts expose the owner-scoped existing garment id", async () => {
+  globalThis.fetch = async () =>
+    Response.json(
+      { detail: "active garment already exists (11111111-1111-4111-8111-111111111111); confirmed attributes differ" },
+      { status: 409 },
+    )
+  await assert.rejects(
+    () => api.bo1AyaWardrobeApi.confirmAdd("draft-1", { category: "shirt" }),
+    error => {
+      assert.equal(error.status, 409)
+      assert.equal(error.existingGarmentId, "11111111-1111-4111-8111-111111111111")
+      assert.match(error.message, /already in your wardrobe/)
+      return true
+    },
+  )
+})
 
 test("paginated wardrobe refresh forwards its abort signal to every page", async () => {
   const controller = new AbortController()
@@ -50,21 +80,21 @@ test("Insights API uses the real season route and surfaces server or schema erro
   }
   await assert.rejects(
     api.bo1AyaWardrobeApi.getWardrobeInsights("winter"),
-    /Insights unavailable/,
+    /temporarily unavailable/,
   )
   assert.match(calls[0][0], /\/wardrobe\/insights\?season=winter$/)
   assert.equal(calls[0][1].signal, undefined)
   globalThis.fetch = async () => Response.json({ dna: { total_unique: NaN } })
   await assert.rejects(
     api.bo1AyaWardrobeApi.getWardrobeInsights(),
-    /Statistiques BO1 incohérentes/,
+    /could not verify your wardrobe overview/,
   )
   globalThis.fetch = async () => {
     throw new Error("offline")
   }
   await assert.rejects(
     api.bo1AyaWardrobeApi.getWardrobeInsights(),
-    /API BO1 inaccessible/,
+    /could not connect/,
   )
 })
 
@@ -97,7 +127,7 @@ test("network failure never falls back to fictitious garments", async () => {
   }
   await assert.rejects(
     api.bo1AyaWardrobeApi.listGarments(),
-    /API BO1 inaccessible/,
+    /could not connect/,
   )
 })
 
@@ -106,7 +136,7 @@ test("empty wardrobe and HTTP errors remain explicit", async () => {
   assert.deepEqual(await api.bo1AyaWardrobeApi.listGarments(), [])
   globalThis.fetch = async () =>
     Response.json({ detail: "API disabled" }, { status: 403 })
-  await assert.rejects(api.bo1AyaWardrobeApi.listGarments(), /API disabled/)
+  await assert.rejects(api.bo1AyaWardrobeApi.listGarments(), /do not have access/)
 })
 
 test("image analysis sends raw bytes and reviewed add has no user_id", async () => {
@@ -168,7 +198,7 @@ test("image analysis sends raw bytes and reviewed add has no user_id", async () 
       api.bo1AyaWardrobeApi.analyzeImage(
         new File(["x"], "bad.txt", { type: "text/plain" }),
       ),
-    /JPEG, PNG ou WEBP/,
+    /JPEG, PNG, or WEBP/,
   )
 })
 
@@ -352,9 +382,8 @@ test("Phase 6D: chat sends selected_garment_id when valid and propagates HTTP 40
     (err) => {
       assert.ok(err instanceof api.BO1AyaApiError)
       assert.equal(err.status, 404)
-      assert.equal(err.message, "Garment not found")
+      assert.equal(err.message, "We could not find this item or request. Refresh and try again.")
       return true
     },
   )
 })
-

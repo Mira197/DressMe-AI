@@ -1,5 +1,5 @@
 export function bo1AyaSeasonLabel(value: string): string {
-  return value === "all_seasons" ? "All Seasons / Toutes saisons" : value
+  return value === "all_seasons" ? "All Seasons" : value
 }
 
 export function bo1AyaSeasonMatches(

@@ -1,3 +1,4 @@
+import { customerText } from "../services/bo1_aya_englishCopy"
 import {
   useCallback,
   useEffect,
@@ -18,6 +19,7 @@ import BO1AyaWardrobeCard, {
   type BO1AyaIconButtonProps,
 } from "../components/bo1_aya/bo1_aya_WardrobeCard"
 import BO1AyaAddPieceFlow from "../components/bo1_aya/bo1_aya_AddPieceFlow"
+import BO1AyaFashionStudio3D from "../components/bo1_aya/bo1_aya_FashionStudio3D"
 import BO1AyaWardrobeNavigation from "../components/bo1_aya/bo1_aya_WardrobeNavigation"
 import BO1AyaWardrobeToolbar from "../components/bo1_aya/bo1_aya_WardrobeToolbar"
 import BO1AyaFloatingAssistant from "../components/bo1_aya/bo1_aya_AyaFloatingAssistant"
@@ -50,7 +52,7 @@ import {
   type BO1AyaPassportAyaTarget,
 } from "../components/bo1_aya/bo1_aya_passportAyaContextPolicy"
 
-type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner"
+type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner" | "my-3d-closet"
 const BO1AyaImmersiveWardrobe3D = lazy(() => import("../components/bo1_aya/bo1_aya_ImmersiveWardrobe3D"))
 type TryOnItem = { name: string; image: string; details?: string }
 type SharedUI = {
@@ -104,6 +106,9 @@ function view(item: BO1AyaGarment): BO1AyaCardItem {
   }
 }
 
+// In-memory round-trip state only; no saved item data or browser storage changes.
+let closetReturnState: { query: string; category: string; color: string; season: string; tab: string; viewMode: "classic" | "gallery" | "insights" | "immersive" | "fashion" | "studio3d" } | null = null
+
 export default function BO1AyaWardrobePage({
   saved,
   navigate,
@@ -114,13 +119,15 @@ export default function BO1AyaWardrobePage({
   const { Button, IconButton, Modal, PageTitle, Empty } = ui
   const { items, loading, error, refresh } = useBO1AyaWardrobe()
   const wardrobe = items.map(view)
-  const [query, setQuery] = useState("")
-  const [category, setCategory] = useState("All")
-  const [color, setColor] = useState("All")
-  const [season, setSeason] = useState("All")
-  const [tab, setTab] = useState("All Items")
-  const [viewMode, setViewMode] = useState<"classic" | "gallery" | "insights" | "immersive" | "fashion">(
-    "classic",
+  const [returnState] = useState(() => closetReturnState)
+  useEffect(() => { closetReturnState = null }, [])
+  const [query, setQuery] = useState(returnState?.query ?? "")
+  const [category, setCategory] = useState(returnState?.category ?? "All")
+  const [color, setColor] = useState(returnState?.color ?? "All")
+  const [season, setSeason] = useState(returnState?.season ?? "All")
+  const [tab, setTab] = useState(returnState?.tab ?? "All Items")
+  const [viewMode, setViewMode] = useState<"classic" | "gallery" | "insights" | "immersive" | "fashion" | "studio3d">(
+    returnState?.viewMode ?? "classic",
   )
   const [insightsRevision, setInsightsRevision] = useState(0)
   const refreshWardrobe = useCallback(async () => {
@@ -128,6 +135,7 @@ export default function BO1AyaWardrobePage({
     setInsightsRevision((value) => value + 1)
   }, [refresh])
   const [scannerOpen, setScannerOpen] = useState(false)
+  const [fashionUpdate, setFashionUpdate] = useState<{id: string; token: string} | null>(null)
   const [arrangeQueue, setArrangeQueue] = useState<string[]>([])
   const [fashionPending, setFashionPending] = useState(false)
   const [fashionAssignments, setFashionAssignments] = useState(new Map<string, BO1AyaFashionReview | null>())
@@ -239,37 +247,41 @@ export default function BO1AyaWardrobePage({
     setChatOpen(true)
     const desc = [
       item.category,
-      `couleur ${item.color}`,
-      `saison ${bo1AyaSeasonLabel(item.season)}`,
+      `color ${item.color}`,
+      `season ${bo1AyaSeasonLabel(item.season)}`,
     ]
       .filter(Boolean)
       .join(", ")
     setChatPrompt(
-      `Je souhaite supprimer ce vêtement de mon dressing : ${item.name} (${desc}). Demande une confirmation sécurisée.`,
+      `I would like to remove this item from my wardrobe: ${item.name} (${desc}). Please request explicit confirmation.`,
     )
   }
 
   return (
     <div className="page bo1-ux">
       <PageTitle
-        eyebrow="AYA · VOTRE DRESSING PERSONNEL"
-        title="Les pièces qui vous ressemblent."
-        subtitle="Retrouvez vos essentiels. Faites de la place à vos envies."
+        eyebrow="AYA · YOUR PERSONAL WARDROBE"
+        title="The pieces that feel like you."
+        subtitle="Find your favorites. Make room for something new."
         action={
-          <Button onClick={() => setScannerOpen(true)}><Plus /> Ajouter une pièce</Button>
+          <Button onClick={() => setScannerOpen(true)}><Plus /> Add an Item</Button>
         }
       />
-      <BO1AyaWardrobeNavigation value={viewMode} onChange={setViewMode}
+      <BO1AyaWardrobeNavigation value={viewMode} onChange={setViewMode} onCloset={() => {
+        closetReturnState = { query, category, color, season, tab, viewMode }
+        navigate("my-3d-closet")
+      }}
         onOutfits={() => { setViewMode("classic"); setTab(t => t === "Outfits" ? "All Items" : "Outfits") }} />
-      <BO1AyaFashionUniverse items={items} active={viewMode === "fashion"} loading={loading} error={error}
-        target={arrangeTarget} onTargetDone={finishArrangement} onOpenArticle={setSelectedPassportId}
+      <BO1AyaFashionUniverse items={items} active={viewMode === "fashion"} loading={loading} error={error ? customerText(error) : null}
+        target={arrangeTarget} onTargetDone={finishArrangement} onOpenArticle={setSelectedPassportId} fashionUpdate={fashionUpdate}
         onReviewPendingChange={setFashionPending} onAssignmentsChange={setFashionAssignments} onRefreshWardrobe={refreshWardrobe}
         onAdd={() => setScannerOpen(true)} onAskAya={() => setChatOpen(true)} />
-      {fashionPending && viewMode !== "fashion" && <div className="bo1-ux-pending" role="status">Un rangement attend votre décision. <button type="button" onClick={() => setViewMode("fashion")}>Reprendre la proposition</button></div>}
+      {fashionPending && viewMode !== "fashion" && <div className="bo1-ux-pending" role="status">A collection choice needs your attention. <button type="button" onClick={() => setViewMode("fashion")}>Resume Suggestion</button></div>}
+      <BO1AyaFashionStudio3D active={viewMode === "studio3d"} />
       {viewMode === "classic" ? (
         <div className="wardrobe-layout">
           <section>
-            {tab === "Outfits" && <div className="bo1-ux-section-head"><h2>Mes tenues enregistrées</h2><Button variant="ghost" onClick={() => setTab("All Items")}>Revenir aux pièces</Button></div>}
+            {tab === "Outfits" && <div className="bo1-ux-section-head"><h2>Saved Outfits</h2><Button variant="ghost" onClick={() => setTab("All Items")}>Back to My Items</Button></div>}
             {tab === "Outfits" ? (
               <div className="saved-grid">
                 {saved.length ? (
@@ -288,11 +300,11 @@ export default function BO1AyaWardrobePage({
                   ))
                 ) : (
                   <Empty
-                    title="Vos tenues vous attendent"
-                    copy="Retrouvez ici les tenues enregistrées depuis les autres espaces DressMe."
+                    title="Your Outfits, Ready When You Are"
+                    copy="Find outfits saved from across DressMe here."
                     action={
                       <Button onClick={() => navigate("stylist")}>
-                        Découvrir mon styliste
+                        Meet Your Stylist
                       </Button>
                     }
                   />
@@ -308,17 +320,17 @@ export default function BO1AyaWardrobePage({
                   onImage={file => void runSearch(() => bo1AyaWardrobeApi.searchImage(file))} />
                 {results && (
                   <Button variant="ghost" onClick={() => setResults(null)}>
-                    Effacer la recherche
+                    Clear Search
                   </Button>
                 )}
-                {searchBusy && <p role="status">Recherche en cours…</p>}
+                {searchBusy && <p role="status">Searching…</p>}
                 {searchError && <p role="alert">{searchError}</p>}
                 {loading ? (
-                  <p role="status">Chargement de vos pièces…</p>
+                  <p role="status">Loading your items…</p>
                 ) : error ? (
                   <div role="alert">
-                    <p>{error}</p>
-                    <Button onClick={() => void refresh()}>Réessayer</Button>
+                    <p>{customerText(error)}</p>
+                    <Button onClick={() => void refresh()}>Try Again</Button>
                   </div>
                 ) : filtered.length ? (
                   <div className="garment-grid">
@@ -329,7 +341,7 @@ export default function BO1AyaWardrobePage({
                           favorite={false}
                           onFavorite={() =>
                             notify(
-                              "Favorites are not yet stored by the BO1 API.",
+                              "Saving favorites is not available yet.",
                             )
                           }
                           onOpen={() => setSelectedPassportId(item.id)}
@@ -348,7 +360,7 @@ export default function BO1AyaWardrobePage({
                           IconButton={IconButton}
                         />
                         {score(item.id) !== undefined && (
-                          <details className="bo1-ux-advanced"><summary>Détails de la recherche</summary><small>Similarité cosinus : {score(item.id)?.toFixed(3)} (pas une probabilité)</small></details>
+                          <details className="bo1-ux-advanced"><summary>Search Details</summary><small>Visual match score: {score(item.id)?.toFixed(3)} (not a measure of certainty)</small></details>
                         )}
                       </div>
                     ))}
@@ -357,13 +369,13 @@ export default function BO1AyaWardrobePage({
                   <Empty
                     title={
                       wardrobe.length === 0
-                        ? "Votre dressing commence ici"
-                        : "Aucune pièce ne correspond"
+                        ? "Your Wardrobe Starts Here"
+                        : "No Matching Items"
                     }
                     copy={
                       wardrobe.length === 0
-                        ? "Ajoutez la photo d’une première pièce pour commencer."
-                        : "Essayez une autre recherche ou modifiez les filtres."
+                        ? "Add your first item photo to get started."
+                        : "Try a different search or adjust your filters."
                     }
                     action={
                       <Button
@@ -375,7 +387,7 @@ export default function BO1AyaWardrobePage({
                           setResults(null)
                         }}
                       >
-                        Réinitialiser les filtres
+                        Reset Filters
                       </Button>
                     }
                   />
@@ -385,20 +397,20 @@ export default function BO1AyaWardrobePage({
           </section>
 
         </div>
-      ) : viewMode === "fashion" ? null : viewMode === "insights" ? (
+      ) : viewMode === "fashion" || viewMode === "studio3d" ? null : viewMode === "insights" ? (
         <BO1AyaWardrobeInsights revision={insightsRevision} />
       ) : loading ? (
-        <p role="status">Chargement de vos pièces…</p>
+        <p role="status">Loading your items…</p>
       ) : error ? (
         <div role="alert">
-          <p>{error}</p>
-          <Button onClick={() => void refresh()}>Réessayer</Button>
+          <p>{customerText(error)}</p>
+          <Button onClick={() => void refresh()}>Try Again</Button>
         </div>
       ) : viewMode === "immersive" ? (
         <BO1Aya3DBoundary fallback={<BO1Aya3DFallback garments={items}
-          reason="La scène 3D n’a pas pu être chargée." onReturnToClassic={() => setViewMode("classic")}
+          reason="We could not load the 3D scene." onReturnToClassic={() => setViewMode("classic")}
           onOpenPassport={setSelectedPassportId} />}>
-          <Suspense fallback={<p role="status">Chargement du mode immersif…</p>}>
+          <Suspense fallback={<p role="status">Loading your immersive view…</p>}>
             <BO1AyaImmersiveWardrobe3D garments={items} paused={selectedPassportId !== null}
               onOpenPassport={setSelectedPassportId} onReturnToClassic={() => setViewMode("classic")} />
           </Suspense>
@@ -419,7 +431,16 @@ export default function BO1AyaWardrobePage({
           Button={Button} ayaTarget={ayaTarget} onClearTarget={() => setAyaTarget(null)} />
       </BO1AyaFloatingAssistant>
       {scannerOpen && <BO1AyaAddPieceFlow Button={Button} onClose={() => setScannerOpen(false)}
-        onAdded={refreshWardrobe} onArrange={arrange} imageUrl={bo1AyaWardrobeApi.imageUrl} />}
+        onViewSaved={async id => {
+          const current = await bo1AyaWardrobeApi.getGarment(id)
+          const active = await bo1AyaWardrobeApi.listGarments()
+          if (!active.some(item => item.metadata.garment_id === id))
+            throw new Error("This item is no longer in your active wardrobe. Refresh and try again.")
+          await refreshWardrobe()
+          setQuery(""); setCategory("All"); setColor("All"); setSeason("All"); setTab("All Items")
+          setViewMode("classic"); setDetail(view(current)); setScannerOpen(false)
+        }}
+        onAdded={refreshWardrobe} onFashionConfirmed={id => setFashionUpdate({id, token: crypto.randomUUID()})} imageUrl={bo1AyaWardrobeApi.imageUrl} />}
       {selectedPassportId && (
         <BO1AyaDigitalGarmentPassport
           key={selectedPassportId}
@@ -466,7 +487,7 @@ export default function BO1AyaWardrobePage({
             )}
             {detail.closure && <span>Closure: {detail.closure}</span>}
           </div>
-          <p>Les informations proviennent de votre fiche enregistrée.</p>
+          <p>These details come from your saved item.</p>
           <div className="modal-actions">
             <Button
               onClick={() =>
@@ -475,10 +496,10 @@ export default function BO1AyaWardrobePage({
                   : notify("This garment has no image for Virtual Try-On.")
               }
             >
-              Essayer cette pièce
+              Try This On
             </Button>
             <Button variant="outline" onClick={() => requestDelete(detail)}>
-              <Trash2 /> Retirer du dressing
+              <Trash2 /> Remove from Wardrobe
             </Button>
           </div>
           <Button
@@ -487,7 +508,7 @@ export default function BO1AyaWardrobePage({
               void runSearch(() => bo1AyaWardrobeApi.similar(detail.id))
             }
           >
-            Trouver des pièces similaires
+            Find Similar Items
           </Button>
         </Modal>
       )}

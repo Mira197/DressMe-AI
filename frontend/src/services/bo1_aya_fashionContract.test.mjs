@@ -7,10 +7,12 @@ import { spawnSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import { test } from "node:test"
 import ts from "typescript"
+
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("./bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
 const repo = fileURLToPath(new URL("../../../", import.meta.url))
 const python = fileURLToPath(new URL("../../../ai/bo1_aya/bo1_aya_venv/Scripts/python.exe", import.meta.url))
 const policySource = readFileSync(new URL("../components/bo1_aya/bo1_aya_fashionUniversePolicy.ts", import.meta.url), "utf8")
-const compiled = ts.transpileModule(policySource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
+const compiled = ts.transpileModule(policySource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 const policy = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`)
 // Invoke the SAME production mapping used by the hook, rather than handcrafting
 // a clean body that would miss runtime fields leaked by a prediction spread.

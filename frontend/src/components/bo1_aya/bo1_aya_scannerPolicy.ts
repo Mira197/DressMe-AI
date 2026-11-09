@@ -18,11 +18,11 @@ export function bo1AyaValidateScannerFile(
     !extensions ||
     !extensions.some((extension) => file.name.toLowerCase().endsWith(extension))
   ) {
-    return "Choisissez une image JPG, PNG ou WEBP valide."
+    return "Choose a valid JPEG, PNG, or WEBP image."
   }
-  if (file.size <= 0) return "Le fichier image est vide."
+  if (file.size <= 0) return "This image file is empty."
   if (file.size > BO1_AYA_SCANNER_MAX_FILE_BYTES)
-    return "L’image dépasse la limite de 25 Mo."
+    return "This image exceeds the 25 MB limit."
   return null
 }
 
@@ -102,7 +102,7 @@ export function bo1AyaRelationLabel(relation: string): string {
     case "probable_duplicate":
       return "Doublon probable (heuristique)"
     case "very_similar":
-      return "Article très similaire"
+      return "Very similar item"
     case "distinct":
       return "Visuellement distinct"
     default:

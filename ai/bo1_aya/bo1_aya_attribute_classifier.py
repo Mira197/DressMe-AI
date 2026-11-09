@@ -13,11 +13,12 @@ from typing import Sequence
 from PIL import Image
 
 from ai.bo1_aya.bo1_aya_clip_classifier import BO1ClipClassifier, _unit_vector
+from ai.bo1_aya.bo1_aya_article_policy import visual_attribute_applicable
 
 
 PROMPTS: dict[str, dict[str, tuple[str, ...]]] = {
     "color": {
-        name: (f"a photo of a {name} garment", f"a product photo of {name} clothing")
+        name: (f"a photo of a {name} fashion item", f"a product photo of a {name} item")
         for name in ("black", "white", "gray", "blue", "red", "beige", "brown", "green", "pink", "yellow", "purple", "orange")
     },
     "style": {
@@ -51,6 +52,10 @@ PROMPTS: dict[str, dict[str, tuple[str, ...]]] = {
         "open_front": ("an open-front garment without a closure", "open-front clothing"),
     },
 }
+PROMPTS["color"].update({
+    "gold": ("a product photo of a gold-colored fashion accessory", "a photo of an accessory with a golden appearance"),
+    "silver": ("a product photo of a silver-colored fashion accessory", "a photo of an accessory with a silvery appearance"),
+})
 
 SLEEVE_CATEGORIES = frozenset({"t_shirt", "shirt", "sweater", "sweatshirt", "jacket", "blazer", "coat", "dress"})
 CLOSURE_CATEGORIES = frozenset({"shirt", "sweater", "sweatshirt", "jacket", "blazer", "coat", "dress"})
@@ -99,8 +104,8 @@ def _pixel_color(r: int, g: int, b: int) -> str:
     return "pink"
 
 
-def foreground_color(path: Path) -> tuple[str, float] | None:
-    """Estimate garment color only when center pixels separate from border background."""
+def foreground_color(path: Path, *, category: str | None = None) -> tuple[str, float] | None:
+    """Estimate item color only when center pixels separate from border background."""
     with Image.open(path) as opened:
         image = opened.convert("RGB")
         image.thumbnail((128, 128))
@@ -111,6 +116,7 @@ def foreground_color(path: Path) -> tuple[str, float] | None:
     corners = [pixels[x, y] for x, y in ((0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1))]
     background = tuple(sorted(pixel[channel] for pixel in corners)[2] for channel in range(3))
     votes: Counter[str] = Counter()
+    chromatic_votes: Counter[str] = Counter()
     selected = 0
     total = 0
     for y in range(height // 8, height * 7 // 8, 2):
@@ -120,9 +126,22 @@ def foreground_color(path: Path) -> tuple[str, float] | None:
             if sum((channel - base) ** 2 for channel, base in zip((r, g, b), background)) < 55 ** 2:
                 continue
             selected += 1
-            votes[_pixel_color(r, g, b)] += 1
+            color_name = _pixel_color(r, g, b)
+            votes[color_name] += 1
+            if color_name not in ("black", "white", "gray"):
+                chromatic_votes[color_name] += 1
     if selected < max(12, total // 10) or not votes:
         return None
+
+    # For cosmetics (lipstick, lip gloss, nail polish), the product tint is often surrounded
+    # by a neutral casing or cap (black tube, silver wand, white lid). If a distinct chromatic
+    # hue is present on the product tip/body, it represents the product shade.
+    is_cosmetic = category in {"lipstick", "lip_gloss", "nail_polish"}
+    if is_cosmetic and chromatic_votes:
+        chroma_dominant, chroma_count = chromatic_votes.most_common(1)[0]
+        if chroma_count >= selected * 0.15 or chroma_count >= sum(chromatic_votes.values()) * 0.50:
+            return chroma_dominant, chroma_count / selected
+
     dominant, count = votes.most_common(1)[0]
     return dominant, count / selected
 
@@ -150,6 +169,10 @@ class BO1AttributeClassifier:
             return AttributeSuggestion(None, (), True, 0.0, "not_applicable")
         if attribute == "closure" and category not in CLOSURE_CATEGORIES:
             return AttributeSuggestion(None, (), True, 0.0, "not_applicable")
+        if not visual_attribute_applicable(attribute, category):
+            # Null/empty keeps existing API scalar contracts intact; only
+            # sleeves/closure may persist the literal not_applicable.
+            return AttributeSuggestion(None, (), True, 0.0, "clip_cosine")
         vector = _unit_vector(embedding, label="image embedding")
         text_vectors = self._text_vectors(attribute)
         expected = sum(len(templates) for templates in PROMPTS[attribute].values())
@@ -168,9 +191,30 @@ class BO1AttributeClassifier:
         confident = isfinite(margin) and margin >= MIN_MARGINS[attribute]
         method = "clip_cosine"
         if attribute == "color":
-            estimate = foreground_color(image_path) if image_path is not None else None
+            estimate = foreground_color(image_path, category=category) if image_path is not None else None
             # Never infer color from background-dominated pixels or CLIP alone.
-            confident = bool(confident and estimate and estimate[0] == top[0].value and estimate[1] >= 0.55)
+            top_matches = [m.value for m in top]
+            is_cosmetic = category in {"lipstick", "lip_gloss", "nail_polish"}
+            if is_cosmetic and estimate:
+                # In cosmetics, if the visible cosmetic hue appears in the top CLIP candidates
+                # and foreground analysis detects the shade, accept the product shade.
+                fg_color, fg_ratio = estimate
+                match_pos = top_matches.index(fg_color) if fg_color in top_matches else -1
+                if match_pos != -1 and fg_ratio >= 0.15:
+                    confident = True
+                    # If the chromatic product color was ranked #2 behind packaging neutral (e.g. black tube),
+                    # prioritize the actual product shade.
+                    if match_pos > 0:
+                        reordered = [top[match_pos]] + [m for i, m in enumerate(top) if i != match_pos]
+                        top = tuple(reordered)
+                else:
+                    confident = False
+            else:
+                confident = bool(confident and estimate and estimate[0] == top[0].value and estimate[1] >= 0.55)
+            if top[0].value in {"gold", "silver"}:
+                # RGB cannot prove a metallic finish or material. Even the
+                # real CLIP Top-1 appearance must be explicitly reviewed.
+                confident = False
             method = "clip_cosine_and_foreground"
         elif attribute == "season":
             # A season is often not visible in a single product photo.

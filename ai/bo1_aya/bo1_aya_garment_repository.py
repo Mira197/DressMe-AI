@@ -78,6 +78,39 @@ class GarmentRepository:
             raise GarmentConflict("garment_id or request_id already exists") from error
         return row
 
+    def restore_deleted_garment(
+        self, principal: AuthenticatedUser, request_id: UUID, metadata: GarmentMetadata, embedding_sha256: str
+    ) -> Garment:
+        """Restore an owner-scoped image identity and refresh its current embedding."""
+        user_id = _principal(principal)
+        if metadata.user_id != user_id or not isinstance(request_id, UUID) or len(embedding_sha256) != 64:
+            raise PermissionError("garment restore scope is invalid")
+        with self.database.transaction(immediate=True) as session:
+            row = session.scalar(select(Garment).where(
+                Garment.user_id == user_id, Garment.request_id == request_id,
+            ))
+            if row is None or row.deleted_at is None:
+                raise GarmentConflict("deleted garment is unavailable for restoration")
+            if row.garment_id != metadata.garment_id:
+                raise GarmentConflict("restored image does not match the deleted garment")
+            row.category = metadata.category
+            row.color = metadata.color
+            row.style = metadata.style
+            row.season = metadata.season
+            row.pattern = metadata.pattern
+            row.sleeve_length = metadata.sleeve_length
+            row.closure = metadata.closure
+            row.attribute_provenance = {key: value.value for key, value in metadata.attribute_provenance.items()}
+            row.image_uri = str(metadata.image_uri) if metadata.image_uri else None
+            row.deleted_at = None
+            row.deletion_sync_status = None
+            row.indexing_status = IndexingStatus.PENDING.value
+            row.indexing_error = None
+            row.embedding_sha256 = embedding_sha256
+            row.version += 1
+            row.updated_at = datetime.now(timezone.utc)
+            return row
+
     def seed_demo_metadata(self, principal: AuthenticatedUser) -> list[Garment]:
         """Create stable synthetic, non-indexed garments only in the isolated demo DB."""
         from ai.bo1_aya.bo1_aya_demo_cli import DEMO_BUSINESS_PATH, DEMO_PRINCIPAL_ID

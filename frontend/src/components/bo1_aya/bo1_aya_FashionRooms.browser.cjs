@@ -6,6 +6,7 @@
 const {spawn}=require("node:child_process");
 const fs=require("node:fs"), os=require("node:os"), path=require("node:path");
 (async()=>{
+ const postAddQA=process.argv.includes("--post-add"), singleAdd=process.argv.includes("--single");
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),"bo1_aya_browser_"));
  const browser=spawn("C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",["--headless=new","--disable-gpu","--no-first-run","--no-default-browser-check","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{windowsHide:true,stdio:["ignore","ignore","pipe"]});
  let ws, pending=new Map(), seq=0, sid, messages=[], failures=[], counts={}; let finish;
@@ -21,6 +22,7 @@ const fs=require("node:fs"), os=require("node:os"), path=require("node:path");
  const insights={"schema_version":1,"dna":{"total_unique":3,"distributions":{"category":{"jacket":1,"jeans":1,"shirt":1},"color":{"black":1,"blue":1,"white":1},"season":{},"style":{},"pattern":{},"sleeve_length":{},"closure":{}},"all_seasons_count":0,"selected_season":null,"compatible_with_selected_season":null,"coverage":{"category":{"known":3,"missing_or_unknown":0,"not_applicable":0,"applicable":3,"completeness_rate":1},"color":{"known":3,"missing_or_unknown":0,"not_applicable":0,"applicable":3,"completeness_rate":1},"season":{"known":0,"missing_or_unknown":3,"not_applicable":0,"applicable":3,"completeness_rate":0},"style":{"known":0,"missing_or_unknown":3,"not_applicable":0,"applicable":3,"completeness_rate":0},"pattern":{"known":0,"missing_or_unknown":3,"not_applicable":0,"applicable":3,"completeness_rate":0},"sleeve_length":{"known":0,"missing_or_unknown":3,"not_applicable":0,"applicable":3,"completeness_rate":0},"closure":{"known":0,"missing_or_unknown":3,"not_applicable":0,"applicable":3,"completeness_rate":0}},"overall_completeness_rate":0.2857142857142857,"most_represented":{"category":["jacket","jeans","shirt"],"color":["black","blue","white"]}},"xray":{"garment_quality":[{"garment_id":"05b2d6bf-6160-441f-a4f0-322891285f9a","missing_or_unknown":["season","style","pattern","sleeve_length","closure"],"predicted_to_verify":[],"indexing_status":"indexed"},{"garment_id":"24e311e9-2a69-4aa8-b4a5-0b40cf6d8d93","missing_or_unknown":["season","style","pattern","sleeve_length","closure"],"predicted_to_verify":[],"indexing_status":"indexed"},{"garment_id":"bab79369-147e-48c7-a9a7-42bf1bf6add8","missing_or_unknown":["season","style","pattern","sleeve_length","closure"],"predicted_to_verify":[],"indexing_status":"indexed"}],"missing_attribute_garments":3,"predicted_attribute_garments":0,"non_indexed_garments":0,"indexing_counts":{"pending":0,"indexed":3,"failed":0},"descriptive_concentrations":[],"duplicate_candidates":null,"unavailable_information":["La présence des vecteurs dans Qdrant n'est pas vérifiée ici : cette analyse lit uniquement SQLite.","Les doublons potentiels du dressing entier ne sont pas recherchés ici : une recherche vectorielle distincte et limitée serait nécessaire."]}};
  insights.xray.garment_quality.forEach((row,i)=>row.garment_id=ids[i]);
  const classification={prediction:{universe:"Wardrobe Studio",corner:"Outerwear Lab",score:.31137715568382995},second_prediction:{universe:"Wardrobe Studio",corner:"Knit & Tops",score:.2558694444216248},score_margin:.05550771126220516,review_margin:.025,ambiguous:false,verification_status:"predicted_unverified",config_version:"sha256:"+"a".repeat(64),score_semantics:"mean_cosine_similarity",requires_human_validation:true,taxonomy_membership:"unverified",out_of_taxonomy_detection:"not_calibrated"};
+ if(postAddQA)classification.prediction={...classification.prediction,universe:"Vanity Lounge",corner:"Jewelry Box"};
  const candidates=id=>items.filter(i=>i.metadata.garment_id!==id).slice(0,3).map(i=>({garment:{...i.metadata},visual_similarity:.9,same_category:true,relation:"very_similar",compared_attributes:{},uncertain:false,reasons:["Visually similar"],duplicate_confirmed:false,reason:"Advisory similarity"})).map(c=>{delete c.garment.image_uri;delete c.garment.created_at;return c});
  let reviews=new Map(),assignments=new Map(),analyses=new Map(),savedByAnalysis=new Map(),legacy=new Map(),expireNext=false,failDecision=false,adds=0,decisions=0,chatCalls=0;
  let failAllReads=false,failReadId=null;
@@ -94,6 +96,42 @@ const fs=require("node:fs"), os=require("node:os"), path=require("node:path");
   await send("Page.navigate",{url:"http://127.0.0.1:8843/wardrobe"});await wait("document.querySelectorAll('.garment-card').length===3");
 
   const assert=require("node:assert/strict"), checks=[];
+  if(postAddQA){
+   await click("Ajouter une pièce");await wait("!!document.querySelector('.bo1-aya-scanner')");
+   await upload(singleAdd?[files[0]]:files);await wait(singleAdd?"document.querySelectorAll('.bo1-aya-scanner-card.is-ready').length===1":"document.querySelectorAll('.bo1-aya-scanner-thumb.is-ready').length===3");
+   // Exercise a human correction to earrings, without claiming this fixture is a real CLIP result.
+   for(let index=0;index<(singleAdd?1:3);index++){
+    await evaluate("document.querySelectorAll('.bo1-aya-scanner-thumb')["+index+"]?.click()");
+    await evaluate("document.querySelectorAll('.bo1-aya-scanner-card select').forEach(el=>{if([...el.options].some(o=>o.value==='earrings')){Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(el,'earrings');el.dispatchEvent(new Event('change',{bubbles:true}));}})");
+    await reviewAll();
+   }
+   await evaluate("const b=[...document.querySelectorAll('.bo1-aya-scanner button')].find(b=>b.textContent.trim()==='Ajouter les pièces vérifiées');b.click();b.click()");
+   await wait("!!document.querySelector('.bo1-post-add-fashion .bo1-fu-check input')");
+   assert.equal(adds,singleAdd?1:3);assert.equal(decisions,0);
+   assert.equal(await evaluate("document.querySelector('.bo1-post-add-fashion').textContent.includes('Pièce du dressing')"),false);
+   assert.equal(await evaluate("document.querySelector('.bo1-post-add-fashion').textContent.includes('Bijoux')"),true);
+   await checkButtonDisabled();
+   async function checkButtonDisabled(){assert.equal(await evaluate("[...document.querySelectorAll('.bo1-post-add-fashion button')].find(b=>b.textContent==='Confirmer et ranger').disabled"),true);}
+   await evaluate("document.querySelector('.bo1-post-add-fashion .bo1-fu-check input').click()");
+   failDecision=true;await click("Confirmer et ranger");await wait("!!document.querySelector('.bo1-post-add-fashion .bo1-fu-error')");
+   assert.equal(adds,singleAdd?1:3);assert.equal(decisions,1);
+   await click("Confirmer et ranger");
+   if(!singleAdd){
+    await wait("document.querySelector('.bo1-post-add-fashion')?.textContent.includes('Rangement 2 sur 3') && !!document.querySelector('.bo1-post-add-fashion .bo1-fu-check')");
+    expireNext=true;await click("Plus tard");
+    await wait("document.querySelector('.bo1-post-add-fashion .bo1-fu-decision')?.textContent.includes('expiré')");
+    await checkButtonDisabled();await click("Clôturer la proposition expirée");
+    await wait("!document.querySelector('.bo1-post-add-fashion .bo1-fu-check')");await click("Plus tard");
+   }
+   await wait("document.querySelector('.bo1-post-add-fashion')?.textContent.includes('Propositions terminées')");
+   await click("Terminer");await click("My Fashion Rooms");
+   await wait("document.querySelector('[data-room=accessories]')?.textContent.includes('1 pièce(s) confirmée(s)')");
+   await evaluate("document.querySelector('[data-room=accessories]').click()");await click("Bijoux");
+   await wait("document.querySelector('.collection-spotlight .product img')!==null");
+   assert.equal(adds,singleAdd?1:3);assert.deepEqual(failures,[]);
+   console.log(JSON.stringify({passed:true,scenario:singleAdd?'single automatic arrangement':'multiple automatic arrangement + refusal + expiration',simulatedApi:true,adds,decisions,noAutomaticApproval:true,noDoubleAdd:true,realGroqCalls:0}));return;
+  }
+
   const check=async(name,expression)=>{assert.equal(await evaluate(expression),true,name);checks.push(name)};
   await send("Page.bringToFront");
   await click("My Fashion Rooms");await wait("document.querySelectorAll('.bo1-rooms [data-room]').length===4");
@@ -117,7 +155,7 @@ const fs=require("node:fs"), os=require("node:os"), path=require("node:path");
   }
   await evaluate("document.querySelector('[data-room=wardrobe]').click()");
   await check("Navigation retains selected gallery and collection","!document.querySelector('.bo1-rooms .interactive') && document.querySelector('.collection-heading h2').textContent==='Tops & Knitwear'");
-  await check("Empty confirmed collection has one useful add action","document.querySelectorAll('.smart-empty button').length===1");
+  await check("Empty confirmed collection offers arrange existing first, add new second","document.querySelectorAll('.smart-empty button').length===2 && document.querySelector('.smart-empty .primary').textContent==='Voir mes pièces à ranger'");
   await click("Showroom");
   await evaluate("document.querySelector('[data-room-corner=\"Outerwear Lab\"]').click()");
   await wait("document.querySelectorAll('.product-gallery .product').length===1");
@@ -152,7 +190,10 @@ const fs=require("node:fs"), os=require("node:os"), path=require("node:path");
   if(decisions!==1||adds!==0)throw Error("Blind retry or double add after decision failure");
   checks.push("Failed decision rereads authority without automatic replay or add");
   await click("Enregistrer dans cette collection");
-  await wait("document.querySelector('.collection-heading h2')?.textContent==='Tops & Knitwear' && document.querySelectorAll('.product-gallery .product').length===1");
+  await wait("document.querySelector('.collection-heading h2')?.textContent==='Jackets & Coats' && !document.querySelector('.bo1-fu-check input')");
+  await check("Confirmation preserves the visited room and collection","document.querySelector('.room-heading h1').textContent==='The Wardrobe Room'");
+  await evaluate("document.querySelector('[data-room-corner=\"Knit & Tops\"]').click()");
+  await wait("document.querySelector('.collection-heading h2')?.textContent==='Tops & Knitwear' && document.querySelectorAll('.collection-spotlight .product').length===1");
   await check("Consumed server correction appears in correct collection","document.querySelector('.bo1-fu-success').textContent.includes('rangée')");
   if(assignments.get(ids[0]).final_corner!=="Knit & Tops")throw Error("Correction not recorded in mock API");
   await evaluate("document.querySelector('.product-gallery .product').click()");await wait("!!document.querySelector('.bo1-aya-passport-content')");
@@ -172,10 +213,10 @@ const fs=require("node:fs"), os=require("node:os"), path=require("node:path");
   checks.push("Same Aya session preserves in-flight answer when closed");
   await click("← My Fashion Rooms");await evaluate("document.querySelector('[data-room=wardrobe]').click()");
   await evaluate("document.querySelector('[data-room-corner=\"Dress Avenue\"]').click()");
-  await click("Ajouter une pièce +");await wait("!!document.querySelector('.bo1-aya-scanner')");
+  await click("Ajouter une nouvelle pièce +");await wait("!!document.querySelector('.bo1-aya-scanner')");
   await upload([files[0]]);await wait("document.querySelectorAll('.bo1-aya-scanner-card.is-ready').length===1");await reviewAll();
   await evaluate("[...document.querySelectorAll('.bo1-aya-scanner button')].find(b=>b.textContent.trim()==='Ajouter les pièces vérifiées').click();[...document.querySelectorAll('.bo1-aya-scanner button')].find(b=>b.textContent.trim()==='Ajouter les pièces vérifiées').click()");
-  await wait("document.querySelectorAll('.bo1-aya-scanner-card.is-added').length===1");await click("Fermer");
+  await wait("!!document.querySelector('.bo1-post-add-fashion .bo1-fu-check')");await click("Plus tard");await wait("document.querySelector('.bo1-post-add-fashion')?.textContent.includes('Propositions terminées')");await click("Terminer");
   assert.equal(adds,1);assert.equal(Object.entries(counts).filter(([url])=>/\/images\/[^/]+\/confirm$/.test(url)).reduce((sum,[,n])=>sum+n,0),1);checks.push("Existing Scanner double-click calls add endpoint once");
   await wait("!document.querySelector('.rooms-message')");
   await check("Unclassified new article never enters room","document.querySelector('.smart-empty')!==null");

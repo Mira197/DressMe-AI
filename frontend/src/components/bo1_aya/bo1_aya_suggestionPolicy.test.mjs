@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
+
 const source = readFileSync(
   new URL("./bo1_aya_suggestionPolicy.ts", import.meta.url),
   "utf8",
@@ -12,7 +14,7 @@ const compiled = ts.transpileModule(source, {
     module: ts.ModuleKind.ESNext,
     target: ts.ScriptTarget.ES2022,
   },
-}).outputText
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
 
 const {
   BO1_ATTRIBUTE_CHOICES,
@@ -282,7 +284,7 @@ test("3. Jean bleu : not_applicable correctement conservé", () => {
 })
 
 // 4. Category ambiguë : Top-1 proposé
-test("4. Category ambiguë : Top-1 proposé avec avertissement", () => {
+test("4. Backend abstention requires a category choice while genuine Top-1 stays inspectable", () => {
   const analysis = {
     analysis_id: "ambiguous-shirt",
     predicted_category: null,
@@ -298,11 +300,11 @@ test("4. Category ambiguë : Top-1 proposé avec avertissement", () => {
 
   assert.equal(bo1AyaCategoryTop1(analysis), "shirt")
   const initial = bo1AyaInitialAttributes(analysis)
-  assert.equal(initial.category, "shirt")
+  assert.equal(initial.category, "")
 
   const map = bo1AyaGetUncertaintyMap(analysis, initial)
-  assert.equal(map.category.isUncertain, true)
-  assert.equal(map.category.warning, "Suggestion IA — à confirmer")
+  assert.equal(map.category.isUncertain, false) // Empty category cannot be selected/saved.
+  assert.equal(map.category.warning, "Suggested — please review")
   assert.equal(map.category.backendValidated, false)
 })
 
@@ -336,7 +338,7 @@ test("5. Color incertaine : Top-1 proposé avec avertissement", () => {
   const map = bo1AyaGetUncertaintyMap(analysis, initial)
   assert.equal(map.color.isUncertain, true)
   assert.equal(map.color.backendValidated, false)
-  assert.equal(map.color.warning, "Suggestion IA — à confirmer (marge faible)")
+  assert.equal(map.color.warning, "Uncertain suggestion — please review")
 })
 
 // 6. Style incertain : suggestion affichée mais non approuvée

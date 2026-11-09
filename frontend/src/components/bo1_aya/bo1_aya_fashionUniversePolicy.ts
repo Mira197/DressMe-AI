@@ -69,12 +69,12 @@ export function bo1AyaFashionGroup<T extends { metadata: { garment_id: string } 
   })
 }
 export function bo1AyaFashionError(status: number): string {
-  return ({0: "Connexion interrompue. Vérifiez l’état serveur avant de renouveler une décision.",
-    404: "Article, proposition ou session introuvable dans ce dressing.",
-    409: "Cette opération n’est plus disponible : article modifié, confirmation déjà utilisée ou autre validation en attente.",
-    410: "Cette proposition a expiré. Relancez une analyse ; aucun classement supplémentaire n’a été validé.",
-    422: "La décision doit contenir un choix valide et l’acquittement des avertissements.",
-    502: "La réponse Fashion reçue ne respecte pas le contrat attendu. Aucun classement n’a été confirmé par cette réponse. Vérifiez la compatibilité du frontend et du backend.",
-    503: "Service Fashion temporairement indisponible. Vérifiez l’état de la demande avant toute reprise.",
-  } as Record<number, string>)[status] || "Impossible de terminer cette opération Fashion. Réessayez la lecture de son état."
+  return ({0: "Connection interrupted. Check your decision's status before trying again.",
+    404: "We could not find this item or its suggestion. Please refresh and try again.",
+    409: "This action is no longer available. The item may have changed, the confirmation may already be used, or another decision may be pending.",
+    410: "This suggestion expired. Start a new analysis; no additional collection was confirmed.",
+    422: "Choose a valid collection and acknowledge the warnings before confirming.",
+    502: "We could not verify the collection response. No new collection has been confirmed.",
+    503: "Collections are temporarily unavailable. Check your request's status before trying again.",
+  } as Record<number, string>)[status] || "We could not finish this action. Check its status before trying again."
 }

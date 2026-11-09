@@ -5,27 +5,36 @@ export type BO1AyaScannerAttribute = keyof BO1AyaReviewedAttributes
 export const bo1AyaScannerCategories = [
   "t_shirt", "shirt", "sweater", "sweatshirt", "jacket", "blazer", "coat",
   "trousers", "jeans", "skirt", "dress", "shorts", "shoes", "bag", "accessory",
+  "earrings", "necklace", "bracelet", "ring", "perfume", "lipstick", "lip_gloss",
+  "makeup_palette", "mascara", "face_cream", "serum", "nail_polish", "watch",
+  "sunglasses", "hair_clip", "headband", "scrunchie",
 ] as const
 export const bo1AyaScannerAttributeLabels: Record<BO1AyaScannerAttribute, string> = {
-  category: "Catégorie", color: "Couleur", style: "Style", season: "Saison",
-  pattern: "Motif", sleeve_length: "Manches", closure: "Fermeture",
+  category: "Category", color: "Color", style: "Style", season: "Season",
+  pattern: "Pattern", sleeve_length: "Sleeves", closure: "Closure",
 }
 const values: Record<string, string> = {
-  t_shirt: "T-shirt", shirt: "Chemise", sweater: "Pull", sweatshirt: "Sweat",
-  jacket: "Veste", blazer: "Blazer", coat: "Manteau", trousers: "Pantalon",
-  jeans: "Jean", skirt: "Jupe", dress: "Robe", shorts: "Short", shoes: "Chaussures",
-  bag: "Sac", accessory: "Accessoire", black: "Noir", white: "Blanc", gray: "Gris",
-  blue: "Bleu", red: "Rouge", beige: "Beige", brown: "Marron", green: "Vert",
-  pink: "Rose", yellow: "Jaune", purple: "Violet", orange: "Orange",
-  casual: "Décontracté", formal: "Habillé", sporty: "Sportif", streetwear: "Urbain",
-  spring: "Printemps", summer: "Été", autumn: "Automne", winter: "Hiver",
-  all_seasons: "Toutes saisons", solid: "Uni", striped: "Rayé", checked: "À carreaux",
-  floral: "Fleuri", polka_dot: "À pois", sleeveless: "Sans manches", short: "Courtes",
-  long: "Longues", zipper: "Fermeture éclair", buttons: "Boutons", open_front: "Ouverte",
-  pullover: "À enfiler", not_applicable: "Sans objet",
+  t_shirt: "T-shirt", shirt: "Shirt", sweater: "Sweater", sweatshirt: "Sweat",
+  jacket: "Jacket", blazer: "Blazer", coat: "Coat", trousers: "Trousers",
+  jeans: "Jeans", skirt: "Skirt", dress: "Dress", shorts: "Shorts", shoes: "Shoes",
+  bag: "Bag", accessory: "Accessory", black: "Black", white: "White", gray: "Gray",
+  earrings: "Earrings", necklace: "Necklace", bracelet: "Bracelet", ring: "Ring",
+  perfume: "Fragrance", lipstick: "Lipstick", lip_gloss: "Lip Gloss",
+  makeup_palette: "Makeup Palette", mascara: "Mascara", face_cream: "Face Cream",
+  serum: "Serum", nail_polish: "Nail Polish", watch: "Watch", sunglasses: "Sunglasses",
+  hair_clip: "Hair Clip", headband: "Headband", scrunchie: "Scrunchie",
+  gold: "Gold Tone", silver: "Silver Tone",
+  blue: "Blue", red: "Red", beige: "Beige", brown: "Brown", green: "Green",
+  pink: "Pink", yellow: "Yellow", purple: "Purple", orange: "Orange",
+  casual: "Casual", formal: "Formal", sporty: "Sporty", streetwear: "Urbain",
+  spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter",
+  all_seasons: "All Seasons", solid: "Solid", striped: "Striped", checked: "Checked",
+  floral: "Floral", polka_dot: "Polka Dot", sleeveless: "Sleeveless", short: "Courtes",
+  long: "Longues", zipper: "Zipper", buttons: "Buttons", open_front: "Ouverte",
+  pullover: "Pull-on", not_applicable: "Not applicable",
 }
 export function bo1AyaScannerValueLabel(value: string | null) {
-  return value ? values[value] ?? "Valeur non reconnue" : "Inconnu"
+  return value ? values[value] ?? "Value not recognized" : "Unknown"
 }
 export function bo1AyaScannerValidValue(key: BO1AyaScannerAttribute, value: string | null) {
   const choices: readonly string[] = key === "category" ? bo1AyaScannerCategories : BO1_ATTRIBUTE_CHOICES[key]

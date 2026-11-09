@@ -1,4 +1,4 @@
-"""BO1 zero-shot CLIP category ranking using the shared model."""
+"""BO1 zero-shot category ranking using the isolated exported CLIP runtime."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from threading import Lock
 from typing import Sequence
 
 from ai.bo1_aya.bo1_aya_config import BO1_EMBEDDING_DIMENSION
+from ai.bo1_aya.bo1_aya_clip_runtime import BO1ClipRuntime, get_bo1_clip_runtime
 from ai.bo1_aya.bo1_aya_fashion_taxonomy import (
     AMBIGUOUS_CATEGORY_PAIRS,
     FASHION_CATEGORIES,
@@ -50,6 +51,7 @@ class BO1ClipClassifier:
         categories: tuple[FashionCategory, ...] = FASHION_CATEGORIES,
         *,
         min_top_two_margin: float | None = None,
+        runtime: BO1ClipRuntime | None = None,
     ) -> None:
         if len(categories) < 3:
             raise ValueError("At least three categories are required for Top-3")
@@ -61,28 +63,14 @@ class BO1ClipClassifier:
         if min_top_two_margin is not None and not 0 <= min_top_two_margin <= 2:
             raise ValueError("min_top_two_margin must be between 0 and 2")
         self._categories = categories
+        self.runtime = runtime if runtime is not None else get_bo1_clip_runtime()
         self._min_top_two_margin = min_top_two_margin
         self._text_embeddings: tuple[tuple[float, ...], ...] | None = None
         self._cache_lock = Lock()
 
     def _encode_text_prompts(self, prompts: tuple[str, ...]) -> tuple[tuple[float, ...], ...]:
-        """Load shared CLIP lazily; no model is constructed at module import."""
-        import torch
-
-        from ai.vision.clip_model import get_clip_model, get_clip_processor, get_device
-
-        processor = get_clip_processor()
-        model = get_clip_model()
-        device = get_device()
-        inputs = processor(text=list(prompts), padding=True, truncation=True, return_tensors="pt")
-        inputs = {name: value.to(device) for name, value in inputs.items()}
-        with torch.inference_mode():
-            features = model.get_text_features(**inputs)
-            # Transformers 5 returns BaseModelOutputWithPooling; its pooled
-            # value is already projected into CLIP's shared 512D space.
-            if hasattr(features, "pooler_output"):
-                features = features.pooler_output
-            rows = features.detach().cpu().tolist()
+        """Use the same process-local model as image and Fashion encoding."""
+        rows = self.runtime.encode_text(prompts)
         if len(rows) != len(prompts):
             raise ValueError("CLIP returned an unexpected number of text embeddings")
         return tuple(_unit_vector(row, label="text embedding") for row in rows)

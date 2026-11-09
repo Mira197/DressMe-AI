@@ -15,7 +15,7 @@ export default function BO1AyaImmersiveWardrobe3D({ garments, paused, onOpenPass
   const garment = bo1AyaImmersiveFeatured(garments)
   const fields = garment ? bo1AyaPassportFields(garment) : []
   const name = fields.filter((field) => (field.key === "category" || field.key === "color") && field.state === "known")
-    .map((field) => field.value).join(" · ") || "Pièce du dressing"
+    .map((field) => field.value).join(" · ") || "Wardrobe item"
   const [support, setSupport] = useState<"checking" | "ready" | "unsupported" | "lost">("checking")
   const [photoStatus, setPhotoStatus] = useState<"loading" | "ready" | "unavailable" | "none">("loading")
   const [reducedMotion, setReducedMotion] = useState(false)
@@ -39,45 +39,45 @@ export default function BO1AyaImmersiveWardrobe3D({ garments, paused, onOpenPass
   }, [])
   const scenePaused = paused || !visible
   const unavailable = <div className="bo1-aya-immersive-stage-message" role="status">
-    <p>{support === "unsupported" ? "WebGL2 n’est pas disponible sur cet appareil." : "Le rendu 3D est indisponible ou son contexte a été perdu."}</p>
-    <p>Utilisez les informations et le passeport dans le panneau 2D ci-dessous.</p>
+    <p>{support === "unsupported" ? "The immersive view is not available on this device." : "The 3D view is unavailable or was interrupted."}</p>
+    <p>You can still explore your item details below.</p>
   </div>
   return <section className="bo1-aya-immersive" aria-labelledby="bo1-aya-immersive-title">
-    <header><span className="bo1-aya-immersive-kicker">Un nouvel écrin pour vos pièces</span>
-      <h2 id="bo1-aya-immersive-title">Immersion 3D</h2>
-      <p>Une photographie de votre dressing, exposée dans un espace en trois dimensions.</p>
-      <button type="button" onClick={onReturnToClassic}>Revenir au dressing</button></header>
+    <header><span className="bo1-aya-immersive-kicker">A new setting for your favorites</span>
+      <h2 id="bo1-aya-immersive-title">Immersive 3D</h2>
+      <p>Explore a photo from your wardrobe in a three-dimensional space.</p>
+      <button type="button" onClick={onReturnToClassic}>Back to My Wardrobe</button></header>
     <div className="bo1-aya-immersive-layout">
       <div>
         <div className="bo1-aya-immersive-stage">
-          {support === "checking" ? <p role="status">Vérification du rendu 3D…</p> : support !== "ready" ? unavailable :
+          {support === "checking" ? <p role="status">Checking the 3D view…</p> : support !== "ready" ? unavailable :
             <BO1Aya3DBoundary fallback={unavailable}>
-              <Suspense fallback={<p role="status">Chargement de la scène 3D…</p>}>
+              <Suspense fallback={<p role="status">Loading the 3D scene…</p>}>
                 <ImmersiveScene garment={garment} paused={scenePaused} motion={motionEnabled && !reducedMotion}
                   command={command} onFailure={fail} onPhotoStatus={setPhotoStatus} />
               </Suspense>
             </BO1Aya3DBoundary>}
         </div>
-        <div className="bo1-aya-immersive-controls" role="group" aria-label="Contrôles de la caméra">
-          {([ ["left", "Tourner à gauche"], ["right", "Tourner à droite"], ["closer", "Rapprocher"],
-            ["farther", "Éloigner"], ["reset", "Réinitialiser la vue"] ] as const).map(([action, label]) =>
+        <div className="bo1-aya-immersive-controls" role="group" aria-label="Camera controls">
+          {([ ["left", "Rotate Left"], ["right", "Rotate Right"], ["closer", "Zoom In"],
+            ["farther", "Zoom Out"], ["reset", "Reset View"] ] as const).map(([action, label]) =>
             <button type="button" key={action} onClick={() => cameraAction(action)} disabled={support !== "ready" || scenePaused}>{label}</button>)}
         </div>
         <label className="bo1-aya-immersive-motion"><input type="checkbox" checked={motionEnabled && !reducedMotion}
-          disabled={reducedMotion} onChange={(event) => setMotionEnabled(event.target.checked)} /> Animation d’entrée légère</label>
-        <p className="bo1-aya-immersive-note">Rotation et zoom limités. Les boutons permettent aussi la navigation au clavier.</p>
+          disabled={reducedMotion} onChange={(event) => setMotionEnabled(event.target.checked)} /> Gentle entrance animation</label>
+        <p className="bo1-aya-immersive-note">Rotation and zoom are limited. You can also use the buttons with your keyboard.</p>
         {garment && support === "ready" && <p className="bo1-aya-immersive-note" role="status">{photoStatus === "loading"
-          ? "Chargement de la photographie réelle…" : photoStatus === "ready" ? "Photographie réelle affichée sur le présentoir."
-            : "Photographie indisponible dans la scène : un repère géométrique neutre est affiché."}</p>}
+          ? "Loading your item photo…" : photoStatus === "ready" ? "Your item photo is shown on the display."
+            : "Your photo is unavailable. A neutral placeholder is shown instead."}</p>}
       </div>
-      <aside className="bo1-aya-immersive-details" aria-label="Informations accessibles sur la pièce exposée">
-        {garment ? <><span className="bo1-aya-immersive-kicker">Première pièce · 1 sur {garments.length}</span><h3>{name}</h3>
+      <aside className="bo1-aya-immersive-details" aria-label="Details of the displayed item">
+        {garment ? <><span className="bo1-aya-immersive-kicker">First item · 1 of {garments.length}</span><h3>{name}</h3>
           <dl>{fields.map((field) => <div key={field.key}><dt>{field.label}</dt><dd>{field.value}
-            <small>{field.state === "unknown" ? "À renseigner" : field.provenance === "predicted" ? "Prédiction à vérifier"
-              : field.provenance === "confirmed" ? "Valeur validée" : "Provenance non renseignée"}</small></dd></div>)}</dl>
-          <button type="button" onClick={() => onOpenPassport(garment.metadata.garment_id)}>Voir la fiche</button>
-        </> : <><h3>Votre dressing est vide</h3><p>Ajoutez une pièce depuis le dressing pour la découvrir sur ce présentoir.</p></>}
-        <p className="bo1-aya-immersive-note">Cette première version expose une seule pièce. La grille et la galerie donnent accès à toutes vos pièces.</p>
+            <small>{field.state === "unknown" ? "Not provided" : field.provenance === "predicted" ? "Suggested — please review"
+              : field.provenance === "confirmed" ? "Confirmed value" : "Source not recorded"}</small></dd></div>)}</dl>
+          <button type="button" onClick={() => onOpenPassport(garment.metadata.garment_id)}>View Item Details</button>
+        </> : <><h3>Your wardrobe is empty</h3><p>Add an item to your wardrobe to see it here.</p></>}
+        <p className="bo1-aya-immersive-note">This display shows one item. Use the grid or gallery to explore your full wardrobe.</p>
       </aside>
     </div>
   </section>

@@ -1,3 +1,4 @@
+import { customerText } from "../../services/bo1_aya_englishCopy"
 import { useEffect, useState } from "react"
 import { bo1AyaWardrobeApi } from "../../services/bo1_aya_wardrobeApi"
 import type {
@@ -8,23 +9,23 @@ import type {
 import "./bo1_aya_WardrobeInsights.css"
 
 const sections: { key: BO1AyaInsightsAttribute; label: string }[] = [
-  { key: "category", label: "Catégories" },
-  { key: "color", label: "Couleurs" },
-  { key: "season", label: "Saisons" },
+  { key: "category", label: "Categories" },
+  { key: "color", label: "Colors" },
+  { key: "season", label: "Seasons" },
   { key: "style", label: "Styles" },
-  { key: "pattern", label: "Motifs" },
+  { key: "pattern", label: "Patterns" },
 ]
 const labels: Record<BO1AyaInsightsAttribute, string> = {
-  category: "catégorie",
-  color: "couleur",
-  season: "saison",
+  category: "category",
+  color: "color",
+  season: "season",
   style: "style",
-  pattern: "motif",
-  sleeve_length: "manches",
-  closure: "fermeture",
+  pattern: "pattern",
+  sleeve_length: "sleeves",
+  closure: "closure",
 }
 const pct = (value: number | null) =>
-  value === null ? "Données insuffisantes" : `${Math.round(value * 100)} %`
+  value === null ? "Not enough information" : `${Math.round(value * 100)} %`
 const nice = (value: string) => value.replace(/_/g, " ")
 
 function Distribution({
@@ -43,7 +44,7 @@ function Distribution({
     <section className="bo1-aya-insights-card" aria-label={title}>
       <h3>{title}</h3>
       {entries.length === 0 ? (
-        <p className="bo1-aya-insights-muted">Données insuffisantes</p>
+        <p className="bo1-aya-insights-muted">Not enough information</p>
       ) : (
         <ul className="bo1-aya-insights-bars">
           {entries.map(([name, count]) => (
@@ -55,7 +56,7 @@ function Distribution({
               <div
                 className="bo1-aya-insights-track"
                 role="img"
-                aria-label={`${nice(name)} : ${count} sur ${known} valeurs connues`}
+                aria-label={`${nice(name)} : ${count} of ${known} valeurs connues`}
               >
                 <span
                   style={{ width: `${known ? (count / known) * 100 : 0}%` }}
@@ -104,7 +105,7 @@ export default function BO1AyaWardrobeInsights({
           setError(
             failure instanceof Error
               ? failure.message
-              : "Statistiques BO1 indisponibles",
+              : "Your wardrobe overview is unavailable",
           )
       })
       .finally(() => {
@@ -134,18 +135,17 @@ export default function BO1AyaWardrobeInsights({
       <div className="bo1-aya-insights-hero">
         <div>
           <span className="bo1-aya-insights-kicker">
-            BO1 Aya · Lecture du dressing
+            Your Wardrobe at a Glance
           </span>
           <h2 id="bo1-aya-insights-title">
-            Mon dressing <em>en</em> bref
+            My Wardrobe <em>at a</em> glance
           </h2>
           <p>
-            Une vue de vos vêtements enregistrés et de la qualité de leurs
-            fiches.
+            A summary of your saved items and the details worth reviewing.
           </p>
         </div>
         <div className="bo1-aya-insights-controls">
-          <label htmlFor="bo1-aya-insights-season">Saison</label>
+          <label htmlFor="bo1-aya-insights-season">Season</label>
           <select
             id="bo1-aya-insights-season"
             value={season}
@@ -153,41 +153,41 @@ export default function BO1AyaWardrobeInsights({
               setSeason(event.target.value as BO1AyaInsightsSeason | "all")
             }
           >
-            <option value="all">Toutes</option>
-            <option value="spring">Printemps</option>
-            <option value="summer">Été</option>
-            <option value="autumn">Automne</option>
-            <option value="winter">Hiver</option>
+            <option value="all">All</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="autumn">Autumn</option>
+            <option value="winter">Winter</option>
           </select>
           <button type="button" onClick={refresh} disabled={loading}>
-            Actualiser
+            Refresh
           </button>
         </div>
       </div>
       {loading ? (
         <p role="status" className="bo1-aya-insights-state">
-          Chargement de votre dressing…
+          Loading your wardrobe…
         </p>
       ) : error ? (
         <div role="alert" className="bo1-aya-insights-state">
-          <p>{error}</p>
+          <p>{customerText(error)}</p>
           <button type="button" onClick={refresh}>
-            Réessayer
+            Try Again
           </button>
         </div>
       ) : dna && xray ? (
         <>
           <div className="bo1-aya-insights-summary">
             <div className="bo1-aya-insights-total">
-              <span>Pièces uniques actives</span>
+              <span>Active Items</span>
               <strong>{dna.total_unique}</strong>
-              <small>Comptées une seule fois</small>
+              <small>Each item counted once</small>
             </div>
             <div className="bo1-aya-insights-ring-card">
               <svg
                 viewBox="0 0 120 120"
                 role="img"
-                aria-label={`Complétude : ${pct(dna.overall_completeness_rate)}`}
+                aria-label={`Details complete: ${pct(dna.overall_completeness_rate)}`}
               >
                 <circle
                   cx="60"
@@ -210,38 +210,37 @@ export default function BO1AyaWardrobeInsights({
                 />
               </svg>
               <div>
-                <span>Complétude des fiches</span>
+                <span>Item Details</span>
                 <strong>{pct(dna.overall_completeness_rate)}</strong>
-                <small>Attributs connus ÷ attributs applicables</small>
+                <small>Known details out of applicable details</small>
               </div>
             </div>
             <div className="bo1-aya-insights-total">
-              <span>Valeurs inconnues ou manquantes</span>
+              <span>Unknown or missing details</span>
               <strong>
                 {Object.values(dna.coverage).reduce(
                   (sum, item) => sum + item.missing_or_unknown,
                   0,
                 )}
               </strong>
-              <small>Champs, pas vêtements uniques</small>
+              <small>Individual fields, not separate items</small>
             </div>
             {dna.selected_season && (
               <div className="bo1-aya-insights-total">
-                <span>Compatibles avec {nice(dna.selected_season)}</span>
+                <span>Suitable for {nice(dna.selected_season)}</span>
                 <strong>{dna.compatible_with_selected_season}</strong>
-                <small>Inclut All Seasons, sans double compte</small>
+                <small>Includes All Seasons, counted once</small>
               </div>
             )}
           </div>
           {dna.total_unique === 0 && (
             <p className="bo1-aya-insights-state">
-              Votre dressing est vide. Ajoutez un vêtement pour voir sa
-              composition.
+              Your wardrobe is empty. Add an item to see its overview.
             </p>
           )}
           <div className="bo1-aya-insights-columns">
             <div>
-              <h3 className="bo1-aya-insights-section-title">La composition de mon dressing</h3>
+              <h3 className="bo1-aya-insights-section-title">My Wardrobe Overview</h3>
               <div className="bo1-aya-insights-grid">
                 {sections.map(({ key, label }) => (
                   <Distribution
@@ -253,31 +252,30 @@ export default function BO1AyaWardrobeInsights({
                 ))}
               </div>
               <p className="bo1-aya-insights-note">
-                All Seasons : {dna.all_seasons_count} · Les répartitions
-                saisonnières ne sont pas un total de vêtements uniques.
+                All Seasons : {dna.all_seasons_count} · Seasonal counts may include the same item more than once.
               </p>
             </div>
             <div>
-              <h3 className="bo1-aya-insights-section-title">Wardrobe Les fiches à compléter</h3>
+              <h3 className="bo1-aya-insights-section-title">Details to Complete</h3>
               <div className="bo1-aya-insights-card bo1-aya-insights-xray">
                 <div>
-                  <span>Fiches avec attributs manquants</span>
+                  <span>Items with Missing Details</span>
                   <strong>{xray.missing_attribute_garments}</strong>
                 </div>
                 <div>
-                  <span>Fiches avec prédictions à vérifier</span>
+                  <span>Items with suggestions to review</span>
                   <strong>{xray.predicted_attribute_garments}</strong>
                 </div>
                 <div>
-                  <span>Indexation non terminée</span>
+                  <span>Visual Search Not Ready</span>
                   <strong>{xray.non_indexed_garments}</strong>
                 </div>
                 <p>
-                  Statuts SQLite : {xray.indexing_counts.indexed} indexé(s), {xray.indexing_counts.pending} en attente, {xray.indexing_counts.failed} en échec. Ce n’est pas une vérification Qdrant en temps réel.
+                  Recorded search status: {xray.indexing_counts.indexed} ready for search, {xray.indexing_counts.pending} pending, {xray.indexing_counts.failed} unavailable. Search availability may have changed.
                 </p>
               </div>
               <div className="bo1-aya-insights-card">
-                <h3>Attributs à compléter</h3>
+                <h3>Missing Details</h3>
                 <ul className="bo1-aya-insights-missing">
                   {Object.entries(dna.coverage)
                     .filter(([, coverage]) => coverage.missing_or_unknown > 0)
@@ -292,12 +290,12 @@ export default function BO1AyaWardrobeInsights({
                   (item) => item.missing_or_unknown > 0,
                 ) && (
                   <p className="bo1-aya-insights-muted">
-                    Aucune valeur manquante déclarée.
+                    No missing values were reported.
                   </p>
                 )}
               </div>
               <div className="bo1-aya-insights-card">
-                <h3>Prédictions à vérifier</h3>
+                <h3>Suggestions to Review</h3>
                 {Object.keys(predictedCounts).length ? (
                   <ul className="bo1-aya-insights-missing">
                     {Object.entries(predictedCounts).map(([key, count]) => (
@@ -309,30 +307,30 @@ export default function BO1AyaWardrobeInsights({
                   </ul>
                 ) : (
                   <p className="bo1-aya-insights-muted">
-                    Aucun attribut prédit signalé.
+                    No unconfirmed suggestions were reported.
                   </p>
                 )}
               </div>
               {xray.descriptive_concentrations.length > 0 && (
                 <div className="bo1-aya-insights-card">
-                  <h3>Concentrations descriptives</h3>
+                  <h3>Wardrobe Highlights</h3>
                   {xray.descriptive_concentrations.map((item) => (
                     <p key={`${item.attribute}:${item.value}`}>
                       {nice(item.value)} : {item.count}/{item.denominator}{" "}
                       {item.attribute === "category"
-                        ? "catégories"
+                        ? "categories"
                         : "couleurs"}{" "}
-                      connues ({pct(item.share)}).
+                      known ({pct(item.share)}).
                     </p>
                   ))}
                   <small>
-                    Repère non calibré, pas un diagnostic de doublon.
+                    A general guide, not a duplicate assessment.
                   </small>
                 </div>
               )}
               <div className="bo1-aya-insights-card">
-                <h3>Limites de cette lecture</h3>
-                <p>Aucun doublon global n’est calculé ici.</p>
+                <h3>About This Overview</h3>
+                <p>No wardrobe-wide duplicate check is included here.</p>
                 <ul>
                   {xray.unavailable_information.map((item) => (
                     <li key={item}>{item}</li>

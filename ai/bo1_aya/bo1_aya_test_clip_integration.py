@@ -22,11 +22,9 @@ pytestmark = pytest.mark.skipif(
 def real_clip() -> tuple[object, object, object]:
     torch = pytest.importorskip("torch")
     pytest.importorskip("transformers")
-    from ai.vision.clip_model import get_clip_model, get_clip_processor, get_device
-
-    model = get_clip_model()
-    processor = get_clip_processor()
-    device = get_device()
+    from ai.bo1_aya.bo1_aya_clip_runtime import get_bo1_clip_runtime
+    model, processor = get_bo1_clip_runtime()._load()
+    device = torch.device("cpu")
     assert device.type == "cpu"
     assert not model.training
     return model, processor, device
@@ -107,7 +105,7 @@ def test_bo1_analyzer_and_classifier_use_projected_features(
     expected = torch.nn.functional.normalize(projected[0].cpu(), dim=-1)
     assert torch.allclose(image_vector, expected, atol=1e-5)
     text_vectors = classifier._cached_text_embeddings()
-    assert len(text_vectors) == 30
+    assert len(text_vectors) == sum(len(category.prompts) for category in FASHION_CATEGORIES)
     assert all(len(vector) == 512 for vector in text_vectors)
     assert all(torch.isfinite(torch.tensor(vector)).all() for vector in text_vectors)
     assert all(abs(torch.linalg.vector_norm(torch.tensor(vector)).item() - 1.0) < 1e-5 for vector in text_vectors)

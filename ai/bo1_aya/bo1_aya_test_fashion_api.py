@@ -86,6 +86,49 @@ def test_classify_proposal_and_strict_http_contract(api):
     assert client.get(base(item) + "/confirmed").json() is None
 
 
+def test_earrings_registered_then_explicitly_confirmed_in_jewelry_box(api):
+    """Real HTTP/SQLite/Qdrant, synthetic image/CLIP; no production writes."""
+    client, app, _, path = api
+    earrings = _add_indexed(client, app, category="earrings", color="gold")
+    image = path.with_name(f"bo1_aya_{earrings.garment_id}.png")
+    Image.new("RGB", (12, 12), "yellow").save(image)
+    url = base(earrings)
+    assert client.get(url + "/confirmed").json() is None
+    assert any(row["metadata"]["garment_id"] == str(earrings.garment_id)
+               for row in client.get("/api/bo1-aya/garments").json()["items"])
+    # Controlled vectors make Jewelry Box Top-1, without claiming recognition accuracy.
+    classifier = BO1FashionUniverse(FakeRuntime())
+    target = classifier.corners.index(("Vanity Lounge", "Jewelry Box"))
+    def vectors(prompts):
+        return tuple((1.0 if i // 2 == target else -1.0, *([0.0] * 511)) for i in range(30))
+    classifier.runtime.encode_text = vectors
+    app.state.runner.business._fashion_classifier = classifier
+    session = str(uuid4())
+    response = client.post(url + "/classify", json={"session_id": session})
+    assert response.status_code == 200
+    proposal = response.json()
+    assert proposal["classification"]["prediction"]["corner"] == "Jewelry Box"
+    assert client.get(url + "/confirmed").json() is None
+    result = client.post(url + "/confirmations", json={"analysis_id": proposal["analysis_id"], "session_id": session})
+    assert result.status_code == 200
+    pending = result.json()
+    assert pending["status"] == "pending"
+    assert client.get(url + "/confirmed").json() is None
+    payload = {"confirmation_id": pending["confirmation_id"], "garment_id": str(earrings.garment_id),
+               "session_id": session, "decision": "approve", "universe": "Vanity Lounge", "corner": "Jewelry Box"}
+    decision_url = url + f'/confirmations/{pending["confirmation_id"]}/decision'
+    assert client.post(decision_url, json=payload).status_code == 422
+    payload["acknowledge_duplicates"] = True
+    assert client.post(decision_url, json=payload).status_code == 200
+    confirmed = client.get(url + "/confirmed")
+    assert confirmed.status_code == 200
+    assert confirmed.json()["status"] == "consumed"
+    assert confirmed.json()["final_corner"] == "Jewelry Box"
+    assert confirmed.json()["confirmation_id"] == pending["confirmation_id"]
+    assert client.get(f"/api/bo1-aya/garments/{earrings.garment_id}/image").status_code == 200
+    assert client.post(decision_url, json=payload).status_code == 409
+
+
 @pytest.mark.parametrize("correct", [False, True])
 def test_approve_or_correct_preserves_category_and_no_vector_write(api, monkeypatch, correct):
     client, app, item, _ = api
