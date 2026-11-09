@@ -5,10 +5,10 @@ import {
   Palette, Plus, Search, Send, Shirt, ShoppingBag, Sparkles, Sun, Trash2, Upload,
   WandSparkles, X,
 } from "lucide-react"
+import PlannerPage from "./PlannerPage"
 import { initialWardrobe, looks, palette, photos, sampleProducts, stylistLooks, type Garment, type Look } from "./data"
 
 type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner"
-type EventItem = { id: string; date: string; day: string; occasion: string; outfit: string; temp: number }
 type TryOnItem = { name: string; image: string; details?: string }
 
 const nav = [
@@ -17,16 +17,8 @@ const nav = [
   { id: "colors", label: "My Colors", icon: Palette },
   { id: "shopping", label: "Smart Shopping", icon: ShoppingBag },
   { id: "discover", label: "Discover Looks", icon: Compass },
-  { id: "planner", label: "Style Planner", icon: CalendarDays },
+  { id: "planner", label: "Planifier mes tenues", icon: CalendarDays },
 ] as const
-
-const initialEvents: EventItem[] = [
-  { id: "e1", date: "14", day: "Mon", occasion: "Work", outfit: "Beige Tailored Blazer", temp: 18 },
-  { id: "e2", date: "15", day: "Tue", occasion: "University", outfit: "Cream Knit Cardigan", temp: 20 },
-  { id: "e3", date: "16", day: "Wed", occasion: "Coffee", outfit: "Soft Neutral Layers", temp: 19 },
-  { id: "e4", date: "17", day: "Thu", occasion: "Presentation", outfit: "Black Tailored Suit", temp: 17 },
-  { id: "e5", date: "18", day: "Fri", occasion: "Dinner", outfit: "Rose Midi Dress", temp: 21 },
-]
 
 function useLocal<T>(key: string, fallback: T) {
   const [value, setValue] = useState<T>(() => {
@@ -93,7 +85,7 @@ function Shell({ route, navigate, children, openTryOn }: { route: Route; navigat
         <IconButton label="Open navigation" onClick={() => setDrawer(true)}><Menu /></IconButton>
         <Field icon={<Search />} placeholder="Search outfits, items or occasions..." aria-label="Global search" onKeyDown={(e) => { if (e.key === "Enter") navigate("discover") }} />
         <div className="top-actions"><IconButton label="Notifications" active={topMenu === "notifications"} onClick={() => setTopMenu(topMenu === "notifications" ? null : "notifications")}><Bell /></IconButton><button type="button" className="mini-avatar" aria-label="Open profile" onClick={() => setTopMenu(topMenu === "profile" ? null : "profile")}>N</button></div>
-        {topMenu && <div className="top-popover">{topMenu === "notifications" ? <><span className="eyebrow">Updates</span><strong>Your Paris packing list is ready.</strong><p>3 of 8 pieces selected.</p><Button variant="soft" onClick={() => { navigate("planner"); setTopMenu(null) }}>Open planner</Button></> : <><span className="eyebrow">Your profile</span><strong>Nour</strong><p>Soft Autumn · Casual chic</p><Button variant="soft" onClick={() => { navigate("colors"); setTopMenu(null) }}>View preferences</Button></>}</div>}
+        {topMenu && <div className="top-popover">{topMenu === "notifications" ? <><span className="eyebrow">Updates</span><strong>Votre espace de planification</strong><p>Retrouvez vos événements et vos listes de voyage.</p><Button variant="soft" onClick={() => { navigate("planner"); setTopMenu(null) }}>Ouvrir le planning</Button></> : <><span className="eyebrow">Your profile</span><strong>Nour</strong><p>Soft Autumn · Casual chic</p><Button variant="soft" onClick={() => { navigate("colors"); setTopMenu(null) }}>View preferences</Button></>}</div>}
       </header>
       <main>{children}</main>
     </div>
@@ -268,32 +260,12 @@ function DiscoverPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSa
   </div>
 }
 
-function PlannerPage({ events, setEvents, saved, tryOn, notify }: { events: EventItem[]; setEvents: (x: EventItem[]) => void; saved: Look[]; tryOn: (x: TryOnItem) => void; notify: (x: string) => void }) {
-  const [week, setWeek] = useState(0)
-  const [editing, setEditing] = useState<EventItem | null>(null)
-  const [packing, setPacking] = useState(false)
-  const [packed, setPacked] = useLocal<string[]>("dressme-packing", ["blazer", "shirt", "jeans"])
-  const dateRange = week === 0 ? "October 14 — 18" : week > 0 ? `October ${14 + week * 7} — ${18 + week * 7}` : `October ${14 + week * 7} — ${18 + week * 7}`
-  const remove = (id: string) => { setEvents(events.filter((x) => x.id !== id)); notify("Event removed") }
-  return <div className="page">
-    <PageTitle eyebrow="Your week" title="Good outfits. Great plans." subtitle={`${dateRange} · Weather shown is demo data`} action={<Button onClick={() => setEditing({ id: "", date: "19", day: "Sat", occasion: "Lunch", outfit: saved[0]?.name || "Soft Neutral Layers", temp: 20 })}><Plus /> Add Event</Button>} />
-    <div className="week-nav"><IconButton label="Previous week" onClick={() => setWeek(week - 1)}><ChevronLeft /></IconButton><button type="button" onClick={() => setWeek(0)}>This week</button><IconButton label="Next week" onClick={() => setWeek(week + 1)}><ChevronRight /></IconButton><select aria-label="Occasion preference" onChange={() => notify("Occasion preference updated")}><option>All occasions</option><option>Work</option><option>University</option><option>Social</option></select></div>
-    <section className="calendar-grid">{events.map((event, i) => { const garment = initialWardrobe[i % initialWardrobe.length]; return <article className={i === 1 ? "featured" : ""} key={event.id}><div className="day"><span><b>{event.day}</b> {Number(event.date) + week * 7}</span><span>{i % 2 ? <CloudSun /> : <Sun />} {event.temp}°</span></div><h3>{event.occasion}</h3><img src={garment.image} alt={event.outfit} /><strong>{event.outfit}</strong><div className="event-actions"><Button variant="outline" onClick={() => tryOn({ name: event.outfit, image: garment.image, details: `${event.day} · ${event.occasion}` })}>Try It On</Button><IconButton label={`Edit ${event.occasion}`} onClick={() => setEditing(event)}><ChevronRight /></IconButton></div></article> })}</section>
-    <div className="planner-bottom">
-      <section className="escape panel"><img src={photos.paris} alt="Paris and the Eiffel Tower" /><div><span className="eyebrow">Your next escape</span><h2>Paris · 5 days</h2><p>8 pieces. 12 outfits. One beautifully light suitcase.</p><div className="packing-thumbs">{initialWardrobe.slice(0, 3).map((x) => <img key={x.id} src={x.image} alt={x.name} />)}</div><Button className="full" onClick={() => setPacking(true)}>Build Packing List <ChevronRight /></Button></div></section>
-      <section className="upcoming panel"><div className="section-head"><h2>Upcoming occasions</h2></div>{[["Wedding", "Saturday, October 25"], ["Weekend getaway", "October 31 — November 2"]].map(([name, date], i) => <article key={name}><img src={[photos.pink, photos.trench][i]} alt="" /><span><strong>{name}</strong><small>{date}</small></span><Button variant="ghost" onClick={() => setEditing({ id: "", date: "25", day: "Sat", occasion: name, outfit: "Unassigned", temp: 19 })}>Plan a Look</Button></article>)}</section>
-    </div>
-    {editing && <Modal title={editing.id ? "Edit your plan" : "Add an event"} onClose={() => setEditing(null)}><form onSubmit={(e) => { e.preventDefault(); const form = new FormData(e.currentTarget); const next = { ...editing, occasion: String(form.get("occasion")), outfit: String(form.get("outfit")) }; setEvents(editing.id ? events.map((x) => x.id === editing.id ? next : x) : [...events, { ...next, id: `event-${Date.now()}` }]); setEditing(null); notify(editing.id ? "Event updated" : "Event added") }}><label className="form-label">Occasion<input name="occasion" defaultValue={editing.occasion} /></label><label className="form-label">Assigned outfit<select name="outfit" defaultValue={editing.outfit}><option>{editing.outfit}</option>{saved.map((x) => <option key={x.id}>{x.name}</option>)}<option>Soft Neutral Layers</option><option>Rose Midi Dress</option></select></label><div className="modal-actions"><Button type="submit">Save Plan</Button>{editing.id && <Button variant="outline" onClick={() => { remove(editing.id); setEditing(null) }}><Trash2 /> Remove</Button>}</div></form></Modal>}
-    {packing && <Modal title="Paris packing list" onClose={() => setPacking(false)}><p>Select the pieces you want to take. Your progress is saved.</p><div className="packing-list">{initialWardrobe.map((item) => <label key={item.id}><input type="checkbox" checked={packed.includes(item.id)} onChange={() => setPacked(packed.includes(item.id) ? packed.filter((x) => x !== item.id) : [...packed, item.id])} /><img src={item.image} alt="" /><span><strong>{item.name}</strong><small>{item.category}</small></span></label>)}</div><Button className="full" onClick={() => { setPacking(false); notify(`${packed.length} pieces packed for Paris`) }}>Save Packing List</Button></Modal>}
-  </div>
-}
-
 function TryOnModal({ item, onClose, onSave, notify }: { item: TryOnItem; onClose: () => void; onSave: () => void; notify: (x: string) => void }) {
   const [photo, setPhoto] = useState("")
   const [sample, setSample] = useState(false)
   const [loading, setLoading] = useState(false)
   const preview = () => { setLoading(true); setTimeout(() => { setLoading(false); setSample(true) }, 700) }
-  return <Modal title="Virtual Try-On" onClose={onClose} wide><div className="tryon-layout"><section><span className="eyebrow">Selected look</span><img className="tryon-item" src={item.image} alt={item.name} /><h3>{item.name}</h3><p>{item.details || "Selected from your DressMe edit"}</p></section><section className="tryon-preview"><span className="demo-label">Demo preview</span>{sample ? <div className="sample-result"><img src={photo || photos.discover} alt="Sample try-on result" /><span>Sample result</span></div> : photo ? <img src={photo} alt="Your uploaded preview" /> : <div className="model-placeholder"><CircleUserRound /><p>Upload your photo or use our sample model.</p></div>}<div className="two-actions"><label className="upload-btn"><Upload /> Upload Your Photo<input type="file" accept="image/*" onChange={(e) => filePreview(e, setPhoto)} /></label><Button variant="outline" onClick={() => setPhoto(photos.discover)}>Use Sample Model</Button></div><p className="disclaimer">This prototype shows a prepared style preview. Uploading a photo does not perform real generation.</p><Button className="full" onClick={preview}>{loading ? "Preparing sample..." : "Preview Sample Try-On"}</Button>{sample && <Button variant="outline" className="full" onClick={() => { onSave(); notify("Try-on look saved") }}>Save Look</Button>}</section></div></Modal>
+  return <Modal title="Virtual Try-On" onClose={onClose} wide><div className="tryon-layout"><section><span className="eyebrow">Selected look</span><img className="tryon-item" src={item.image} alt={item.name} /><h3>{item.name}</h3><p>{item.details || "Selected from your DressMe edit"}</p></section><section className="tryon-preview"><span className="demo-label">Demo preview</span>{sample ? <div className="sample-result"><img src={photo || photos.discover} alt="Sample try-on result" /><span>Sample result</span></div> : photo ? <img src={photo} alt="Your uploaded preview" /> : <div className="model-placeholder"><CircleUserRound /><p>Upload your photo or use our sample model.</p></div>}<div className="two-actions"><label className="upload-btn"><Upload /> Upload Your Photo<input type="file" accept="image/*" onChange={(e) => filePreview(e, setPhoto)} /></label><Button variant="outline" onClick={() => setPhoto(photos.discover)}>Use Sample Model</Button></div><p className="disclaimer">Sample preview only. Virtual try-on is not connected yet.</p><Button className="full" onClick={preview}>{loading ? "Preparing sample..." : "Preview Sample Try-On"}</Button>{sample && <Button variant="outline" className="full" onClick={() => { onSave(); notify("Try-on look saved") }}>Save Look</Button>}</section></div></Modal>
 }
 
 export default function App() {
@@ -306,7 +278,6 @@ export default function App() {
   const [favorites, setFavorites] = useLocal<string[]>("dressme-favorites", ["shirt", "cardigan", "bag"])
   const [saved, setSaved] = useLocal<Look[]>("dressme-outfits", [])
   const [wishlist, setWishlist] = useLocal<string[]>("dressme-wishlist", [])
-  const [events, setEvents] = useLocal<EventItem[]>("dressme-events", initialEvents)
   const [tryOn, setTryOn] = useState<TryOnItem | null>(null)
   const [toast, setToast] = useState("")
   const notify = (text: string) => { setToast(text); setTimeout(() => setToast(""), 2200) }
@@ -319,7 +290,7 @@ export default function App() {
     {route === "colors" && <ColorsPage favorites={favorites} setFavorites={setFavorites} tryOn={setTryOn} notify={notify} />}
     {route === "shopping" && <ShoppingPage wishlist={wishlist} setWishlist={setWishlist} tryOn={setTryOn} notify={notify} />}
     {route === "discover" && <DiscoverPage {...props} />}
-    {route === "planner" && <PlannerPage events={events} setEvents={setEvents} saved={saved} tryOn={setTryOn} notify={notify} />}
+    {route === "planner" && <PlannerPage />}
     {tryOn && <TryOnModal item={tryOn} onClose={() => setTryOn(null)} onSave={() => setSaved(saved.some((x) => x.name === tryOn.name) ? saved : [...saved, { id: `try-${Date.now()}`, name: tryOn.name, subtitle: "Saved from try-on", image: tryOn.image, items: [] }])} notify={notify} />}
     {toast && <Toast text={toast} />}
   </Shell>

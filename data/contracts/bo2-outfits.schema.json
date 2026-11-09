@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "PartnerOutfit": {
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "item_ids": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "title": "Item Ids",
+          "type": "array"
+        },
+        "styles": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Styles",
+          "type": "array"
+        },
+        "occasions": {
+          "items": {
+            "enum": [
+              "university",
+              "work",
+              "casual",
+              "dinner",
+              "formal",
+              "outdoor",
+              "eid",
+              "ramadan",
+              "wedding",
+              "henna",
+              "graduation",
+              "sport",
+              "beach"
+            ],
+            "type": "string"
+          },
+          "maxItems": 13,
+          "minItems": 1,
+          "title": "Occasions",
+          "type": "array"
+        },
+        "temperature_min_c": {
+          "maximum": 60,
+          "minimum": -60,
+          "title": "Temperature Min C",
+          "type": "number"
+        },
+        "temperature_max_c": {
+          "maximum": 60,
+          "minimum": -60,
+          "title": "Temperature Max C",
+          "type": "number"
+        },
+        "waterproof": {
+          "default": false,
+          "title": "Waterproof",
+          "type": "boolean"
+        },
+        "windproof": {
+          "default": false,
+          "title": "Windproof",
+          "type": "boolean"
+        },
+        "formal_appropriate": {
+          "default": false,
+          "title": "Formal Appropriate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "item_ids",
+        "styles",
+        "occasions",
+        "temperature_min_c",
+        "temperature_max_c"
+      ],
+      "title": "PartnerOutfit",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "outfits": {
+      "items": {
+        "$ref": "#/$defs/PartnerOutfit"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Outfits",
+      "type": "array"
+    }
+  },
+  "required": [
+    "outfits"
+  ],
+  "title": "OutfitsExport",
+  "type": "object"
+}

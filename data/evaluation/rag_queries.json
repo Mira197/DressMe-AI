@@ -1,0 +1,22 @@
+[
+  {"id":"q01","query":"Comment choisir une tenue pour une présentation au bureau ?","relevant_source_ids":["occasion-work"]},
+  {"id":"q02","query":"Je passe la journée à la fac et je veux rester confortable en cours.","relevant_source_ids":["occasion-study"]},
+  {"id":"q03","query":"J'ai un dîner habillé mais seulement des baskets, que doit vérifier le planner ?","relevant_source_ids":["occasion-evening"]},
+  {"id":"q04","query":"Que proposer pour une longue visite touristique à pied ?","relevant_source_ids":["occasion-walk"]},
+  {"id":"q05","query":"Comment adapter ma tenue quand il fait très chaud dehors ?","relevant_source_ids":["weather-hot"]},
+  {"id":"q06","query":"La température sera fraîche ; puis-je ajouter une couche ?","relevant_source_ids":["weather-cool"]},
+  {"id":"q07","query":"Peut-on affirmer que mon blazer protège de la pluie à partir de sa photo ?","relevant_source_ids":["weather-rain","visual-limitations"]},
+  {"id":"q08","query":"Pourquoi utiliser la température ressentie lorsqu'il y a du vent ?","relevant_source_ids":["weather-wind"]},
+  {"id":"q09","query":"Le service météo ne répond pas pour mon voyage dans trois mois.","relevant_source_ids":["weather-unavailable"]},
+  {"id":"q10","query":"Comment éviter de porter exactement la même tenue plusieurs fois cette semaine ?","relevant_source_ids":["week-variety"]},
+  {"id":"q11","query":"J'ai cours le matin puis un dîner le même jour, comment organiser les deux tenues ?","relevant_source_ids":["week-two-events"]},
+  {"id":"q12","query":"Un vêtement exclu ou absent peut-il être proposé dans mon planning ?","relevant_source_ids":["week-availability"]},
+  {"id":"q13","query":"Je veux remplacer une suggestion du mardi et retrouver mon choix après redémarrage.","relevant_source_ids":["week-selection"]},
+  {"id":"q14","query":"Comment compter une chemise réutilisée trois jours dans une valise capsule ?","relevant_source_ids":["packing-capsule"]},
+  {"id":"q15","query":"Comment vérifier que chaque activité du voyage possède une tenue emportée ?","relevant_source_ids":["packing-coverage"]},
+  {"id":"q16","query":"Ma limite de trois pièces ne suffit pas pour couvrir le voyage, que répondre ?","relevant_source_ids":["packing-limit"]},
+  {"id":"q17","query":"Le solveur privilégie-t-il le nombre minimal de vêtements ou le meilleur score ?","relevant_source_ids":["packing-objective"]},
+  {"id":"q18","query":"Quelle différence entre préférer un style et interdire une pièce ?","relevant_source_ids":["preferences-respect"]},
+  {"id":"q19","query":"Le score CLIP permet-il de connaître la matière et le confort d'un vêtement ?","relevant_source_ids":["visual-limitations"]},
+  {"id":"q20","query":"Comment expliquer une recommandation et citer des fiches qui ne sont pas encore relues ?","relevant_source_ids":["explanation-sources"]}
+]

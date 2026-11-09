@@ -1,0 +1,2412 @@
+{
+  "id": "products",
+  "name": "Photos de produits annotées",
+  "demo": true,
+  "description": "34 pièces : photos produits et 4 illustrations IA tunisiennes signalées. Usages et confort indicatifs ; tailles inconnues.",
+  "source_url": "https://huggingface.co/datasets/ashraq/fashion-product-images-small",
+  "license_status": "Non précisée dans la carte HF ; vérifier avant redistribution.",
+  "garments": [
+    {
+      "id": "hf-10499",
+      "name": "Haut jaune",
+      "category": "top",
+      "styles": [
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-10499?sha256=fa6a303718b13489434ecaf51dc6255d5d8b67ad896b085fa21b90ff4d061a60",
+      "image_sha256": "fa6a303718b13489434ecaf51dc6255d5d8b67ad896b085fa21b90ff4d061a60",
+      "source_id": "10499",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Flying Machine Women Aspen Yellow Tshirts",
+      "original_metadata": {
+        "id": 10499,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Yellow",
+        "season": "Fall",
+        "year": 2011.0,
+        "usage": "Casual",
+        "productDisplayName": "Flying Machine Women Aspen Yellow Tshirts"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-40352",
+      "name": "Jean bleu marine",
+      "category": "bottom",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-40352?sha256=67784efdff8db2c44dea9cedf8e5dd3fa0d9aed0387b3f94808b3d260cb3fab0",
+      "image_sha256": "67784efdff8db2c44dea9cedf8e5dd3fa0d9aed0387b3f94808b3d260cb3fab0",
+      "source_id": "40352",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Tokyo Talkies Women Navy Blue Slim Fit Jeans",
+      "original_metadata": {
+        "id": 40352,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Navy Blue",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Tokyo Talkies Women Navy Blue Slim Fit Jeans"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-27908",
+      "name": "Pantalon noir",
+      "category": "bottom",
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-27908?sha256=b1b2b540c9e8c57ae56282ed8610df7133f43da62a5d868b3ea2cd892bd7dcaa",
+      "image_sha256": "b1b2b540c9e8c57ae56282ed8610df7133f43da62a5d868b3ea2cd892bd7dcaa",
+      "source_id": "27908",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Scullers For Her Black Trousers",
+      "original_metadata": {
+        "id": 27908,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Trousers",
+        "baseColour": "Black",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Scullers For Her Black Trousers"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-43520",
+      "name": "Jupe bleu marine",
+      "category": "bottom",
+      "styles": [
+        "classic"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-43520?sha256=a65a18c38fb7a3cf3d5bcb60eb27a5b71be0e4e49443c60a492589823105f479",
+      "image_sha256": "a65a18c38fb7a3cf3d5bcb60eb27a5b71be0e4e49443c60a492589823105f479",
+      "source_id": "43520",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "French Connection Women Navy Blue Skirt",
+      "original_metadata": {
+        "id": 43520,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Skirts",
+        "baseColour": "Navy Blue",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Formal",
+        "productDisplayName": "French Connection Women Navy Blue Skirt"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-41570",
+      "name": "Robe rose",
+      "category": "dress",
+      "styles": [
+        "romantic"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-41570?sha256=4a74110788b3a40c16646524f14b17f7b1ac35ff87b1fbb4cb852cfd46292c0a",
+      "image_sha256": "4a74110788b3a40c16646524f14b17f7b1ac35ff87b1fbb4cb852cfd46292c0a",
+      "source_id": "41570",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "AND Women Pink Dress",
+      "original_metadata": {
+        "id": 41570,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Dress",
+        "articleType": "Dresses",
+        "baseColour": "Pink",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "AND Women Pink Dress"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-38845",
+      "name": "Robe bleue imprimée",
+      "category": "dress",
+      "styles": [
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-38845?sha256=77dd4d705be7de7ba0d2a053c658d2bf4d35a0198456fcfe589eb47fef1dcfa3",
+      "image_sha256": "77dd4d705be7de7ba0d2a053c658d2bf4d35a0198456fcfe589eb47fef1dcfa3",
+      "source_id": "38845",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Latin Quarters Women Blue Printed Dress",
+      "original_metadata": {
+        "id": 38845,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Dress",
+        "articleType": "Dresses",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Latin Quarters Women Blue Printed Dress"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-14805",
+      "name": "Sac noir",
+      "category": "accessory",
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-14805?sha256=586159de7cddc31bc834e3d0b93ca43e8fac7e63d169a142039366c3a9507e14",
+      "image_sha256": "586159de7cddc31bc834e3d0b93ca43e8fac7e63d169a142039366c3a9507e14",
+      "source_id": "14805",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "United Colors of Benetton Women Solid Black Handbags",
+      "original_metadata": {
+        "id": 14805,
+        "gender": "Women",
+        "masterCategory": "Accessories",
+        "subCategory": "Bags",
+        "articleType": "Handbags",
+        "baseColour": "Black",
+        "season": "Summer",
+        "year": 2011.0,
+        "usage": "Casual",
+        "productDisplayName": "United Colors of Benetton Women Solid Black Handbags"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-22706",
+      "name": "Baskets blanc et rose",
+      "category": "shoes",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-22706?sha256=2841174d0b9c481d47b9560ee4888c1e8b82e4c34c2be5708d554fa95c0266a5",
+      "image_sha256": "2841174d0b9c481d47b9560ee4888c1e8b82e4c34c2be5708d554fa95c0266a5",
+      "source_id": "22706",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Nike Women White Capri II Sports Shoes",
+      "original_metadata": {
+        "id": 22706,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Sports Shoes",
+        "baseColour": "White",
+        "season": "Fall",
+        "year": 2011.0,
+        "usage": "Sports",
+        "productDisplayName": "Nike Women White Capri II Sports Shoes"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-44669",
+      "name": "Chemise blanche",
+      "category": "top",
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-44669?sha256=f3cd6d2f1a5f1dbd065aaf4ebbe82afcbbfd25618071258fadaae4c1ef0097b5",
+      "image_sha256": "f3cd6d2f1a5f1dbd065aaf4ebbe82afcbbfd25618071258fadaae4c1ef0097b5",
+      "source_id": "44669",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Wills Lifestyle Women White Shirt",
+      "original_metadata": {
+        "id": 44669,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "White",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Wills Lifestyle Women White Shirt"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-19726",
+      "name": "Chemise noire",
+      "category": "top",
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-19726?sha256=91ae202201f6bd9d6a4179ce211ef37595ca2a1b2029bd2e1f3dcaf459483a0c",
+      "image_sha256": "91ae202201f6bd9d6a4179ce211ef37595ca2a1b2029bd2e1f3dcaf459483a0c",
+      "source_id": "19726",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "United Colors of Benetton Women Solid Black Shirt",
+      "original_metadata": {
+        "id": 19726,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Black",
+        "season": "Summer",
+        "year": 2011.0,
+        "usage": "Casual",
+        "productDisplayName": "United Colors of Benetton Women Solid Black Shirt"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-21157",
+      "name": "Chemise à rayures vertes",
+      "category": "top",
+      "styles": [
+        "classic",
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-21157?sha256=31f3b834de7132005ea0b12059d2de896d9d97ddd933be9f5c5545c1bdafdb02",
+      "image_sha256": "31f3b834de7132005ea0b12059d2de896d9d97ddd933be9f5c5545c1bdafdb02",
+      "source_id": "21157",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "s.Oliver Women Striped Green Shirt",
+      "original_metadata": {
+        "id": 21157,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Green",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "s.Oliver Women Striped Green Shirt"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-25523",
+      "name": "Chemise rose",
+      "category": "top",
+      "styles": [
+        "romantic",
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-25523?sha256=b16658fd571128f29df879cf489c3d6df0a143028b01306464117cc8c356083a",
+      "image_sha256": "b16658fd571128f29df879cf489c3d6df0a143028b01306464117cc8c356083a",
+      "source_id": "25523",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Wrangler Women Cory Pink Shirt",
+      "original_metadata": {
+        "id": 25523,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Pink",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Wrangler Women Cory Pink Shirt"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-38630",
+      "name": "Polo violet",
+      "category": "top",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-38630?sha256=fa8215fa9977f38487575dde04ddfcb8c62e8732a26732b78259a9a869f379cb",
+      "image_sha256": "fa8215fa9977f38487575dde04ddfcb8c62e8732a26732b78259a9a869f379cb",
+      "source_id": "38630",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Nike Women Purple Polo T-shirt",
+      "original_metadata": {
+        "id": 38630,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Purple",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Nike Women Purple Polo T-shirt"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-2288",
+      "name": "T-shirt noir",
+      "category": "top",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-2288?sha256=1d3b09431d71f9d89f1b9d82d0a61b2cb5d2e6e71f54756fb6a9ea235fc350be",
+      "image_sha256": "1d3b09431d71f9d89f1b9d82d0a61b2cb5d2e6e71f54756fb6a9ea235fc350be",
+      "source_id": "2288",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Nike Women Black T-shirt",
+      "original_metadata": {
+        "id": 2288,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Black",
+        "season": "Fall",
+        "year": 2010.0,
+        "usage": "Sports",
+        "productDisplayName": "Nike Women Black T-shirt"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-9145",
+      "name": "Jean bleu très foncé",
+      "category": "bottom",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-9145?sha256=97bb3f18a80e2afd36e98bebca800b569f5a5c6d1920d8a6dff98569a2fc8e22",
+      "image_sha256": "97bb3f18a80e2afd36e98bebca800b569f5a5c6d1920d8a6dff98569a2fc8e22",
+      "source_id": "9145",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Lee Women Rinsed Blue Roxy Fit Jeans",
+      "original_metadata": {
+        "id": 9145,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "year": 2013.0,
+        "usage": "Casual",
+        "productDisplayName": "Lee Women Rinsed Blue Roxy Fit Jeans"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-27935",
+      "name": "Jean lavande",
+      "category": "bottom",
+      "styles": [
+        "romantic",
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-27935?sha256=fb231a0449996dc86d0816e64e04b1bcd0c9c20a9f777a3654a6e990b0e893be",
+      "image_sha256": "fb231a0449996dc86d0816e64e04b1bcd0c9c20a9f777a3654a6e990b0e893be",
+      "source_id": "27935",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Jealous 21 Women Lavender Magic Colour Jeans",
+      "original_metadata": {
+        "id": 27935,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Lavender",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Jealous 21 Women Lavender Magic Colour Jeans"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-26372",
+      "name": "Pantalon gris à carreaux",
+      "category": "bottom",
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-26372?sha256=ec7ec6e224becb31a833536b876db204f7e4f5ae2d75f716fd8fec25a75cf7d2",
+      "image_sha256": "ec7ec6e224becb31a833536b876db204f7e4f5ae2d75f716fd8fec25a75cf7d2",
+      "source_id": "26372",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Arrow Woman Check Grey Trousers",
+      "original_metadata": {
+        "id": 26372,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Trousers",
+        "baseColour": "Grey",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Formal",
+        "productDisplayName": "Arrow Woman Check Grey Trousers"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-48099",
+      "name": "Pantalon beige",
+      "category": "bottom",
+      "styles": [
+        "classic",
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-48099?sha256=6f805d02ba1277cda55d442a5dc81b5d617cab98c241ade1927fe7cb9f179f51",
+      "image_sha256": "6f805d02ba1277cda55d442a5dc81b5d617cab98c241ade1927fe7cb9f179f51",
+      "source_id": "48099",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "French Connection Women Light Brown Trousers",
+      "original_metadata": {
+        "id": 48099,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Trousers",
+        "baseColour": "Brown",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "French Connection Women Light Brown Trousers"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-57059",
+      "name": "Robe rouge",
+      "category": "dress",
+      "styles": [
+        "romantic",
+        "classic"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-57059?sha256=d04eb8560a7ea706e5b23bdc3ee1de10ae56e98af91c6d4968814051cab73e51",
+      "image_sha256": "d04eb8560a7ea706e5b23bdc3ee1de10ae56e98af91c6d4968814051cab73e51",
+      "source_id": "57059",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Elle Women Red Dress",
+      "original_metadata": {
+        "id": 57059,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Dress",
+        "articleType": "Dresses",
+        "baseColour": "Red",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Elle Women Red Dress"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-39716",
+      "name": "Robe bleu foncé",
+      "category": "dress",
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-39716?sha256=91fd4c6455a16df7bb75e4f8adec6b28d4d4858a67e4ae36cc61480f41063e70",
+      "image_sha256": "91fd4c6455a16df7bb75e4f8adec6b28d4d4858a67e4ae36cc61480f41063e70",
+      "source_id": "39716",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Arrow Woman Women Blue Dress",
+      "original_metadata": {
+        "id": 39716,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Dress",
+        "articleType": "Dresses",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Arrow Woman Women Blue Dress"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-25193",
+      "name": "Sac beige",
+      "category": "accessory",
+      "styles": [
+        "classic",
+        "romantic"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-25193?sha256=beeb7bf1f0187b5d05902408e7474f8059d5c8138f31bced38539186968d371d",
+      "image_sha256": "beeb7bf1f0187b5d05902408e7474f8059d5c8138f31bced38539186968d371d",
+      "source_id": "25193",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Lino Perros Women Leatherite Beige Handbag",
+      "original_metadata": {
+        "id": 25193,
+        "gender": "Women",
+        "masterCategory": "Accessories",
+        "subCategory": "Bags",
+        "articleType": "Handbags",
+        "baseColour": "Beige",
+        "season": "Winter",
+        "year": 2015.0,
+        "usage": "Casual",
+        "productDisplayName": "Lino Perros Women Leatherite Beige Handbag"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-51941",
+      "name": "Sac violet",
+      "category": "accessory",
+      "styles": [
+        "romantic",
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-51941?sha256=7e3755aab5eda3ae0e555eb6e068176b13a19ba6ae03293c82d168363bb003e8",
+      "image_sha256": "7e3755aab5eda3ae0e555eb6e068176b13a19ba6ae03293c82d168363bb003e8",
+      "source_id": "51941",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Nyk Women Purple Curly Sling Bag",
+      "original_metadata": {
+        "id": 51941,
+        "gender": "Women",
+        "masterCategory": "Accessories",
+        "subCategory": "Bags",
+        "articleType": "Handbags",
+        "baseColour": "Purple",
+        "season": "Summer",
+        "year": 2016.0,
+        "usage": "Casual",
+        "productDisplayName": "Nyk Women Purple Curly Sling Bag"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-9396",
+      "name": "Baskets noir et rose",
+      "category": "shoes",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-9396?sha256=4f9458831ab24e586218ac6519ddbf9ea3eb89b60d4c43192cd9ef9ac911af94",
+      "image_sha256": "4f9458831ab24e586218ac6519ddbf9ea3eb89b60d4c43192cd9ef9ac911af94",
+      "source_id": "9396",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Nike Women Wmns Lun Black Sports Shoes",
+      "original_metadata": {
+        "id": 9396,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Sports Shoes",
+        "baseColour": "Black",
+        "season": "Fall",
+        "year": 2011.0,
+        "usage": "Sports",
+        "productDisplayName": "Nike Women Wmns Lun Black Sports Shoes"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-25025",
+      "name": "Veste violette",
+      "category": "layer",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-25025?sha256=80001ba5102b81b76bf33903d4484de730f18829c7119a378621019f7164f727",
+      "image_sha256": "80001ba5102b81b76bf33903d4484de730f18829c7119a378621019f7164f727",
+      "source_id": "25025",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Nike Women Vapor Purple Jacket",
+      "original_metadata": {
+        "id": 25025,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Jackets",
+        "baseColour": "Purple",
+        "season": "Fall",
+        "year": 2011.0,
+        "usage": "Sports",
+        "productDisplayName": "Nike Women Vapor Purple Jacket"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Fashion Product Images Small / Hugging Face ashraq ; catégories du dataset, styles à relire."
+    },
+    {
+      "id": "hf-59051",
+      "name": "Sandales noires et dorées",
+      "category": "shoes",
+      "styles": [
+        "elegant",
+        "classic"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-59051?sha256=b398193b22afeb3e779cc73359a006dab17a7eb9a9d52e096e81f17aad2abb7a",
+      "image_sha256": "b398193b22afeb3e779cc73359a006dab17a7eb9a9d52e096e81f17aad2abb7a",
+      "source_id": "59051",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Carlton London Women Black & Gold Toned Flats",
+      "original_metadata": {
+        "id": 59051,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Flats",
+        "baseColour": "Black",
+        "season": "Winter",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Carlton London Women Black & Gold Toned Flats"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Photo Fashion Product Images ; usages annotés pour la démo."
+    },
+    {
+      "id": "hf-2886",
+      "name": "Ballerines marron",
+      "category": "shoes",
+      "styles": [
+        "classic",
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-2886?sha256=ccd7e30e4f943150403bda9023552675a4a13c301ed0858fd9159c1ae3831c33",
+      "image_sha256": "ccd7e30e4f943150403bda9023552675a4a13c301ed0858fd9159c1ae3831c33",
+      "source_id": "2886",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Catwalk Women Leather Brown Flats",
+      "original_metadata": {
+        "id": 2886,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Flats",
+        "baseColour": "Brown",
+        "season": "Winter",
+        "year": 2015.0,
+        "usage": "Casual",
+        "productDisplayName": "Catwalk Women Leather Brown Flats"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Photo Fashion Product Images ; usages annotés pour la démo."
+    },
+    {
+      "id": "hf-54118",
+      "name": "Sandales grises",
+      "category": "shoes",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-54118?sha256=c1ca9beefbc0b706541a26ffe7e484b6d22e1f54c3603197b43fd15f6cb22206",
+      "image_sha256": "c1ca9beefbc0b706541a26ffe7e484b6d22e1f54c3603197b43fd15f6cb22206",
+      "source_id": "54118",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Rocia Women Black Flats",
+      "original_metadata": {
+        "id": 54118,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Black",
+        "season": "Winter",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "Rocia Women Black Flats"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Photo Fashion Product Images ; usages annotés pour la démo."
+    },
+    {
+      "id": "hf-12155",
+      "name": "Legging beige",
+      "category": "bottom",
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-12155?sha256=ff2232375f56cdd893bbec5c148e1688b33db98a04735e06c03ae8e4db59d4d7",
+      "image_sha256": "ff2232375f56cdd893bbec5c148e1688b33db98a04735e06c03ae8e4db59d4d7",
+      "source_id": "12155",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Aurelia Women Solid Beige Leggings",
+      "original_metadata": {
+        "id": 12155,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Leggings",
+        "baseColour": "Beige",
+        "season": "Fall",
+        "year": 2011.0,
+        "usage": "Ethnic",
+        "productDisplayName": "Aurelia Women Solid Beige Leggings"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Photo Fashion Product Images ; usages annotés pour la démo."
+    },
+    {
+      "id": "hf-20091",
+      "name": "Pull gris",
+      "category": "top",
+      "styles": [
+        "classic",
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-20091?sha256=b3b0fe41a465d31a16faa1719a10b60586e7843546eb1fb2bd4d955a535e50dd",
+      "image_sha256": "b3b0fe41a465d31a16faa1719a10b60586e7843546eb1fb2bd4d955a535e50dd",
+      "source_id": "20091",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "United Colors of Benetton Women Grey Sweater",
+      "original_metadata": {
+        "id": 20091,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweaters",
+        "baseColour": "Grey",
+        "season": "Summer",
+        "year": 2012.0,
+        "usage": "Casual",
+        "productDisplayName": "United Colors of Benetton Women Grey Sweater"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Photo Fashion Product Images ; usages annotés pour la démo."
+    },
+    {
+      "id": "hf-10052",
+      "name": "Short de sport noir",
+      "category": "bottom",
+      "styles": [
+        "sporty",
+        "casual"
+      ],
+      "available": true,
+      "image_url": "/api/planner/catalog/images/hf-10052?sha256=1cf0760c3ff2b8e5f1176bd171562ed873e7a66717bae6a8121c6da261a4765a",
+      "image_sha256": "1cf0760c3ff2b8e5f1176bd171562ed873e7a66717bae6a8121c6da261a4765a",
+      "source_id": "10052",
+      "source_dataset": "ashraq/fashion-product-images-small",
+      "source_revision": "3859c76db2f6f3d3b9a3863345e3ccdbff75879d",
+      "original_title": "Puma Women Trunk Black Shorts",
+      "original_metadata": {
+        "id": 10052,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Shorts",
+        "baseColour": "Black",
+        "season": "Fall",
+        "year": 2011.0,
+        "usage": "Casual",
+        "productDisplayName": "Puma Women Trunk Black Shorts"
+      },
+      "image_status": "dataset_annotation_human_review_pending",
+      "source": "Photo Fashion Product Images ; usages annotés pour la démo."
+    },
+    {
+      "id": "tn-jebba-ivory",
+      "name": "Jebba ivoire brodée — illustration IA",
+      "category": "top",
+      "available": true,
+      "styles": [
+        "traditional",
+        "elegant",
+        "classic"
+      ],
+      "image_origin": "generated_illustration",
+      "image_status": "ai_generated_demo_illustration",
+      "image_sha256": "d7a56fb41e6c48db7fe20d4e8bfe0e5086dd83210ddbd6d659dc8efbba6419cc",
+      "source_id": "990001",
+      "source_revision": "tunisian-illustrations-v1",
+      "image_url": "/api/planner/catalog/images/tn-jebba-ivory?sha256=d7a56fb41e6c48db7fe20d4e8bfe0e5086dd83210ddbd6d659dc8efbba6419cc",
+      "source": "Illustration créée avec imagegen pour DressMe. Inspiration tunisienne, pas une photo de produit réel ni une certification patrimoniale."
+    },
+    {
+      "id": "tn-jebba-teal",
+      "name": "Jebba féminine bleu canard — illustration IA",
+      "category": "dress",
+      "available": true,
+      "styles": [
+        "traditional",
+        "elegant",
+        "classic"
+      ],
+      "image_origin": "generated_illustration",
+      "image_status": "ai_generated_demo_illustration",
+      "image_sha256": "2ea64db03fa0f3d4ced663e7d16f873736c6a8e0451a11437023040210eba01f",
+      "source_id": "990003",
+      "source_revision": "tunisian-illustrations-v1",
+      "image_url": "/api/planner/catalog/images/tn-jebba-teal?sha256=2ea64db03fa0f3d4ced663e7d16f873736c6a8e0451a11437023040210eba01f",
+      "source": "Illustration créée avec imagegen pour DressMe. Inspiration tunisienne, pas une photo de produit réel ni une certification patrimoniale."
+    },
+    {
+      "id": "tn-balgha-tan",
+      "name": "Balgha couleur cuir — illustration IA",
+      "category": "shoes",
+      "available": true,
+      "styles": [
+        "traditional",
+        "elegant",
+        "classic"
+      ],
+      "image_origin": "generated_illustration",
+      "image_status": "ai_generated_demo_illustration",
+      "image_sha256": "ae3b1628dd59f07c1958683c9cf832c80f28c03f6f233268c826e04445bcaf7a",
+      "source_id": "990004",
+      "source_revision": "tunisian-illustrations-v1",
+      "image_url": "/api/planner/catalog/images/tn-balgha-tan?sha256=ae3b1628dd59f07c1958683c9cf832c80f28c03f6f233268c826e04445bcaf7a",
+      "source": "Illustration créée avec imagegen pour DressMe. Inspiration tunisienne, pas une photo de produit réel ni une certification patrimoniale."
+    },
+    {
+      "id": "tn-chechia-red",
+      "name": "Chéchia rouge — illustration IA",
+      "category": "accessory",
+      "available": true,
+      "styles": [
+        "traditional",
+        "elegant",
+        "classic"
+      ],
+      "image_origin": "generated_illustration",
+      "image_status": "ai_generated_demo_illustration",
+      "image_sha256": "4c9d3d9495229ace13d29ce06b4c55f5a7a50e9c6608e22f8eb2677fee5ecab5",
+      "source_id": "990005",
+      "source_revision": "tunisian-illustrations-v1",
+      "image_url": "/api/planner/catalog/images/tn-chechia-red?sha256=4c9d3d9495229ace13d29ce06b4c55f5a7a50e9c6608e22f8eb2677fee5ecab5",
+      "source": "Illustration créée avec imagegen pour DressMe. Inspiration tunisienne, pas une photo de produit réel ni une certification patrimoniale."
+    }
+  ],
+  "outfits": [
+    {
+      "id": "product-40352",
+      "name": "Haut jaune et jean bleu marine",
+      "item_ids": [
+        "hf-10499",
+        "hf-40352",
+        "hf-22706"
+      ],
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-40352-bag",
+      "name": "Haut jaune et jean bleu marine avec sac",
+      "item_ids": [
+        "hf-10499",
+        "hf-40352",
+        "hf-22706",
+        "hf-14805"
+      ],
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-27908",
+      "name": "Haut jaune et pantalon noir",
+      "item_ids": [
+        "hf-10499",
+        "hf-27908",
+        "hf-22706"
+      ],
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-27908-bag",
+      "name": "Haut jaune et pantalon noir avec sac",
+      "item_ids": [
+        "hf-10499",
+        "hf-27908",
+        "hf-22706",
+        "hf-14805"
+      ],
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-43520",
+      "name": "Haut jaune et jupe bleu marine",
+      "item_ids": [
+        "hf-10499",
+        "hf-43520",
+        "hf-22706"
+      ],
+      "styles": [
+        "casual",
+        "classic"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-43520-bag",
+      "name": "Haut jaune et jupe bleu marine avec sac",
+      "item_ids": [
+        "hf-10499",
+        "hf-43520",
+        "hf-22706",
+        "hf-14805"
+      ],
+      "styles": [
+        "casual",
+        "classic"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-41570",
+      "name": "Robe rose",
+      "item_ids": [
+        "hf-41570",
+        "hf-22706"
+      ],
+      "styles": [
+        "romantic"
+      ],
+      "occasions": [
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 30,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-41570-bag",
+      "name": "Robe rose avec sac",
+      "item_ids": [
+        "hf-41570",
+        "hf-22706",
+        "hf-14805"
+      ],
+      "styles": [
+        "romantic"
+      ],
+      "occasions": [
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 30,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-38845",
+      "name": "Robe bleue imprimée",
+      "item_ids": [
+        "hf-38845",
+        "hf-22706"
+      ],
+      "styles": [
+        "casual"
+      ],
+      "occasions": [
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 30,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "product-38845-bag",
+      "name": "Robe bleue imprimée avec sac",
+      "item_ids": [
+        "hf-38845",
+        "hf-22706",
+        "hf-14805"
+      ],
+      "styles": [
+        "casual"
+      ],
+      "occasions": [
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 30,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Combinaison et contraintes définies manuellement pour le prototype ; relecture du groupe requise."
+    },
+    {
+      "id": "capsule-44669-27908",
+      "name": "Chemise blanche et pantalon noir",
+      "item_ids": [
+        "hf-44669",
+        "hf-27908",
+        "hf-22706"
+      ],
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-44669-40352",
+      "name": "Chemise blanche et jean bleu marine",
+      "item_ids": [
+        "hf-44669",
+        "hf-40352",
+        "hf-22706",
+        "hf-25193"
+      ],
+      "styles": [
+        "classic",
+        "minimal",
+        "casual"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-44669-26372",
+      "name": "Chemise blanche et pantalon gris à carreaux",
+      "item_ids": [
+        "hf-44669",
+        "hf-26372",
+        "hf-9396",
+        "hf-14805"
+      ],
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-44669-48099",
+      "name": "Chemise blanche et pantalon beige",
+      "item_ids": [
+        "hf-44669",
+        "hf-48099",
+        "hf-22706",
+        "hf-25193"
+      ],
+      "styles": [
+        "classic",
+        "minimal",
+        "casual"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-19726-26372",
+      "name": "Chemise noire et pantalon gris à carreaux",
+      "item_ids": [
+        "hf-19726",
+        "hf-26372",
+        "hf-9396",
+        "hf-14805"
+      ],
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-19726-40352",
+      "name": "Chemise noire et jean bleu marine",
+      "item_ids": [
+        "hf-19726",
+        "hf-40352",
+        "hf-22706"
+      ],
+      "styles": [
+        "classic",
+        "minimal",
+        "casual"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-19726-48099",
+      "name": "Chemise noire et pantalon beige",
+      "item_ids": [
+        "hf-19726",
+        "hf-48099",
+        "hf-22706",
+        "hf-25193"
+      ],
+      "styles": [
+        "classic",
+        "minimal",
+        "casual"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-21157-40352",
+      "name": "Chemise à rayures vertes et jean bleu marine",
+      "item_ids": [
+        "hf-21157",
+        "hf-40352",
+        "hf-22706"
+      ],
+      "styles": [
+        "classic",
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-21157-48099",
+      "name": "Chemise à rayures vertes et pantalon beige",
+      "item_ids": [
+        "hf-21157",
+        "hf-48099",
+        "hf-9396",
+        "hf-25193"
+      ],
+      "styles": [
+        "classic",
+        "casual"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-21157-43520",
+      "name": "Chemise à rayures vertes et jupe bleu marine",
+      "item_ids": [
+        "hf-21157",
+        "hf-43520",
+        "hf-22706",
+        "hf-14805"
+      ],
+      "styles": [
+        "classic",
+        "casual"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-25523-27935",
+      "name": "Chemise rose et jean lavande",
+      "item_ids": [
+        "hf-25523",
+        "hf-27935",
+        "hf-22706",
+        "hf-51941"
+      ],
+      "styles": [
+        "romantic",
+        "casual"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-25523-40352",
+      "name": "Chemise rose et jean bleu marine",
+      "item_ids": [
+        "hf-25523",
+        "hf-40352",
+        "hf-22706"
+      ],
+      "styles": [
+        "romantic",
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-25523-43520",
+      "name": "Chemise rose et jupe bleu marine",
+      "item_ids": [
+        "hf-25523",
+        "hf-43520",
+        "hf-9396",
+        "hf-51941"
+      ],
+      "styles": [
+        "romantic",
+        "casual",
+        "classic"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-38630-9145",
+      "name": "Polo violet et jean bleu très foncé",
+      "item_ids": [
+        "hf-38630",
+        "hf-9145",
+        "hf-9396"
+      ],
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-38630-48099",
+      "name": "Polo violet et pantalon beige",
+      "item_ids": [
+        "hf-38630",
+        "hf-48099",
+        "hf-22706",
+        "hf-14805"
+      ],
+      "styles": [
+        "casual",
+        "minimal",
+        "classic"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-2288-40352",
+      "name": "T-shirt noir et jean bleu marine",
+      "item_ids": [
+        "hf-2288",
+        "hf-40352",
+        "hf-9396"
+      ],
+      "styles": [
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-2288-26372",
+      "name": "T-shirt noir et pantalon gris à carreaux",
+      "item_ids": [
+        "hf-2288",
+        "hf-26372",
+        "hf-22706",
+        "hf-14805"
+      ],
+      "styles": [
+        "casual",
+        "minimal",
+        "classic"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-2288-27935",
+      "name": "T-shirt noir et jean lavande",
+      "item_ids": [
+        "hf-2288",
+        "hf-27935",
+        "hf-22706",
+        "hf-51941"
+      ],
+      "styles": [
+        "casual",
+        "minimal",
+        "romantic"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 relue visuellement ; associations et confort indicatifs à valider par le groupe."
+    },
+    {
+      "id": "capsule-dress-57059-22706",
+      "name": "Robe rouge avec sac",
+      "item_ids": [
+        "hf-57059",
+        "hf-22706",
+        "hf-51941"
+      ],
+      "styles": [
+        "romantic",
+        "classic"
+      ],
+      "occasions": [
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 30,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 ; confort et occasions définis manuellement."
+    },
+    {
+      "id": "capsule-dress-57059-9396",
+      "name": "Robe rouge",
+      "item_ids": [
+        "hf-57059",
+        "hf-9396"
+      ],
+      "styles": [
+        "romantic",
+        "classic"
+      ],
+      "occasions": [
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 30,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 ; confort et occasions définis manuellement."
+    },
+    {
+      "id": "capsule-dress-39716-22706",
+      "name": "Robe bleu foncé avec sac",
+      "item_ids": [
+        "hf-39716",
+        "hf-22706",
+        "hf-25193"
+      ],
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "occasions": [
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 30,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 ; confort et occasions définis manuellement."
+    },
+    {
+      "id": "capsule-dress-39716-9396",
+      "name": "Robe bleu foncé avec sac",
+      "item_ids": [
+        "hf-39716",
+        "hf-9396",
+        "hf-14805"
+      ],
+      "styles": [
+        "classic",
+        "minimal"
+      ],
+      "occasions": [
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 30,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 ; confort et occasions définis manuellement."
+    },
+    {
+      "id": "capsule-layer-44669-27908",
+      "name": "Veste violette, chemise blanche et pantalon noir",
+      "item_ids": [
+        "hf-25025",
+        "hf-44669",
+        "hf-27908",
+        "hf-22706"
+      ],
+      "styles": [
+        "classic",
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 12,
+      "temperature_max_c": 23,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : plage thermique hypothétique, aucune protection pluie ou vent certifiée."
+    },
+    {
+      "id": "capsule-layer-19726-26372",
+      "name": "Veste violette, chemise noire et pantalon gris à carreaux",
+      "item_ids": [
+        "hf-25025",
+        "hf-19726",
+        "hf-26372",
+        "hf-9396"
+      ],
+      "styles": [
+        "classic",
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 12,
+      "temperature_max_c": 23,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : plage thermique hypothétique, aucune protection pluie ou vent certifiée."
+    },
+    {
+      "id": "capsule-layer-2288-9145",
+      "name": "Veste violette, t-shirt noir et jean bleu très foncé",
+      "item_ids": [
+        "hf-25025",
+        "hf-2288",
+        "hf-9145",
+        "hf-9396"
+      ],
+      "styles": [
+        "classic",
+        "casual",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "work",
+        "casual",
+        "dinner",
+        "eid",
+        "ramadan"
+      ],
+      "temperature_min_c": 12,
+      "temperature_max_c": 23,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : plage thermique hypothétique, aucune protection pluie ou vent certifiée."
+    },
+    {
+      "id": "tn-jebba-hf-27908",
+      "name": "Jebba, pantalon et balgha",
+      "item_ids": [
+        "tn-jebba-ivory",
+        "hf-27908",
+        "tn-balgha-tan"
+      ],
+      "styles": [
+        "traditional",
+        "classic",
+        "elegant"
+      ],
+      "occasions": [
+        "eid",
+        "ramadan",
+        "wedding",
+        "henna",
+        "formal"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 29,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "tn-jebba-hf-48099",
+      "name": "Jebba, pantalon et balgha",
+      "item_ids": [
+        "tn-jebba-ivory",
+        "hf-48099",
+        "tn-balgha-tan"
+      ],
+      "styles": [
+        "traditional",
+        "classic",
+        "elegant"
+      ],
+      "occasions": [
+        "eid",
+        "ramadan",
+        "wedding",
+        "henna",
+        "formal"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 29,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "tn-teal",
+      "name": "Jebba féminine et balgha",
+      "item_ids": [
+        "tn-jebba-teal",
+        "tn-balgha-tan"
+      ],
+      "styles": [
+        "traditional",
+        "romantic",
+        "elegant"
+      ],
+      "occasions": [
+        "eid",
+        "ramadan",
+        "wedding",
+        "henna",
+        "formal",
+        "dinner"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "tn-jebba-hf-27908-cap",
+      "name": "Jebba, pantalon et balgha avec chéchia",
+      "item_ids": [
+        "tn-jebba-ivory",
+        "hf-27908",
+        "tn-balgha-tan",
+        "tn-chechia-red"
+      ],
+      "styles": [
+        "traditional",
+        "classic",
+        "elegant"
+      ],
+      "occasions": [
+        "eid",
+        "ramadan",
+        "wedding",
+        "henna",
+        "formal"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 29,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "tn-jebba-hf-48099-cap",
+      "name": "Jebba, pantalon et balgha avec chéchia",
+      "item_ids": [
+        "tn-jebba-ivory",
+        "hf-48099",
+        "tn-balgha-tan",
+        "tn-chechia-red"
+      ],
+      "styles": [
+        "traditional",
+        "classic",
+        "elegant"
+      ],
+      "occasions": [
+        "eid",
+        "ramadan",
+        "wedding",
+        "henna",
+        "formal"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 29,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "tn-teal-bag",
+      "name": "Jebba féminine et balgha avec sac beige",
+      "item_ids": [
+        "tn-jebba-teal",
+        "tn-balgha-tan",
+        "hf-25193"
+      ],
+      "styles": [
+        "traditional",
+        "romantic",
+        "elegant"
+      ],
+      "occasions": [
+        "eid",
+        "ramadan",
+        "wedding",
+        "henna",
+        "formal",
+        "dinner"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 28,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "ceremony-hf-41570",
+      "name": "Robe de cérémonie et sandales dorées",
+      "item_ids": [
+        "hf-41570",
+        "hf-59051",
+        "hf-25193"
+      ],
+      "styles": [
+        "romantic",
+        "elegant",
+        "classic"
+      ],
+      "occasions": [
+        "wedding",
+        "henna",
+        "formal",
+        "graduation",
+        "eid",
+        "dinner"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 29,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "ceremony-hf-57059",
+      "name": "Robe de cérémonie et sandales dorées",
+      "item_ids": [
+        "hf-57059",
+        "hf-59051",
+        "hf-25193"
+      ],
+      "styles": [
+        "romantic",
+        "elegant",
+        "classic"
+      ],
+      "occasions": [
+        "wedding",
+        "henna",
+        "formal",
+        "graduation",
+        "eid",
+        "dinner"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 29,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "ceremony-hf-39716",
+      "name": "Robe de cérémonie et sandales dorées",
+      "item_ids": [
+        "hf-39716",
+        "hf-59051",
+        "hf-25193"
+      ],
+      "styles": [
+        "romantic",
+        "elegant",
+        "classic"
+      ],
+      "occasions": [
+        "wedding",
+        "henna",
+        "formal",
+        "graduation",
+        "eid",
+        "dinner"
+      ],
+      "temperature_min_c": 20,
+      "temperature_max_c": 29,
+      "formal_appropriate": true,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "graduation-hf-44669",
+      "name": "Chemise, pantalon et ballerines",
+      "item_ids": [
+        "hf-44669",
+        "hf-26372",
+        "hf-2886",
+        "hf-14805"
+      ],
+      "styles": [
+        "classic",
+        "minimal",
+        "elegant"
+      ],
+      "occasions": [
+        "graduation",
+        "work",
+        "eid",
+        "ramadan",
+        "dinner"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 27,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "graduation-hf-19726",
+      "name": "Chemise, pantalon et ballerines",
+      "item_ids": [
+        "hf-19726",
+        "hf-48099",
+        "hf-2886",
+        "hf-14805"
+      ],
+      "styles": [
+        "classic",
+        "minimal",
+        "elegant"
+      ],
+      "occasions": [
+        "graduation",
+        "work",
+        "eid",
+        "ramadan",
+        "dinner"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 27,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "sport-hf-22706",
+      "name": "T-shirt noir, short et baskets",
+      "item_ids": [
+        "hf-2288",
+        "hf-10052",
+        "hf-22706"
+      ],
+      "styles": [
+        "sporty",
+        "casual"
+      ],
+      "occasions": [
+        "sport",
+        "casual"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 31,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "sport-hf-9396",
+      "name": "T-shirt noir, short et baskets",
+      "item_ids": [
+        "hf-2288",
+        "hf-10052",
+        "hf-9396"
+      ],
+      "styles": [
+        "sporty",
+        "casual"
+      ],
+      "occasions": [
+        "sport",
+        "casual"
+      ],
+      "temperature_min_c": 18,
+      "temperature_max_c": 31,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "seaside-hf-41570",
+      "name": "Robe légère et sandales",
+      "item_ids": [
+        "hf-41570",
+        "hf-54118",
+        "hf-25193"
+      ],
+      "styles": [
+        "casual",
+        "romantic"
+      ],
+      "occasions": [
+        "beach",
+        "casual"
+      ],
+      "temperature_min_c": 22,
+      "temperature_max_c": 33,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "seaside-hf-38845",
+      "name": "Robe légère et sandales",
+      "item_ids": [
+        "hf-38845",
+        "hf-54118",
+        "hf-25193"
+      ],
+      "styles": [
+        "casual",
+        "romantic"
+      ],
+      "occasions": [
+        "beach",
+        "casual"
+      ],
+      "temperature_min_c": 22,
+      "temperature_max_c": 33,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "sweater-hf-40352",
+      "name": "Pull gris et jean bleu marine",
+      "item_ids": [
+        "hf-20091",
+        "hf-40352",
+        "hf-9396"
+      ],
+      "styles": [
+        "casual",
+        "classic",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "casual",
+        "work",
+        "ramadan"
+      ],
+      "temperature_min_c": 12,
+      "temperature_max_c": 23,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "sweater-hf-27908",
+      "name": "Pull gris et pantalon noir",
+      "item_ids": [
+        "hf-20091",
+        "hf-27908",
+        "hf-9396"
+      ],
+      "styles": [
+        "casual",
+        "classic",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "casual",
+        "work",
+        "ramadan"
+      ],
+      "temperature_min_c": 12,
+      "temperature_max_c": 23,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    },
+    {
+      "id": "sweater-hf-12155",
+      "name": "Pull gris et legging beige",
+      "item_ids": [
+        "hf-20091",
+        "hf-12155",
+        "hf-9396"
+      ],
+      "styles": [
+        "casual",
+        "classic",
+        "minimal"
+      ],
+      "occasions": [
+        "university",
+        "casual",
+        "work",
+        "ramadan"
+      ],
+      "temperature_min_c": 12,
+      "temperature_max_c": 23,
+      "formal_appropriate": false,
+      "waterproof": false,
+      "windproof": false,
+      "source": "Fixture BO6 : exemple indicatif, choix culturel personnel et confort à valider ; aucune norme religieuse imposée."
+    }
+  ]
+}

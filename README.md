@@ -1,0 +1,162 @@
+# DressMe — Life & Style Planner (BO6 / DSO6)
+
+Le planner propose une tenue pour un événement, répartit des tenues sur une semaine et optimise une valise. La V1 fonctionne pour un utilisateur local avec **8 vêtements de démonstration et 12 combinaisons**. Les autres écrans du projet gardent leurs données de prototype.
+
+Depuis le 14 octobre, le sélecteur « Garde-robe utilisée » propose par défaut **34 pièces et 53 combinaisons de démonstration** : 30 photos de produits et 4 illustrations IA inspirées de vêtements tunisiens, identifiées comme telles. Les occasions incluent Aïd, Ramadan, mariage, henna, diplôme, sport et bord de mer. Styles, occasions et températures restent des hypothèses à relire. Chaque nouveau job conserve un snapshot de son catalogue ; les anciens résultats gardent leurs données et preuves initiales. Voir [les exemples tunisiens](docs/EXEMPLES-TUNISIENS.md).
+
+Si les photos manquent, le second catalogue est désactivé. Après téléchargement de l'échantillon public initial, lancer `.venv\Scripts\python.exe -m scripts.discover_demo_products`, `.venv\Scripts\python.exe -m scripts.prepare_cultural_assets`, puis `.venv\Scripts\python.exe -m scripts.prepare_product_catalog`. Les quatre PNG d'illustration sont conservés dans `data/assets/traditional/`. L'API accepte `catalog_id: "demo" | "products"` (défaut API `demo`, choix initial React `products`). `GET /api/planner/catalog?catalog_id=products` expose les pièces ; seuls les identifiants de photos sélectionnés sont servis, avec vérification SHA-256.
+
+Pour reprendre le projet étape par étape : [guide détaillé de compréhension, lancement et tests](docs/GUIDE-LECTURE-ET-TESTS.md).
+
+Dernière avancée : [intégration des vraies photos, tests des trois parcours et persistance du 11 octobre](docs/avancee-11-octobre.md).
+
+Nouvelles fonctions : [calendrier, suivi réel, preuves techniques, diagnostics et fiche imprimable](docs/fonctionnalites-planner.md). La [connexion BO1/BO2](docs/BO1-BO2-CONTRAT.md) est préparée avec des contrats et un import validé ; les véritables endpoints/exports du groupe restent à fournir. Dernier contrôle : 150 tests Python réussis. [Valise Plan B](docs/VALISE-PLAN-B.md) ajoute deux simulations météo et une valise commune avec tenues de secours. La variété tient compte des pièces principales et « Modifier ce plan » conserve les versions ; voir le chapitre 18 du guide. « Renommer ce plan » sauvegarde un titre sans modifier la demande ni le calcul. Les anciennes illustrations restent accessibles via « Voir les anciens exemples ».
+
+Les nouveaux plans affichent aussi le détail des temps dans « Preuves techniques → Où passe le temps ? ». Les prompts Contexte/Planification v6 réduisent les échanges inutiles ; les versions précédentes restent disponibles pour une comparaison. Voir [la mesure et le protocole avant/après](docs/PERFORMANCE-BO6.md). Les trois essais réels v6 ont terminé sans secours ni réponse invalide : événement 179 → 126 s, semaine 247 → 161 s, valise 209 → 165 s, avec les mêmes calculs métier. Ce sont des observations locales après chargement des modèles, pas des garanties statistiques.
+
+## Lancer sur Windows
+
+Prérequis : Python 3.12, Node compatible avec Vite 8, Docker Desktop démarré. Ouvrir PowerShell dans ce dossier.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements-ai.txt
+.\scripts\bootstrap.ps1
+docker compose up -d
+docker compose exec -T ollama ollama pull qwen2.5:3b
+.venv\Scripts\python.exe -m scripts.prepare_ai
+.\scripts\install-workflow.ps1
+```
+
+`bootstrap.ps1` génère des secrets locaux dans `.env`, ignoré par Git, et conserve une configuration existante. Les quatre services utilisent leurs propres volumes `dressme_*`. Le premier téléchargement des modèles peut prendre du temps. Sur CPU, installer d'abord la roue PyTorch CPU pour réduire l'espace nécessaire :
+
+```powershell
+.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+```
+
+Dans **deux terminaux séparés**, lancer :
+
+```powershell
+# Terminal backend, depuis la racine
+.\scripts\start-backend.ps1
+
+# Terminal frontend, depuis la racine
+cd frontend
+npm.cmd ci
+cd ..
+.\scripts\start-frontend.ps1
+```
+
+Interface : http://localhost:8543/planner · API/OpenAPI : http://localhost:8000/docs · n8n : http://localhost:5678 · Qdrant : http://localhost:6333/dashboard. Le frontend transmet `/api` à FastAPI. Un seul worker backend doit être utilisé dans cette V1.
+
+Le workflow exporté est `workflows/bo6-planner.json`. Le script l'importe, le publie et redémarre **uniquement le service DressMe n8n**. En cas de publication CLI impossible, l'importer dans l'éditeur n8n et cliquer sur **Publish**. L'instance locale peut demander la création de son compte propriétaire lors de la première ouverture.
+
+## Tester sans Docker ni modèles
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\scripts\start-backend.ps1 -DevelopmentOnly
+```
+
+Ce mode explicite utilise SQLite dans `.cache/dressme-dev.db`, exécute directement les outils Python et désactive LLM, RAG et CLIP. Les résultats l'indiquent. Saisir une météo manuelle pour une démonstration entièrement hors ligne. Il permet de développer l'interface et les algorithmes ; il ne constitue pas la démonstration IA/n8n demandée par le cours. Fermer le terminal de développement, ouvrir un nouveau PowerShell et redémarrer le backend sans `-DevelopmentOnly` pour retrouver la configuration `.env` PostgreSQL/n8n/IA.
+
+## Parcours et API
+
+- **Événement** : date complète, ville, occasion et préférences ; jusqu'à trois tenues classées. Les exclusions et la disponibilité sont des contraintes.
+- **Semaine** : sept jours maximum, deux activités par jour, score total pénalisé de 15 points par réutilisation des mêmes pièces principales (haut, bas ou robe) après leur première utilisation.
+- **Valise** : mêmes limites de calendrier ; minimiser les pièces distinctes sous le plafond, puis maximiser le score. Chaque activité doit être couverte. Les pièces peuvent être réutilisées, sans gestion du lavage.
+- **Météo** : prévision Open-Meteo (maximum journalier de température ressentie, probabilité de pluie et vent), ou valeurs manuelles identifiées. Dates hors horizon et destinations ambiguës demandent une saisie ; aucune prévision n'est fabriquée.
+- **Sélection** : les alternatives sont vérifiées par le serveur et enregistrées. Un choix manuel n'est plus déclaré optimal. Pour une valise, seules des tenues utilisant les pièces déjà retenues sont proposées.
+
+| Endpoint | Usage |
+|---|---|
+| `GET /api/planner/catalog` | Fournisseurs de garde-robe et de tenues de démonstration |
+| `POST /api/planner/jobs` | Demande asynchrone, réponse 202 avec identifiant |
+| `GET /api/planner/jobs/{id}` | État, résultat, provenance et traces des agents |
+| `GET /api/planner/jobs` | Les 50 demandes les plus récentes |
+| `PUT /api/planner/jobs/{id}/selection` | Corps `{event_id, outfit_id}` |
+
+Exemple de demande :
+
+```json
+{
+  "mode": "event",
+  "events": [{"id": "cours", "title": "Cours du matin", "date": "2026-10-15", "city": "Tunis", "occasion": "university", "outdoor": false, "manual_weather": {"temperature_c": 23, "rain_probability": 10, "wind_kph": 15}}],
+  "preferred_styles": ["casual", "minimal"],
+  "excluded_item_ids": [],
+  "max_pieces": 8
+}
+```
+
+Occasions : `university`, `work`, `casual`, `dinner`, `formal`, `outdoor`. Les dates sont ISO `YYYY-MM-DD`, les identifiants uniques ; les noms de vêtements ne servent pas d'identifiants. La météo manuelle est facultative. Les états de job sont `queued`, `running`, `completed`, `needs_input`, `failed` ; le statut du résultat distingue `optimal`, `feasible`, `infeasible`, `unknown`.
+
+Les deux routes internes de contexte/planification exigent `X-DressMe-Token`. Leur secret est injecté dans n8n via l'environnement, jamais dans l'export. Les demandes interrompues par un redémarrage restent visibles comme échouées ; les plans terminés survivent. Le watchdog marque les demandes bloquées après 25 minutes.
+
+## Architecture et contribution scientifique
+
+```mermaid
+flowchart LR
+  UI[React Planner] --> API[FastAPI / jobs]
+  API --> DB[(PostgreSQL)]
+  API --> N[n8n webhook]
+  N --> C[Agent Contexte]
+  C --> M[Outil météo]
+  C --> R[RAG E5 / Qdrant]
+  C --> P[Agent Planification]
+  P --> V[Photos / CLIP]
+  P --> E[Classement / CP-SAT]
+  C -. modèle partagé .-> O[Ollama Qwen2.5 3B]
+  P -. modèle partagé .-> O
+  P --> DB
+```
+
+n8n orchestre réellement deux agents exécutés dans FastAPI ; leurs boucles d'outils bornées sont du Python, pas deux simples prompts présentés comme six agents indépendants. L'agent Contexte choisit sa requête documentaire et appelle `collect_context`. L'agent Planification appelle `rank_outfits`, `schedule_week` ou `optimize_packing` selon le mode. Chaque agent reçoit les résultats de son outil, puis termine avec une explication JSON. Trois étapes maximum et une correction au maximum ; actions non autorisées et citations inconnues sont rejetées. Les décisions, latences, erreurs et versions de prompts sont conservées dans les traces du job.
+
+Le schéma envoyé à Ollama limite également la génération à l'action de l'étape courante et aux identifiants documentaires disponibles. Les réponses sont limitées à 256 tokens, les explications à 400 caractères ; les passages du contexte sont dédupliqués. La comparaison v1/v2 conserve volontairement l'énumération complète des actions pour mesurer l'effet du prompt ; les garde-fous de génération s'ajoutent dans le workflow réel.
+
+Le score utilise 35 % occasion, 30 % météo, 20 % préférences et 15 % CLIP. L'occasion est actuellement un critère binaire fondé sur des usages annotés ; les plages thermiques et poids sont des heuristiques de démonstration. Si CLIP est absent, son score vaut `null` et les autres poids sont renormalisés sur 85 %. Le LLM ne choisit pas les scores ni le nombre de pièces. Les solutions CP-SAT sont étiquetées selon le statut réel du solveur ; une expiration sans solution reste `unknown`.
+
+Les deux interfaces `WardrobeProvider` et `OutfitProvider` permettent de remplacer les fixtures par BO1/BO2. Le groupe pourra intégrer BO6 à son orchestrateur global après stabilisation des contrats. Les photos existantes sont des illustrations non vérifiées, parfois des scènes ; CLIP utilise leur contenu réel, mais cela limite la pertinence des scores. Aucun entraînement ni fine-tuning n'est revendiqué.
+
+## RAG, prompts et mesures
+La checklist de valise est sauvegardée côté serveur, dans `packed_item_ids` du job. `PUT /api/planner/jobs/{id}/packing/items/{item_id}` avec `{ "packed": true }` ou `{ "packed": false }` ne modifie que l'état de préparation d'une pièce appartenant à la valise. Les anciennes coches locales ne sont pas importées automatiquement. Voir le chapitre 16 du guide pour tester.
+
+
+20 fiches originales en français : `data/knowledge/planner_cards.json`. Leur provenance et leur statut de relecture sont conservés. Le groupe doit les relire avant de les présenter comme validées. E5 multilingual-small produit des vecteurs normalisés de 384 dimensions, avec `query:` / `passage:`. Comparaison de fenêtres 250/40 et paragraphes de 250 tokens maximum sans chevauchement. Les collections Qdrant sont distinctes. CLIP produit des vecteurs de 512 dimensions dans un cache séparé ; aucune comparaison entre espaces E5 et CLIP.
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q
+cd frontend
+npm.cmd run typecheck
+npm.cmd run build
+cd ..
+.venv\Scripts\python.exe -m scripts.evaluate_rag
+.venv\Scripts\python.exe -m scripts.evaluate_ranking
+.venv\Scripts\python.exe -m scripts.evaluate_agents
+.venv\Scripts\python.exe -m scripts.smoke_e2e --require-ai
+.venv\Scripts\python.exe -m scripts.smoke_e2e --catalog-id products --require-ai --output artifacts/e2e_products.json
+```
+
+Les rapports JSON sont écrits dans `artifacts/` et enregistrent les mesures réellement effectuées. Une panne produit un rapport échoué, pas des scores fictifs. RAG : Recall@5 sur 20 requêtes annotées. Classement : dix scénarios avec/sans CLIP. Agents : validité des actions et latence, comparaison v1/v2. Les jeux de pertinence sont petits, synthétiques et à relire ; aucune amélioration générale n'est présumée.
+
+La bibliothèque séparée `prompts/README.md` décrit les rôles, techniques et erreurs à examiner. `docs/suivi-15-octobre.md` contient le déroulé du suivi. Le rapport final de huit pages et la répartition des interventions concernent l'ensemble du groupe.
+
+## Configuration et dépannage
+
+- PostgreSQL utilise maintenant `127.0.0.1:15432` (`POSTGRES_PORT` et port de `DATABASE_URL` dans `.env`). Après redémarrage Windows, l’ancien port 55432 se trouvait dans une plage réservée et empêchait Docker de démarrer ce conteneur. Le changement conserve le volume `dressme_postgres_data` et les plans existants. Si un autre port devient nécessaire, vérifier sa disponibilité, modifier les deux valeurs ensemble puis lancer `docker compose up -d --no-deps postgres` ; ne pas supprimer le volume.
+
+- `.env.example` ne contient plus la clé Qdrant cloud présente dans la version initiale. Si cette ancienne clé était active, son propriétaire doit la révoquer ; son retrait du fichier ne l'efface pas de l'historique Git.
+- Modèle absent : `docker compose exec -T ollama ollama pull qwen2.5:3b`.
+- Corpus absent : relancer `python -m scripts.prepare_ai --rag-only` avec le Python de `.venv`.
+- Workflow inaccessible : vérifier la publication et le port 5678, puis les exécutions n8n et le journal backend.
+- Docker en lecture seule / erreur 500 : problème d'environnement à résoudre avant le lancement complet ; le mode développement reste disponible. Ne pas supprimer les volumes d'autres projets.
+- Téléchargement Hugging Face coupé : `python -m scripts.download_hf_weight intfloat/multilingual-e5-small model.safetensors` reprend par plages vérifiées et contrôle le SHA-256 avant d'activer le poids dans le cache officiel.
+- Après préparation des modèles, `HF_HUB_OFFLINE=true` et `TRANSFORMERS_OFFLINE=true` dans `.env` évitent les vérifications distantes pendant l'inférence. Les remettre à `false` pour télécharger un modèle absent. La météo reste un appel réseau distinct.
+- Photos et poids des modèles sont en cache ignoré par Git. Aucun fichier utilisateur privé n'est envoyé à un fournisseur de LLM ; la météo interroge seulement ville et date, et les modèles/photos publics sont téléchargés au premier lancement.
+## Résultats de validation locale
+
+La [recherche de datasets et les tests sur de vraies photos](docs/datasets-et-tests.md) couvrent Fashion Product Images, Fashionpedia et un premier test du moteur BO6 avec des produits externes.
+
+Les trois parcours ont été exécutés avec l'IA et n8n réels. Voir [les mesures du 10 octobre](docs/validation-10-octobre.md) et [la fiche pour le suivi](docs/suivi-15-octobre.md). Sur le CPU de cette machine, prévoir environ six à sept minutes par demande complète.
+
+

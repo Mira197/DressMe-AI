@@ -1,0 +1,12 @@
+[
+  {"id":"r01","title":"Bureau classique tempéré","occasion":"work","temperature_c":20,"preferred_styles":["classic"],"relevant_outfit_ids":["blazer-trousers","shirt-trousers","cardigan-trousers"]},
+  {"id":"r02","title":"Campus décontracté","occasion":"university","temperature_c":22,"preferred_styles":["casual"],"relevant_outfit_ids":["shirt-jeans","cardigan-jeans","dress-cardigan"]},
+  {"id":"r03","title":"Dîner romantique doux","occasion":"dinner","temperature_c":23,"preferred_styles":["romantic"],"relevant_outfit_ids":["dress-light","dress-blazer","dress-cardigan"]},
+  {"id":"r04","title":"Sortie dehors par temps frais","occasion":"outdoor","temperature_c":12,"preferred_styles":["classic"],"relevant_outfit_ids":["layered-trousers","cardigan-shirt-trousers","cardigan-shirt-jeans"]},
+  {"id":"r05","title":"Journée chaude décontractée","occasion":"casual","temperature_c":29,"preferred_styles":["casual"],"relevant_outfit_ids":["dress-light","shirt-jeans"]},
+  {"id":"r06","title":"Bureau frais minimaliste","occasion":"work","temperature_c":14,"preferred_styles":["minimal"],"relevant_outfit_ids":["layered-trousers","blazer-trousers","cardigan-shirt-trousers"]},
+  {"id":"r07","title":"Campus sans jean","occasion":"university","temperature_c":20,"preferred_styles":["minimal"],"excluded_item_ids":["jeans"],"relevant_outfit_ids":["shirt-trousers","cardigan-shirt-trousers","blazer-trousers"]},
+  {"id":"r08","title":"Dîner sans robe","occasion":"dinner","temperature_c":19,"preferred_styles":["classic"],"excluded_item_ids":["dress"],"relevant_outfit_ids":["blazer-trousers","cardigan-trousers","shirt-trousers"]},
+  {"id":"r09","title":"Promenade minimale tempérée","occasion":"outdoor","temperature_c":23,"preferred_styles":["minimal"],"relevant_outfit_ids":["shirt-jeans","cardigan-jeans","blazer-jeans"]},
+  {"id":"r10","title":"Journée romantique fraîche","occasion":"casual","temperature_c":17,"preferred_styles":["romantic"],"relevant_outfit_ids":["dress-blazer","dress-cardigan"]}
+]

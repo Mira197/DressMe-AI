@@ -1,0 +1,162 @@
+[
+  {
+    "id": "occasion-work",
+    "title": "Bureau et présentation professionnelle",
+    "categories": ["occasion", "work"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Pour une présentation ou une journée au bureau, demander le niveau de formalité attendu. Une chemise avec un pantalon et un blazer constitue une combinaison candidate si ces pièces sont disponibles dans la garde-robe. Un environnement informel peut accepter un jean et des baskets : cette préférence ne doit pas être transformée en règle universelle.\n\nLe code vestimentaire déclaré est prioritaire sur une suggestion de style. Ne jamais inventer des chaussures habillées lorsque seules des baskets sont disponibles. Si aucun ensemble ne satisfait une obligation explicite, expliquer la pièce ou la contrainte manquante. Adapter les couches à la température ressentie et au trajet, puis laisser la personne choisir."
+  },
+  {
+    "id": "occasion-study",
+    "title": "Cours et journée sur le campus",
+    "categories": ["occasion", "study", "casual"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Une journée de cours combine déplacements, positions assises et changements de salle. Proposer des vêtements confortables et des chaussures adaptées à la marche, selon les préférences déclarées. Une chemise ou un haut, un jean ou un pantalon, et des baskets peuvent former une tenue de démonstration.\n\nUn cardigan amovible facilite l'adaptation entre extérieur et salles plus fraîches. La formalité d'un examen oral peut être différente de celle d'un cours ordinaire : interroger le contexte plutôt que déduire un règlement. Le classement considère météo et occasion, sans faire dépendre le confort d'un genre ou d'une morphologie supposée."
+  },
+  {
+    "id": "occasion-evening",
+    "title": "Dîner, soirée et événement habillé",
+    "categories": ["occasion", "evening", "formal"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Pour un dîner ou une soirée, préciser si l'invitation impose un code vestimentaire. Une robe, ou une chemise avec un pantalon et éventuellement un blazer, peut convenir selon le lieu et le goût de la personne. Une couleur ou une pièce n'est pas intrinsèquement obligatoire pour une soirée.\n\nVérifier que les chaussures disponibles répondent aux exigences explicites. Dans une garde-robe de démonstration composée uniquement de baskets, ne pas promettre une tenue pour un événement qui exige des chaussures habillées. Prévoir la fraîcheur du retour et expliquer l'ajout éventuel d'une couche. Un résultat impossible est préférable à un vêtement inventé."
+  },
+  {
+    "id": "occasion-walk",
+    "title": "Promenade, tourisme et longues marches",
+    "categories": ["occasion", "walk", "travel"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Une visite à pied privilégie la liberté de mouvement, les chaussures déjà jugées confortables par la personne et un sac utile. Les baskets de la garde-robe sont une candidate possible ; leur apparence ne suffit pas à garantir leur confort ou leur adhérence. Adapter les vêtements à la durée et au lieu de la marche.\n\nLa chaleur, le vent ou une pluie prévue changent le choix des couches. Si aucune pièce n'est déclarée résistante à la pluie, ne pas qualifier un blazer ou un cardigan d'imperméable. Le planner peut signaler une protection absente sans ajouter automatiquement un achat ou une pièce fictive à la valise."
+  },
+  {
+    "id": "weather-hot",
+    "title": "Température élevée et tenue légère",
+    "categories": ["weather", "hot"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Lorsqu'il fait chaud, donner un meilleur score aux tenues dont les plages de température déclarées incluent la température ressentie. Une tenue légère peut éviter une couche inutile. Les attributs de tissu et de respirabilité doivent provenir de la garde-robe ou d'une confirmation, car une photo ne les établit pas de façon fiable.\n\nDistinguer maximum extérieur et ambiance intérieure. Une personne qui souhaite une couche pour une salle climatisée peut conserver un cardigan amovible dans ses préférences. Les seuils utilisés par le prototype sont des paramètres de démonstration, pas une mesure universelle du confort thermique. Expliquer la source et la date de la météo utilisée."
+  },
+  {
+    "id": "weather-cool",
+    "title": "Fraîcheur, froid et couches disponibles",
+    "categories": ["weather", "cold", "layers"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Une température ressentie fraîche peut favoriser une tenue avec cardigan ou blazer. Le classement utilise les plages de température annotées des combinaisons candidates. Un blazer léger ne doit pas être présenté comme un manteau d'hiver simplement parce qu'il apparaît sur une photo.\n\nPour une condition plus froide que toutes les plages disponibles, avertir que la garde-robe de démonstration n'offre pas d'option satisfaisante. Les couches proposées doivent toutes exister et être disponibles. Conserver la possibilité de renseigner une météo manuelle lorsqu'une prévision manque, et indiquer clairement que cette valeur a été saisie par l'utilisateur."
+  },
+  {
+    "id": "weather-rain",
+    "title": "Pluie et protection vérifiable",
+    "categories": ["weather", "rain"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "La probabilité de précipitations aide à anticiper la pluie, sans certitude qu'il pleuvra au moment exact de l'activité. Une pièce n'est résistante à l'eau que si un attribut fiable le précise. La couleur, la brillance ou la catégorie d'un vêtement ne suffisent pas à déduire une imperméabilité.\n\nUne contrainte explicite de protection contre la pluie doit exclure les tenues qui ne l'assurent pas. Si cette contrainte est absente, le système peut signaler une limite de protection dans son explication. Une tenue proposée ne remplace pas une vérification pratique des conditions du trajet ; aucune propriété technique non renseignée ne doit être inventée."
+  },
+  {
+    "id": "weather-wind",
+    "title": "Vent et température ressentie",
+    "categories": ["weather", "wind", "layers"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Le vent peut modifier le confort ressenti par rapport à la température de l'air. Utiliser en priorité une température ressentie lorsqu'elle est disponible et préciser la variable météo retenue. Pour une activité dehors, une couche amovible peut aider si elle est réellement présente dans la garde-robe.\n\nNe pas qualifier une pièce de coupe-vent à partir de son seul aspect. Les données journalières résument une journée et ne représentent pas toutes les heures. Pour une activité précise le soir, signaler cette approximation dans le prototype. Les préférences personnelles de chaleur ou de fraîcheur peuvent conduire à choisir une autre tenue parmi les propositions."
+  },
+  {
+    "id": "weather-unavailable",
+    "title": "Météo indisponible ou date lointaine",
+    "categories": ["weather", "missing_data"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Pour une date hors de l'horizon disponible ou un service météo inaccessible, demander une température et des conditions manuelles. Une valeur saisie doit être étiquetée météo manuelle. Ne pas remplacer silencieusement une prévision manquante par la météo actuelle ou par une valeur aléatoire.\n\nLa ville doit être suffisamment précise pour éviter une confusion entre homonymes. Conserver la date complète et le fuseau du lieu lorsqu'une API les fournit. Si l'utilisateur ne renseigne pas les données manquantes, arrêter la génération avec un message actionnable plutôt que produire une recommandation présentée comme fondée sur une prévision réelle."
+  },
+  {
+    "id": "week-variety",
+    "title": "Répartir les tenues et limiter les répétitions",
+    "categories": ["week", "variety"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Le planning hebdomadaire cherche des tenues adaptées à chaque activité, puis encourage la variété. La première version pénalise de quinze points chaque réutilisation d'une tenue identique. Cette pénalité concerne la combinaison complète et ne signifie pas qu'un vêtement porté une fois est automatiquement indisponible.\n\nUne tenue peut être répétée lorsque c'est le meilleur compromis ou lorsque la garde-robe est limitée. Ne pas déclarer une impossibilité uniquement pour préserver la variété, sauf demande explicite. Présenter les affectations par date complète et permettre de choisir une autre proposition, tout en conservant les contraintes de disponibilité et de contexte."
+  },
+  {
+    "id": "week-two-events",
+    "title": "Deux activités dans une même journée",
+    "categories": ["week", "occasion"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Une journée peut contenir deux activités, par exemple cours le matin et dîner le soir. Chacune possède un identifiant, une date et une occasion propres. Évaluer les tenues séparément lorsque les niveaux de formalité diffèrent, puis optimiser l'ensemble de la semaine.\n\nDes pièces communes entre deux tenues peuvent simplifier un changement, sans obligation d'utiliser exactement le même ensemble. Les conditions météo journalières sont une approximation partagée si aucune prévision horaire n'est utilisée. Le prototype accepte jusqu'à deux activités par date et sept jours consécutifs ; une demande plus longue doit être divisée."
+  },
+  {
+    "id": "week-availability",
+    "title": "Disponibilité, vêtements exclus et inventaire",
+    "categories": ["week", "constraints", "wardrobe"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Toute tenue candidate est une liste d'identifiants présents dans la garde-robe. Une pièce absente, indisponible ou explicitement exclue rend la combinaison inadmissible. Ne pas corriger un identifiant inconnu en choisissant silencieusement un article ressemblant.\n\nLa disponibilité doit être déclarée par la source de la garde-robe ; le planner n'invente pas l'état de lavage. Dans la première version, le port d'un vêtement n'entraîne pas automatiquement sa mise au linge sale. Si toutes les propositions sont éliminées, expliquer les contraintes bloquantes et laisser la personne modifier sa demande ou son inventaire."
+  },
+  {
+    "id": "week-selection",
+    "title": "Choix personnel et remplacement d'une proposition",
+    "categories": ["week", "preferences"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Le classement propose un ordre et une explication, tandis que la personne garde le choix final. Enregistrer une sélection par activité avec un identifiant de tenue issu des alternatives valides. Refuser une sélection qui appartient à une autre demande ou qui contient une pièce exclue.\n\nRemplacer une tenue peut modifier la variété de la semaine. Conserver la sélection dans le stockage pour la retrouver après un redémarrage. Expliquer les scores comme des critères de démonstration, et ne pas les présenter comme une vérité sur le goût personnel. Une préférence déclarée peut différer d'une similarité visuelle estimée par CLIP."
+  },
+  {
+    "id": "packing-capsule",
+    "title": "Valise capsule et vêtements réutilisables",
+    "categories": ["packing", "travel"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Une valise capsule cherche plusieurs tenues à partir d'un ensemble limité de pièces. Compter les vêtements distincts par identifiant : une chemise utilisée dans trois activités compte une seule fois dans la valise. Les chaussures et sacs modélisés dans la garde-robe comptent également comme pièces.\n\nLe prototype autorise la réutilisation et ne planifie ni lavage ni usure. Les sous-vêtements et objets de toilette absents du catalogue ne sont pas couverts par l'optimisation. Afficher cette limite pour que la liste ne soit pas interprétée comme une checklist complète de voyage. L'utilisateur vérifie les objets personnels complémentaires."
+  },
+  {
+    "id": "packing-coverage",
+    "title": "Couvrir toutes les activités du voyage",
+    "categories": ["packing", "constraints", "travel"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Une valise est réalisable seulement si chaque activité possède une tenue admissible composée de pièces emportées. Une combinaison parfaite pour une promenade ne couvre pas automatiquement un dîner soumis à un code vestimentaire. Conserver la relation explicite entre chaque activité, sa tenue et les pièces nécessaires.\n\nLa première version traite un voyage de un à sept jours. Les activités peuvent avoir des contraintes distinctes, y compris météo ou vêtements exclus. Si une seule activité n'a aucune solution, signaler son identifiant et sa contrainte au lieu de l'omettre discrètement du résultat. Une liste courte qui ne couvre pas le programme n'est pas un succès."
+  },
+  {
+    "id": "packing-limit",
+    "title": "Limite de pièces et demande impossible",
+    "categories": ["packing", "constraints"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Le nombre maximal de pièces est une contrainte ferme. Si les tenues admissibles exigent plus de vêtements, le système doit expliquer que cette limite ne peut pas être respectée dans le catalogue disponible. Il ne doit pas augmenter la limite sans accord ni ajouter une pièce imaginaire polyvalente.\n\nUne proposition d'ajustement peut inviter à augmenter le nombre autorisé, retirer une contrainte ou ajouter un vêtement réel à la garde-robe. Distinguer absence de solution démontrée et arrêt du calcul avant conclusion. Les accessoires inclus dans les tenues sont comptés, tandis que les objets hors catalogue restent explicitement hors du périmètre."
+  },
+  {
+    "id": "packing-objective",
+    "title": "Minimum de pièces et qualité des tenues",
+    "categories": ["packing", "optimization"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "L'objectif principal de la valise est de minimiser le nombre de vêtements distincts, tout en couvrant chaque activité et en respectant les contraintes. Parmi les solutions avec le même nombre de pièces, choisir celle qui maximise les scores de contexte des tenues. Cette priorité doit rester visible dans l'explication.\n\nLe solveur CP-SAT peut prouver un optimum, trouver seulement une solution réalisable ou ne pas conclure dans le temps imparti. N'utiliser le mot optimal que lorsque le statut du calcul le justifie pour l'objectif affiché. Une solution simplement réalisable reste utile si son statut est présenté honnêtement avec sa couverture des activités."
+  },
+  {
+    "id": "preferences-respect",
+    "title": "Préférences de style et contraintes personnelles",
+    "categories": ["preferences", "constraints", "occasion"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Les styles préférés servent au classement ; les exclusions explicites servent au filtrage. Une préférence pour un style classique peut influencer l'ordre sans rendre automatiquement toutes les autres tenues interdites. À l'inverse, une pièce exclue ne doit jamais apparaître, même avec une excellente similarité visuelle.\n\nDemander les contraintes pertinentes sans déduire religion, genre, taille ou budget d'une photo. Les couleurs et formalités souhaitées appartiennent à la personne. Les exemples du corpus sont des pistes de démonstration à relire humainement et non des normes de mode universelles. Une explication doit citer les critères réellement appliqués."
+  },
+  {
+    "id": "visual-limitations",
+    "title": "Photos, similarité CLIP et limites visuelles",
+    "categories": ["visual", "preferences", "wardrobe"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "CLIP rapproche une photo et une description de style dans un espace de vecteurs. Le prototype calcule les vrais embeddings des images, puis compare la moyenne normalisée des pièces à une description anglaise de l'occasion. Le score exprime une similarité du modèle et ne constitue pas une probabilité de bonne tenue.\n\nUne photo d'ambiance avec plusieurs objets peut représenter imparfaitement le vêtement annoté. Les images de démonstration doivent être remplacées par des photos individuelles pour une évaluation plus fiable. CLIP ne prouve ni la taille, ni le tissu, ni l'imperméabilité, ni le confort. Un modèle indisponible doit être signalé, sans fabriquer un score."
+  },
+  {
+    "id": "explanation-sources",
+    "title": "Explications traçables et sources des recommandations",
+    "categories": ["explanation", "rag", "constraints"],
+    "source": "Rédaction DressMe BO6, fiche de démonstration v1 ; validation humaine à réaliser.",
+    "review_status": "human_review_pending",
+    "text": "Une explication utile indique l'occasion, la météo réellement utilisée, les préférences et les pièces présentes. Le RAG fournit des fiches métier identifiées ; les citer par leur identifiant et leur titre sans les transformer en sources scientifiques validées. Leur statut de relecture humaine doit être conservé.\n\nLes agents expliquent les calculs mais ne modifient pas leurs résultats ni les contraintes. Si la recherche documentaire échoue, indiquer son indisponibilité. Le vocabulaire de confiance doit rester proportionné aux données de démonstration. Conserver prompts, appels d'outils, erreurs et corrections afin d'analyser les causes d'un résultat et de comparer les versions."
+  }
+]

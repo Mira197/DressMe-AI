@@ -1,0 +1,130 @@
+{
+  "id": "BO6PlannerV1",
+  "name": "DressMe BO6 — Contexte puis Planification",
+  "active": false,
+  "versionId": "f5b52c0c-b930-47c7-a7f7-bfef167852bd",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## BO6 : exécution de bout en bout\nFastAPI crée une demande persistante, puis appelle ce webhook.\nDeux agents bornés partagent Qwen2.5 local. Leurs décisions et appels d’outils sont conservés dans le job PostgreSQL.\n\nContexte : météo + retrieval E5/Qdrant.\nPlanification : CLIP + classement / semaine / CP-SAT.\n\nLes erreurs et demandes de météo restent visibles dans l’interface.\nSecrets via environnement ; aucun secret dans cet export.",
+        "height": 340,
+        "width": 460
+      },
+      "id": "note",
+      "name": "Architecture et preuves",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -360
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dressme-planner",
+        "responseMode": "onReceived",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "webhook",
+      "name": "Demande BO6",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "dressme-bo6-planner"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_INTERNAL_URL + '/api/planner/internal/' + $json.body.job_id + '/context' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-DressMe-Token",
+              "value": "={{ $env.INTERNAL_API_TOKEN }}"
+            },
+            {
+              "name": "X-n8n-execution-id",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "id": "context",
+      "name": "Agent Contexte · météo et RAG",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_INTERNAL_URL + '/api/planner/internal/' + $json.job_id + '/planning' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-DressMe-Token",
+              "value": "={{ $env.INTERNAL_API_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "id": "planning",
+      "name": "Agent Planification · classement et optimisation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Demande BO6": {
+      "main": [
+        [
+          {
+            "node": "Agent Contexte · météo et RAG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent Contexte · météo et RAG": {
+      "main": [
+        [
+          {
+            "node": "Agent Planification · classement et optimisation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 1500,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  },
+  "pinData": {},
+  "tags": []
+}

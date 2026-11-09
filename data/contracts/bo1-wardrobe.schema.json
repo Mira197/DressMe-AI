@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "PartnerGarment": {
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "top",
+            "bottom",
+            "dress",
+            "shoes",
+            "layer",
+            "accessory"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "styles": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Styles",
+          "type": "array"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "image_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Image Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "styles",
+        "available",
+        "image_url"
+      ],
+      "title": "PartnerGarment",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "garments": {
+      "items": {
+        "$ref": "#/$defs/PartnerGarment"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Garments",
+      "type": "array"
+    }
+  },
+  "required": [
+    "garments"
+  ],
+  "title": "WardrobeExport",
+  "type": "object"
+}

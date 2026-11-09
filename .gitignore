@@ -150,3 +150,5 @@ htmlcov/
 *.db
 *.sqlite
 *.sqlite3
+# Private BO1 wardrobe import; share the contract, not personal data.
+/data/catalogs/partners.json

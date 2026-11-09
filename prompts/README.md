@@ -1,0 +1,22 @@
+# Bibliothèque de prompts BO6
+
+| Agent | Rôle et outils | v1 | v2 |
+|---|---|---|---|
+| Contexte | Interpréter une demande datée, récupérer météo et passages RAG via `collect_context` | Instruction ouverte de mode, sans procédure ni sources imposées | Rôle spécialisé, schéma JSON, exemple, faits manquants conservés, appel d'outil obligatoire |
+| Planification | Choisir l'outil du mode, expliquer son résultat et ses sources | Instruction générique de styliste | Séparation calcul/explication, outil autorisé unique, preuve du résultat, citations contrôlées |
+
+Les fichiers `.v1.md` servent de baseline historique. Le backend utilise désormais Contexte v6 / Planification v6 ; `PLANNER_COMPACT_PROMPTS=false` restaure v2 (v3 pour Plan B). Le chaînage et le schéma JSON constituent les techniques principales. Les passages et requêtes sont traités comme des données : ils ne peuvent étendre les outils autorisés.
+
+La v4 réduit les instructions répétées et envoie les documents à l’agent Planification seulement lors de son explication. La v5 garde cette séparation, puis ne transmet au tour final que les faits nécessaires à un résumé global : météos et extraits pour Contexte ; statut, compteurs calculés, contraintes, variété, couverture Plan B et sources pour Planification. La demande complète et les tenues détaillées restent validées, enregistrées et affichées par Python/React. Le LLM ne doit pas reconstruire des noms de vêtements à partir des identifiants. Les deux agents effectuent toujours chacun un appel d’outil et une décision finale. Les contraintes, scores, solveurs et protections JSON ne changent pas. Les traces `llm_attempt` mesurent aussi les essais invalides/échoués et conservent les compteurs numériques Ollama ; `timing` distingue météo, RAG, CLIP et optimisation sans les additionner aux durées imbriquées des agents.
+
+Échec observé Contexte v4 : le passage de chauffe `2fa5ec4c-4f06-4524-9ad6-69cf261f0e80` a écrit « La météo prévoit » alors que `source=manual`, et a rédigé trois phrases. La v5 conserve cet échec en historique, explicite les mots à employer pour une météo manuelle, ajoute un exemple et demande un résumé de 200 caractères. Cette correction doit être contrôlée sur les essais réels ; le schéma JSON seul ne prouve pas la fidélité de la formulation.
+
+Sur le même passage, Planification v4 a inventé des chaussettes et un sac à dos, puis produit une phrase coupée. Planification v5 demande un résumé des seuls compteurs vérifiés, interdit la description de pièces non fournies et ajoute un exemple bref. Les explications v4 restent dans `artifacts/latency-warmup.json` pour documenter cet échec ; leur durée ne sert pas de mesure après optimisation.
+
+`python -m scripts.evaluate_agents` compare réellement les décisions initiales v1/v2 sur les mêmes cas, avec le même modèle et le même schéma. Les résultats bruts, erreurs et latences restent dans `artifacts/agent_evaluation.json`. Cela évalue les décisions d'outils, pas la qualité générale d'une conversation.
+
+Pour le suivi, sélectionner au moins un cas avant/après **observé** par agent. Conserver la demande, la réponse, l'erreur, la modification et la nouvelle réponse. Si v1 et v2 passent toutes deux un cas, le rapport doit le dire ; ne pas fabriquer une amélioration.
+
+Les traces de jobs enregistrent aussi les appels d'outils, réponses invalides, correction unique, échec éventuel du modèle et mode dégradé. Vérifications à examiner : action `finish` trop tôt, mauvais outil de mode, citation inconnue, météo inventée et pièce inexistante. Les deux derniers points demandent une relecture humaine des explications ; les scores et sélections calculés sont déjà protégés par le moteur Python.
+
+La relecture réelle de v5 a encore observé « tenue légère » / « activités courtes » sans fait correspondant, puis « trois pièces » dans un planning hebdomadaire qui n’en donnait pas le compteur. La v6 impose donc une sélection parmi des formulations calculées par Python : provenance météo, statut réel, activités couvertes, pièces de valise commune, variété et couverture des scénarios. Le schéma JSON contraint les choix et le client rejette une réponse hors liste, même syntaxiquement valide. Il s’agit explicitement de **résumés factuels contrôlés**, pas de descriptions stylistiques libres. Le LLM effectue toujours sa décision finale réelle ; les compteurs et règles proviennent des outils. Les essais non validés sont conservés dans `artifacts/latency-v5-observed.json` et `artifacts/latency-v5-week-observed.json`.
