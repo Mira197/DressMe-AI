@@ -1,0 +1,156 @@
+{
+  "protocol": "bo4_polyvore_derived_v2_test_first_pixel_disjoint",
+  "strict_product_disjoint": true,
+  "independent_test_count": 15118,
+  "rights_evidence": "Academic non-commercial research; Hugging Face access conditions reviewed and accepted; CC BY 4.0 attribution; https://huggingface.co/datasets/mvasil/polyvore-outfits ; https://mariya.fyi/polyvore ; third-party image rights limitations acknowledged.",
+  "source_revision": "22cc0c748c293a598e1df561a76abe96273cb76a",
+  "encoder_model": "openai/clip-vit-base-patch32",
+  "encoder_revision": "334f93bfca30b7498b719af2575f0603b4f29075d3cd275e9196535b5c7855cf",
+  "preprocessing_sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+  "seed": 42,
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.1",
+    "safetensors": "0.8.0",
+    "pyarrow": "23.0.1",
+    "numpy": "2.1.3",
+    "pydantic": "2.14.1"
+  },
+  "source_sha256": {
+    "bo4_farah_fill_in_blank_train.json": "cd56c762994625327cf5d7145027633dc5b8b65cace50cc78258da3ba71cf391",
+    "bo4_farah_valid.json": "e3b3e2dca09333f84be8106d7922066c484605c301300314ae8e3c2ec46c7304",
+    "bo4_farah_test.json": "df650429c987d73b5d089f80f33ae33904dc03078d11091ca0f33f7c05bef076",
+    "bo4_farah_fill_in_blank_valid.json": "9179442a35d8e6e874e279836b899868fd8c287a253281c9ba62aada5ac2ce7d",
+    "bo4_farah_categories.csv": "01b2b11463e28761e23f629ece3fe0c0c8c8275b075daf04aa2fc0869d27964d",
+    "bo4_farah_compatibility_valid.txt": "67739342a3cb0a0347c5bda688c989426203df9c0c690c33fa40b3d1c7af0966",
+    "bo4_farah_fill_in_blank_test.json": "0d12e1747d60565f78d8ba38c4626c9bc2ab19d8fd0c4c536a92e716027a46a5",
+    "bo4_farah_compatibility_test.txt": "7464ef2cd5502ae2e3ac7e80a0981da131137c52c9a191a93e5fb1bf08172c0e",
+    "bo4_farah_validation.parquet": "5fdd4413b9fc0fc42d21e2215bdb04a97301b4fc1852b32c155cdeadd98ac331",
+    "test.parquet": "1f38b5d4693317d639a09a45266670e13826943857a544e862cf0b870edcbfd4",
+    "train.parquet": "8f5c0bcd2ed1d360b207a703229755524567a802b0d62f7651d496226b87819d",
+    "bo4_farah_compatibility_train.txt": "4366744fe7f3416711aa58c169ba94ae415859a260124053ce6a424b43c562e0",
+    "bo4_farah_train.json": "0a7c0f8dc60f420d133881f68fab7132966a09ed2102312e60ee603e96e4667c",
+    "bo4_farah_polyvore_item_metadata.json": "d5e7a3ce1506bc3e64eacfcb29c26f360c39bba96522f7d316ae8ee9f2d2ea58"
+  },
+  "metrics": {
+    "n": 15118,
+    "top1_accuracy": 0.5418706178065882,
+    "mrr": 0.7272125942584998,
+    "ties": 0,
+    "by_category": {
+      "accessories": {
+        "n": 361,
+        "top1_accuracy": 0.5096952908587258,
+        "mrr": 0.7102954755309326,
+        "ties": 0
+      },
+      "all-body": {
+        "n": 1312,
+        "top1_accuracy": 0.5998475609756098,
+        "mrr": 0.7653709349593496,
+        "ties": 0
+      },
+      "bags": {
+        "n": 2563,
+        "top1_accuracy": 0.5415528677331253,
+        "mrr": 0.7275653531018338,
+        "ties": 0
+      },
+      "bottoms": {
+        "n": 1603,
+        "top1_accuracy": 0.48034934497816595,
+        "mrr": 0.6884487419421916,
+        "ties": 0
+      },
+      "hats": {
+        "n": 304,
+        "top1_accuracy": 0.6743421052631579,
+        "mrr": 0.8067434210526315,
+        "ties": 0
+      },
+      "jewellery": {
+        "n": 2012,
+        "top1_accuracy": 0.5556660039761432,
+        "mrr": 0.7360834990059643,
+        "ties": 0
+      },
+      "outerwear": {
+        "n": 1092,
+        "top1_accuracy": 0.5137362637362637,
+        "mrr": 0.7129884004884005,
+        "ties": 0
+      },
+      "scarves": {
+        "n": 285,
+        "top1_accuracy": 0.5333333333333333,
+        "mrr": 0.7181286549707602,
+        "ties": 0
+      },
+      "shoes": {
+        "n": 3108,
+        "top1_accuracy": 0.5701415701415702,
+        "mrr": 0.7442353067353068,
+        "ties": 0
+      },
+      "sunglasses": {
+        "n": 500,
+        "top1_accuracy": 0.47,
+        "mrr": 0.6786666666666666,
+        "ties": 0
+      },
+      "tops": {
+        "n": 1978,
+        "top1_accuracy": 0.5156723963599595,
+        "mrr": 0.7093865857768791,
+        "ties": 0
+      }
+    },
+    "same_category_candidate_subset": {
+      "n": 15117,
+      "top1_accuracy": 0.5419064629225375,
+      "mrr": 0.7272386496438887,
+      "ties": 0
+    }
+  },
+  "selected_config": {
+    "hidden": 64,
+    "lr": 0.001
+  },
+  "selected_epoch": 5,
+  "quarantine_sha256": "19906c4057b899be4924eaf42bab0cd638e571544281e62a7eb0879452df3907",
+  "artifact_schema": "bo4_ranker_v1",
+  "model_version": "bo4_farah_compatibility_model_v1",
+  "architecture": {
+    "dimension": 512,
+    "hidden": 64,
+    "type_dimension": 16
+  },
+  "category_vocabulary": [
+    "unknown",
+    "tops",
+    "bottoms",
+    "dresses",
+    "outerwear",
+    "footwear",
+    "bags",
+    "accessories"
+  ],
+  "source_category_map": {
+    "tops": "tops",
+    "bottoms": "bottoms",
+    "all-body": "dresses",
+    "outerwear": "outerwear",
+    "shoes": "footwear",
+    "bags": "bags",
+    "accessories": "accessories",
+    "hats": "accessories",
+    "jewellery": "accessories",
+    "scarves": "accessories",
+    "sunglasses": "accessories"
+  },
+  "weights_sha256": "c38091e089bc223b980f3184b8efefc11fa0bd223b1183d5136dc47a6524e374",
+  "output_semantics": "sigmoid_ranking_logit_not_probability",
+  "calibrated": false,
+  "confidence": null,
+  "style_occasion_support": false
+}
