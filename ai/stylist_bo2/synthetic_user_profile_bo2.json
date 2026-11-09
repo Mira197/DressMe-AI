@@ -3,24 +3,26 @@
   "name": "Nour",
   "gender": "Women",
   "style_dna": [
-    "Minimal",
-    "Casual chic",
-    "Soft neutrals"
+    "Soft neutrals",
+    "Bohemian"
   ],
   "preferred_colors": [
-    "Beige",
-    "White",
-    "Navy Blue",
-    "Black",
-    "Cream",
     "Grey",
-    "Blue"
+    "Blue",
+    "Navy Blue",
+    "Mauve",
+    "Pink"
   ],
   "disliked_colors": [
     "Neon",
     "Yellow",
     "Orange",
-    "Magenta"
+    "Magenta",
+    "Cream",
+    "Black",
+    "White",
+    "Beige",
+    "Brown"
   ],
   "preferred_occasions": [
     "University",
@@ -46,8 +48,14 @@
   ],
   "notes": "Prefers understated elegance, comfortable university fits, and balanced neutral palettes.",
   "lifestyle": "University Student",
-  "body_shape": "Hourglass",
+  "body_shape": null,
   "height_cm": null,
   "preferred_fit": null,
-  "hair_color": "Brown"
+  "hair_color": null,
+  "pattern_preference": "I like patterns",
+  "preferred_patterns": [
+    "Graphic",
+    "Textured",
+    "Animal Print"
+  ]
 }

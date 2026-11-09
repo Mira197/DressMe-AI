@@ -26,6 +26,8 @@ class ProfileUpdateRequest(BaseModel):
     height_cm: Optional[int] = Field(default=None, ge=100, le=220)
     preferred_fit: Optional[str] = Field(default=None)
     hair_color: Optional[str] = Field(default=None)
+    pattern_preference: Optional[str] = Field(default=None)
+    preferred_patterns: Optional[List[str]] = Field(default=None)
 
     @field_validator("gender")
     @classmethod
@@ -72,5 +74,20 @@ class ProfileUpdateRequest(BaseModel):
         valid = {"Blonde", "Brown", "Dark Brown / Black", "Red / Auburn", "Grey / Silver", "Other", "Prefer Not to Say"}
         if v is not None and v not in valid:
             raise ValueError(f"Hair color must be one of: {sorted(valid)}.")
+        return v
+
+    @field_validator("pattern_preference")
+    @classmethod
+    def validate_pattern_preference(cls, v):
+        valid = {"No preference", "I like patterns", "I prefer no patterns"}
+        if v is not None and v not in valid:
+            raise ValueError(f"Pattern preference must be one of: {sorted(valid)}.")
+        return v
+
+    @field_validator("preferred_patterns")
+    @classmethod
+    def validate_preferred_patterns(cls, v):
+        if v is not None and not isinstance(v, list):
+            raise ValueError("Preferred patterns must be a list of strings.")
         return v
 

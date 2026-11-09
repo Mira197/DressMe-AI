@@ -12,6 +12,7 @@ import asyncio
 from dataclasses import dataclass, field
 import json
 import logging
+import re
 import threading
 import time
 from typing import Any, Dict, List, Optional
@@ -244,6 +245,40 @@ def _extract_recommendation_data(new_messages: List[BaseMessage]) -> Optional[Re
     return recommendation_data
 
 
+def _clean_stylist_response(text: str) -> str:
+    """Sanitize stylist response to strip raw markdown tables, HTML tags, and table syntax."""
+    if not text:
+        return ""
+    # Normalize <br> tags and strip HTML tags
+    cleaned = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
+    cleaned = re.sub(r"</?[a-z][a-z0-9]*[^<>]*>", "", cleaned, flags=re.IGNORECASE)
+
+    # Filter out table lines and pipes
+    lines = cleaned.split("\n")
+    filtered_lines = []
+    for line in lines:
+        t = line.strip()
+        # Skip table separator rows like |---|---| or +---+---+
+        if re.match(r"^\|?[-:\s|+]+\|?$", t) and ("-" in t or "+" in t):
+            continue
+        # Skip full table rows (starts and ends with pipe, or multiple pipes)
+        if t.startswith("|") and t.endswith("|"):
+            continue
+        if t.count("|") >= 2:
+            continue
+        # Skip ASCII table lines like +--------+--------+
+        if t.startswith("+") and t.endswith("+"):
+            continue
+        # Clean header markers: convert ### Header or **### Header** or ###**Header** to clean text
+        t = re.sub(r"^\*{0,2}#{1,6}\s*", "", t)
+        t = re.sub(r"#{1,6}\*{0,2}$", "", t)
+        t = re.sub(r"#{1,6}", "", t)
+        # Replace any remaining single pipe with bullet or dash
+        filtered_lines.append(t.replace("|", "·"))
+
+    return "\n".join(filtered_lines).strip()
+
+
 # ---------------------------------------------------------------------------
 # Core Service Logic
 # ---------------------------------------------------------------------------
@@ -251,14 +286,14 @@ def _extract_recommendation_data(new_messages: List[BaseMessage]) -> Optional[Re
 async def process_chat(
     message: str,
     session_id: Optional[str] = None,
-    catalog_mode: Optional[str] = "production",
+    catalog_mode: Optional[str] = "pilot_v3",
 ) -> ChatResponse:
     """Execute a single conversational turn through the BO2 LangGraph agent.
 
     Args:
         message: The user's input text (validated non-empty).
         session_id: Optional conversation session identifier.
-        catalog_mode: Optional catalog retrieval mode ('production', 'pilot_v2', 'hybrid').
+        catalog_mode: Catalog retrieval mode (defaults to 'pilot_v3' for AI Stylist).
 
     Returns:
         ChatResponse containing the assistant's response, session ID,
@@ -274,8 +309,8 @@ async def process_chat(
             detail="Message cannot be empty."
         )
 
-    # Set thread-safe context for downstream tool retrieval
-    cat_mode = (catalog_mode or "production").strip().lower()
+    # Set thread-safe context for downstream tool retrieval (Phase 6.4: default to pilot_v3)
+    cat_mode = (catalog_mode or "pilot_v3").strip().lower()
     set_active_catalog_mode_bo2(cat_mode)
 
     # Retrieve or initialize session
@@ -293,45 +328,62 @@ async def process_chat(
             detail="Failed to initialize stylist agent on backend."
         )
 
-    # Execute graph turn in thread pool to avoid blocking async event loop
-    try:
-        state = {"messages": input_history}
-        result = await asyncio.to_thread(agent.invoke, state)
-    except Exception as e:
-        err_msg = str(e).lower()
-        logger.error(f"Error during agent invocation: {e}", exc_info=True)
-
-        if (
-            "rate_limit" in err_msg
-            or "429" in err_msg
-            or "413" in err_msg
-            or "tokens per minute" in err_msg
-            or "request too large" in err_msg
-            or "tpm" in err_msg
-        ):
-            logger.warning(f"Groq token or rate limit encountered: {e}")
-            raise HTTPException(
-                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                detail=(
-                    "Groq token rate limit reached (7,000 input tokens/minute limit on free tier). "
-                    "Please wait a few moments before sending your next request."
+    # Execute graph turn in thread pool to avoid blocking async event loop (with graceful retry on rate limits)
+    result = None
+    max_retries = 2
+    for attempt in range(max_retries + 1):
+        try:
+            state = {"messages": input_history}
+            result = await asyncio.to_thread(agent.invoke, state)
+            break
+        except Exception as e:
+            err_msg = str(e).lower()
+            is_rate_limit = (
+                "rate_limit" in err_msg
+                or "429" in err_msg
+                or "tokens per minute" in err_msg
+                or "tpm" in err_msg
+            )
+            if attempt < max_retries and is_rate_limit:
+                # Parse Groq's recommended wait or back off gracefully
+                wait_s = 2.0
+                wait_match = re.search(r"try again in ([\d\.]+)(ms|s)", str(e), re.IGNORECASE)
+                if wait_match:
+                    val = float(wait_match.group(1))
+                    unit = wait_match.group(2).lower()
+                    wait_s = (val / 1000.0 if unit == "ms" else val) + 0.5
+                logger.warning(
+                    f"Groq rate limit hit ({e}); retrying in {wait_s:.2f}s (attempt {attempt + 1}/{max_retries})..."
                 )
-            )
-        elif "authentication" in err_msg or "api_key" in err_msg or "401" in err_msg:
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="AI service authentication error. Please verify backend configuration."
-            )
-        elif "qdrant" in err_msg or "connection" in err_msg or "timeout" in err_msg:
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Wardrobe database connection error. Please try again shortly."
-            )
-        else:
-            raise HTTPException(
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="An unexpected error occurred while generating recommendations."
-            )
+                await asyncio.sleep(wait_s)
+                continue
+
+            logger.error(f"Error during agent invocation: {e}", exc_info=True)
+
+            if is_rate_limit or "413" in err_msg or "request too large" in err_msg:
+                logger.warning(f"Groq token or rate limit encountered: {e}")
+                raise HTTPException(
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    detail=(
+                        "Groq token rate limit reached (8,000 input tokens/minute limit on on-demand tier). "
+                        "Please wait a few moments before sending your next request."
+                    )
+                )
+            elif "authentication" in err_msg or "api_key" in err_msg or "401" in err_msg:
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail="AI service authentication error. Please verify backend configuration."
+                )
+            elif "qdrant" in err_msg or "connection" in err_msg or "timeout" in err_msg:
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail="Wardrobe database connection error. Please try again shortly."
+                )
+            else:
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail="An unexpected error occurred while generating recommendations."
+                )
 
     # Process results from trajectory
     updated_messages: List[BaseMessage] = list(result.get("messages", []))
@@ -358,6 +410,8 @@ async def process_chat(
 
     if not final_response_text:
         final_response_text = "Here are your personalized outfit recommendations based on your style preferences."
+    else:
+        final_response_text = _clean_stylist_response(final_response_text)
 
     # Update session state
     session.messages = updated_messages

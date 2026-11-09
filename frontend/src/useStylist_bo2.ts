@@ -33,9 +33,18 @@ export function useStylist_bo2() {
   const [sessionId, setSessionId] = useState<string | null>(null)
   const [messages, setMessages] = useState<ChatMessageBO2[]>([INITIAL_MESSAGE])
   const [currentOccasion, setCurrentOccasion] = useState<string>('University')
-  const [catalogMode, setCatalogMode] = useState<CatalogModeBO2>('production')
+  const [selectedTab, setSelectedTab] = useState<string>('University')
+  const [catalogMode, setCatalogMode] = useState<CatalogModeBO2>('pilot_v3')
+  
+  // Isolated state: Regular occasion recommendations
   const [outfits, setOutfits] = useState<OutfitItemBO2[]>([])
-  const [activeOutfitIndex, setActiveOutfitIndex] = useState<number>(0)
+  const [activeOutfitIndex, setActiveRegularOutfitIndex] = useState<number>(0)
+  
+  // Isolated state: AI Stylist chat recommendations (Pilot V3 picks)
+  const [chatOutfits, setChatOutfits] = useState<OutfitItemBO2[]>([])
+  const [activeChatOutfitIndex, setActiveChatOutfitIndex] = useState<number>(0)
+  const [chatOccasion, setChatOccasion] = useState<string | null>(null)
+
   const [profile, setProfile] = useState<UserProfileBO2 | null>(null)
 
   const [loadingChat, setLoadingChat] = useState<boolean>(false)
@@ -45,7 +54,7 @@ export function useStylist_bo2() {
   const [error, setError] = useState<string | null>(null)
   const [backendReady, setBackendReady] = useState<boolean>(false)
 
-  // Cache recommendations by occasion and catalog mode to avoid redundant calls
+  // Cache regular recommendations by occasion and catalog mode to avoid redundant calls
   const outfitCache = useRef<Record<string, OutfitItemBO2[]>>({})
 
   // Initialize: health check, profile, and initial recommendations
@@ -68,8 +77,8 @@ export function useStylist_bo2() {
         console.warn('Failed to load BO2 profile:', e)
       }
 
-      // Load initial University recommendations with default production mode
-      loadOccasionOutfits('University', 'production')
+      // Load initial University recommendations with pilot_v3 mode
+      loadOccasionOutfits('University', 'pilot_v3')
     }
 
     init()
@@ -78,14 +87,14 @@ export function useStylist_bo2() {
     }
   }, [])
 
-  // Load outfits for a given occasion and mode
+  // Load outfits for a given occasion and mode (for regular occasion tabs)
   async function loadOccasionOutfits(occ: string, modeOverride?: CatalogModeBO2) {
     const activeMode = modeOverride || catalogMode
     const cacheKey = `${activeMode}:${occ}`
 
     if (outfitCache.current[cacheKey] && outfitCache.current[cacheKey].length > 0) {
       setOutfits(outfitCache.current[cacheKey])
-      setActiveOutfitIndex(0)
+      setActiveRegularOutfitIndex(0)
       return
     }
 
@@ -96,7 +105,7 @@ export function useStylist_bo2() {
       const list = data.top_3_outfits || []
       outfitCache.current[cacheKey] = list
       setOutfits(list)
-      setActiveOutfitIndex(0)
+      setActiveRegularOutfitIndex(0)
     } catch (err: any) {
       console.error('Error loading occasion recommendations:', err)
       setError(err.message || 'Failed to fetch recommendations.')
@@ -105,19 +114,31 @@ export function useStylist_bo2() {
     }
   }
 
-  // Switch occasion filter
-  function selectOccasion(occ: string) {
-    setCurrentOccasion(occ)
-    loadOccasionOutfits(occ, catalogMode)
+  // Switch tabs (Casual, Work, University, Evening, or AI Stylist Picks)
+  function selectTab(tab: string) {
+    setSelectedTab(tab)
+    if (tab === 'AI Stylist Picks') {
+      // Keep chat recommendations isolated and preserved; do not trigger occasion re-fetch
+      return
+    }
+    setCurrentOccasion(tab)
+    loadOccasionOutfits(tab, catalogMode)
   }
 
-  // Switch catalog mode filter (Production, Pilot V2, Hybrid)
+  // Switch occasion filter (backwards-compatible alias)
+  function selectOccasion(occ: string) {
+    selectTab(occ)
+  }
+
+  // Switch catalog mode filter (Production, Pilot V2, Pilot V3, Hybrid)
   function selectCatalogMode(mode: CatalogModeBO2) {
     setCatalogMode(mode)
-    loadOccasionOutfits(currentOccasion, mode)
+    if (selectedTab !== 'AI Stylist Picks') {
+      loadOccasionOutfits(currentOccasion, mode)
+    }
   }
 
-  // Send a chat message to the agent
+  // Send a chat message to the agent (enforces Pilot V3 catalog)
   async function sendMessage(text: string) {
     const trimmed = text.trim()
     if (!trimmed || loadingChat) return
@@ -134,7 +155,8 @@ export function useStylist_bo2() {
     setError(null)
 
     try {
-      const response = await sendChatMessage_bo2(trimmed, sessionId || undefined, catalogMode)
+      // AI Stylist chat outfit recommendations strictly use Pilot V3
+      const response = await sendChatMessage_bo2(trimmed, sessionId || undefined, 'pilot_v3')
 
       // Preserve backend session ID for multi-turn continuity
       if (response.session_id) {
@@ -152,16 +174,17 @@ export function useStylist_bo2() {
 
       setMessages((prev) => [...prev, stylistMsg])
 
-      // If structured recommendations were returned, update the featured outfit display
+      // If structured recommendations were returned, update ONLY the AI Stylist Picks state
       if (response.recommendations?.top_3_outfits && response.recommendations.top_3_outfits.length > 0) {
         const newOutfits = response.recommendations.top_3_outfits
-        const newOcc = response.recommendations.occasion || currentOccasion
-        const respMode = response.recommendations.catalog_mode || catalogMode
-        setOutfits(newOutfits)
-        setActiveOutfitIndex(0)
-        setCurrentOccasion(newOcc)
-        outfitCache.current[`${respMode}:${newOcc}`] = newOutfits
+        const recOccasion = response.recommendations.occasion || 'Evening Dinner Look'
+        setChatOutfits(newOutfits)
+        setActiveChatOutfitIndex(0)
+        setChatOccasion(recOccasion)
+        // Seamlessly display in the dedicated "AI Stylist Picks" tab without overwriting regular occasion tabs
+        setSelectedTab('AI Stylist Picks')
       }
+      // Note: If no recommendations were returned (general chat/advice), chatOutfits is NOT cleared!
     } catch (err: any) {
       console.error('Chat error:', err)
       const errorText = err.message || 'An error occurred while styling your request.'
@@ -228,16 +251,31 @@ export function useStylist_bo2() {
     }
   }
 
-  const activeOutfit = outfits[activeOutfitIndex] || null
+  const isStylistPicks = selectedTab === 'AI Stylist Picks'
+  const displayedOutfits = isStylistPicks ? chatOutfits : outfits
+  const displayedActiveIndex = isStylistPicks ? activeChatOutfitIndex : activeOutfitIndex
+  const activeOutfit = displayedOutfits[displayedActiveIndex] || null
+  const displayedOccasion = isStylistPicks ? (chatOccasion || 'AI Stylist Picks') : currentOccasion
+
+  const setActiveOutfitIndex = (idx: number) => {
+    if (isStylistPicks) {
+      setActiveChatOutfitIndex(idx)
+    } else {
+      setActiveRegularOutfitIndex(idx)
+    }
+  }
 
   return {
     sessionId,
     messages,
     currentOccasion,
+    selectedTab,
+    isStylistPicks,
+    displayedOccasion,
     catalogMode,
-    outfits,
+    outfits: displayedOutfits,
     activeOutfit,
-    activeOutfitIndex,
+    activeOutfitIndex: displayedActiveIndex,
     profile,
     loadingChat,
     loadingOutfits,
@@ -245,12 +283,17 @@ export function useStylist_bo2() {
     profileSaveError,
     error,
     backendReady,
+    selectTab,
     selectOccasion,
     selectCatalogMode,
     setActiveOutfitIndex,
     sendMessage,
     startNewSession,
-    refreshOccasion: () => loadOccasionOutfits(currentOccasion, catalogMode),
+    refreshOccasion: () => {
+      if (!isStylistPicks) {
+        loadOccasionOutfits(currentOccasion, catalogMode)
+      }
+    },
     saveProfile,
     reloadProfile,
   }

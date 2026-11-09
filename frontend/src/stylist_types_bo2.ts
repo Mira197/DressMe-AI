@@ -9,6 +9,7 @@ export interface GarmentItemBO2 {
   name: string
   color?: string
   season?: string
+  pattern?: string
   /** Cloudinary HTTPS URL returned by the backend — use directly, never construct client-side */
   image_url?: string
 }
@@ -23,6 +24,8 @@ export interface OutfitScoreDetailsBO2 {
 }
 
 export type CatalogModeBO2 = 'production' | 'pilot_v2' | 'pilot_v3' | 'hybrid'
+
+export type StylistTabBO2 = 'Casual' | 'Work' | 'University' | 'Evening' | 'AI Stylist Picks'
 
 export interface OutfitItemBO2 {
   rank: number
@@ -48,6 +51,7 @@ export interface RecommendationDataBO2 {
     color?: string
     season?: string
     usage?: string
+    pattern?: string
     image_url?: string
   }>
 }
@@ -88,6 +92,9 @@ export interface UserProfileBO2 {
   height_cm?: number | null
   preferred_fit?: string | null
   hair_color?: string | null
+  // Phase 6.2 fields: Patterns & Prints
+  pattern_preference?: string
+  preferred_patterns?: string[]
 }
 
 /** Partial profile update payload for PUT /api/bo2/profile */
@@ -106,6 +113,9 @@ export interface ProfileUpdatePayloadBO2 {
   height_cm?: number | null
   preferred_fit?: string | null
   hair_color?: string | null
+  // Phase 6.2 fields: Patterns & Prints
+  pattern_preference?: string
+  preferred_patterns?: string[]
 }
 
 export interface StylistHealthBO2 {

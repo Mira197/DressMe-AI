@@ -80,13 +80,46 @@ def encode_text_bo2(text: str) -> List[float]:
     return embedding[0].detach().cpu().tolist()
 
 
+def _expand_season_values(season: str) -> List[str]:
+    """Map a target season to compatible string values in Qdrant's indexed `season` field.
+
+    Qdrant collections (Production, Pilot V1, V2, V3) index `season` (singular string)
+    as a keyword field. Pilot catalogs store compound values such as 'Fall/Winter',
+    'Spring/Summer', and 'All season', while Production stores single seasons ('Fall',
+    'Winter', 'Spring', 'Summer').
+    Expanding the requested season to compatible values ensures MatchAny operates on
+    the indexed `season` field with zero 400 errors and full cross-catalog compatibility.
+    """
+    s_lower = season.lower().strip()
+    if s_lower in ("all season", "all", "any", ""):
+        return []
+
+    compatible = {"All season", "All Season", "all season"}
+    if "fall" in s_lower or "autumn" in s_lower:
+        compatible.update(["Fall", "Autumn", "Fall/Winter"])
+    if "winter" in s_lower:
+        compatible.update(["Winter", "Fall/Winter"])
+    if "spring" in s_lower:
+        compatible.update(["Spring", "Spring/Summer"])
+    if "summer" in s_lower:
+        compatible.update(["Summer", "Spring/Summer"])
+
+    return sorted(compatible)
+
+
 def _build_qdrant_filter(
     category: Optional[str] = None,
     gender: Optional[str] = None,
     season: Optional[str] = None,
     usage: Optional[str] = None
 ) -> Optional[models.Filter]:
-    """Construct standard Qdrant payload filters."""
+    """Construct standard Qdrant payload filters using indexed fields.
+
+    Uses the keyword-indexed `season` field with MatchAny over expanded compatible
+    seasons (e.g. ['All season', 'Fall', 'Fall/Winter'] for Fall).
+    Gender filtering matches both the specified gender, minor variants ('Woman'/'Women'),
+    and 'Unisex' garments.
+    """
     must_conditions = []
     if category:
         must_conditions.append(
@@ -96,19 +129,28 @@ def _build_qdrant_filter(
             )
         )
     if gender:
+        g_lower = gender.lower().strip()
+        if g_lower in ("women", "woman"):
+            gender_candidates = ["Women", "Woman", "Unisex"]
+        elif g_lower in ("men", "man"):
+            gender_candidates = ["Men", "Man", "Unisex"]
+        else:
+            gender_candidates = [gender, "Unisex"]
         must_conditions.append(
             models.FieldCondition(
                 key="gender",
-                match=models.MatchValue(value=gender)
+                match=models.MatchAny(any=gender_candidates)
             )
         )
-    if season and season != "All season":
-        must_conditions.append(
-            models.FieldCondition(
-                key="season",
-                match=models.MatchValue(value=season)
+    if season:
+        comp_seasons = _expand_season_values(season)
+        if comp_seasons:
+            must_conditions.append(
+                models.FieldCondition(
+                    key="season",
+                    match=models.MatchAny(any=comp_seasons)
+                )
             )
-        )
     if usage:
         must_conditions.append(
             models.FieldCondition(
@@ -241,8 +283,8 @@ def search_garments_bo2(
         logger.warning(f"Unknown catalog mode '{mode}', falling back to '{DEFAULT_CATALOG_MODE}'")
         mode = DEFAULT_CATALOG_MODE
 
-    if query_vector is None and query_text is not None:
-        query_vector = encode_text_bo2(query_text)
+    if query_vector is None and query_text and query_text.strip():
+        query_vector = encode_text_bo2(query_text.strip())
 
     qdrant_filter = _build_qdrant_filter(
         category=category,

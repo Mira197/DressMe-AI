@@ -34,65 +34,157 @@ const QUICK_PROMPTS = [
 /**
  * Format markdown-like text (bold, lists, headings) into clean JSX elements.
  */
+/**
+ * Format markdown text (bold, italics, lists, headings, stylist checkmarks) into clean,
+ * safe JSX elements. Strips raw HTML tags (e.g. <br>), markdown table artifacts,
+ * and header hashtags (###) completely, ensuring zero raw markdown tokens leak to the user.
+ */
 function FormattedMessage({ text }: { text: string }) {
-  const lines = text.split('\n')
+  // Normalize <br> or <br/> tags to newlines and strip unsafe HTML tags
+  const sanitized = text
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/?[a-z][a-z0-9]*[^<>]*>/gi, '')
+
+  const rawLines = sanitized.split('\n')
+
+  // Filter out raw markdown table lines completely (pipes, separators, rows, ASCII tables)
+  const lines = rawLines.filter((line) => {
+    const trimmed = line.trim()
+    if (!trimmed) return true
+    // Skip table separator rows like |---|---| or +---+---+
+    if (/^\|?[-:\s|+]+(\||\+)?$/.test(trimmed) && (trimmed.includes('-') || trimmed.includes('+'))) return false
+    // Skip table rows with multiple pipes or starting & ending with pipe
+    if (trimmed.startsWith('|') && trimmed.endsWith('|')) return false
+    if ((trimmed.match(/\|/g) || []).length >= 2) return false
+    if (trimmed.startsWith('+') && trimmed.endsWith('+')) return false
+    // Skip table header remnants
+    if (/^\|?\s*(rank|outfit|item|garment|score|match|piece)\b/i.test(trimmed) && trimmed.includes('|')) return false
+    return true
+  })
 
   return (
     <div style={{ display: 'grid', gap: '6px' }}>
       {lines.map((line, idx) => {
-        const trimmed = line.trim()
+        // Strip any remaining stray pipe characters from prose
+        const trimmed = line.trim().replace(/\|/g, '·')
         if (!trimmed) return <div key={idx} style={{ height: '4px' }} />
 
-        // Heading ##
-        if (trimmed.startsWith('## ')) {
+        // Section Label: "Why it works for you:" (with or without markdown bold or headers)
+        if (/^(\*{0,2}#{0,4}\s*)Why it works for you:?/i.test(trimmed)) {
+          const after = trimmed.replace(/^(\*{0,2}#{0,4}\s*)Why it works for you:?\*?\*?\s*/i, '').trim()
           return (
-            <h4
-              key={idx}
-              style={{
-                margin: '6px 0 2px',
-                fontSize: '0.88rem',
-                color: 'var(--burgundy)',
-                fontWeight: 600,
-              }}
-            >
-              {renderInlineBold(trimmed.replace('## ', ''))}
-            </h4>
-          )
-        }
-
-        // Bullet point
-        if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-          return (
-            <div
-              key={idx}
-              style={{
-                display: 'flex',
-                gap: '6px',
-                paddingLeft: '4px',
-                fontSize: '0.82rem',
-              }}
-            >
-              <span style={{ color: 'var(--rose)' }}>•</span>
-              <span>{renderInlineBold(trimmed.slice(2))}</span>
+            <div key={idx} style={{ margin: '6px 0 2px' }}>
+              <div
+                style={{
+                  fontSize: '0.84rem',
+                  color: 'var(--burgundy)',
+                  fontWeight: 600,
+                }}
+              >
+                Why it works for you:
+              </div>
+              {after && (
+                <p style={{ margin: '2px 0 0', fontSize: '0.82rem', lineHeight: 1.5 }}>
+                  {renderInlineFormatting(after)}
+                </p>
+              )}
             </div>
           )
         }
 
-        // Numbered list item
-        if (/^\d+\.\s/.test(trimmed)) {
-          const match = trimmed.match(/^(\d+\.)\s*(.*)/)
+        // Section Label: "Styling tip:"
+        if (/^(\*{0,2}#{0,4}\s*)Styling tip:?/i.test(trimmed)) {
+          const tipText = trimmed
+            .replace(/^(\*{0,2}#{0,4}\s*)Styling tip:?\*?\*?\s*/i, '')
+            .replace(/\*+$/, '')
+            .trim()
+          return (
+            <p key={idx} style={{ margin: '4px 0 0', fontSize: '0.82rem', lineHeight: 1.5 }}>
+              <strong style={{ color: 'var(--burgundy)', fontWeight: 600 }}>Styling tip:</strong>{' '}
+              {renderInlineFormatting(tipText)}
+            </p>
+          )
+        }
+
+        // Headings (#, ##, ###, ####) — clean render without hashtags
+        const headingMatch = trimmed.match(/^(\*{0,2}#{1,4}\s*|\s*#{1,4}\s*)(.+)/)
+        if (headingMatch) {
+          const headingText = headingMatch[2].replace(/\*+$/, '').trim()
+          return (
+            <h4
+              key={idx}
+              style={{
+                margin: '8px 0 2px',
+                fontSize: '0.86rem',
+                color: 'var(--burgundy)',
+                fontWeight: 600,
+                lineHeight: 1.35,
+              }}
+            >
+              {renderInlineFormatting(headingText)}
+            </h4>
+          )
+        }
+
+        // Checkmark bullet (e.g. "✓ The colors align...")
+        if (trimmed.startsWith('✓ ') || trimmed.startsWith('✔ ')) {
           return (
             <div
               key={idx}
               style={{
                 display: 'flex',
-                gap: '6px',
-                paddingLeft: '4px',
+                alignItems: 'flex-start',
+                gap: '7px',
+                paddingLeft: '2px',
                 fontSize: '0.82rem',
+                lineHeight: 1.5,
               }}
             >
-              <strong style={{ color: 'var(--burgundy)' }}>{match ? match[1] : ''}</strong>
-              <span>{renderInlineBold(match ? match[2] : trimmed)}</span>
+              <span style={{ color: 'var(--burgundy)', fontWeight: 700, flexShrink: 0 }}>✓</span>
+              <span>{renderInlineFormatting(trimmed.slice(2))}</span>
+            </div>
+          )
+        }
+
+        // Bullet point (- or * or •)
+        if (trimmed.startsWith('- ') || trimmed.startsWith('* ') || trimmed.startsWith('• ')) {
+          return (
+            <div
+              key={idx}
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '7px',
+                paddingLeft: '2px',
+                fontSize: '0.82rem',
+                lineHeight: 1.5,
+              }}
+            >
+              <span style={{ color: 'var(--rose)', flexShrink: 0 }}>•</span>
+              <span>{renderInlineFormatting(trimmed.slice(2))}</span>
+            </div>
+          )
+        }
+
+        // Numbered list item (e.g. "1. Look" or "**1.** Look")
+        if (/^(\*{0,2}\d+\.\*?\*?)\s+/.test(trimmed)) {
+          const match = trimmed.match(/^(\*{0,2}\d+\.\*?\*?)\s+(.*)/)
+          const num = match ? match[1].replace(/\*/g, '') : ''
+          const rest = match ? match[2] : trimmed
+          return (
+            <div
+              key={idx}
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '7px',
+                paddingLeft: '2px',
+                fontSize: '0.82rem',
+                lineHeight: 1.5,
+              }}
+            >
+              <strong style={{ color: 'var(--burgundy)', flexShrink: 0 }}>{num}</strong>
+              <span>{renderInlineFormatting(rest)}</span>
             </div>
           )
         }
@@ -100,7 +192,7 @@ function FormattedMessage({ text }: { text: string }) {
         // Regular paragraph
         return (
           <p key={idx} style={{ margin: 0, fontSize: '0.82rem', lineHeight: 1.5 }}>
-            {renderInlineBold(trimmed)}
+            {renderInlineFormatting(trimmed)}
           </p>
         )
       })}
@@ -109,19 +201,59 @@ function FormattedMessage({ text }: { text: string }) {
 }
 
 /**
- * Render **bold** markdown tags cleanly.
+ * Render inline markdown formatting (bold, italic, bold-italic) cleanly,
+ * and strip any unclosed/dangling asterisks or hashtags so raw syntax never leaks.
  */
-function renderInlineBold(content: string) {
-  const parts = content.split(/(\*\*.*?\*\*)/g)
+function renderInlineFormatting(content: string) {
+  let text = content.replace(/\|/g, '·').replace(/#{1,6}\s*/g, '')
+
+  // If there's an odd count of **, strip the dangling unclosed **
+  const boldMatches = text.match(/\*\*/g) || []
+  if (boldMatches.length % 2 !== 0) {
+    const lastIdx = text.lastIndexOf('**')
+    if (lastIdx !== -1) {
+      text = text.slice(0, lastIdx) + text.slice(lastIdx + 2)
+    }
+  }
+
+  // Split by bold-italic (***...***), bold (**...**), and italic (*...* or _..._)
+  const parts = text.split(/(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*[^*\n]+?\*|_[^_\n]+?_)/g)
+
   return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
+    if (!part) return null
+
+    // Bold + Italic: ***text***
+    if (part.startsWith('***') && part.endsWith('***') && part.length >= 6) {
       return (
-        <strong key={i} style={{ color: 'var(--burgundy)' }}>
+        <strong key={i} style={{ color: 'var(--burgundy)', fontWeight: 600, fontStyle: 'italic' }}>
+          {part.slice(3, -3)}
+        </strong>
+      )
+    }
+
+    // Bold: **text**
+    if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
+      return (
+        <strong key={i} style={{ color: 'var(--burgundy)', fontWeight: 600 }}>
           {part.slice(2, -2)}
         </strong>
       )
     }
-    return part
+
+    // Italic: *text* or _text_
+    if (
+      (part.startsWith('*') && part.endsWith('*') && part.length >= 2) ||
+      (part.startsWith('_') && part.endsWith('_') && part.length >= 2)
+    ) {
+      return (
+        <em key={i} style={{ fontStyle: 'italic', color: 'var(--wine)' }}>
+          {part.slice(1, -1)}
+        </em>
+      )
+    }
+
+    // Plain text: strip any remaining stray asterisks or underscores
+    return part.replace(/[*_]/g, '')
   })
 }
 
@@ -158,40 +290,68 @@ export function StylistChat_bo2({
       {/* Header */}
       <div className="chat-title" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-          <MessageCircle size={22} />
+          <MessageCircle size={22} style={{ color: 'var(--burgundy)' }} />
           <div>
-            <h3>Your personal stylist</h3>
-            <p>
-              AI-powered fashion assistant
+            <h3 style={{ margin: 0, fontFamily: '"Cormorant Garamond", serif', fontSize: '1.4rem', fontWeight: 600 }}>
+              Your personal stylist
+            </h3>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
+              <span style={{ fontSize: '0.74rem', color: 'var(--taupe)' }}>
+                AI-powered fashion assistant
+              </span>
               {sessionId && (
                 <span
                   style={{
-                    marginLeft: '8px',
-                    fontSize: '0.65rem',
-                    background: 'var(--blush)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    fontSize: '0.64rem',
+                    background: '#fae8e6',
                     color: 'var(--burgundy)',
-                    padding: '2px 6px',
-                    borderRadius: '4px',
+                    padding: '2px 8px',
+                    borderRadius: '12px',
+                    fontWeight: 500,
                   }}
                   title={`Active session ID: ${sessionId}`}
                 >
+                  <span
+                    style={{
+                      width: 5,
+                      height: 5,
+                      borderRadius: '50%',
+                      background: '#2e7d32',
+                      display: 'inline-block',
+                    }}
+                  />
                   Active Session
                 </span>
               )}
-            </p>
+            </div>
           </div>
         </div>
 
-        {/* New Session Button */}
-        {sessionId && (
+        {/* Reset / New Session Button */}
+        {(sessionId || messages.length > 1) && (
           <button
             type="button"
             className="icon-button"
             onClick={onNewSession}
             title="Start a new chat session"
             aria-label="Start new session"
+            style={{
+              width: '32px',
+              height: '32px',
+              borderRadius: '50%',
+              border: '1px solid var(--border)',
+              background: 'white',
+              color: 'var(--wine)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+            }}
           >
-            <RotateCcw size={16} />
+            <RotateCcw size={15} />
           </button>
         )}
       </div>
@@ -201,36 +361,45 @@ export function StylistChat_bo2({
         {messages.map((m) => (
           <div
             key={m.id}
-            className={`message ${m.from}`}
             style={{
-              borderColor: m.isError ? 'var(--rose)' : undefined,
-              background: m.isError ? '#fff2f2' : undefined,
+              display: 'flex',
+              gap: '8px',
+              alignItems: 'flex-start',
+              justifyContent: m.from === 'user' ? 'flex-end' : 'flex-start',
+              width: '100%',
             }}
           >
-            {m.from === 'user' ? (
-              m.text
-            ) : (
-              <div>
-                <FormattedMessage text={m.text} />
-                {m.tools_called && m.tools_called.length > 0 && (
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      marginTop: '8px',
-                      fontSize: '0.65rem',
-                      color: 'var(--taupe)',
-                      borderTop: '1px solid rgba(0,0,0,0.06)',
-                      paddingTop: '4px',
-                    }}
-                  >
-                    <Sparkles size={11} color="var(--rose)" />
-                    <span>Updated recommendations based on your preferences</span>
-                  </div>
-                )}
+            {m.from === 'stylist' && (
+              <div
+                style={{
+                  width: '26px',
+                  height: '26px',
+                  borderRadius: '50%',
+                  background: 'var(--blush)',
+                  color: 'var(--burgundy)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  marginTop: '4px',
+                }}
+              >
+                <Sparkles size={13} />
               </div>
             )}
+            <div
+              className={`message ${m.from}`}
+              style={{
+                borderColor: m.isError ? 'var(--rose)' : undefined,
+                background: m.isError ? '#fff2f2' : undefined,
+              }}
+            >
+              {m.from === 'user' ? (
+                m.text
+              ) : (
+                <FormattedMessage text={m.text} />
+              )}
+            </div>
           </div>
         ))}
 
@@ -265,38 +434,53 @@ export function StylistChat_bo2({
         </div>
       )}
 
-      {/* Quick Suggestions */}
-      <div className="quick-prompts">
-        {QUICK_PROMPTS.map((prompt) => (
-          <button
-            type="button"
-            key={prompt}
-            onClick={() => handlePromptClick(prompt)}
-            disabled={loading}
-            style={{ opacity: loading ? 0.6 : 1 }}
-          >
-            {prompt}
-          </button>
-        ))}
-      </div>
+      {/* Quick Suggestions (shown on new session before first message) */}
+      {messages.length <= 1 && (
+        <div className="quick-prompts">
+          {QUICK_PROMPTS.map((prompt) => (
+            <button
+              type="button"
+              key={prompt}
+              onClick={() => handlePromptClick(prompt)}
+              disabled={loading}
+              style={{ opacity: loading ? 0.6 : 1 }}
+            >
+              {prompt}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Chat Input */}
       <form className="chat-input" onSubmit={handleSubmit}>
         <input
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          placeholder="Ask your stylist (e.g. 'Show me a work look without heels')"
+          placeholder="Ask your stylist anything..."
           aria-label="Message your stylist"
           disabled={loading}
         />
         <button
           type="submit"
-          className="icon-button"
           disabled={loading || !inputText.trim()}
           title="Send message"
           aria-label="Send message"
+          style={{
+            width: '32px',
+            height: '32px',
+            borderRadius: '50%',
+            border: 'none',
+            background: !inputText.trim() || loading ? 'var(--blush)' : 'var(--burgundy)',
+            color: !inputText.trim() || loading ? 'var(--taupe)' : '#ffffff',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: !inputText.trim() || loading ? 'default' : 'pointer',
+            transition: 'all 0.15s ease',
+            flexShrink: 0,
+          }}
         >
-          <Send size={16} />
+          <Send size={15} />
         </button>
       </form>
     </aside>

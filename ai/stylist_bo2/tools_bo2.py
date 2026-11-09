@@ -78,6 +78,8 @@ def recommend_outfits_bo2_tool(
 
     Uses the BO2 multi-factor scoring engine (CLIP visual harmony, color coordination,
     occasion suitability, user profile alignment, seasonal fit) to rank outfits.
+    In Phase 6.4, AI Stylist chat recommendations strictly query the curated Pilot V3
+    collection ('dressme_garments_pilot_v3_bo2').
 
     Args:
         occasion: The styling occasion. One of: "University", "Work", "Casual", "Evening".
@@ -87,8 +89,7 @@ def recommend_outfits_bo2_tool(
                 Defaults to user profile current_season if not provided.
         include_outerwear: Whether to consider jackets/outerwear in recommendations.
         include_accessory: Whether to include bags/accessories in recommendations.
-        catalog_mode: Optional catalog retrieval mode: 'production' (919 items),
-                      'pilot_v2' (96 items), 'pilot_v3' (1,000 items), or 'hybrid' (merged search).
+        catalog_mode: Catalog mode. Strictly enforced to 'pilot_v3' (1,000 garments) for chat recommendations.
 
     Returns:
         JSON string with Top-3 outfit recommendations including garment details,
@@ -96,7 +97,8 @@ def recommend_outfits_bo2_tool(
         heuristic estimates, not validated probabilities.
     """
     try:
-        active_mode = catalog_mode or get_active_catalog_mode_bo2()
+        # Phase 6.4: AI Stylist chat recommendations strictly use Pilot V3 (dressme_garments_pilot_v3_bo2)
+        active_mode = "pilot_v3"
         profile = load_profile_bo2()
         request = OutfitRequestBO2(
             occasion=occasion,
@@ -140,6 +142,7 @@ def recommend_outfits_bo2_tool(
                         "name": item.name,
                         "color": item.color,
                         "season": item.season,
+                        "pattern": item.pattern,
                         "image_url": item.image_url,
                     }
                     for item in outfit.items
@@ -187,7 +190,7 @@ def search_garments_bo2_tool(
         JSON string listing matching garments with name, category, color, article type.
     """
     try:
-        active_mode = catalog_mode or get_active_catalog_mode_bo2()
+        active_mode = catalog_mode or "pilot_v3"
         limit = min(int(limit), 10)
         hits = search_garments_bo2(
             query_text=query_text,

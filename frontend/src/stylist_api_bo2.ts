@@ -56,7 +56,7 @@ export async function checkHealth_bo2(): Promise<StylistHealthBO2> {
 export async function sendChatMessage_bo2(
   message: string,
   sessionId?: string,
-  catalogMode: CatalogModeBO2 = 'production',
+  catalogMode: CatalogModeBO2 = 'pilot_v3',
 ): Promise<ChatResponseBO2> {
   try {
     const payload: { message: string; session_id?: string; catalog_mode?: CatalogModeBO2 } = {

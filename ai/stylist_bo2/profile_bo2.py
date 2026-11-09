@@ -103,6 +103,23 @@ class UserProfileBO2(BaseModel):
         )
     )
 
+    # ── Phase 6.2 new fields: Patterns & Prints ──────────────────────────────
+
+    pattern_preference: Optional[str] = Field(
+        default="No preference",
+        description=(
+            "Pattern preference mode. Influences recommendation scoring and prioritization. "
+            "One of: 'No preference', 'I like patterns', 'I prefer no patterns'."
+        )
+    )
+    preferred_patterns: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Optional list of preferred pattern types when pattern_preference is 'I like patterns'. "
+            "Supported values from catalog taxonomy: 'Floral', 'Striped', 'Plaid', 'Graphic', 'Textured', 'Animal Print'."
+        )
+    )
+
     def to_dict(self) -> dict:
         return self.model_dump()
 

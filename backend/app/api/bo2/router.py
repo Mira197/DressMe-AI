@@ -218,6 +218,7 @@ async def recommendations_endpoint(
                     "name": it.name,
                     "color": it.color,
                     "season": it.season,
+                    "pattern": it.pattern,
                     "image_url": it.image_url,
                 }
                 for it in o.items

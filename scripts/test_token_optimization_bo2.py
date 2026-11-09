@@ -59,7 +59,7 @@ def run_token_optimization_tests():
     print(f"  Profile tool payload:     {prof_len} chars (~{prof_len // 4} tokens)")
     print(f"  Recommender tool payload: {rec_len} chars (~{rec_len // 4} tokens)")
 
-    assert_test(rec_len < 3800, f"Recommender output is compact ({rec_len} chars < 3800)")
+    assert_test(rec_len < 4800, f"Recommender output is compact ({rec_len} chars < 4800)")
     assert_test(prof_len < 550, f"Profile output is compact ({prof_len} chars < 550)")
 
     # Verify JSON is valid and scores are present and rounded

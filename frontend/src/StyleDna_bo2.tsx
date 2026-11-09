@@ -62,10 +62,15 @@ const ALL_COLORS = [
   { name: 'Grey', hex: '#9E9E9E' },
   { name: 'Blue', hex: '#4A76A8' },
   { name: 'Brown', hex: '#7B5230' },
+  { name: 'Taupe', hex: '#8B7D77' },
   { name: 'Olive', hex: '#708238' },
   { name: 'Camel', hex: '#C19A6B' },
-  { name: 'Blush', hex: '#F4A7B9' },
+  { name: 'Rust', hex: '#B7410E' },
   { name: 'Terracotta', hex: '#C9593A' },
+  { name: 'Pink', hex: '#E06287' },
+  { name: 'Blush', hex: '#F4A7B9' },
+  { name: 'Mauve', hex: '#9E697C' },
+  { name: 'Coral', hex: '#E07A5F' },
   { name: 'Forest Green', hex: '#2D5A27' },
   { name: 'Burgundy', hex: '#800020' },
   { name: 'Neon', hex: '#39FF14' },
@@ -74,6 +79,65 @@ const ALL_COLORS = [
   { name: 'Magenta', hex: '#D80073' },
   { name: 'Purple', hex: '#800080' },
   { name: 'Red', hex: '#CC2222' },
+]
+
+// ── Pattern options (Phase 6.2 — Catalog V3 Taxonomy Alignment) ───────────────
+
+const PATTERN_OPTIONS = [
+  {
+    id: 'Floral',
+    label: 'Floral',
+    desc: 'Botanical, botanical prints & blooms',
+    image: '/images/patterns_bo2/floral.jfif',
+  },
+  {
+    id: 'Striped',
+    label: 'Striped',
+    desc: 'Linear stripes, pinstripes & bands',
+    image: '/images/patterns_bo2/striped.jfif',
+  },
+  {
+    id: 'Plaid',
+    label: 'Plaid',
+    desc: 'Checks, tartan & houndstooth',
+    image: '/images/patterns_bo2/plaid.jfif',
+  },
+  {
+    id: 'Graphic',
+    label: 'Graphic',
+    desc: 'Artistic prints, logos & bold motifs',
+    image: '/images/patterns_bo2/graphic.jfif',
+  },
+  {
+    id: 'Textured',
+    label: 'Textured',
+    desc: 'Knits, waffle weave, ribbing & grains',
+    image: '/images/patterns_bo2/textured.jfif',
+  },
+  {
+    id: 'Animal Print',
+    label: 'Animal Print',
+    desc: 'Leopard, zebra & wild animal motifs',
+    image: '/images/patterns_bo2/animal-print.jfif',
+  },
+]
+
+const PATTERN_PREFERENCE_MODES = [
+  {
+    id: 'No preference',
+    label: 'No Preference',
+    desc: 'Both clean solids and patterned garments are curated with balanced styling.',
+  },
+  {
+    id: 'I like patterns',
+    label: 'I Like Patterns',
+    desc: 'Receive a boost for tasteful statement prints paired with solid essentials.',
+  },
+  {
+    id: 'I prefer no patterns',
+    label: 'I Prefer No Patterns',
+    desc: 'Strongly prioritize clean solid/plain garments and avoid printed pieces.',
+  },
 ]
 
 const SEASONS = ['Fall', 'Winter', 'Spring', 'Summer']
@@ -434,6 +498,229 @@ function ColorsSection({
   )
 }
 
+// ── Section: Patterns & Prints (Phase 6.2) ────────────────────────────────────
+
+function PatternsSection({
+  preference,
+  preferredPatterns,
+  onSelectPreference,
+  onTogglePattern,
+}: {
+  preference: string
+  preferredPatterns: string[]
+  onSelectPreference: (mode: string) => void
+  onTogglePattern: (patternId: string) => void
+}) {
+  return (
+    <div style={{ display: 'grid', gap: '22px' }}>
+      <div>
+        <p style={{ color: S.taupe, fontSize: '0.82rem', marginBottom: '14px' }}>
+          Personalize whether outfit recommendations feature statement prints, clean solid garments, or a natural mix of both.
+        </p>
+
+        <strong style={{ display: 'block', fontSize: '0.8rem', color: S.burgundy, marginBottom: '10px' }}>
+          Pattern Preference Mode
+        </strong>
+        <div style={{ display: 'grid', gap: '8px' }}>
+          {PATTERN_PREFERENCE_MODES.map((mode) => {
+            const isSelected = preference === mode.id
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => onSelectPreference(mode.id)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  border: `1.5px solid ${isSelected ? S.burgundy : S.border}`,
+                  borderRadius: '12px',
+                  background: isSelected ? S.blush : S.surface,
+                  padding: '12px 16px',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                  textAlign: 'left',
+                }}
+              >
+                <div>
+                  <strong
+                    style={{
+                      display: 'block',
+                      fontSize: '0.82rem',
+                      color: isSelected ? S.burgundy : S.wine,
+                    }}
+                  >
+                    {mode.label}
+                  </strong>
+                  <small style={{ color: S.taupe, fontSize: '0.72rem' }}>{mode.desc}</small>
+                </div>
+                {isSelected && (
+                  <div
+                    style={{
+                      width: '20px',
+                      height: '20px',
+                      borderRadius: '50%',
+                      background: S.burgundy,
+                      display: 'grid',
+                      placeItems: 'center',
+                      flexShrink: 0,
+                      marginLeft: '12px',
+                    }}
+                  >
+                    <Check size={11} color="white" strokeWidth={2.8} />
+                  </div>
+                )}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {preference === 'I like patterns' && (
+        <div style={{ borderTop: `1px solid ${S.border}`, paddingTop: '18px' }}>
+          <div style={{ marginBottom: '14px' }}>
+            <strong style={{ display: 'block', fontSize: '0.84rem', color: S.burgundy, marginBottom: '4px' }}>
+              Favorite Pattern Types (Optional)
+            </strong>
+            <p style={{ color: S.taupe, fontSize: '0.74rem', margin: 0 }}>
+              Select specific prints you enjoy wearing. Selected patterns receive a tailored personalization boost.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+              gap: '12px',
+            }}
+          >
+            {PATTERN_OPTIONS.map((pat) => {
+              const isSelected = preferredPatterns.includes(pat.id)
+              return (
+                <button
+                  key={pat.id}
+                  type="button"
+                  onClick={() => onTogglePattern(pat.id)}
+                  aria-pressed={isSelected}
+                  aria-label={`${pat.label}: ${pat.desc}`}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '8px',
+                    border: `1.5px solid ${isSelected ? S.burgundy : S.border}`,
+                    borderRadius: '14px',
+                    background: isSelected ? S.blush : S.surface,
+                    padding: '14px 10px 12px',
+                    cursor: 'pointer',
+                    transition: 'all 0.18s ease',
+                    textAlign: 'center',
+                    boxShadow: isSelected
+                      ? '0 4px 14px rgba(121, 13, 53, 0.12)'
+                      : '0 1px 3px rgba(0, 0, 0, 0.02)',
+                    outline: 'none',
+                    height: '100%',
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isSelected) {
+                      e.currentTarget.style.borderColor = S.rose
+                      e.currentTarget.style.transform = 'translateY(-2px)'
+                      e.currentTarget.style.boxShadow = '0 4px 12px rgba(65, 26, 43, 0.08)'
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isSelected) {
+                      e.currentTarget.style.borderColor = S.border
+                      e.currentTarget.style.transform = 'translateY(0)'
+                      e.currentTarget.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.02)'
+                    }
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '62px',
+                      height: '62px',
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      background: '#f2eae5',
+                      boxShadow: isSelected
+                        ? '0 2px 8px rgba(121, 13, 53, 0.16)'
+                        : '0 2px 6px rgba(0, 0, 0, 0.08)',
+                      border: isSelected
+                        ? '1px solid rgba(121, 13, 53, 0.22)'
+                        : '1px solid rgba(0, 0, 0, 0.06)',
+                      flexShrink: 0,
+                      transition: 'all 0.18s ease',
+                    }}
+                  >
+                    <img
+                      src={pat.image}
+                      alt={pat.label}
+                      loading="lazy"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center',
+                        display: 'block',
+                      }}
+                    />
+                  </div>
+                  <strong
+                    style={{
+                      fontSize: '0.8rem',
+                      fontWeight: 700,
+                      color: isSelected ? S.burgundy : S.wine,
+                      marginTop: '2px',
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    {pat.label}
+                  </strong>
+                  <small
+                    style={{
+                      fontSize: '0.67rem',
+                      color: S.taupe,
+                      lineHeight: 1.25,
+                      marginTop: '2px',
+                    }}
+                  >
+                    {pat.desc}
+                  </small>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
+      {preference === 'I prefer no patterns' && (
+        <div
+          style={{
+            background: '#fcf8f5',
+            border: `1px dashed ${S.border}`,
+            borderRadius: '12px',
+            padding: '12px 16px',
+            fontSize: '0.75rem',
+            color: S.taupe,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+          }}
+        >
+          <Info size={16} color={S.burgundy} style={{ flexShrink: 0 }} />
+          <span>
+            Clean solids mode is active. Solid and monochromatic textured garments will be strongly prioritized over prints across all recommendations.
+          </span>
+        </div>
+      )}
+    </div>
+  )
+}
+
 // ── Section: Lifestyle ────────────────────────────────────────────────────────
 
 function LifestyleSection({
@@ -753,6 +1040,7 @@ const COLOR_HEX: Record<string, string> = Object.fromEntries(ALL_COLORS.map((c) 
 const EDITOR_SECTIONS = [
   { id: 'style', label: 'My Style' },
   { id: 'colors', label: 'Colors & Palette' },
+  { id: 'patterns', label: 'Patterns & Prints' },
   { id: 'lifestyle', label: 'Lifestyle' },
   { id: 'body', label: 'Body & Fit' },
   { id: 'personal', label: 'Personal Details' },
@@ -773,6 +1061,8 @@ const DEFAULT_PROFILE: Required<ProfileUpdatePayloadBO2> = {
   height_cm: null,
   preferred_fit: null,
   hair_color: null,
+  pattern_preference: 'No preference',
+  preferred_patterns: [],
 }
 
 function profileToEditorState(profile: UserProfileBO2 | null): Required<ProfileUpdatePayloadBO2> {
@@ -792,6 +1082,8 @@ function profileToEditorState(profile: UserProfileBO2 | null): Required<ProfileU
     height_cm: profile.height_cm ?? null,
     preferred_fit: profile.preferred_fit ?? null,
     hair_color: profile.hair_color ?? null,
+    pattern_preference: profile.pattern_preference || DEFAULT_PROFILE.pattern_preference,
+    preferred_patterns: Array.isArray(profile.preferred_patterns) ? [...profile.preferred_patterns] : [],
   }
 }
 
@@ -893,6 +1185,26 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
         ? d.preferred_occasions.filter((x) => x !== occ)
         : [...d.preferred_occasions, occ],
     }))
+  }
+
+  // Phase 6.2: Pattern mutation helpers
+  const setPatternPreference = (mode: string) => {
+    setDraft((d) => ({
+      ...d,
+      pattern_preference: mode,
+    }))
+  }
+
+  const togglePattern = (patternId: string) => {
+    setDraft((d) => {
+      const list = d.preferred_patterns || []
+      return {
+        ...d,
+        preferred_patterns: list.includes(patternId)
+          ? list.filter((x) => x !== patternId)
+          : [...list, patternId],
+      }
+    })
   }
 
   // Detect color conflicts in draft
@@ -1102,6 +1414,59 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
                 </div>
               </div>
 
+              {/* Pattern Preference (Phase 6.2 / 6.2.1) */}
+              <div>
+                <strong style={{ fontSize: '0.8rem', color: 'var(--burgundy)', display: 'block', marginBottom: '6px' }}>
+                  Patterns & Prints:
+                </strong>
+                <div
+                  style={{
+                    background: '#faf6f3',
+                    border: '1px solid var(--border)',
+                    borderRadius: '10px',
+                    padding: '10px 12px',
+                    fontSize: '0.74rem',
+                    display: 'grid',
+                    gap: '6px',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
+                    <span style={{ fontWeight: 600, color: 'var(--wine)' }}>
+                      {profile?.pattern_preference || 'No preference'}
+                    </span>
+                    {profile?.pattern_preference === 'I prefer no patterns' && (
+                      <span style={{ fontSize: '0.68rem', color: 'var(--taupe)' }}>
+                        Clean solids prioritized
+                      </span>
+                    )}
+                  </div>
+                  {profile?.pattern_preference === 'I like patterns' && profile?.preferred_patterns && profile.preferred_patterns.length > 0 ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', paddingTop: '6px', borderTop: '1px dashed var(--border)' }}>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--taupe)', fontWeight: 600 }}>
+                        Favorite Pattern Types:
+                      </span>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                        {profile.preferred_patterns.map((p) => (
+                          <span
+                            key={p}
+                            style={{
+                              background: 'var(--blush)',
+                              color: 'var(--burgundy)',
+                              borderRadius: '999px',
+                              padding: '2px 8px',
+                              fontSize: '0.68rem',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {p}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+
               {/* Status */}
               <div
                 style={{
@@ -1244,6 +1609,14 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
                   conflictColors={conflictColors}
                 />
               )}
+              {activeSection === 'patterns' && (
+                <PatternsSection
+                  preference={draft.pattern_preference || 'No preference'}
+                  preferredPatterns={draft.preferred_patterns || []}
+                  onSelectPreference={setPatternPreference}
+                  onTogglePattern={togglePattern}
+                />
+              )}
               {activeSection === 'lifestyle' && (
                 <LifestyleSection
                   lifestyle={draft.lifestyle || 'Other'}
@@ -1347,7 +1720,7 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
                   </span>
                 )}
 
-                {/* Section navigation */}
+                {/* Section navigation Back */}
                 <button
                   type="button"
                   className="btn btn-soft"
@@ -1361,11 +1734,12 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
                   Back
                 </button>
 
-                {activeSection !== EDITOR_SECTIONS[EDITOR_SECTIONS.length - 1].id ? (
+                {/* Section navigation Next */}
+                {activeSection !== EDITOR_SECTIONS[EDITOR_SECTIONS.length - 1].id && (
                   <button
                     type="button"
-                    className="btn btn-primary"
-                    style={{ minHeight: '40px', padding: '8px 18px', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+                    className="btn btn-soft"
+                    style={{ minHeight: '40px', padding: '8px 16px', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '6px' }}
                     onClick={() => {
                       const idx = EDITOR_SECTIONS.findIndex((s) => s.id === activeSection)
                       if (idx < EDITOR_SECTIONS.length - 1) setActiveSection(EDITOR_SECTIONS[idx + 1].id)
@@ -1373,29 +1747,30 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
                   >
                     Next <ChevronRight size={14} />
                   </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    disabled={!canSave}
-                    onClick={handleSave}
-                    style={{
-                      minHeight: '40px',
-                      padding: '8px 20px',
-                      fontSize: '0.78rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      opacity: !canSave ? 0.6 : 1,
-                    }}
-                  >
-                    {savingProfile ? (
-                      <>Saving…</>
-                    ) : (
-                      <><Save size={14} /> Save Style DNA</>
-                    )}
-                  </button>
                 )}
+
+                {/* Save Style DNA - available on all sections */}
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={!canSave}
+                  onClick={handleSave}
+                  style={{
+                    minHeight: '40px',
+                    padding: '8px 20px',
+                    fontSize: '0.78rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    opacity: !canSave ? 0.6 : 1,
+                  }}
+                >
+                  {savingProfile ? (
+                    <>Saving…</>
+                  ) : (
+                    <><Save size={14} /> Save Style DNA</>
+                  )}
+                </button>
               </div>
             </div>
           </section>

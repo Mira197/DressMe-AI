@@ -169,6 +169,9 @@ function StylistPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSav
     sessionId,
     messages,
     currentOccasion,
+    selectedTab,
+    isStylistPicks,
+    displayedOccasion,
     catalogMode,
     outfits,
     activeOutfit,
@@ -177,6 +180,7 @@ function StylistPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSav
     loadingChat,
     loadingOutfits,
     error,
+    selectTab,
     selectOccasion,
     selectCatalogMode,
     setActiveOutfitIndex,
@@ -209,62 +213,112 @@ function StylistPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSav
 
       {/* Controls Header: Occasion Filter & Catalog Mode Selector */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "16px" }}>
-        <div className="occasion-row" style={{ margin: 0 }}>
+        <div className="occasion-row" style={{ margin: 0, display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
           {(["Casual", "Work", "University", "Evening"] as const).map((occ) => (
             <button
               type="button"
-              className={currentOccasion === occ ? "active" : ""}
-              onClick={() => selectOccasion(occ)}
+              className={selectedTab === occ ? "active" : ""}
+              onClick={() => selectTab(occ)}
               key={occ}
             >
               {occ}
             </button>
           ))}
+          <button
+            type="button"
+            className={selectedTab === "AI Stylist Picks" ? "active" : ""}
+            onClick={() => selectTab("AI Stylist Picks")}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "7px 14px",
+              borderRadius: "20px",
+              fontSize: "0.8rem",
+              fontWeight: 600,
+              cursor: "pointer",
+              transition: "all 0.15s ease",
+              border: selectedTab === "AI Stylist Picks" ? "1px solid var(--burgundy)" : "1px solid var(--border)",
+              background: selectedTab === "AI Stylist Picks" ? "var(--burgundy)" : "#ffffff",
+              color: selectedTab === "AI Stylist Picks" ? "#ffffff" : "var(--burgundy)",
+              boxShadow: selectedTab === "AI Stylist Picks" ? "0 2px 8px rgba(65, 26, 43, 0.18)" : "none",
+            }}
+          >
+            <Sparkles size={13} fill={selectedTab === "AI Stylist Picks" ? "#ffffff" : "none"} />
+            AI Stylist Picks
+          </button>
         </div>
 
-        {/* Catalog Mode Selector */}
-        <div
-          className="catalog-mode-selector"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "4px",
-            background: "var(--surface)",
-            padding: "4px 6px",
-            borderRadius: "24px",
-            border: "1px solid var(--border)",
-            boxShadow: "0 2px 8px rgba(65, 26, 43, 0.04)",
-          }}
-        >
-          <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--taupe)", paddingLeft: "6px", paddingRight: "4px" }}>
-            Catalog:
-          </span>
-          {([
-            { id: "production", label: "Production (919)" },
-            { id: "pilot_v2", label: "Pilot V2 (96)" },
-            { id: "pilot_v3", label: "Pilot V3 (1000)" },
-            { id: "hybrid", label: "Hybrid" },
-          ] as const).map((mode) => (
-            <button
-              key={mode.id}
-              type="button"
-              onClick={() => selectCatalogMode(mode.id)}
+        {/* Catalog Mode Selector / Indicator */}
+        {selectedTab === "AI Stylist Picks" ? (
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--taupe)" }}>
+              Catalog:
+            </span>
+            <span
               style={{
-                border: "none",
-                background: catalogMode === mode.id ? "var(--burgundy)" : "transparent",
-                color: catalogMode === mode.id ? "#ffffff" : "var(--wine)",
+                background: "var(--burgundy)",
+                color: "#ffffff",
                 fontSize: "0.75rem",
-                fontWeight: catalogMode === mode.id ? 600 : 500,
-                padding: "4px 10px",
+                fontWeight: 600,
+                padding: "5px 14px",
                 borderRadius: "16px",
-                cursor: "pointer",
-                transition: "all 0.15s ease",
+                letterSpacing: "0.02em",
               }}
             >
-              {mode.label}
-            </button>
-          ))}
-        </div>
+              Pilot V3 (1,000)
+            </span>
+          </div>
+        ) : (
+          <div
+            className="catalog-mode-selector"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "4px",
+              background: "var(--surface)",
+              padding: "4px 6px",
+              borderRadius: "24px",
+              border: "1px solid var(--border)",
+              boxShadow: "0 2px 8px rgba(65, 26, 43, 0.04)",
+            }}
+          >
+            <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--taupe)", paddingLeft: "6px", paddingRight: "4px" }}>
+              Catalog:
+            </span>
+            {([
+              { id: "production", label: "Production (919)" },
+              { id: "pilot_v2", label: "Pilot V2 (96)" },
+              { id: "pilot_v3", label: "Pilot V3 (1000)" },
+              { id: "hybrid", label: "Hybrid" },
+            ] as const).map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => selectCatalogMode(mode.id)}
+                style={{
+                  border: "none",
+                  background: catalogMode === mode.id ? "var(--burgundy)" : "transparent",
+                  color: catalogMode === mode.id ? "#ffffff" : "var(--wine)",
+                  fontSize: "0.75rem",
+                  fontWeight: catalogMode === mode.id ? 600 : 500,
+                  padding: "4px 10px",
+                  borderRadius: "16px",
+                  cursor: "pointer",
+                  transition: "all 0.15s ease",
+                }}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Stylist Grid: Featured Outfit Card (left) & Stylist Chat (right) */}
@@ -274,12 +328,14 @@ function StylistPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSav
           activeOutfit={activeOutfit}
           activeOutfitIndex={activeOutfitIndex}
           onSelectOutfitIndex={setActiveOutfitIndex}
-          occasion={currentOccasion}
+          occasion={displayedOccasion}
           loading={loadingOutfits}
           saved={saved}
           onToggleSave={handleToggleSave}
           onTryOn={tryOn}
           onRefresh={refreshOccasion}
+          isStylistPicks={isStylistPicks}
+          onShare={() => notify("Outfit link copied to clipboard")}
         />
 
         <StylistChat_bo2
