@@ -1,0 +1,335 @@
+@scope (.bo2-scope) {
+/* ==========================================================================
+   DressMe BO2 — Phase 2B: Premium Editorial Flat-Lay Redesign (CSS Only)
+   Inspired by Alta editorial lookbooks and fashion flat-lay compositions.
+   ========================================================================== */
+
+/* 1. Single Continuous White Flat-Lay Canvas */
+.flatlay-canvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+  height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #ffffff; /* Seamless pure white studio surface */
+  padding: 24px 28px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(65, 26, 43, 0.03);
+  transition: all 0.3s ease;
+}
+
+/* Subtle, discreet floating corner watermark */
+.flatlay-watermark {
+  position: absolute;
+  bottom: 14px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 2. Flat-Lay Composition Surface (Zero borders, seamless space) */
+.flatlay-board {
+  flex: 1;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  align-items: center;
+  justify-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   LAYOUT ARCHETYPES
+   -------------------------------------------------------------------------- */
+
+/* 3-Item Layout (Top, Bottom, Shoes):
+   Left Column: Bottoms (tall vertical)
+   Right Column: Tops (prominent upper), Footwear (grounded lower)
+   Balanced visual weight: Left vertical jeans balance Top + Shoes on the right.
+*/
+.flatlay-board.layout-3 {
+  grid-template-columns: 1.05fr 1fr;
+  grid-template-rows: 1.25fr 0.85fr;
+  gap: 16px 28px;
+}
+
+.flatlay-board.layout-3 .slot-bottom {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  padding: 8px 12px;
+}
+
+.flatlay-board.layout-3 .slot-top {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  padding: 4px 8px;
+}
+
+.flatlay-board.layout-3 .slot-shoes {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  padding: 6px 12px;
+}
+
+/* 4-Item Layout with Outerwear (Outerwear, Top, Bottom, Footwear):
+   Anatomical 2x2:
+   Upper Row: Outerwear (hero left) + Top (hero right)
+   Lower Row: Bottoms (lower left) + Footwear (lower right)
+*/
+.flatlay-board.layout-4-outerwear {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.15fr 0.95fr;
+  gap: 18px 24px;
+}
+
+.flatlay-board.layout-4-outerwear .slot-outerwear {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+.flatlay-board.layout-4-outerwear .slot-top {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+.flatlay-board.layout-4-outerwear .slot-bottom {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.flatlay-board.layout-4-outerwear .slot-shoes {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+/* 4-Item Layout with Accessory (Top, Bottom, Footwear, Accessory):
+   Matches reference flat-lay:
+   Top-Left: Bottoms (Jeans)
+   Bottom-Left: Footwear (Sneakers)
+   Top-Right: Top (T-shirt)
+   Bottom-Right: Accessory (Tote bag)
+*/
+.flatlay-board.layout-4-accessory {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.25fr 0.95fr;
+  gap: 18px 24px;
+}
+
+.flatlay-board.layout-4-accessory .slot-bottom {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+.flatlay-board.layout-4-accessory .slot-top {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+.flatlay-board.layout-4-accessory .slot-shoes {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.flatlay-board.layout-4-accessory .slot-accessory {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+
+/* 5-Item Layout (Outerwear, Top, Bottom, Footwear, Accessory):
+   Upper Row: 2 Hero Garments (Outerwear & Top)
+   Lower Row: 3 Grounded Garments (Bottoms, Footwear, Accessory)
+*/
+.flatlay-board.layout-5 {
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 1.2fr 0.9fr;
+  gap: 16px 20px;
+}
+
+.flatlay-board.layout-5 .slot-outerwear {
+  grid-column: 1 / 4;
+  grid-row: 1 / 2;
+}
+
+.flatlay-board.layout-5 .slot-top {
+  grid-column: 4 / 7;
+  grid-row: 1 / 2;
+}
+
+.flatlay-board.layout-5 .slot-bottom {
+  grid-column: 1 / 3;
+  grid-row: 2 / 3;
+}
+
+.flatlay-board.layout-5 .slot-shoes {
+  grid-column: 3 / 5;
+  grid-row: 2 / 3;
+}
+
+.flatlay-board.layout-5 .slot-accessory {
+  grid-column: 5 / 7;
+  grid-row: 2 / 3;
+}
+
+/* Fallback Responsive Grid for N items */
+.flatlay-board.layout-generic {
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   3. Garment Slot (Pure Seamless Float — No borders, no cards, no badges)
+   -------------------------------------------------------------------------- */
+.flatlay-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  overflow: visible;
+}
+
+/* Specific scale tuning per slot category for natural proportions */
+.flatlay-slot.slot-top {
+  max-height: 250px;
+}
+
+.flatlay-slot.slot-outerwear {
+  max-height: 250px;
+}
+
+.flatlay-slot.slot-bottom {
+  max-height: 360px;
+}
+
+.flatlay-slot.slot-shoes {
+  max-height: 150px;
+  max-width: 85%;
+}
+
+.flatlay-slot.slot-accessory {
+  max-height: 160px;
+  max-width: 85%;
+}
+
+/* Garment Image Presentation */
+.flatlay-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  filter: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Ensures crisp rendering and seamless white blending */
+  image-rendering: auto;
+}
+
+.flatlay-slot:hover .flatlay-img {
+  transform: scale(1.035);
+}
+
+/* Graceful Fallback Placeholder (when image is missing or broken) */
+.flatlay-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  padding: 12px;
+  text-align: center;
+  color: var(--taupe);
+  background: transparent;
+}
+
+.flatlay-fallback-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #faf4f5;
+  color: var(--rose);
+  display: grid;
+  place-items: center;
+}
+
+.flatlay-fallback-text {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--taupe);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   4. Mobile Responsiveness
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .flatlay-canvas {
+    min-height: 360px;
+    padding: 16px;
+  }
+  .flatlay-board.layout-3 {
+    gap: 12px 16px;
+  }
+  .flatlay-board.layout-4-outerwear,
+  .flatlay-board.layout-4-accessory {
+    gap: 12px 14px;
+  }
+  .flatlay-board.layout-5 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .flatlay-board.layout-5 .slot-outerwear,
+  .flatlay-board.layout-5 .slot-top,
+  .flatlay-board.layout-5 .slot-bottom,
+  .flatlay-board.layout-5 .slot-shoes,
+  .flatlay-board.layout-5 .slot-accessory {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .flatlay-slot.slot-bottom {
+    max-height: 240px;
+  }
+  .flatlay-slot.slot-top,
+  .flatlay-slot.slot-outerwear {
+    max-height: 190px;
+  }
+  .flatlay-slot.slot-shoes,
+  .flatlay-slot.slot-accessory {
+    max-height: 110px;
+  }
+  .flatlay-watermark {
+    bottom: 8px;
+    left: 12px;
+    font-size: 0.58rem;
+  }
+}
+
+}

@@ -46,9 +46,10 @@ import BO3ColorsPage from "./pages/ColorsPage"
 import BO5DiscoveryPage from "./DiscoveryPage"
 import type { BO5Look } from "./OutfitBoard"
 import BO1AyaWardrobePage from "./pages/bo1_aya_WardrobePage"
+import BO2Feature from "./BO2Feature"
 const BO1AyaClosetPage = lazy(() => import("./pages/bo1_aya_My3DClosetPage"))
 
-type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner" | "my-3d-closet"
+type Route = "wardrobe" | "stylist" | "colors" | "saved" | "shopping" | "discover" | "planner" | "my-3d-closet"
 
 type EventItem = {
   id: string
@@ -71,6 +72,8 @@ const nav = [
   { id: "stylist", label: "AI Stylist", icon: Sparkles },
 
   { id: "colors", label: "My Colors", icon: Palette },
+
+  { id: "saved", label: "My Saved Looks", icon: Heart },
 
   { id: "shopping", label: "Smart Shopping", icon: ShoppingBag },
 
@@ -1754,7 +1757,7 @@ export default function App() {
           }}
         />
       )}
-      {route === "stylist" && <StylistPage {...props} />}
+      {(route === "stylist" || route === "saved") && <BO2Feature route={route} navigate={navigate} notify={notify} />}
       {route === "my-3d-closet" && <Suspense fallback={<p role="status">Opening your closet…</p>}>
         <BO1AyaClosetPage onBack={() => navigate("wardrobe")} />
       </Suspense>}

@@ -1,0 +1,428 @@
+@scope (.bo2-scope) {
+/* ==========================================================================
+   DressMe BO2 — Phase 8: My Saved Looks Styles (V1)
+   Matching Editorial Mockup Reference
+   ========================================================================== */
+
+.saved-looks-page {
+  padding: 24px 32px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* 1. Header Banner */
+.saved-looks-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #fff5f5 0%, #fff9f6 50%, #ffffff 100%);
+  border: 1px solid rgba(184, 80, 106, 0.15);
+  border-radius: 20px;
+  padding: 24px 32px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 20px rgba(65, 26, 43, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.saved-looks-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 1;
+}
+
+.saved-looks-banner-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #f2c7d2;
+  color: var(--burgundy, #6b263d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(184, 80, 106, 0.12);
+  flex-shrink: 0;
+}
+
+.saved-looks-banner-titles h1 {
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--burgundy, #411a2b);
+  margin: 0 0 4px 0;
+  letter-spacing: -0.01em;
+}
+
+.saved-looks-banner-titles p {
+  margin: 0;
+  color: var(--taupe, #877478);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+/* Banner Right Illustration Accent */
+.saved-looks-banner-accent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.9;
+  user-select: none;
+}
+
+.banner-polaroid {
+  background: #ffffff;
+  padding: 6px 6px 14px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(65, 26, 43, 0.08);
+  border: 1px solid rgba(184, 80, 106, 0.12);
+  transform: rotate(-4deg);
+  transition: transform 0.2s ease;
+}
+
+.banner-polaroid:nth-child(2) {
+  transform: rotate(6deg) translateY(-4px);
+}
+
+.banner-polaroid img {
+  width: 58px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.banner-heart-doodle {
+  color: var(--rose, #d48398);
+  margin-left: 8px;
+}
+
+/* 2. Controls Row: Search & Filters */
+.saved-looks-controls {
+  margin-bottom: 24px;
+}
+
+.saved-looks-search-bar {
+  max-width: 440px;
+  margin-bottom: 20px;
+}
+
+.saved-looks-search-bar .field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border, #eddcd8);
+  border-radius: 24px;
+  padding: 8px 16px;
+  box-shadow: 0 2px 8px rgba(65, 26, 43, 0.02);
+  transition: border-color 0.2s ease;
+}
+
+.saved-looks-search-bar .field:focus-within {
+  border-color: var(--burgundy, #6b263d);
+}
+
+.saved-looks-search-bar input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.88rem;
+  color: var(--text, #2c1820);
+  background: transparent;
+}
+
+.saved-looks-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saved-looks-count-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--burgundy, #411a2b);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.saved-looks-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.saved-filter-chip {
+  border: 1px solid var(--border, #eddcd8);
+  background: #ffffff;
+  color: var(--taupe, #7a656a);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.saved-filter-chip:hover {
+  border-color: var(--burgundy, #6b263d);
+  color: var(--burgundy, #6b263d);
+}
+
+.saved-filter-chip.active {
+  background: var(--burgundy, #6b263d);
+  border-color: var(--burgundy, #6b263d);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(107, 38, 61, 0.2);
+}
+
+/* 3. Outfits Grid */
+.saved-looks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1200px) {
+  .saved-looks-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .saved-looks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .saved-looks-grid {
+    grid-template-columns: 1fr;
+  }
+  .saved-looks-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .saved-looks-banner-accent {
+    display: none;
+  }
+}
+
+/* 4. Saved Outfit Card */
+.saved-outfit-card {
+  background: #ffffff;
+  border: 1px solid var(--border, #eddcd8);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  box-shadow: 0 2px 10px rgba(65, 26, 43, 0.03);
+}
+
+.saved-outfit-card:hover {
+  transform: translateY(-3px);
+  border-color: #e0bece;
+  box-shadow: 0 8px 24px rgba(65, 26, 43, 0.08);
+}
+
+/* Collage Container inside Card */
+.saved-card-collage-wrap {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #fff7f7 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--border, #eddcd8);
+}
+
+/* Scope overrides for OutfitCollageBO2 inside compact grid */
+.saved-outfit-card .saved-look-collage.flatlay-canvas {
+  min-height: 250px;
+  height: 250px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 18px 18px 0 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.saved-outfit-card .saved-look-collage .flatlay-watermark {
+  display: none;
+}
+
+.saved-outfit-card .saved-look-collage .flatlay-board.layout-3,
+.saved-outfit-card .saved-look-collage .flatlay-board.layout-4-outerwear,
+.saved-outfit-card .saved-look-collage .flatlay-board.layout-4-accessory,
+.saved-outfit-card .saved-look-collage .flatlay-board.layout-5,
+.saved-outfit-card .saved-look-collage .flatlay-board.layout-generic {
+  gap: 8px 10px;
+}
+
+.saved-outfit-card .saved-look-collage .flatlay-img {
+  max-height: 110px;
+}
+
+/* Floating Favorite Heart Button (Top-Right) */
+.saved-card-heart-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(184, 80, 106, 0.18);
+  color: var(--burgundy, #6b263d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(65, 26, 43, 0.1);
+  transition: all 0.15s ease;
+  z-index: 10;
+}
+
+.saved-card-heart-btn:hover {
+  transform: scale(1.1);
+  background: #fff5f7;
+  border-color: var(--burgundy, #6b263d);
+}
+
+/* Card Content / Metadata Footer */
+.saved-card-info {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.saved-card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.saved-card-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--burgundy, #411a2b);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--taupe, #877478);
+}
+
+.saved-card-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.saved-card-try-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--burgundy, #6b263d);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.saved-card-try-btn:hover {
+  background: #521c2e;
+}
+
+.saved-card-remove-btn {
+  background: transparent;
+  border: 1px solid var(--border, #eddcd8);
+  color: var(--taupe, #877478);
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.saved-card-remove-btn:hover {
+  border-color: #d85c74;
+  color: #d85c74;
+  background: #fff5f7;
+}
+
+/* 5. Empty State */
+.saved-looks-empty {
+  text-align: center;
+  padding: 70px 24px;
+  background: #ffffff;
+  border: 1px dashed var(--border, #eddcd8);
+  border-radius: 20px;
+  max-width: 520px;
+  margin: 30px auto;
+}
+
+.saved-looks-empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff2f5;
+  color: var(--burgundy, #6b263d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.saved-looks-empty h3 {
+  font-size: 1.25rem;
+  color: var(--burgundy, #411a2b);
+  margin: 0 0 8px;
+}
+
+.saved-looks-empty p {
+  color: var(--taupe, #877478);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+/* 6. Loading & Error States */
+.saved-looks-loading {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--taupe, #877478);
+}
+
+
+}

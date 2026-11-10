@@ -274,6 +274,10 @@ bo1_aya_npm_cache/
 # Per-module virtual environments on a local PC
 /.venv-*/
 
+# BO2 user state stays local.
+/backend/data/saved_outfits_bo2.json
+/ai/stylist_bo2/synthetic_user_profile_bo2.json
+
 # Restored BO1 model/reference bundles are distributed separately from source.
 # V5 inference source and small configuration files remain versioned.
 /ai/bo1_aya/bo1_aya_models/BO1_AYA_COMPLETE_MODEL/

@@ -1,0 +1,19 @@
+# BO2 isolated service, without ingestion or reindexing dependencies.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+python-multipart
+python-dotenv
+httpx
+pydantic>=2,<3
+numpy
+Pillow
+torch
+torchvision
+transformers
+qdrant-client
+langgraph
+langchain-core
+langchain-groq
+groq
+gradio-client
+pytest

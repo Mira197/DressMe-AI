@@ -20,6 +20,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/api/discovery': 'http://127.0.0.1:8765',
+      '/api/bo2': 'http://127.0.0.1:8762',
       '/api': 'http://127.0.0.1:8000',
       '/color-analysis': 'http://127.0.0.1:8763',
     },
