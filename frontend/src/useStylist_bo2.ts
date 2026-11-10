@@ -34,7 +34,8 @@ export function useStylist_bo2() {
   const [messages, setMessages] = useState<ChatMessageBO2[]>([INITIAL_MESSAGE])
   const [currentOccasion, setCurrentOccasion] = useState<string>('University')
   const [selectedTab, setSelectedTab] = useState<string>('University')
-  const [catalogMode, setCatalogMode] = useState<CatalogModeBO2>('pilot_v3')
+  // Pilot V3 (1,000 garments, dressme_garments_pilot_v3_bo2) is the exclusive catalog mode
+  const catalogMode: CatalogModeBO2 = 'pilot_v3'
   
   // Isolated state: Regular occasion recommendations
   const [outfits, setOutfits] = useState<OutfitItemBO2[]>([])
@@ -130,12 +131,9 @@ export function useStylist_bo2() {
     selectTab(occ)
   }
 
-  // Switch catalog mode filter (Production, Pilot V2, Pilot V3, Hybrid)
-  function selectCatalogMode(mode: CatalogModeBO2) {
-    setCatalogMode(mode)
-    if (selectedTab !== 'AI Stylist Picks') {
-      loadOccasionOutfits(currentOccasion, mode)
-    }
+  // Retained for backward-compatibility; no-op as Pilot V3 is permanently enforced
+  function selectCatalogMode(_mode?: CatalogModeBO2) {
+    // Pilot V3 is the exclusive catalog mode for AI Stylist recommendations
   }
 
   // Send a chat message to the agent (enforces Pilot V3 catalog)

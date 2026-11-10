@@ -112,7 +112,7 @@ export async function getRecommendations_bo2(
   occasion: string,
   season: string = 'Fall',
   includeOuterwear: boolean = true,
-  catalogMode: CatalogModeBO2 = 'production',
+  catalogMode: CatalogModeBO2 = 'pilot_v3',
 ): Promise<RecommendationDataBO2> {
   try {
     const params = new URLSearchParams({

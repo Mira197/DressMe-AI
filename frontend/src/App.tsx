@@ -192,7 +192,6 @@ function StylistPage({
     selectedTab,
     isStylistPicks,
     displayedOccasion,
-    catalogMode,
     outfits,
     activeOutfit,
     activeOutfitIndex,
@@ -202,7 +201,6 @@ function StylistPage({
     error,
     selectTab,
     selectOccasion,
-    selectCatalogMode,
     setActiveOutfitIndex,
     sendMessage,
     startNewSession,
@@ -231,7 +229,7 @@ function StylistPage({
         subtitle="Personalized outfits for EVERY occasion, curated from your wardrobe and style profile."
       />
 
-      {/* Controls Header: Occasion Filter & Catalog Mode Selector */}
+      {/* Controls Header: Occasion Filter */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "16px" }}>
         <div className="occasion-row" style={{ margin: 0, display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
           {(["Casual", "Work", "University", "Evening"] as const).map((occ) => (
@@ -268,77 +266,6 @@ function StylistPage({
             AI Stylist Picks
           </button>
         </div>
-
-        {/* Catalog Mode Selector / Indicator */}
-        {selectedTab === "AI Stylist Picks" ? (
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-            }}
-          >
-            <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--taupe)" }}>
-              Catalog:
-            </span>
-            <span
-              style={{
-                background: "var(--burgundy)",
-                color: "#ffffff",
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                padding: "5px 14px",
-                borderRadius: "16px",
-                letterSpacing: "0.02em",
-              }}
-            >
-              Pilot V3 (1,000)
-            </span>
-          </div>
-        ) : (
-          <div
-            className="catalog-mode-selector"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "4px",
-              background: "var(--surface)",
-              padding: "4px 6px",
-              borderRadius: "24px",
-              border: "1px solid var(--border)",
-              boxShadow: "0 2px 8px rgba(65, 26, 43, 0.04)",
-            }}
-          >
-            <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--taupe)", paddingLeft: "6px", paddingRight: "4px" }}>
-              Catalog:
-            </span>
-            {([
-              { id: "production", label: "Production (919)" },
-              { id: "pilot_v2", label: "Pilot V2 (96)" },
-              { id: "pilot_v3", label: "Pilot V3 (1000)" },
-              { id: "hybrid", label: "Hybrid" },
-            ] as const).map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => selectCatalogMode(mode.id)}
-                style={{
-                  border: "none",
-                  background: catalogMode === mode.id ? "var(--burgundy)" : "transparent",
-                  color: catalogMode === mode.id ? "#ffffff" : "var(--wine)",
-                  fontSize: "0.75rem",
-                  fontWeight: catalogMode === mode.id ? 600 : 500,
-                  padding: "4px 10px",
-                  borderRadius: "16px",
-                  cursor: "pointer",
-                  transition: "all 0.15s ease",
-                }}
-              >
-                {mode.label}
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Stylist Grid: Featured Outfit Card (left) & Stylist Chat (right) */}

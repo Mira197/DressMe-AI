@@ -52,58 +52,6 @@
     "created_at": "2026-11-10T05:30:12.714223+00:00"
   },
   {
-    "id": "fav_8daaedfaa7542949",
-    "outfit_id": "bo2_outfit_evening_2",
-    "title": "Twilight Elegance",
-    "occasion": "Evening",
-    "style_match_percent": 85,
-    "garments": [
-      {
-        "name": "Pleated Sleeveless Blouse",
-        "category": "tops",
-        "article_type": "sleeveless blouse",
-        "color": "Navy Blue",
-        "season": "All season",
-        "pattern": "Solid",
-        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744633/dressme_pilot_v3_bo2/zooclaw_545.jpg"
-      },
-      {
-        "name": "Leather Trousers",
-        "category": "bottoms",
-        "article_type": "trousers",
-        "color": "Taupe",
-        "season": "All season",
-        "pattern": "Solid",
-        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744749/dressme_pilot_v3_bo2/zooclaw_837.jpg"
-      },
-      {
-        "name": "H&M Paloma Mid Heel",
-        "category": "footwear",
-        "article_type": "pumps",
-        "color": "Red",
-        "season": "All season",
-        "pattern": "Solid",
-        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793993941/dressme_pilot_v3_bo2/hm_594094003.jpg"
-      }
-    ],
-    "scores": {
-      "visual_harmony": 1.0,
-      "color_harmony": 0.9,
-      "occasion_suitability": 0.85,
-      "profile_alignment": 0.54,
-      "season_suitability": 1.0,
-      "final_score": 0.85
-    },
-    "explanation": "Pairs the Pleated Sleeveless Blouse effortlessly with Leather Trousers and H&M Paloma Mid Heel. The Navy Blue, Taupe, Red color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 85% style match, balanced for comfort and polished style.",
-    "style_chips": [
-      "Your signature neutral palette",
-      "High visual silhouette coherence",
-      "Ideal for Evening"
-    ],
-    "signature": "8daaedfaa7542949",
-    "created_at": "2026-11-10T05:31:36.586285+00:00"
-  },
-  {
     "id": "fav_7b65e78cd02cc45e",
     "outfit_id": "bo2_outfit_work_2",
     "title": "Modern Monday Tailored",
@@ -154,5 +102,109 @@
     ],
     "signature": "7b65e78cd02cc45e",
     "created_at": "2026-11-10T05:31:45.942811+00:00"
+  },
+  {
+    "id": "fav_65a9637cb6cffeac",
+    "outfit_id": "bo2_outfit_evening_2",
+    "title": "Twilight Elegance",
+    "occasion": "Evening",
+    "style_match_percent": 90,
+    "garments": [
+      {
+        "name": "Cashmere Crew-Neck Sweater",
+        "category": "tops",
+        "article_type": "sweater",
+        "color": "Navy Blue",
+        "season": "Fall/Winter",
+        "pattern": null,
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793742991/dressme_pilot_v3_bo2/zooclaw_206.jpg"
+      },
+      {
+        "name": "Pleat-Detail Trousers",
+        "category": "bottoms",
+        "article_type": "trousers",
+        "color": "Grey",
+        "season": "All season",
+        "pattern": null,
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744727/dressme_pilot_v3_bo2/zooclaw_814.jpg"
+      },
+      {
+        "name": "H&M Henrik Ballerina",
+        "category": "footwear",
+        "article_type": "flats",
+        "color": "Blue",
+        "season": "All season",
+        "pattern": null,
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793993939/dressme_pilot_v3_bo2/hm_469039035.jpg"
+      }
+    ],
+    "scores": {
+      "visual_harmony": 1.0,
+      "color_harmony": 0.95,
+      "occasion_suitability": 0.83,
+      "profile_alignment": 0.81,
+      "season_suitability": 1.0,
+      "final_score": 0.9
+    },
+    "explanation": "Pairs the Cashmere Crew-Neck Sweater effortlessly with Pleat-Detail Trousers and H&M Henrik Ballerina. The Navy Blue, Grey, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 90% style match, balanced for comfort and polished style.",
+    "style_chips": [
+      "Your signature neutral palette",
+      "High visual silhouette coherence",
+      "Ideal for Evening"
+    ],
+    "signature": "65a9637cb6cffeac",
+    "created_at": "2026-11-10T10:35:17.328403+00:00"
+  },
+  {
+    "id": "fav_2e80e89c090dcf6d",
+    "outfit_id": "bo2_outfit_university_2",
+    "title": "Casual Lecture Tailoring",
+    "occasion": "University",
+    "style_match_percent": 86,
+    "garments": [
+      {
+        "name": "Pleated Sleeveless Blouse",
+        "category": "tops",
+        "article_type": "sleeveless blouse",
+        "color": "Navy Blue",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744633/dressme_pilot_v3_bo2/zooclaw_545.jpg"
+      },
+      {
+        "name": "Leather Trousers",
+        "category": "bottoms",
+        "article_type": "trousers",
+        "color": "Taupe",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744749/dressme_pilot_v3_bo2/zooclaw_837.jpg"
+      },
+      {
+        "name": "H&M Ol Palvin Pq Sneaker",
+        "category": "footwear",
+        "article_type": "sneakers",
+        "color": "Grey",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793993935/dressme_pilot_v3_bo2/hm_578198001.jpg"
+      }
+    ],
+    "scores": {
+      "visual_harmony": 1.0,
+      "color_harmony": 0.95,
+      "occasion_suitability": 0.75,
+      "profile_alignment": 0.71,
+      "season_suitability": 1.0,
+      "final_score": 0.86
+    },
+    "explanation": "Pairs the Pleated Sleeveless Blouse effortlessly with Leather Trousers and H&M Ol Palvin Pq Sneaker. The Navy Blue, Taupe, Grey color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 86% style match, balanced for comfort and polished style.",
+    "style_chips": [
+      "Your signature neutral palette",
+      "High visual silhouette coherence",
+      "Ideal for University"
+    ],
+    "signature": "2e80e89c090dcf6d",
+    "created_at": "2026-11-10T10:55:41.277766+00:00"
   }
 ]
