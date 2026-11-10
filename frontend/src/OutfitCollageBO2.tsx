@@ -14,7 +14,12 @@ import './OutfitCollage_bo2.css'
 export interface OutfitCollageBO2Props {
   outfit: OutfitItemBO2 | null
   occasion: string
-  onTryOn?: (item: { name: string; image: string; details?: string }) => void
+  onTryOn?: (item: {
+    name: string
+    image: string
+    details?: string
+    garments?: GarmentItemBO2[]
+  }) => void
   className?: string
 }
 
@@ -223,6 +228,7 @@ export function OutfitCollageBO2({
                     name: garment.name,
                     image: garment.image_url,
                     details: `${garment.category} · ${garment.color || 'Neutral'}`,
+                    garments: [garment],
                   })
                 }
               }}

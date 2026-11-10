@@ -13,7 +13,8 @@
 import { useState } from 'react'
 import { Heart, Info, RefreshCw, Share2, Shirt, Sparkles } from 'lucide-react'
 import { photos, type Look } from './data'
-import type { OutfitItemBO2 } from './stylist_types_bo2'
+import type { OutfitItemBO2, GarmentItemBO2 } from './stylist_types_bo2'
+import type { FavoriteOutfitBO2 } from './favorites_types_bo2'
 import { OutfitCollageBO2 } from './OutfitCollageBO2'
 
 const OCCASION_PHOTOS: Record<string, string> = {
@@ -31,8 +32,16 @@ interface OutfitCardProps {
   occasion: string
   loading: boolean
   saved: Look[]
+  savedFavorites?: FavoriteOutfitBO2[]
   onToggleSave: (look: Look) => void
-  onTryOn: (item: { name: string; image: string; details?: string }) => void
+  onToggleFavorite?: (outfit: OutfitItemBO2) => Promise<void> | void
+  onTryOn: (item: {
+    name: string
+    image: string
+    details?: string
+    outfit?: OutfitItemBO2
+    garments?: GarmentItemBO2[]
+  }) => void
   onRefresh: () => void
   isStylistPicks?: boolean
   onShare?: () => void
@@ -46,13 +55,16 @@ export function OutfitCard_bo2({
   occasion,
   loading,
   saved,
+  savedFavorites,
   onToggleSave,
+  onToggleFavorite,
   onTryOn,
   onRefresh,
   isStylistPicks = false,
   onShare,
 }: OutfitCardProps) {
   const [showScoreDetails, setShowScoreDetails] = useState<boolean>(false)
+  const [savingFavorite, setSavingFavorite] = useState<boolean>(false)
 
   // Real garment hero thumbnail with occasion photo fallback
   const heroImage =
@@ -147,18 +159,33 @@ export function OutfitCard_bo2({
     )
   }
 
-  const isSaved = saved.some((x) => x.id === activeOutfit.outfit_id)
+  const isSaved = savedFavorites
+    ? savedFavorites.some(
+        (x) => x.outfit_id === activeOutfit.outfit_id || x.id === activeOutfit.outfit_id
+      )
+    : saved.some((x) => x.id === activeOutfit.outfit_id)
+
   const garmentNames = activeOutfit.garments.map((g) => g.name).join(' · ')
 
-  const handleSaveToggle = () => {
-    const lookToSave: Look = {
-      id: activeOutfit.outfit_id,
-      name: activeOutfit.title,
-      subtitle: `${activeOutfit.occasion} Look (${activeOutfit.style_match_percent}% match)`,
-      image: heroImage,
-      items: activeOutfit.garments.map((g) => g.name),
+  const handleSaveToggle = async () => {
+    if (savingFavorite) return
+    if (onToggleFavorite) {
+      setSavingFavorite(true)
+      try {
+        await onToggleFavorite(activeOutfit)
+      } finally {
+        setSavingFavorite(false)
+      }
+    } else {
+      const lookToSave: Look = {
+        id: activeOutfit.outfit_id,
+        name: activeOutfit.title,
+        subtitle: `${activeOutfit.occasion} Look (${activeOutfit.style_match_percent}% match)`,
+        image: heroImage,
+        items: activeOutfit.garments.map((g) => g.name),
+      }
+      onToggleSave(lookToSave)
     }
-    onToggleSave(lookToSave)
   }
 
   return (
@@ -411,6 +438,8 @@ export function OutfitCard_bo2({
               name: activeOutfit.title,
               image: heroImage,
               details: garmentNames,
+              outfit: activeOutfit,
+              garments: activeOutfit.garments,
             })
           }
         >
@@ -422,13 +451,14 @@ export function OutfitCard_bo2({
           className="btn btn-outline"
           style={{ flex: 1 }}
           onClick={handleSaveToggle}
+          disabled={savingFavorite}
         >
           <Heart
             size={16}
             fill={isSaved ? 'currentColor' : 'none'}
             color={isSaved ? 'var(--burgundy)' : 'currentColor'}
           />
-          {isSaved ? 'Saved in Outfits' : 'Save Outfit'}
+          {savingFavorite ? 'Updating...' : isSaved ? 'Saved in Outfits' : 'Save Outfit'}
         </button>
 
         <button

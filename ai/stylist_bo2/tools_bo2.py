@@ -76,8 +76,10 @@ def recommend_outfits_bo2_tool(
 ) -> str:
     """Generate Top-3 personalized outfit recommendations for a given occasion.
 
-    Curates complete, coordinated looks from the curated Pilot V3 wardrobe collection
-    tailored to the user's style preferences, aesthetic, and color palette.
+    Uses the BO2 multi-factor scoring engine (CLIP visual harmony, color coordination,
+    occasion suitability, user profile alignment, seasonal fit) to rank outfits.
+    In Phase 6.4, AI Stylist chat recommendations strictly query the curated Pilot V3
+    collection ('dressme_garments_pilot_v3_bo2').
 
     Args:
         occasion: The styling occasion. One of: "University", "Work", "Casual", "Evening".
@@ -91,7 +93,8 @@ def recommend_outfits_bo2_tool(
 
     Returns:
         JSON string with Top-3 outfit recommendations including garment details,
-        match percentages, and styling explanations.
+        heuristic sub-scores, match percentages, and explanations. All scores are
+        heuristic estimates, not validated probabilities.
     """
     try:
         # Phase 6.4: AI Stylist chat recommendations strictly use Pilot V3 (dressme_garments_pilot_v3_bo2)

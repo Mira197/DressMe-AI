@@ -1,0 +1,27 @@
+{
+  "phase": "7.4 \u2014 Isolated Leffa Virtual Try-On Test",
+  "timestamp": "2026-11-10T01:53:35.674571",
+  "space": "franciszzj/Leffa",
+  "endpoint": "/leffa_predict_vt",
+  "status": "FAILED",
+  "elapsed_seconds": 3.13,
+  "inputs": {
+    "person_image": "D:\\5emeesprit\\PI\\DressMe-AI\\virtual_tryon_bo2\\_staging_bo2\\person_female_model_8.png",
+    "person_size_kb": 582,
+    "garment_image": "D:\\5emeesprit\\PI\\DressMe-AI\\virtual_tryon_bo2\\_staging_bo2\\garment_2288_hires_padded_bo2.jpg",
+    "garment_size_kb": 85,
+    "garment_name": "Nike Women Black T-shirt",
+    "garment_id": 2288
+  },
+  "parameters": {
+    "ref_acceleration": false,
+    "step": 30,
+    "scale": 2.5,
+    "seed": 42,
+    "vt_model_type": "viton_hd",
+    "vt_garment_type": "upper_body",
+    "vt_repaint": false
+  },
+  "saved_files": {},
+  "error": "AppError: You have exceeded your ZeroGPU quota (180s requested vs. 113s left). Try again in 20:12:57. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+}

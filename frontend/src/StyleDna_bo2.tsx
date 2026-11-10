@@ -1220,7 +1220,7 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
         <div>
           <h2>Your Style DNA</h2>
           <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: 'var(--taupe)' }}>
-            Personal style profile actively guiding the BO2 recommendation engine
+            Personal style profile actively guiding the recommendation engine
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>

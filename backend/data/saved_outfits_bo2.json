@@ -1,0 +1,158 @@
+[
+  {
+    "id": "fav_04e534209940ecd6",
+    "outfit_id": "bo2_outfit_university_1",
+    "title": "Campus Polished Edit",
+    "occasion": "University",
+    "style_match_percent": 89,
+    "garments": [
+      {
+        "name": "Dorsal Sweater",
+        "category": "tops",
+        "article_type": "sweater",
+        "color": "Taupe",
+        "season": "Fall/Winter",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793742933/dressme_pilot_v3_bo2/zooclaw_41.jpg"
+      },
+      {
+        "name": "Abbey Wide-Leg Jeans",
+        "category": "bottoms",
+        "article_type": "trousers",
+        "color": "Taupe",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793742958/dressme_pilot_v3_bo2/zooclaw_103.jpg"
+      },
+      {
+        "name": "H&M Henrik Ballerina",
+        "category": "footwear",
+        "article_type": "flats",
+        "color": "Blue",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793993939/dressme_pilot_v3_bo2/hm_469039035.jpg"
+      }
+    ],
+    "scores": {
+      "visual_harmony": 1.0,
+      "color_harmony": 0.95,
+      "occasion_suitability": 0.95,
+      "profile_alignment": 0.58,
+      "season_suitability": 1.0,
+      "final_score": 0.89
+    },
+    "explanation": "Pairs the Dorsal Sweater effortlessly with Abbey Wide-Leg Jeans and H&M Henrik Ballerina. The Taupe, Taupe, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 89% style match, balanced for comfort and polished style.",
+    "style_chips": [
+      "Your signature neutral palette",
+      "High visual silhouette coherence",
+      "Ideal for University"
+    ],
+    "signature": "04e534209940ecd6",
+    "created_at": "2026-11-10T05:30:12.714223+00:00"
+  },
+  {
+    "id": "fav_8daaedfaa7542949",
+    "outfit_id": "bo2_outfit_evening_2",
+    "title": "Twilight Elegance",
+    "occasion": "Evening",
+    "style_match_percent": 85,
+    "garments": [
+      {
+        "name": "Pleated Sleeveless Blouse",
+        "category": "tops",
+        "article_type": "sleeveless blouse",
+        "color": "Navy Blue",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744633/dressme_pilot_v3_bo2/zooclaw_545.jpg"
+      },
+      {
+        "name": "Leather Trousers",
+        "category": "bottoms",
+        "article_type": "trousers",
+        "color": "Taupe",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744749/dressme_pilot_v3_bo2/zooclaw_837.jpg"
+      },
+      {
+        "name": "H&M Paloma Mid Heel",
+        "category": "footwear",
+        "article_type": "pumps",
+        "color": "Red",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793993941/dressme_pilot_v3_bo2/hm_594094003.jpg"
+      }
+    ],
+    "scores": {
+      "visual_harmony": 1.0,
+      "color_harmony": 0.9,
+      "occasion_suitability": 0.85,
+      "profile_alignment": 0.54,
+      "season_suitability": 1.0,
+      "final_score": 0.85
+    },
+    "explanation": "Pairs the Pleated Sleeveless Blouse effortlessly with Leather Trousers and H&M Paloma Mid Heel. The Navy Blue, Taupe, Red color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 85% style match, balanced for comfort and polished style.",
+    "style_chips": [
+      "Your signature neutral palette",
+      "High visual silhouette coherence",
+      "Ideal for Evening"
+    ],
+    "signature": "8daaedfaa7542949",
+    "created_at": "2026-11-10T05:31:36.586285+00:00"
+  },
+  {
+    "id": "fav_7b65e78cd02cc45e",
+    "outfit_id": "bo2_outfit_work_2",
+    "title": "Modern Monday Tailored",
+    "occasion": "Work",
+    "style_match_percent": 87,
+    "garments": [
+      {
+        "name": "Silk Blouse",
+        "category": "tops",
+        "article_type": "blouse",
+        "color": "Green",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744620/dressme_pilot_v3_bo2/zooclaw_492.jpg"
+      },
+      {
+        "name": "Logo-Waistband Palazzo Pants",
+        "category": "bottoms",
+        "article_type": "trousers",
+        "color": "Olive Green",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793744631/dressme_pilot_v3_bo2/zooclaw_524.jpg"
+      },
+      {
+        "name": "H&M Henrik Ballerina",
+        "category": "footwear",
+        "article_type": "flats",
+        "color": "Blue",
+        "season": "All season",
+        "pattern": "Solid",
+        "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793993939/dressme_pilot_v3_bo2/hm_469039035.jpg"
+      }
+    ],
+    "scores": {
+      "visual_harmony": 1.0,
+      "color_harmony": 0.9,
+      "occasion_suitability": 0.95,
+      "profile_alignment": 0.5,
+      "season_suitability": 1.0,
+      "final_score": 0.87
+    },
+    "explanation": "Pairs the Silk Blouse effortlessly with Logo-Waistband Palazzo Pants and H&M Henrik Ballerina. The Green, Olive Green, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 87% style match, balanced for comfort and polished style.",
+    "style_chips": [
+      "Your signature neutral palette",
+      "High visual silhouette coherence",
+      "Ideal for Work"
+    ],
+    "signature": "7b65e78cd02cc45e",
+    "created_at": "2026-11-10T05:31:45.942811+00:00"
+  }
+]

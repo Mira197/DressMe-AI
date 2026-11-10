@@ -10,15 +10,21 @@ import { useStylist_bo2 } from "./useStylist_bo2"
 import { OutfitCard_bo2 } from "./OutfitCard_bo2"
 import { StylistChat_bo2 } from "./StylistChat_bo2"
 import { StyleDna_bo2 } from "./StyleDna_bo2"
+import { TryOnModal_bo2, type TryOnItemBO2 } from "./TryOnModal_bo2"
+import { SavedLooksPage_bo2 } from "./SavedLooksPage_bo2"
+import { getFavorites_bo2, saveFavorite_bo2, deleteFavorite_bo2 } from "./favorites_api_bo2"
+import type { FavoriteOutfitBO2 } from "./favorites_types_bo2"
+import type { OutfitItemBO2 } from "./stylist_types_bo2"
 
-type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner"
+type Route = "wardrobe" | "stylist" | "colors" | "saved" | "shopping" | "discover" | "planner"
 type EventItem = { id: string; date: string; day: string; occasion: string; outfit: string; temp: number }
-type TryOnItem = { name: string; image: string; details?: string }
+type TryOnItem = TryOnItemBO2
 
 const nav = [
   { id: "wardrobe", label: "My Wardrobe", icon: Shirt },
   { id: "stylist", label: "AI Stylist", icon: Sparkles },
   { id: "colors", label: "My Colors", icon: Palette },
+  { id: "saved", label: "My Saved Looks", icon: Heart },
   { id: "shopping", label: "Smart Shopping", icon: ShoppingBag },
   { id: "discover", label: "Discover Looks", icon: Compass },
   { id: "planner", label: "Style Planner", icon: CalendarDays },
@@ -164,7 +170,21 @@ function Empty({ title, copy, action }: { title: string; copy: string; action?: 
   return <div className="empty"><Shirt /><h3>{title}</h3><p>{copy}</p>{action}</div>
 }
 
-function StylistPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSaved: (x: Look[]) => void; tryOn: (x: TryOnItem) => void; notify: (x: string) => void }) {
+function StylistPage({
+  saved,
+  setSaved,
+  savedFavorites,
+  onToggleFavorite,
+  tryOn,
+  notify,
+}: {
+  saved: Look[]
+  setSaved: (x: Look[]) => void
+  savedFavorites?: FavoriteOutfitBO2[]
+  onToggleFavorite?: (outfit: OutfitItemBO2) => Promise<void> | void
+  tryOn: (x: TryOnItem) => void
+  notify: (x: string) => void
+}) {
   const {
     sessionId,
     messages,
@@ -331,7 +351,9 @@ function StylistPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSav
           occasion={displayedOccasion}
           loading={loadingOutfits}
           saved={saved}
+          savedFavorites={savedFavorites}
           onToggleSave={handleToggleSave}
+          onToggleFavorite={onToggleFavorite}
           onTryOn={tryOn}
           onRefresh={refreshOccasion}
           isStylistPicks={isStylistPicks}
@@ -442,13 +464,7 @@ function PlannerPage({ events, setEvents, saved, tryOn, notify }: { events: Even
   </div>
 }
 
-function TryOnModal({ item, onClose, onSave, notify }: { item: TryOnItem; onClose: () => void; onSave: () => void; notify: (x: string) => void }) {
-  const [photo, setPhoto] = useState("")
-  const [sample, setSample] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const preview = () => { setLoading(true); setTimeout(() => { setLoading(false); setSample(true) }, 700) }
-  return <Modal title="Virtual Try-On" onClose={onClose} wide><div className="tryon-layout"><section><span className="eyebrow">Selected look</span><img className="tryon-item" src={item.image} alt={item.name} /><h3>{item.name}</h3><p>{item.details || "Selected from your DressMe edit"}</p></section><section className="tryon-preview"><span className="demo-label">Demo preview</span>{sample ? <div className="sample-result"><img src={photo || photos.discover} alt="Sample try-on result" /><span>Sample result</span></div> : photo ? <img src={photo} alt="Your uploaded preview" /> : <div className="model-placeholder"><CircleUserRound /><p>Upload your photo or use our sample model.</p></div>}<div className="two-actions"><label className="upload-btn"><Upload /> Upload Your Photo<input type="file" accept="image/*" onChange={(e) => filePreview(e, setPhoto)} /></label><Button variant="outline" onClick={() => setPhoto(photos.discover)}>Use Sample Model</Button></div><p className="disclaimer">This prototype shows a prepared style preview. Uploading a photo does not perform real generation.</p><Button className="full" onClick={preview}>{loading ? "Preparing sample..." : "Preview Sample Try-On"}</Button>{sample && <Button variant="outline" className="full" onClick={() => { onSave(); notify("Try-on look saved") }}>Save Look</Button>}</section></div></Modal>
-}
+
 
 export default function App() {
   const fromPath = () => {
@@ -463,18 +479,114 @@ export default function App() {
   const [events, setEvents] = useLocal<EventItem[]>("dressme-events", initialEvents)
   const [tryOn, setTryOn] = useState<TryOnItem | null>(null)
   const [toast, setToast] = useState("")
+
+  // Phase 8: Backend JSON-persisted favorites
+  const [savedFavorites, setSavedFavorites] = useState<FavoriteOutfitBO2[]>([])
+  const [loadingFavorites, setLoadingFavorites] = useState<boolean>(true)
+  const [favoritesError, setFavoritesError] = useState<string | null>(null)
+
   const notify = (text: string) => { setToast(text); setTimeout(() => setToast(""), 2200) }
   const navigate = (next: Route) => { history.pushState({}, "", `/${next}`); setRoute(next); window.scrollTo({ top: 0, behavior: "smooth" }) }
+
+  const loadFavorites = async () => {
+    try {
+      setLoadingFavorites(true)
+      setFavoritesError(null)
+      const res = await getFavorites_bo2()
+      setSavedFavorites(res.favorites || [])
+    } catch (err: any) {
+      console.warn("Failed to load favorites from backend:", err)
+      setFavoritesError("Unable to connect to favorites storage.")
+    } finally {
+      setLoadingFavorites(false)
+    }
+  }
+
+  useEffect(() => {
+    loadFavorites()
+  }, [])
+
+  const handleToggleFavoriteOutfit = async (outfit: OutfitItemBO2) => {
+    const isAlreadySaved = savedFavorites.some(
+      (f) => f.outfit_id === outfit.outfit_id || f.id === outfit.outfit_id
+    )
+
+    if (isAlreadySaved) {
+      try {
+        await deleteFavorite_bo2(outfit.outfit_id)
+        setSavedFavorites((prev) =>
+          prev.filter((f) => f.outfit_id !== outfit.outfit_id && f.id !== outfit.outfit_id)
+        )
+        setSaved((prev) => prev.filter((x) => x.id !== outfit.outfit_id))
+        notify("Outfit removed from My Saved Looks")
+      } catch (err) {
+        console.error("Failed to remove favorite:", err)
+        notify("Failed to remove outfit from favorites")
+      }
+    } else {
+      try {
+        const created = await saveFavorite_bo2(outfit)
+        setSavedFavorites((prev) => [created, ...prev])
+        const heroImg =
+          outfit.garments?.find((g) => g.image_url)?.image_url || photos.discover
+        const lookObj: Look = {
+          id: outfit.outfit_id,
+          name: outfit.title,
+          subtitle: `${outfit.occasion} Look (${outfit.style_match_percent}% match)`,
+          image: heroImg,
+          items: outfit.garments.map((g) => g.name),
+        }
+        setSaved((prev) => (prev.some((x) => x.id === lookObj.id) ? prev : [lookObj, ...prev]))
+        notify("Outfit saved to My Saved Looks")
+      } catch (err) {
+        console.error("Failed to save favorite:", err)
+        notify("Failed to save outfit to favorites")
+      }
+    }
+  }
+
+  const handleRemoveFavoriteById = async (favId: string) => {
+    try {
+      await deleteFavorite_bo2(favId)
+      setSavedFavorites((prev) =>
+        prev.filter((f) => f.id !== favId && f.outfit_id !== favId)
+      )
+      setSaved((prev) => prev.filter((x) => x.id !== favId))
+      notify("Outfit removed from My Saved Looks")
+    } catch (err) {
+      console.error("Failed to remove favorite:", err)
+      notify("Failed to remove outfit from favorites")
+    }
+  }
+
   useEffect(() => { const pop = () => setRoute(fromPath()); window.addEventListener("popstate", pop); if (location.pathname === "/") history.replaceState({}, "", "/wardrobe"); return () => window.removeEventListener("popstate", pop) }, [])
   const props = { saved, setSaved, tryOn: setTryOn, notify }
+
   return <Shell route={route} navigate={navigate} openTryOn={() => setTryOn({ name: "Your chosen look", image: photos.flatlay })}>
     {route === "wardrobe" && <WardrobePage wardrobe={wardrobe} setWardrobe={setWardrobe} favorites={favorites} setFavorites={setFavorites} saved={saved} navigate={navigate} tryOn={setTryOn} notify={notify} />}
-    {route === "stylist" && <StylistPage {...props} />}
+    {route === "stylist" && (
+      <StylistPage
+        {...props}
+        savedFavorites={savedFavorites}
+        onToggleFavorite={handleToggleFavoriteOutfit}
+      />
+    )}
     {route === "colors" && <ColorsPage favorites={favorites} setFavorites={setFavorites} tryOn={setTryOn} notify={notify} />}
+    {route === "saved" && (
+      <SavedLooksPage_bo2
+        favorites={savedFavorites}
+        loading={loadingFavorites}
+        error={favoritesError}
+        onRemoveFavorite={handleRemoveFavoriteById}
+        onTryOn={setTryOn}
+        onNavigate={navigate}
+        onRefresh={loadFavorites}
+      />
+    )}
     {route === "shopping" && <ShoppingPage wishlist={wishlist} setWishlist={setWishlist} tryOn={setTryOn} notify={notify} />}
     {route === "discover" && <DiscoverPage {...props} />}
     {route === "planner" && <PlannerPage events={events} setEvents={setEvents} saved={saved} tryOn={setTryOn} notify={notify} />}
-    {tryOn && <TryOnModal item={tryOn} onClose={() => setTryOn(null)} onSave={() => setSaved(saved.some((x) => x.name === tryOn.name) ? saved : [...saved, { id: `try-${Date.now()}`, name: tryOn.name, subtitle: "Saved from try-on", image: tryOn.image, items: [] }])} notify={notify} />}
+    {tryOn && <TryOnModal_bo2 item={tryOn} onClose={() => setTryOn(null)} onSave={() => setSaved(saved.some((x) => x.name === tryOn.name) ? saved : [...saved, { id: `try-${Date.now()}`, name: tryOn.name, subtitle: "Saved from try-on", image: tryOn.image, items: [] }])} notify={notify} />}
     {toast && <Toast text={toast} />}
   </Shell>
 }

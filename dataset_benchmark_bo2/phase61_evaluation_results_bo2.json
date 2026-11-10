@@ -1,0 +1,231 @@
+{
+  "occasion_performance": {
+    "Casual": {
+      "outfits_count": 3,
+      "unique_shoes": 3,
+      "unique_tops": 3,
+      "unique_bottoms": 3,
+      "avg_score": 0.9221,
+      "looks": [
+        "Look 1 [Score=0.925, Match=92%]: Top='Specter l/s tee' | Bottom='Jeans Maude' | Shoe='H&M Sweetheart'",
+        "Look 2 [Score=0.921, Match=92%]: Top='The Perfect Crewneck Tee In Allday Jersey' | Bottom='The Ruby Skinny Jeans' | Shoe='H&M Selena Sock Sneaker'",
+        "Look 3 [Score=0.921, Match=92%]: Top='Linni tee (1)' | Bottom='Shark-Logo Track Pants' | Shoe='H&M Selena Sock Sneaker'"
+      ],
+      "garment_ids": [
+        [
+          713996002,
+          900000846,
+          421941007
+        ],
+        [
+          900000333,
+          739578006,
+          900000247
+        ],
+        [
+          900000506,
+          203027045,
+          739578005
+        ]
+      ]
+    },
+    "University": {
+      "outfits_count": 3,
+      "unique_shoes": 3,
+      "unique_tops": 3,
+      "unique_bottoms": 3,
+      "avg_score": 0.9548,
+      "looks": [
+        "Look 1 [Score=0.955, Match=95%]: Top='Margot Sweater' | Bottom='Panelled Wool-Blend Trousers' | Shoe='H&M Sweetheart'",
+        "Look 2 [Score=0.955, Match=95%]: Top='Specter l/s tee' | Bottom='Jeans Maude' | Shoe='H&M Ol Trance'",
+        "Look 3 [Score=0.955, Match=95%]: Top='Cashmere Crew-Neck Sweater' | Bottom='Open-Knit Straight-Leg Trousers' | Shoe='H&M Jenny Elastic'"
+      ],
+      "garment_ids": [
+        [
+          900000776,
+          713996002,
+          900000383
+        ],
+        [
+          512630003,
+          900000846,
+          421941007
+        ],
+        [
+          502621002,
+          900000459,
+          900000206
+        ]
+      ]
+    },
+    "Work": {
+      "outfits_count": 3,
+      "unique_shoes": 1,
+      "unique_tops": 3,
+      "unique_bottoms": 3,
+      "avg_score": 0.9398,
+      "looks": [
+        "Look 1 [Score=0.940, Match=94%]: Top='Margot Sweater' | Bottom='Halluana High-Rise Flared Pants' | Shoe='H&M Erica Sandalette'",
+        "Look 2 [Score=0.940, Match=94%]: Top='Collared Shirt Bodysuit' | Bottom='Panelled Wool-Blend Trousers' | Shoe='H&M Erica Sandalette'",
+        "Look 3 [Score=0.940, Match=94%]: Top='Alina Pleated Long-Sleeve Blouse' | Bottom='Womens Fortuna Sweater Knit Pants' | Shoe='H&M Erica Sandalette'"
+      ],
+      "garment_ids": [
+        [
+          734872002,
+          900000547,
+          900000383
+        ],
+        [
+          900000776,
+          734872002,
+          900000709
+        ],
+        [
+          734872002,
+          900000708,
+          900000677
+        ]
+      ]
+    },
+    "Evening": {
+      "outfits_count": 3,
+      "unique_shoes": 3,
+      "unique_tops": 3,
+      "unique_bottoms": 3,
+      "avg_score": 0.9389,
+      "looks": [
+        "Look 1 [Score=0.948, Match=95%]: Top='Margot Sweater' | Bottom='Halluana High-Rise Flared Pants' | Shoe='Theory Pointed-Toe Pump In Leather'",
+        "Look 2 [Score=0.948, Match=95%]: Top='fine-knit sweater' | Bottom='Wit & Wisdom Skyrise Pintuck Pleat Wide Leg Pants' | Shoe='H&M Ol Polk Pq Pump'",
+        "Look 3 [Score=0.921, Match=92%]: Top='Cable-Knit High-Neck Sweater' | Bottom='Pantalones Palazzo Con Cintur\u00f3n' | Shoe='H&M Ol Donald Pump'"
+      ],
+      "garment_ids": [
+        [
+          900003440,
+          900000547,
+          900000383
+        ],
+        [
+          599729005,
+          900000125,
+          900000015
+        ],
+        [
+          545258017,
+          900000675,
+          900000725
+        ]
+      ]
+    }
+  },
+  "cross_occasion_overlap": {
+    "Casual_vs_University": {
+      "shared_count": 3,
+      "total_unique": 15,
+      "jaccard": 0.2
+    },
+    "Casual_vs_Work": {
+      "shared_count": 0,
+      "total_unique": 16,
+      "jaccard": 0.0
+    },
+    "Casual_vs_Evening": {
+      "shared_count": 0,
+      "total_unique": 18,
+      "jaccard": 0.0
+    },
+    "University_vs_Work": {
+      "shared_count": 2,
+      "total_unique": 14,
+      "jaccard": 0.143
+    },
+    "University_vs_Evening": {
+      "shared_count": 1,
+      "total_unique": 17,
+      "jaccard": 0.059
+    },
+    "Work_vs_Evening": {
+      "shared_count": 2,
+      "total_unique": 14,
+      "jaccard": 0.143
+    }
+  },
+  "season_sensitivity": {
+    "Spring": [
+      "Look 1 [Score=0.951, SeasonSc=1.0]: tops:Specter l/s tee [All season] | bottoms:Cados Jeans [All season] | footwear:H&M Rasmus Sandal [Spring/Summer]",
+      "Look 2 [Score=0.951, SeasonSc=1.0]: tops:Linni tee (1) [All season] | bottoms:Low Curve Mid-Rise Jeans [All season] | footwear:H&M Jupiter Sandal [Spring/Summer]",
+      "Look 3 [Score=0.951, SeasonSc=1.0]: tops:Frugan longsleeve [Spring/Summer] | bottoms:Jeans Maude [All season] | footwear:Theory Ring Sandal In Leather [Spring/Summer]"
+    ],
+    "Summer": [
+      "Look 1 [Score=0.955, SeasonSc=1.0]: tops:Linni tee (1) [All season] | bottoms:Cados Jeans [All season] | footwear:H&M Glassig Espadrille [Spring/Summer]",
+      "Look 2 [Score=0.951, SeasonSc=1.0]: tops:The Perfect Crewneck Tee In Allday Jersey [All season] | bottoms:Cut-Out Wide-Leg Jeans [All season] | footwear:H&M Rasmus Sandal [Spring/Summer]",
+      "Look 3 [Score=0.951, SeasonSc=1.0]: tops:Nora tee [All season] | bottoms:Low Curve Mid-Rise Jeans [All season] | footwear:H&M Jupiter Sandal [Spring/Summer]"
+    ],
+    "Fall": [
+      "Look 1 [Score=0.925, SeasonSc=1.0]: tops:Specter l/s tee [All season] | bottoms:Jeans Maude [All season] | footwear:H&M Sweetheart [Fall/Winter]",
+      "Look 2 [Score=0.921, SeasonSc=1.0]: tops:The Perfect Crewneck Tee In Allday Jersey [All season] | bottoms:The Ruby Skinny Jeans [All season] | footwear:H&M Selena Sock Sneaker [All season]",
+      "Look 3 [Score=0.921, SeasonSc=1.0]: tops:Linni tee (1) [All season] | bottoms:Shark-Logo Track Pants [All season] | footwear:H&M Selena Sock Sneaker [All season]"
+    ],
+    "Winter": [
+      "Look 1 [Score=0.925, SeasonSc=1.0]: tops:Specter l/s tee [All season] | bottoms:Shark-Logo Track Pants [All season] | footwear:H&M Sweetheart [Fall/Winter]",
+      "Look 2 [Score=0.921, SeasonSc=1.0]: tops:Drawstring-Detail Hoodie [Fall/Winter] | bottoms:Jeans Maude [All season] | footwear:H&M Ol Noeme Pq Wedge [Fall/Winter]",
+      "Look 3 [Score=0.921, SeasonSc=1.0]: tops:Relaxed Long-Sleeve Premium-Weight Cotton T-Shirt [All season] | bottoms:The Ruby Skinny Jeans [All season] | footwear:H&M Selena Sock Sneaker [All season]"
+    ]
+  },
+  "men_evaluation": {
+    "looks": {
+      "Casual": [
+        "Look 1 [Score=0.882]: tops:Specter l/s tee [Unisex] | bottoms:Memory Of Skinny Jeans [Men] | footwear:H&M Lucky Luke Boot Pq [Men]",
+        "Look 2 [Score=0.882]: tops:Linni tee (1) [Unisex] | bottoms:Straight-Leg Jeans [Unisex] | footwear:H&M Erik Lace-Up Boot [Men]",
+        "Look 3 [Score=0.878]: tops:Specter l/s tee [Unisex] | bottoms:Shark-Logo Track Pants [Unisex] | footwear:H&M Echo Sneaker [Men]"
+      ],
+      "University": [
+        "Look 1 [Score=0.939]: tops:Specter l/s tee [Unisex] | bottoms:Memory Of Skinny Jeans [Men] | footwear:H&M Sergei Boot Pq (1) [Men]",
+        "Look 2 [Score=0.912]: tops:Striped Waffle-Knit Sweater [Men] | bottoms:Gabardine Chino Trousers [Men] | footwear:H&M Lucky Luke Boot Pq [Men]",
+        "Look 3 [Score=0.912]: tops:zip-up sweater [Men] | bottoms:Submarine Trousers [Men] | footwear:H&M William Sporty Chukka [Men]"
+      ],
+      "Work": [
+        "Look 1 [Score=0.909]: tops:Navy Blue Organic Cotton, Silk And Cashmere Trama Polo Sweater [Men] | bottoms:Memory Of Skinny Jeans [Men] | footwear:H&M Sergei Boot Pq (1) [Men]",
+        "Look 2 [Score=0.882]: tops:Striped Waffle-Knit Sweater [Men] | bottoms:Gabardine Chino Trousers [Men] | footwear:H&M William Sporty Chukka [Men]",
+        "Look 3 [Score=0.909]: tops:Intarsia-Knit Logo Sweater [Men] | bottoms:Submarine Trousers [Men] | footwear:H&M Sergei Boot Pq (1) [Men]"
+      ],
+      "Evening": [
+        "Look 1 [Score=0.904]: tops:Intarsia-Knit Logo Sweater [Men] | bottoms:Submarine Trousers [Men] | footwear:H&M Kitty Boot [Unisex]",
+        "Look 2 [Score=0.904]: tops:Striped Waffle-Knit Sweater [Men] | bottoms:Floral-Jacquard Trousers [Unisex] | footwear:H&M Sergei Boot Pq (1) [Men]",
+        "Look 3 [Score=0.877]: tops:Intarsia-Knit Logo Sweater [Men] | bottoms:Memory Of Skinny Jeans [Men] | footwear:H&M Jenny Elastic [Unisex]"
+      ]
+    },
+    "gender_violations": 0,
+    "children_violations": 0,
+    "distinct_men_shoes_count": 7
+  },
+  "color_preference_evaluation": {
+    "disliked_hits": 0,
+    "looks": [
+      "Look 1 [ColorSc=0.9, ProfSc=0.7533]: Colors=['White', 'Black', 'Orange']",
+      "Look 2 [ColorSc=0.95, ProfSc=0.7533]: Colors=['White', 'Black', 'Brown']",
+      "Look 3 [ColorSc=0.9, ProfSc=0.7533]: Colors=['Black', 'Grey', 'Orange']"
+    ]
+  },
+  "archetype_evaluation": {
+    "Streetwear": [
+      "Look 1 [ProfSc=0.887]: tops:Specter l/s tee (t-shirt) | bottoms:Jeans Maude (trousers) | footwear:H&M Selena Sock Sneaker (sneakers)",
+      "Look 2 [ProfSc=0.887]: tops:Drawstring-Detail Hoodie (hoodie) | bottoms:The Ruby Skinny Jeans (trousers) | footwear:H&M Selena Sock Sneaker (sneakers)",
+      "Look 3 [ProfSc=0.887]: tops:The Perfect Crewneck Tee In Allday Jersey (t-shirt) | bottoms:Straight-Leg Jeans (trousers) | footwear:H&M Mimmi New (sneakers)"
+    ],
+    "Bohemian": [
+      "Look 1 [ProfSc=0.867]: tops:Striped Wool, Cotton, And Cashmere Sweater (t-shirt) | bottoms:Straight-Leg Jeans (trousers) | footwear:H&M Sweetheart (boots)",
+      "Look 2 [ProfSc=0.867]: tops:Margot Sweater (sweater) | bottoms:Vero Embellished Jeans (jeans) | footwear:H&M Ol Trance Lace (boots)",
+      "Look 3 [ProfSc=0.847]: tops:Gathered Blouse (blouse) | bottoms:Five-Pocket Flared Jeans (trousers) | footwear:H&M Ol Noeme Pq Wedge (wedge)"
+    ],
+    "Elegant": [
+      "Look 1 [ProfSc=0.867]: tops:Specter l/s tee (t-shirt) | bottoms:The Ruby Skinny Jeans (trousers) | footwear:H&M Sweetheart (boots)",
+      "Look 2 [ProfSc=0.867]: tops:Relaxed Long-Sleeve Premium-Weight Cotton T-Shirt (t-shirt) | bottoms:Five-Pocket Flared Jeans (trousers) | footwear:H&M Ol Trance (boots)",
+      "Look 3 [ProfSc=0.867]: tops:Linni tee (1) (t-shirt) | bottoms:Jeans Maude (trousers) | footwear:Boden Block-Heel Chelsea Boots (boots)"
+    ],
+    "Minimalist": [
+      "Look 1 [ProfSc=0.887]: tops:The Perfect Crewneck Tee In Allday Jersey (t-shirt) | bottoms:Jeans Maude (trousers) | footwear:H&M Bertie Ballerina (flats)",
+      "Look 2 [ProfSc=0.887]: tops:Specter l/s tee (t-shirt) | bottoms:Shark-Logo Track Pants (trousers) | footwear:H&M Bertie Ballerina (flats)",
+      "Look 3 [ProfSc=0.887]: tops:Linni tee (1) (t-shirt) | bottoms:The Ruby Skinny Jeans (trousers) | footwear:H&M Bertie Ballerina (flats)"
+    ]
+  }
+}

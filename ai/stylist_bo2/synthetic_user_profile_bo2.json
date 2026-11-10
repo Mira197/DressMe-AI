@@ -10,8 +10,7 @@
     "Grey",
     "Blue",
     "Navy Blue",
-    "Mauve",
-    "Pink"
+    "Mauve"
   ],
   "disliked_colors": [
     "Neon",
@@ -22,7 +21,8 @@
     "Black",
     "White",
     "Beige",
-    "Brown"
+    "Brown",
+    "Pink"
   ],
   "preferred_occasions": [
     "University",

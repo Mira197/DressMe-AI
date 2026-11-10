@@ -1,0 +1,71 @@
+{
+  "phase": "7.2 \u2014 Qwen-Image-Edit Feasibility Study",
+  "timestamp": "2026-11-10T01:23:53.583778",
+  "models_analyzed": [
+    "Qwen-Image-Edit-2509",
+    "Qwen-Image-Edit-2511"
+  ],
+  "spaces": {
+    "Qwen/Qwen-Image-Edit-2509": {
+      "space": "Qwen/Qwen-Image-Edit-2509",
+      "status": "connected",
+      "parameters": [
+        "Input Images",
+        "Prompt",
+        "Seed",
+        "Randomize seed",
+        "True guidance scale",
+        "Number of inference steps",
+        "Height",
+        "Width",
+        "Rewrite prompt"
+      ],
+      "returns": [
+        "Result",
+        "Seed"
+      ]
+    },
+    "Qwen/Qwen-Image-Edit-2511": {
+      "space": "Qwen/Qwen-Image-Edit-2511",
+      "status": "connected",
+      "parameters": [
+        "Input Images",
+        "Prompt",
+        "Seed",
+        "Randomize seed",
+        "True guidance scale",
+        "Number of inference steps",
+        "Height",
+        "Width",
+        "Rewrite prompt"
+      ],
+      "returns": [
+        "Result",
+        "Seed"
+      ]
+    }
+  },
+  "hf_inference_providers": {
+    "fal-ai": {
+      "status": "live",
+      "providerId": "fal-ai/qwen-image-edit-2509",
+      "task": "image-to-image",
+      "isModelAuthor": false
+    },
+    "wavespeed": {
+      "status": "live",
+      "providerId": "wavespeed-ai/qwen-image/edit-plus-lora",
+      "task": "image-to-image",
+      "isModelAuthor": false
+    }
+  },
+  "zerogpu_limitations": {
+    "2509_duration": 300,
+    "2511_duration": 180,
+    "error": "The requested GPU duration is larger than the maximum allowed"
+  },
+  "pricing_fal_ai": {
+    "rate": "$0.035 per megapixel",
+    "estimated_per_image": "$0.035 - $0.05"
+  }
+}

@@ -22,3 +22,4 @@ for i, outfit in enumerate(outfits):
         if occasions:
             print(f"    occasions={occasions}")
     print()
+
