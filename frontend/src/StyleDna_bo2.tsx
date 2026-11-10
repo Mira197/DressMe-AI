@@ -35,8 +35,10 @@ import {
   Shirt,
   Sliders,
   Sparkles,
+  SquarePen,
   Target,
   UserRound,
+  UsersRound,
   X,
 } from 'lucide-react'
 import { photos } from './data'
@@ -181,6 +183,12 @@ const OCCASION_CARDS_BO2 = [
 ] as const
 
 const GENDERS = ['Women', 'Men', 'Unisex']
+
+const GENDER_OPTIONS_BO2 = [
+  { id: 'Women', label: 'Women', image: '/images/style_dna_bo2/gender_women_bo2.png' },
+  { id: 'Men', label: 'Men', image: '/images/style_dna_bo2/gender_men_bo2.png' },
+  { id: 'Unisex', label: 'Unisex', image: '/images/style_dna_bo2/gender_unisex_bo2.png' },
+] as const
 
 const LIFESTYLE_HERO_IMAGE_BO2 = '/images/style_dna_bo2/lifestyle_hero_bo2.jpg'
 
@@ -1023,127 +1031,147 @@ function BodyFitSection({
   )
 }
 
-// ── Section: Personal Details ─────────────────────────────────────────────────
+// ── Section: Personal Details (Phase BO2 Redesign) ────────────────────────────
+
+function StylistNotesDecoBO2() {
+  return (
+    <div className="dna-stylist-notes-deco-bo2" aria-hidden="true">
+      <svg
+        width="34"
+        height="34"
+        viewBox="0 0 34 34"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="dna-notes-deco-svg-bo2"
+      >
+        {/* Top-left small 4-point sparkle */}
+        <path
+          d="M7 4C7 5.6 5.6 7 4 7C5.6 7 7 8.4 7 10C7 8.4 8.4 7 10 7C8.4 7 7 5.6 7 4Z"
+          fill="#d48296"
+        />
+        {/* Bottom-right tiny 4-point sparkle */}
+        <path
+          d="M29 20C29 21.2 28 22.2 26.8 22.2C28 22.2 29 23.2 29 24.4C29 23.2 30 22.2 31.2 22.2C30 22.2 29 21.2 29 20Z"
+          fill="#d48296"
+        />
+        {/* Stylist pencil tilted down-left */}
+        <g transform="translate(17, 17) rotate(45) translate(-17, -17)">
+          {/* Eraser */}
+          <path
+            d="M13.5 4C13.5 2.6 14.6 1.5 16 1.5H18C19.4 1.5 20.5 2.6 20.5 4V6.5H13.5V4Z"
+            fill="#e29cae"
+            stroke="#c46d84"
+            strokeWidth="1.2"
+          />
+          {/* Ferrule / collar */}
+          <rect x="13.5" y="6.5" width="7" height="3" fill="#eedfe2" stroke="#c46d84" strokeWidth="1.2" />
+          {/* Body */}
+          <rect x="13.5" y="9.5" width="7" height="15" rx="1" fill="#fcebed" stroke="#c46d84" strokeWidth="1.2" />
+          {/* Sharpened tip */}
+          <path d="M13.5 24.5L17 31.5L20.5 24.5H13.5Z" fill="#f4d2db" stroke="#c46d84" strokeWidth="1.2" />
+          {/* Lead */}
+          <path d="M15.8 29.1L17 31.5L18.2 29.1H15.8Z" fill="#790d35" />
+        </g>
+      </svg>
+    </div>
+  )
+}
 
 function PersonalSection({
-  hairColor,
   gender,
   notes,
-  onSetHairColor,
   onSetGender,
   onSetNotes,
 }: {
-  hairColor: string | null
   gender: string
   notes: string
-  onSetHairColor: (h: string | null) => void
   onSetGender: (g: string) => void
   onSetNotes: (n: string) => void
+  hairColor?: string | null
+  onSetHairColor?: (h: string | null) => void
 }) {
   return (
-    <div style={{ display: 'grid', gap: '24px' }}>
-      <div
-        style={{
-          background: '#f2f7f4',
-          border: '1px solid #c2e0cf',
-          borderRadius: '10px',
-          padding: '10px 13px',
-          fontSize: '0.75rem',
-          color: '#1a5c32',
-          display: 'flex',
-          gap: '8px',
-        }}
-      >
-        <Info size={14} style={{ flexShrink: 0, marginTop: '2px' }} />
-        <span>
-          Hair color is stored for future color-analysis personalization. It does not currently influence recommendation
-          scores — a validated color-analysis algorithm is not yet implemented.
-        </span>
-      </div>
+    <div className="dna-personal-layout-bo2">
+      {/* Left Card: Gender Demographic */}
+      <div className="dna-personal-card-bo2 dna-personal-card-gender-bo2">
+        <div className="dna-section-header-bo2">
+          <UsersRound size={17} className="dna-section-icon-bo2" />
+          <h3>Gender Demographic</h3>
+        </div>
 
-      <div>
-        <strong style={{ display: 'block', fontSize: '0.8rem', color: S.burgundy, marginBottom: '12px' }}>
-          Hair Color <span style={{ color: S.taupe, fontWeight: 400 }}>(optional)</span>
-        </strong>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          {HAIR_COLORS.map((hc) => {
-            const isSelected = hairColor === hc.id
+        <div className="dna-gender-grid-bo2" role="radiogroup" aria-label="Gender Demographic">
+          {GENDER_OPTIONS_BO2.map((opt) => {
+            const isSelected = gender === opt.id
             return (
               <button
-                key={hc.id}
+                key={opt.id}
                 type="button"
-                onClick={() => onSetHairColor(isSelected ? null : hc.id)}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '4px',
-                  border: `2px solid ${isSelected ? S.burgundy : S.border}`,
-                  borderRadius: '10px',
-                  background: isSelected ? S.blush : S.surface,
-                  padding: '8px 10px',
-                  cursor: 'pointer',
-                  minWidth: '60px',
-                  transition: 'all 0.15s ease',
-                }}
+                role="radio"
+                aria-checked={isSelected}
+                tabIndex={0}
+                onClick={() => onSetGender(opt.id)}
+                className={`dna-gender-card-bo2 ${isSelected ? 'is-selected' : ''}`}
               >
-                <span
-                  style={{
-                    width: '24px',
-                    height: '24px',
-                    borderRadius: '50%',
-                    background: hc.hex,
-                    border: '1px solid rgba(0,0,0,0.15)',
-                    boxShadow: isSelected ? `0 0 0 2px white, 0 0 0 4px ${S.burgundy}` : 'none',
-                  }}
-                />
-                <span style={{ fontSize: '0.58rem', color: isSelected ? S.burgundy : S.taupe, textAlign: 'center', lineHeight: 1.2 }}>
-                  {hc.id}
-                </span>
+                <div className="dna-gender-indicator-bo2">
+                  {isSelected ? (
+                    <span className="dna-gender-check-badge-bo2">
+                      <Check size={11} strokeWidth={3} />
+                    </span>
+                  ) : (
+                    <span className="dna-gender-empty-circle-bo2" />
+                  )}
+                </div>
+
+                <div className="dna-gender-image-box-bo2">
+                  <img src={opt.image} alt={opt.label} loading="lazy" />
+                </div>
+
+                <span className="dna-gender-label-bo2">{opt.label}</span>
               </button>
             )
           })}
         </div>
-      </div>
 
-      <div>
-        <strong style={{ display: 'block', fontSize: '0.8rem', color: S.burgundy, marginBottom: '10px' }}>
-          Gender Demographic
-        </strong>
-        <div style={{ display: 'flex', gap: '8px' }}>
-          {GENDERS.map((g) => (
-            <Chip key={g} label={g} selected={gender === g} onClick={() => onSetGender(g)} />
-          ))}
+        {/* Decorative soft blush wave at the bottom */}
+        <div className="dna-gender-wave-bg-bo2" aria-hidden="true">
+          <svg viewBox="0 0 400 28" preserveAspectRatio="none">
+            <path
+              d="M0,14 C90,26 180,6 270,16 C330,22 370,10 400,12 L400,28 L0,28 Z"
+              fill="#fdf0f2"
+              opacity="0.9"
+            />
+          </svg>
         </div>
       </div>
 
-      <div>
-        <strong style={{ display: 'block', fontSize: '0.8rem', color: S.burgundy, marginBottom: '10px' }}>
-          Stylist Notes <span style={{ color: S.taupe, fontWeight: 400 }}>(optional)</span>
-        </strong>
-        <textarea
-          value={notes}
-          onChange={(e) => onSetNotes(e.target.value)}
-          maxLength={500}
-          placeholder="e.g. I prefer understated elegance and comfortable everyday fits..."
-          style={{
-            width: '100%',
-            minHeight: '88px',
-            border: `1px solid ${S.border}`,
-            borderRadius: '11px',
-            background: S.surface,
-            padding: '10px 13px',
-            color: S.wine,
-            fontSize: '0.84rem',
-            resize: 'vertical',
-            outline: 'none',
-            fontFamily: 'Inter, sans-serif',
-            lineHeight: 1.5,
-          }}
-        />
-        <small style={{ color: S.taupe, fontSize: '0.68rem' }}>
-          {notes.length}/500 characters
-        </small>
+      {/* Right Card: Stylist Notes (optional) */}
+      <div className="dna-personal-card-bo2 dna-personal-card-notes-bo2">
+        <div className="dna-notes-header-row-bo2">
+          <div className="dna-section-header-bo2" style={{ marginBottom: 0 }}>
+            <SquarePen size={17} className="dna-section-icon-bo2" />
+            <h3>
+              Stylist Notes <span className="dna-notes-optional-bo2">(optional)</span>
+            </h3>
+          </div>
+          <StylistNotesDecoBO2 />
+        </div>
+
+        <div className="dna-notes-body-bo2">
+          <textarea
+            value={notes}
+            onChange={(e) => onSetNotes(e.target.value)}
+            maxLength={500}
+            placeholder="e.g. Prefers understated elegance, comfortable university fits, and balanced neutral palettes."
+            className="dna-stylist-notes-textarea-bo2"
+            aria-label="Stylist Notes (optional)"
+          />
+
+          <div className="dna-stylist-notes-footer-bo2">
+            <span className="dna-stylist-notes-counter-bo2">
+              {notes.length}/500 characters
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   )
