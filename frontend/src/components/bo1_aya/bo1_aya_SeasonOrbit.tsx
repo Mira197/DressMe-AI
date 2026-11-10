@@ -19,7 +19,7 @@ type Props = {
 }
 
 function label(value: string): string {
-  return value === "all_seasons" ? "All Seasons" : value
+  return value === "all_seasons" ? "All Seasons" : value.split("+").map(part => part[0].toUpperCase() + part.slice(1)).join(" + ")
 }
 
 export default function BO1AyaSeasonOrbit({

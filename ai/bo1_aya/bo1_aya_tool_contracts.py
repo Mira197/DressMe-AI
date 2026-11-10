@@ -10,6 +10,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ai.bo1_aya.bo1_aya_contracts import ConfirmationAction, ConfirmationRequired, GarmentMetadata, SimilaritySearchResult
+from ai.bo1_aya.bo1_aya_seasons import SeasonValue
 from ai.bo1_aya.bo1_aya_models import IndexingStatus
 from ai.bo1_aya.bo1_aya_visual_analyzer import BO1CategoryMatch
 from ai.bo1_aya.bo1_aya_fashion_taxonomy import FASHION_CATEGORIES
@@ -106,6 +107,9 @@ class GarmentView(ToolContract):
     updated_at: datetime
     indexing_status: IndexingStatus
     indexing_error: str | None = None
+    collection: dict[str, str | None] | None = None
+    collection_status: Literal["confirmed", "unassigned", "unavailable"] = "unavailable"
+    unavailable_attributes: list[str] = Field(default_factory=lambda: ["subcategory", "fabric", "brand", "tags"])
 
 
 class ListWardrobeInput(ToolContract):
@@ -113,7 +117,8 @@ class ListWardrobeInput(ToolContract):
     limit: int = Field(default=20, ge=1, le=100)
     category: str | None = Field(default=None, min_length=1, max_length=80)
     color: str | None = Field(default=None, min_length=1, max_length=80)
-    season: Literal["spring", "summer", "autumn", "winter", "all_seasons"] | None = None
+    season: SeasonValue | None = None
+    garment_id: UUID | None = None
 
     @model_validator(mode="after")
     def category_must_use_bo1_taxonomy(self) -> ListWardrobeInput:
@@ -126,6 +131,10 @@ class WardrobeListData(ToolContract):
     items: list[GarmentView]
     offset: int
     limit: int
+    total: int | None = None
+    next_offset: int | None = None
+    has_more: bool = False
+    filters: dict[str, str] = Field(default_factory=dict)
 
 
 class GetWardrobeInsightsInput(ToolContract):
@@ -183,7 +192,7 @@ class UpdateGarmentInput(ToolContract):
     category: str | None = Field(default=None, min_length=1, max_length=80)
     color: str | None = Field(default=None, max_length=80)
     style: str | None = Field(default=None, max_length=80)
-    season: Literal["spring", "summer", "autumn", "winter", "all_seasons"] | None = None
+    season: SeasonValue | None = None
     pattern: Literal["solid", "striped", "checked", "floral", "polka_dot"] | None = None
     sleeve_length: Literal["sleeveless", "short", "long", "not_applicable"] | None = None
     closure: Literal["zipper", "buttons", "open_front", "pullover", "not_applicable"] | None = None

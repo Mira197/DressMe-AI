@@ -268,3 +268,19 @@ ai/agents/**/bo4_farah_pip_cache/
 
 # Temporary dependency cache for this worktree
 bo1_aya_npm_cache/
+
+# Per-module virtual environments on a local PC
+/.venv-*/
+
+# Restored BO1 model/reference bundles are distributed separately from source.
+# V5 inference source and small configuration files remain versioned.
+/ai/bo1_aya/bo1_aya_models/BO1_AYA_COMPLETE_MODEL/
+/ai/bo1_aya/bo1_aya_models/BO1_AYA_V9X_PIPELINE_RECOVERY/
+/ai/bo1_aya/bo1_aya_models/bo1_aya_clip_fashion_universe/bo1_aya_v5_integration/bo1_aya_benchmark_final.*
+/ai/bo1_aya/bo1_aya_models/bo1_aya_clip_fashion_universe/bo1_aya_v5_integration/bo1_aya_v5_final_comparison.png
+/ai/bo1_aya/bo1_aya_models/bo1_aya_clip_fashion_universe/bo1_aya_v5_integration/bo1_aya_v5_report.json
+/ai/bo1_aya/bo1_aya_triposr_v9_full_deploy/bo1_aya_manifest.json
+/ai/bo1_aya/bo1_aya_triposr_v9_full_deploy/bo1_aya_verified_inference.json
+
+# This directory contains Python modules, not model weights.
+!/ai/bo1_aya/bo1_aya_models/bo1_aya_triposr_v5_full_deploy/source/tsr/models/

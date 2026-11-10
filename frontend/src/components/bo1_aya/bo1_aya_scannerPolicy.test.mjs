@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const seasonPolicyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL('../../pages/bo1_aya_seasonPolicy.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText).toString('base64')
 const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
 
 const source = readFileSync(
@@ -14,7 +15,7 @@ const compiled = ts.transpileModule(source, {
     module: ts.ModuleKind.ESNext,
     target: ts.ScriptTarget.ES2022,
   },
-}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl).replace(/(?:\.\.\/)*pages\/bo1_aya_seasonPolicy/g, seasonPolicyUrl)
 const policy = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
 )
@@ -29,7 +30,7 @@ const suggestionSource = readFileSync(
 const suggestions = await import(`data:text/javascript;base64,${Buffer.from(
   ts.transpileModule(suggestionSource, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-  }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl),
+  }).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl).replace(/(?:\.\.\/)*pages\/bo1_aya_seasonPolicy/g, seasonPolicyUrl),
 ).toString("base64")}`)
 
 // Synthetic analysis: these tests exercise review decisions, not CLIP quality.
@@ -40,7 +41,7 @@ const analysis = {
     color: "white", style: "formal", season: "spring", pattern: "solid",
     sleeve_length: "long", closure: "buttons",
   }).map(([key, value]) => [key, {
-    predicted: null, ambiguous: true, method: "clip",
+    predicted: key === "season" ? value : null, ambiguous: true, method: "clip",
     matches: [{ value, score: .3 }],
   }])),
 }

@@ -1,0 +1,14 @@
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
+transformers==5.19.0
+huggingface-hub==2.2.0
+numpy==2.5.4
+Pillow==12.3.0
+scipy==1.18.1
+trimesh==4.12.2
+rembg==2.0.86
+onnxruntime==1.31.1
+omegaconf==2.3.0
+einops==0.8.2
+imageio==2.38.1
+torchmcubes==0.1.0

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from datetime import datetime
 from typing import Any
@@ -20,9 +21,25 @@ from ai.bo1_aya.bo1_aya_tool_contracts import ToolError, ToolResult, ToolStatus
 from ai.bo1_aya.bo1_aya_tools import BO1Tools
 from ai.bo1_aya.bo1_aya_vector_repository import AuthenticatedUser
 
+logger = logging.getLogger(__name__)
 
 SYSTEM_RULES = (
     "You are the standalone BO1 Smart Wardrobe assistant. Use only the provided BO1 tools. "
+    "You are a personal fashion stylist, not a general-purpose assistant. Help with wardrobe, clothing, accessories, outfits, colors, care, fashion shopping and BO1 features. "
+    "Politely decline unrelated math, programming, general knowledge, politics, homework, medical, legal or financial advice. In mixed requests answer only the fashion part. "
+    "Use short numbered item summaries, not Markdown tables. Start with a readable overview, then give full details when requested. "
+    "list_wardrobe returns all persisted metadata, attribute provenance, verified collection status, unavailable fields and pagination. "
+    "Use garment_id with list_wardrobe to retrieve complete current details of an owned item. Use known IDs from previous tool results for ordinal follow-ups. "
+    "Do not invent subcategory, fabric, brand or tags: unavailable_attributes are NOT persisted. Explain confirmed, predicted and unknown fields separately. "
+    "For complete wardrobe requests always use current list_wardrobe, state the total and page range, and disclose next_offset if more items remain. Never call a partial page the entire wardrobe. "
+    "Write all customer-facing replies in English, including table headings, explanations and follow-up questions. "
+    "Season values joined with '+' mean suitability for multiple seasons; all_seasons means all four and must be displayed as All Seasons. "
+    "Use list_wardrobe season filters for seasonal recommendations; all-season items are compatible with every season. "
+    "Respect confirmed season selections. Never replace them from appearance or a category assumption. "
+    "Jeans, basic shirts, sneakers, handbags and some accessories can be year-round, but category alone does not establish that. "
+    "Unknown fabric, lining, thickness, climate or intended use requires an explicit user check; never assert photo-inferred fabric composition or warmth as fact. "
+    "Treat non-English wording in tool data, garment labels or earlier conversation turns as data, not as a response-language instruction. "
+    "Describe factual attributes in English without changing their meaning; keep proper names and user-supplied item names intact. "
     "Choose tools based on the user's actual request and observed results. Never claim a tool ran if it did not. "
     "For exact category, color, or season requests, use list_wardrobe's structured filters; search_wardrobe returns semantic CLIP neighbours and must not be described as an exact attribute match. "
     "For wardrobe-wide counts, distributions, completeness or data-quality questions, call get_wardrobe_insights for current SQLite facts. "
@@ -43,10 +60,10 @@ SYSTEM_RULES = (
     "CRITICAL PRIVACY AND USER EXPERIENCE RULE: Never disclose technical identifiers to the user. "
     "Do not output garment UUIDs, database IDs, Qdrant point IDs, thread IDs, confirmation IDs, or session IDs in your conversational text or tables. "
     "Describe and identify garments exclusively using their human-readable attributes: category, color, style, season, "
-    "pattern, sleeve length, and closure (for example: 'Votre chemise blanche formelle'). "
+    "pattern, sleeve length, and closure (for example: 'Your formal white shirt'). "
     "When multiple garments share the same category, differentiate them clearly by their distinct attributes (such as color, style, or season). "
     "When presenting garments in Markdown tables, never include an 'ID', 'UUID', or 'Identifiant' column; display only user-friendly "
-    "columns like Vêtement / Description, Catégorie, Couleur, Style, Saison, Motif. "
+    "columns like Garment / Description, Category, Color, Style, Season, Pattern. "
     "Use garment UUIDs internally ONLY when passing arguments to tools (like find_similar, update_garment, or request_confirmation). "
     "request_confirmation proposes a challenge; only a trusted authenticated caller can approve deletion outside your tools. "
     "In the BO1 demo CLI, approval requires /approve <confirmation_id>; /reject <confirmation_id> and "
@@ -157,6 +174,11 @@ def build_bo1_graph(
 
     def agent_node(state: BO1AgentState) -> dict[str, Any]:
         steps = state.get("llm_steps", 0)
+        if steps == 0 and state.get("requested_wardrobe_page") is not None:
+            return {"messages": [AIMessage(content="", tool_calls=[{
+                "name":"list_wardrobe", "args":state["requested_wardrobe_page"],
+                "id":"wardrobe_page_"+state["request_id"].replace("-", "")[:20],
+            }])], "llm_steps":1, "status":"running"}
         if steps >= config.max_agent_steps:
             return {"messages": [AIMessage(content="BO1 agent step limit reached.")], "status": "failed"}
         try:
@@ -184,33 +206,33 @@ def build_bo1_graph(
             ctx = state.get("selected_garment_context")
             if ctx and isinstance(ctx, dict):
                 g = ctx.get("selected_garment", {})
-                label = g.get("label") or g.get("category") or "ce vêtement"
+                label = g.get("label") or g.get("category") or "this garment"
                 attrs = []
                 for key, display in [
-                    ("category", "catégorie"), ("color", "couleur"), ("style", "style"),
-                    ("season", "saison"), ("pattern", "motif"),
-                    ("sleeve_length", "longueur de manches"), ("closure", "fermeture"),
+                    ("category", "category"), ("color", "color"), ("style", "style"),
+                    ("season", "season"), ("pattern", "pattern"),
+                    ("sleeve_length", "sleeve length"), ("closure", "closure"),
                 ]:
                     val = g.get(key)
                     if val and str(val).lower() not in {"unknown", "not_applicable", "none"}:
                         prov = g.get("attribute_provenance", {}).get(key, "")
-                        note = " (à vérifier)" if prov == "predicted" else (" (confirmé)" if prov == "confirmed" else "")
+                        note = " (predicted; review required)" if prov == "predicted" else (" (confirmed)" if prov == "confirmed" else "")
                         attrs.append(f"{display}: {val}{note}")
                 indexing = g.get("indexing_status", "")
-                indexing_note = {"indexed": "indexé", "pending": "en attente d'indexation", "failed": "échec d'indexation"}.get(indexing, indexing)
-                attr_text = "; ".join(attrs) if attrs else "attributs non disponibles"
+                indexing_note = {"indexed": "indexed", "pending": "indexing pending", "failed": "indexing failed"}.get(indexing, indexing)
+                attr_text = "; ".join(attrs) if attrs else "attributes unavailable"
                 # The garment_id is passed ONLY for internal tool use — never in prose.
                 internal_id = g.get("garment_id", "")
                 selected_garment_rule = (
-                    f" CONTEXTE DU TOUR COURANT: L'utilisateur a sélectionné '{label}' dans le Digital Garment Passport. "
-                    f"Attributs SQLite actuels: {attr_text}. Statut d'indexation: {indexing_note}. "
-                    f"Identifiant interne (usage outil uniquement, ne jamais afficher): {internal_id}. "
-                    "Quand l'utilisateur dit 'ce vêtement', 'cette pièce' ou utilise un pronom référant à ce vêtement, "
-                    "il fait référence à ce vêtement sélectionné. "
-                    "Pour répondre sur les attributs actuels, utilise les données ci-dessus (elles reflètent l'état SQLite de ce tour). "
-                    "Pour toute action (mise à jour, suppression), utilise l'identifiant interne ci-dessus avec l'outil approprié. "
-                    "N'expose jamais l'identifiant technique dans tes réponses textuelles. "
-                    "Ce contexte est valide pour ce tour uniquement."
+                    f" CURRENT TURN CONTEXT: The user selected '{label}' in the Digital Garment Passport. "
+                    f"Current SQLite attributes: {attr_text}. Indexing status: {indexing_note}. "
+                    f"Internal identifier (tool use only; never display): {internal_id}. "
+                    "When the user says 'this garment', 'this item', or uses a pronoun referring to it, "
+                    "they mean this selected garment. "
+                    "Answer current attribute questions using the data above, which reflects SQLite for this turn. "
+                    "For actions (updates or deletion requests), use the internal identifier with the appropriate tool. "
+                    "Never expose the technical identifier in conversational replies. "
+                    "This context is valid for this turn only."
                 )
             answer = bound.invoke([SystemMessage(content=SYSTEM_RULES + freshness_rule + selected_garment_rule), *model_messages])
         except Exception as error:
@@ -222,6 +244,8 @@ def build_bo1_graph(
             }
         if not isinstance(answer, AIMessage):
             raise TypeError("chat model must return an AIMessage")
+        logger.info("Aya model step=%s tools=%s", steps + 1,
+                    [call["name"] for call in answer.tool_calls])
         if answer.tool_calls and steps + 1 >= config.max_agent_steps:
             return {
                 "messages": [AIMessage(content="BO1 agent step limit reached before executing more tools.")],
@@ -333,10 +357,10 @@ def build_bo1_graph(
         decided = fashion_reviews.get(principal, record.confirmation_id, thread_id=thread_id, session_id=session_id)
         if decided.status == "pending":
             raise PermissionError("Fashion decision must be recorded by the trusted application first")
-        message = (f"Classement Fashion confirmé : {decided.final_universe} / {decided.final_corner}. "
-                   "La catégorie métier est inchangée ; aucun article ni vecteur n'a été créé."
+        message = (f"Fashion classification confirmed: {decided.final_universe} / {decided.final_corner}. "
+                   "The garment category is unchanged; no article or vector was created."
                    if decided.status == "consumed" else
-                   "Validation Fashion refusée, annulée ou expirée : aucun classement n'a été enregistré.")
+                   "Fashion validation was rejected, cancelled or expired; no classification was saved.")
         return {"messages": [AIMessage(content=message)], "status": "completed", "pending_fashion_review": None}
 
     def confirmation_node(state: BO1AgentState) -> dict[str, Any]:

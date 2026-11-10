@@ -12,6 +12,6 @@ export default function BO1AyaWardrobeToolbar({ query, onQuery, category, onCate
       onChange={(e: ChangeEvent<HTMLInputElement>) => { const file = e.target.files?.[0]; if (file) onImage(file); e.target.value = "" }} /></label>
     <div className="bo1-ux-filters"><label>Category<select value={category} onChange={e => onCategory(e.target.value)}>{categories.map(c => <option key={c} value={c}>{c === "All" ? "All Categories" : c}</option>)}</select></label>
       <label>Color<select value={color} onChange={e => onColor(e.target.value)}>{["All", ...colors].map(c => <option key={c} value={c}>{c === "All" ? "All Colors" : c === "Unknown" ? "Not provided" : c}</option>)}</select></label>
-      <label>Season<select value={season} onChange={e => onSeason(e.target.value)}>{["All", "spring", "summer", "autumn", "winter", "all_seasons", "Unknown"].map(s => <option key={s} value={s}>{s === "All" ? "All Seasons" : seasonLabel(s)}</option>)}</select></label></div>
+      <label>Season<select value={season} onChange={e => onSeason(e.target.value)}>{["All", "spring", "summer", "autumn", "winter", "all_seasons", "Unknown"].map(s => <option key={s} value={s}>{s === "All" ? "Any Season" : seasonLabel(s)}</option>)}</select></label></div>
   </div>
 }

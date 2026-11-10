@@ -12,6 +12,9 @@ import type {
 import type { BO1AyaButtonProps } from "./bo1_aya_WardrobeCard"
 import BO1AyaMarkdownView from "./bo1_aya_MarkdownView"
 import { customerText } from "../../services/bo1_aya_englishCopy"
+import type {BO1AyaChatWardrobePage} from "../../types/bo1_aya_types"
+import BO1AyaChatWardrobePageView from "./bo1_aya_ChatWardrobePage"
+import "./bo1_aya_AgentChat.css"
 import type { BO1AyaPassportAyaTarget } from "./bo1_aya_passportAyaContextPolicy"
 import {
   bo1AyaChatPlaceholder,
@@ -19,7 +22,7 @@ import {
   bo1AyaTargetResponseIsCurrent,
 } from "./bo1_aya_passportAyaContextPolicy"
 
-type Message = { from: "user" | "agent"; text: string }
+type Message = { from: "user" | "agent"; text: string; page?: BO1AyaChatWardrobePage | null }
 const sessionKey = "bo1_aya_api_session_id"
 const messagesKey = "bo1_aya_api_chat_messages"
 const pendingKey = "bo1_aya_api_pending_confirmation"
@@ -140,8 +143,8 @@ export default function BO1AyaAgentChat({
     }
   }, [pending?.garment_id])
 
-  async function send() {
-    const message = text.trim()
+  async function send(pageRequest?: {page:BO1AyaChatWardrobePage;offset:number}) {
+    const message = pageRequest ? `Show wardrobe items starting at item ${pageRequest.offset+1}.` : text.trim()
     if (!message || busy || pending) return
     const requestId = crypto.randomUUID()
     const sentTarget = { ...currentTarget.current }
@@ -160,8 +163,9 @@ export default function BO1AyaAgentChat({
       // The server re-validates ownership on every turn — this is a hint only.
       const response = await bo1AyaWardrobeApi.chat(
         session,
-        `${message}\n\nPlease reply in English using clear, customer-friendly language. Keep every safety and confirmation requirement unchanged.`,
+        message,
         sentTarget.id,
+        pageRequest ? {offset:pageRequest.offset,limit:pageRequest.page.limit,...pageRequest.page.filters} : undefined,
       )
       if (
         !mounted.current ||
@@ -175,7 +179,7 @@ export default function BO1AyaAgentChat({
         ? response.message
         : `Reply to your previous question (your selection has changed):
 
-${response.message}` }])
+${response.message}`, page: targetIsCurrent() ? response.wardrobe_page : null }])
       if (
         response.status === "awaiting_confirmation" &&
         response.confirmation
@@ -281,7 +285,8 @@ ${response.message}` }])
             <strong style={{ display: "block", marginBottom: "4px" }}>
               {message.from === "user" ? "You" : "Aya"}
             </strong>
-            <BO1AyaMarkdownView content={message.from === "user" ? message.text : customerText(message.text, "Aya's reply is not available in English. Please ask again in English. Check your wardrobe and any pending confirmation for the latest status.")} />
+            <BO1AyaMarkdownView content={message.from === "user" ? message.text : customerText(message.text, "Aya could not display this reply. Please try again. Check your wardrobe and any pending confirmation for the latest status.")} />
+            {message.from === "agent" && message.page && <BO1AyaChatWardrobePageView page={message.page} busy={busy || Boolean(pending)} onPage={(page,offset)=>void send({page,offset})} />}
           </div>
         ))}
       </div>

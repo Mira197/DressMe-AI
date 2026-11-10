@@ -32,6 +32,8 @@ PROMPTS: dict[str, dict[str, tuple[str, ...]]] = {
         "summer": ("a lightweight summer garment", "clothing worn in hot summer weather"),
         "autumn": ("an autumn layering garment", "clothing worn in cool autumn weather"),
         "winter": ("a warm winter garment", "clothing worn in cold winter weather"),
+        "all_seasons": ("a versatile year-round everyday fashion item worn across all four seasons", "an everyday basic suitable for spring summer autumn and winter with appropriate layering"),
+        "spring+autumn": ("a transitional spring and autumn layering garment", "a light outer layer for mild spring and autumn weather"),
     },
     "pattern": {
         "solid": ("a plain solid color garment", "clothing with no printed pattern"),
@@ -77,6 +79,7 @@ class AttributeSuggestion:
     ambiguous: bool
     score_margin: float
     method: str = "clip_cosine"
+    explanation: str | None = None
 
 
 def _pixel_color(r: int, g: int, b: int) -> str:
@@ -162,7 +165,7 @@ class BO1AttributeClassifier:
             return self._text_cache[attribute]
 
     def rank(self, embedding: Sequence[float], attribute: str, *, category: str | None = None,
-             image_path: Path | None = None) -> AttributeSuggestion:
+             image_path: Path | None = None, category_reliable: bool = False) -> AttributeSuggestion:
         if attribute not in PROMPTS:
             raise ValueError("Unknown BO1 attribute")
         if attribute == "sleeve_length" and category not in SLEEVE_CATEGORIES:
@@ -173,6 +176,9 @@ class BO1AttributeClassifier:
             # Null/empty keeps existing API scalar contracts intact; only
             # sleeves/closure may persist the literal not_applicable.
             return AttributeSuggestion(None, (), True, 0.0, "clip_cosine")
+        if attribute == "season" and category == "sunglasses" and category_reliable:
+            return AttributeSuggestion("all_seasons", (), True, 0.0, "category_use_hint",
+                "Sunglasses can be used for sun protection in any season. All Seasons is a use suggestion based on the identified category, not a photo measurement of UV protection. Confirm your intended use or leave the season Unknown.")
         vector = _unit_vector(embedding, label="image embedding")
         text_vectors = self._text_vectors(attribute)
         expected = sum(len(templates) for templates in PROMPTS[attribute].values())
@@ -217,6 +223,19 @@ class BO1AttributeClassifier:
                 confident = False
             method = "clip_cosine_and_foreground"
         elif attribute == "season":
-            # A season is often not visible in a single product photo.
+            # CLIP ranks visual/use descriptions, not thermal performance. Even a
+            # strong recommendation needs human confirmation of actual use/lining.
+            versatile = category in {"jeans", "shirt", "t_shirt", "trousers", "shoes", "bag", "accessory",
+                                     "earrings", "necklace", "bracelet", "ring", "watch", "hair_clip", "headband", "scrunchie"}
             confident = confident and top[0].score >= 0.25
+            if category == "sunglasses" and not category_reliable:
+                confident = False
+            if top[0].value == "all_seasons" and not versatile:
+                confident = False
+            return AttributeSuggestion(
+                top[0].value if confident else None, top, True, margin, method,
+                "Season suitability needs your review. Check actual fabric, lining, thickness, layering, climate and intended use; a photo cannot establish these reliably. "
+                + ("This category can be versatile year-round, but is not automatically All Seasons." if versatile else
+                   "Use visible coverage and design as clues, not proof of warmth or fabric composition."),
+            )
         return AttributeSuggestion(top[0].value if confident else None, top, not confident, margin, method)

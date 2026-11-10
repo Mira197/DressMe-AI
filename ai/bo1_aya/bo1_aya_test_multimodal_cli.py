@@ -124,7 +124,7 @@ def test_external_business_change_does_not_make_cached_list_current(isolated_dem
         cli.process_line("/seed-demo", output.append)  # External to LangGraph conversation.
         cli.process_line("Et maintenant ?", output.append)
         assert "Le dressing est toujours vide." not in output
-        assert any("dernière lecture vérifiée" in line for line in output)
+        assert any("last verified read" in line for line in output)
         cli.process_line("Relis le dressing", output.append)
         assert "Il y a trois vêtements." in output
         assert len(cli.multimodal.wardrobe.list_garments(cli.principal)) == 3

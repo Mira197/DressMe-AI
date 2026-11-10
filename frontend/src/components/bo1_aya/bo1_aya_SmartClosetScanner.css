@@ -183,6 +183,9 @@
 .bo1-aya-scanner.bo1-aya-scanner-settled { width: min(720px, 100%); height: auto; min-height: 0; }
 .bo1-aya-scanner-settled .bo1-aya-scanner-content { flex: 0 1 auto; }
 .bo1-aya-scanner-saved { display: flex; gap: 1.5rem; align-items: center; padding: 1.25rem; }
+.bo1-aya-scanner-next-step { padding: .65rem .8rem; border: 1px solid #e2d2c7; border-radius: 10px; background: #fff8ee; color: #573646; font-size: .82rem; line-height: 1.5; }
+.bo1-aya-scanner-footer > .bo1-aya-scanner-next-step { flex: 1 1 100%; margin: 0; }
+.bo1-aya-scanner-footer { flex-wrap: wrap; }
 .bo1-aya-scanner-saved > img { width: 180px; max-height: 240px; object-fit: contain; border-radius: 12px; }
 .bo1-aya-scanner-saved > div { display: grid; gap: 1rem; }
 @media (max-width: 600px) {

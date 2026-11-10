@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentRef } from "react"
+import { useEffect, useRef, useState, type ComponentRef, type RefObject, type ReactNode } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { OrbitControls } from "@react-three/drei/core/OrbitControls"
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
@@ -6,6 +6,7 @@ import { ACESFilmicToneMapping, NoToneMapping, Box3, CatmullRomCurve3, DoubleSid
 import { BO1_STUDIO_VIEWS, type BO1StudioView } from "./bo1_aya_studio3dPolicy"
 import { bo1AyaStudioAppearance } from "./bo1_aya_studioAppearance"
 import { bo1AyaGlbProvenance, type BO1GlbProvenance } from "./bo1_aya_glbProvenance"
+import { bo1AyaRotationAngle, BO1_STUDIO_INTERACTION_PAUSE_MS, type BO1StudioInteraction } from "./bo1_aya_studioRotation"
 
 function dispose(root: Group) {
   root.traverse(object => {
@@ -53,20 +54,39 @@ function GeneratedGarment({ url, onStatus, neutral, alignmentKey, authored, onPr
   return model && model.url === url ? <primitive object={model.root} dispose={null} /> : null
 }
 
-function Camera({ command, rotate }: { command: {view: BO1StudioView; key: number}; rotate: boolean }) {
+function Turntable({ command, rotate, interaction, children, assetKey }: {
+  command: {view: BO1StudioView; key: number}; rotate: boolean
+  interaction: RefObject<BO1StudioInteraction>; children: ReactNode; assetKey: string | null
+}) {
+  const pivot = useRef<Group>(null)
+  useEffect(() => { if (pivot.current) pivot.current.rotation.y = 0 }, [command.view, command.key, assetKey])
+  useFrame((_, delta) => {
+    if (!pivot.current) return
+    const paused = interaction.current.active || performance.now() < interaction.current.resumeAt || document.hidden
+    pivot.current.rotation.y = bo1AyaRotationAngle(pivot.current.rotation.y, delta, rotate, paused)
+  })
+  return <group ref={pivot} name="bo1-aya-garment-turntable">{children}</group>
+}
+
+function Camera({ command, interaction }: { command: {view: BO1StudioView; key: number}; interaction: RefObject<BO1StudioInteraction> }) {
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null)
   const { camera } = useThree()
   const destination = useRef<Vector3 | null>(null)
-  useEffect(() => { destination.current = new Vector3(...BO1_STUDIO_VIEWS[command.view]) }, [command])
+  useEffect(() => { destination.current = new Vector3(...BO1_STUDIO_VIEWS[command.view]) }, [command.view, command.key])
   useFrame((_, delta) => {
     if (!destination.current) return
     camera.position.lerp(destination.current, 1 - Math.exp(-delta * 6))
     controls.current?.update()
-    if (camera.position.distanceTo(destination.current) < .005) destination.current = null
+    if (camera.position.distanceTo(destination.current) < .005) {
+      camera.position.copy(destination.current)
+      controls.current?.update()
+      destination.current = null
+    }
   })
-  return <OrbitControls ref={controls} target={[0, 1.5, 0]} makeDefault autoRotate={rotate} autoRotateSpeed={.65}
+  return <OrbitControls ref={controls} target={[0, 1.5, 0]} makeDefault
     enablePan={false} minDistance={2.5} maxDistance={9} minPolarAngle={.2} maxPolarAngle={Math.PI * .8}
-    onStart={() => { destination.current = null }} />
+    onStart={() => { destination.current = null; interaction.current.active = true }}
+    onEnd={() => { interaction.current.active = false; interaction.current.resumeAt = performance.now() + BO1_STUDIO_INTERACTION_PAUSE_MS }} />
 }
 
 function Architecture({ light, support }: { light: "warm" | "day" | "editorial" | "neutral"; support: boolean }) {
@@ -101,8 +121,15 @@ export default function BO1AyaStudioShowroom({ url, active, command, rotate, lig
   onProvenance?: (info: BO1GlbProvenance)=>void
   expectedSha256?: string
 }) {
+  const interaction = useRef<BO1StudioInteraction>({active: false, resumeAt: 0})
+  useEffect(() => {
+    const resume = () => { interaction.current.active = false; interaction.current.resumeAt = performance.now() + BO1_STUDIO_INTERACTION_PAUSE_MS }
+    window.addEventListener("blur", resume)
+    document.addEventListener("visibilitychange", resume)
+    return () => { window.removeEventListener("blur", resume); document.removeEventListener("visibilitychange", resume) }
+  }, [])
   return <Canvas shadows dpr={[1, 1.5]} frameloop={active ? "always" : "never"} camera={{position: [3.8, 2.8, 5.3], fov: 38, near: .1, far: 40}}
     gl={{antialias: true, powerPreference: "high-performance", toneMapping: light === "neutral" ? NoToneMapping : ACESFilmicToneMapping}} fallback={<p>The 3D view is unavailable on this device. You can still download your model.</p>}>
-    <Architecture light={light} support={support} /><GeneratedGarment url={url} onStatus={onStatus} neutral={light === "neutral"} alignmentKey={alignmentKey} authored={authored} onProvenance={onProvenance} expectedSha256={expectedSha256} /><Camera command={command} rotate={rotate} />
+    <Architecture light={light} support={support} /><Turntable assetKey={url} command={command} rotate={rotate} interaction={interaction}><GeneratedGarment url={url} onStatus={onStatus} neutral={light === "neutral"} alignmentKey={alignmentKey} authored={authored} onProvenance={onProvenance} expectedSha256={expectedSha256} /></Turntable><Camera command={command} interaction={interaction} />
   </Canvas>
 }

@@ -31,6 +31,16 @@ REFERENCE = Path(__file__).resolve().parent / ".cache" / "bo1_aya_demo" / "bo1_a
 
 
 @pytest.fixture(autouse=True)
+def isolated_reference_image(tmp_path, monkeypatch):
+    """Fake-runtime tests must not require an ignored original-PC photograph."""
+    from PIL import Image
+
+    reference = tmp_path / "bo1_aya_test_reference.png"
+    Image.new("RGB", (96, 96), (30, 40, 50)).save(reference)
+    monkeypatch.setattr(__name__ + ".REFERENCE", reference)
+
+
+@pytest.fixture(autouse=True)
 def forbid_real_stores(monkeypatch):
     """A test fails immediately if the new path tries to open a real store."""
     def forbidden(*args, **kwargs):

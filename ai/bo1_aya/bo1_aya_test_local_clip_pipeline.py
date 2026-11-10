@@ -141,7 +141,11 @@ def test_no_arbitrary_season_or_sleeves_for_accessories_and_beauty(photo, catego
     result = analyzer.analyze(photo)
     attributes = analyzer.suggest_attributes(photo, result.embedding, category)
     assert attributes["season"].predicted is None
-    assert attributes["season"].matches == []
+    if category in {"perfume", "face_cream"}:
+        assert attributes["season"].matches == []
+    else:
+        assert attributes["season"].ambiguous
+        assert attributes["season"].explanation  # Accessory suitability is a reviewed use choice.
     assert attributes["sleeve_length"].method == "not_applicable"
     assert attributes["closure"].method == "not_applicable"
 

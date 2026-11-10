@@ -134,8 +134,11 @@ class WardrobeService:
         """Use the same SQL visibility policy as the public wardrobe list."""
         return [_snapshot(row) for row in self.garments.list_active_for_insights(principal)]
 
-    def update_metadata(self, principal: AuthenticatedUser, garment_id: UUID, metadata: GarmentMetadata) -> WardrobeGarment:
-        row = self.garments.update_garment(principal, garment_id, metadata)
+    def update_metadata(self, principal: AuthenticatedUser, garment_id: UUID, metadata: GarmentMetadata,
+                        *, expected_updated_at: datetime | None = None) -> WardrobeGarment:
+        row = (self.garments.update_garment(principal, garment_id, metadata)
+               if expected_updated_at is None else
+               self.garments.update_garment(principal, garment_id, metadata, expected_updated_at=expected_updated_at))
         try:
             if not self.vectors.sync_garment_metadata(principal, _metadata(row)):
                 raise RuntimeError("Qdrant metadata update could not be verified")

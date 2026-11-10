@@ -1,0 +1,16 @@
+.bo1-ux-assistant .chat, .bo1-ux-assistant .messages, .bo1-ux-assistant .message { min-width:0; }
+.bo1-ux-assistant .message.stylist { width:100%; max-width:100%; box-sizing:border-box; }
+.bo1-ux-assistant .message { overflow-wrap:anywhere; word-break:normal; }
+.bo1-chat-item-card { padding:10px; margin:8px 0; border:1px solid #e4d8d0; border-radius:10px; background:#fffdf9; min-width:0; }
+.bo1-chat-item-card h4 { margin:0 0 8px; }
+.bo1-chat-item-card dl { margin:0; display:grid; gap:6px; }
+.bo1-chat-item-card dl > div { display:grid; gap:2px; }
+.bo1-chat-item-card dt { font-size:.75rem; color:#765668; }
+.bo1-chat-item-card dd { margin:0; white-space:normal; }
+.bo1-chat-item-card small { display:block; color:#756870; font-size:.7rem; }
+.bo1-chat-item-card summary { cursor:pointer; margin:8px 0; }
+.bo1-chat-wardrobe-page > button { padding:7px 9px; margin:5px 4px 0 0; border:1px solid #d8bfc9; border-radius:8px; }
+.bo1-ux-assistant .bo1-chat-markdown table, .bo1-ux-assistant .bo1-chat-markdown tbody, .bo1-ux-assistant .bo1-chat-markdown tr, .bo1-ux-assistant .bo1-chat-markdown td { display:block; width:100%; min-width:0; box-sizing:border-box; }
+.bo1-ux-assistant .bo1-chat-markdown tr { margin:8px 0; border:1px solid #e4d8d0; border-radius:8px; }
+.bo1-ux-assistant .bo1-chat-markdown td::before { content:attr(data-label); display:block; color:#765668; font-size:.7rem; font-weight:600; }
+.bo1-ux-assistant .bo1-chat-markdown thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }

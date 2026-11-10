@@ -48,6 +48,7 @@ import {
   bo1AyaScannerReviewSummary,
   bo1AyaScannerValidateSuggestions,
   bo1AyaScannerAnalysisProgress,
+  bo1AyaScannerBlockingReason,
 } from "./bo1_aya_scannerReview"
 import { bo1AyaFingerprintTranslateReason } from "./bo1_aya_passportVisualFingerprintPolicy"
 
@@ -511,6 +512,9 @@ export default function BO1AyaSmartClosetScanner({
     ["analysis_error", "add_error", "expired"].includes(entry.status) || (entry.status === "ready" && isExpired(entry)),
   ).length
   const progress = bo1AyaScannerAnalysisProgress(entries.map(entry => entry.status))
+  const activeEntry = entries[Math.min(activeIndex, entries.length - 1)]
+  const addDisabledReason = busy ? "Wait while reviewed items are saved." : selectedCount > 0 ? null : !activeEntry ? "Upload a photo to begin." :
+    bo1AyaScannerBlockingReason(activeEntry.status, activeEntry.attributes.category, uncertainFields(activeEntry), isExpired(activeEntry), activeEntry.selected)
   const settled = entries.some(entry => ["added", "already_added"].includes(entry.status)) && entries.every(entry => ["added", "already_added", "ignored"].includes(entry.status))
   const [navigationError, setNavigationError] = useState<string | null>(null)
   async function viewSaved(id: string) {
@@ -544,7 +548,7 @@ export default function BO1AyaSmartClosetScanner({
       entry.status === "ignored" ||
       isExpired(entry) ||
       !applicable
-    const reviewControl = state === "pending" ? (
+    const reviewControl = state === "pending" || state === "predicted" ? (
       <button
         type="button"
         className="bo1-aya-scanner-validate"
@@ -566,7 +570,7 @@ export default function BO1AyaSmartClosetScanner({
     if (key === "category")
       return (
         <div className="bo1-aya-scanner-field" key={key}>
-          <label htmlFor={`${entry.key}-${key}`}>{labels[key]}</label>
+          <label htmlFor={`${entry.key}-${key}`}>{labels[key]} <small>Required</small></label>
           {stateBadge}
           {entry.analysis?.abstained && <small className="bo1-aya-scanner-warning" role="status">
             Review or edit the suggested category.
@@ -619,7 +623,7 @@ export default function BO1AyaSmartClosetScanner({
                   : ["not_applicable"]
     return (
       <div className="bo1-aya-scanner-field" key={key}>
-        <label htmlFor={`${entry.key}-${key}`}>{labels[key]}</label>
+        <label htmlFor={`${entry.key}-${key}`}>{labels[key]} <small>{applicable ? "Optional" : "Not applicable"}</small></label>
         {stateBadge}
         {uncertain && (
           <small className="bo1-aya-scanner-warning" role="status">
@@ -642,7 +646,9 @@ export default function BO1AyaSmartClosetScanner({
             </option>
           ))}
         </select>
+        {key === "season" && <small>{entry.analysis?.attribute_suggestions?.season?.explanation || "Confirm actual seasonal use. Fabric thickness, lining and climate suitability cannot be verified from a photo alone."}</small>}
         {reviewControl}
+        {uncertain && <button type="button" className="bo1-aya-scanner-validate" disabled={disabled} onClick={() => editAttribute(entry, key, null)}>Leave {labels[key]} Unknown</button>}
       </div>
     )
   }
@@ -874,34 +880,35 @@ export default function BO1AyaSmartClosetScanner({
                             <>
                               <div className="bo1-aya-scanner-review-heading">
                                 <h3>Review Suggestions</h3>
-                                <span>You can edit every choice before adding this item.</span>
+                                <span>1. Choose a category. 2. Confirm or correct uncertain suggestions you keep; optional details may stay Unknown. 3. Tick the item-review checkbox, then add.</span>
                               </div>
                               <div className="bo1-aya-scanner-review-toolbar">
                                 <div className="bo1-aya-scanner-review-progress" aria-live="polite">
-                                  <span>{review!.reviewed}/{review!.total} attributes reviewed by you · {review!.unknown} unknown</span>
-                                  <progress aria-label={`Review details for ${entry.file.name}`} value={review!.reviewed} max={Math.max(1, review!.total)} />
+                                  <span>{review!.reviewed}/{review!.valued} provided values confirmed · {review!.optionalUnknown} optional details unknown</span>
+                                  <progress aria-label={`Provided values confirmed for ${entry.file.name}`} value={review!.reviewed} max={Math.max(1, review!.valued)} />
                                 </div>
                                 <div>
                                   <button
                                     type="button" className="bo1-aya-scanner-validate-all"
-                                    disabled={busy || expired || !review!.reviewable.length}
+                                    disabled={busy || expired || !review!.confirmable.length}
                                     onClick={() => validateSuggestions(entry)}
                                     aria-describedby={`${entry.key}-review-help`}
                                   >Confirm All Suggestions</button>
                                   <small id={`${entry.key}-review-help`}>
                                     {expired ? "This analysis expired. Analyze the photo again."
-                                      : review!.reviewable.length ? `${review!.reviewable.length} uncertain suggestions available to confirm for this item only. Nothing is saved automatically.`
-                                      : "No uncertain suggestions are available to confirm. Complete any missing details as needed."}
+                                      : review!.confirmable.length ? `Confirms ${review!.confirmable.map(key => labels[key]).join(", ")} for this item only. Unknown values stay Unknown. You must still tick the review checkbox and click Add Reviewed Items.`
+                                      : "No unconfirmed suggestions remain. Optional Unknown values do not block adding. Tick the review checkbox when ready."}
                                   </small>
                                 </div>
                               </div>
+                              <p className="bo1-aya-scanner-next-step" role="status"><strong>Next step: </strong>{bo1AyaScannerBlockingReason(entry.status, entry.attributes.category, uncertain, expired, entry.selected) ?? "Ready — click Add Reviewed Items. Nothing has been saved yet."}</p>
                               <div className="bo1-aya-scanner-fields bo1-aya-scanner-fields-primary">
                                 {attributeKeys.filter(key => ["category", "color", "season"].includes(key)).map((key) =>
                                   renderAttribute(entry, key),
                                 )}
                               </div>
                               <details className="bo1-ux-advanced bo1-aya-scanner-secondary-details">
-                                <summary>Review Other Details</summary>
+                                <summary>Review Other Details (Optional){uncertain.some(key => !["category", "color", "season"].includes(key)) ? " — suggestions need review if kept" : ""}</summary>
                                 <div className="bo1-aya-scanner-fields">
                                   {attributeKeys.filter(key => !["category", "color", "season"].includes(key)).map(key => renderAttribute(entry, key))}
                                 </div>
@@ -1042,6 +1049,7 @@ export default function BO1AyaSmartClosetScanner({
           </div>
         )}
         {!postAddContent && !settled && <footer className="bo1-aya-scanner-footer">
+          {addDisabledReason && <p className="bo1-aya-scanner-next-step" role="status"><strong>Why Add is disabled: </strong>{addDisabledReason}</p>}
           <span>
             {busy ? (
               <>

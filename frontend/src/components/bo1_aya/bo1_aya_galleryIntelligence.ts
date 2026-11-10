@@ -1,4 +1,5 @@
 /** Deterministic views of confirmed BO1 metadata. No image inference or synthetic garments. */
+import { BO1_SEASON_CHOICES, bo1AyaSeasonMatches } from "../../pages/bo1_aya_seasonPolicy"
 export type BO1AyaSmartGarment = {
   metadata: {
     garment_id: string
@@ -65,7 +66,7 @@ export function bo1AyaColorKey(garment: BO1AyaSmartGarment): string {
 
 export function bo1AyaSeasonKey(garment: BO1AyaSmartGarment): string {
   const season = garment.metadata.season?.trim().toLowerCase()
-  return season && (BO1_AYA_SEASONS as readonly string[]).includes(season)
+  return season && (BO1_SEASON_CHOICES as readonly string[]).includes(season)
     ? season
     : "Unknown"
 }
@@ -86,11 +87,7 @@ export function bo1AyaSeasonCompatible(
   selectedSeason: string,
 ): boolean {
   const season = bo1AyaSeasonKey(garment)
-  return (
-    season === selectedSeason ||
-    (season === "all_seasons" &&
-      ["spring", "summer", "autumn", "winter"].includes(selectedSeason))
-  )
+  return bo1AyaSeasonMatches(season, selectedSeason)
 }
 
 export function bo1AyaSmartGroups<T extends BO1AyaSmartGarment>(

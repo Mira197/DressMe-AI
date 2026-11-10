@@ -89,11 +89,14 @@ export default function BO1AyaMarkdownView({ content }: { content: string }) {
 
   return (
     <div
+      className="bo1-chat-markdown"
       style={{
         display: "grid",
         gap: "6px",
         width: "100%",
-        wordBreak: "break-word",
+        wordBreak: "normal",
+        overflowWrap: "anywhere",
+        minWidth: 0,
       }}
     >
       {blocks.map((block, index) => {
@@ -270,6 +273,7 @@ export default function BO1AyaMarkdownView({ content }: { content: string }) {
                       >
                         {row.map((cell, cIdx) => (
                           <td
+                            data-label={block.headers[cIdx] ?? "Detail"}
                             key={cIdx}
                             style={{
                               padding: "6px 10px",

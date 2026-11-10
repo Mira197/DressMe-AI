@@ -1,0 +1,14 @@
+# BO1 only. Install torch==2.8.0 and torchvision==0.23.0 first from the
+# official CPU index: https://download.pytorch.org/whl/cpu
+# Native torchmcubes comes from the verified restored Windows CPython 3.12
+# deployment bundle; scripts/start-bo1-local.ps1 exposes it without copying it.
+-r ai/bo1_aya/bo1_aya_requirements_api.txt
+transformers==5.19.0
+huggingface-hub==2.2.0
+scipy==1.18.1
+trimesh==4.12.2
+rembg==2.0.86
+onnxruntime==1.31.1
+omegaconf==2.3.0
+einops==0.8.2
+imageio==2.38.1

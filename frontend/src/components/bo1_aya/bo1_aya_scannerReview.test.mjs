@@ -3,12 +3,13 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const seasonPolicyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL('../../pages/bo1_aya_seasonPolicy.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText).toString('base64')
 const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
 
 const read = name => readFileSync(new URL(`./${name}`, import.meta.url), "utf8")
 const compile = source => ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl).replace(/(?:\.\.\/)*pages\/bo1_aya_seasonPolicy/g, seasonPolicyUrl)
 const url = source => `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`
 const suggestionUrl = url(compile(read("bo1_aya_suggestionPolicy.ts")))
 const suggestions = await import(suggestionUrl)
@@ -26,7 +27,7 @@ function draft() {
     category_matches: [{ category: "shirt", score: .322 }, { category: "t_shirt", score: .267 }],
     attribute_suggestions: Object.fromEntries(Object.entries({
       color: "white", style: "formal", season: "spring", pattern: "solid", sleeve_length: "long", closure: "buttons",
-    }).map(([key, value]) => [key, { predicted: null, ambiguous: true, method: "clip_cosine", matches: [{ value, score: .3 }] }])),
+    }).map(([key, value]) => [key, { predicted: key === "season" ? value : null, ambiguous: true, method: "clip_cosine", matches: [{ value, score: .3 }] }])),
   }
   return { analysis, attributes: suggestions.bo1AyaInitialAttributes(analysis), confirmed: new Set(), status: "ready", selected: false }
 }
@@ -122,10 +123,10 @@ test("review progress counts human approvals, not model confidence; unknowns rem
   assert.equal(before.fields.category, "predicted")
   assert.equal(before.reviewed, 0)
   const after = summary(approve(d))
-  assert.equal(after.reviewed, 5)
+  assert.equal(after.reviewed, 6)
   assert.equal(after.total, 7)
   assert.equal(after.unknown, 1)
-  assert.equal(after.fields.category, "predicted")
+  assert.equal(after.fields.category, "confirmed")
 })
 
 test("non-applicable fields do not inflate progress or become batch-confirmed", () => {
@@ -143,16 +144,35 @@ test("analysis progress includes terminal errors but never labels queued work as
   assert.deepEqual(review.bo1AyaScannerAnalysisProgress([]), { completed: 0, total: 0 })
   assert.deepEqual(review.bo1AyaScannerAnalysisProgress(["queued", "analyzing", "ready", "analysis_error", "added"]), { completed: 3, total: 5 })
   assert.match(scanner, /analyses complete/)
-  assert.match(scanner, /attributes reviewed by you/)
+  assert.match(scanner, /provided values confirmed/)
   assert.match(scanner, /selectedCount} reviewed item\(s\)/)
+})
+
+test("sunglasses review explains each gate; Unknown optional fields never block",()=>{
+ const d=draft();d.analysis.predicted_category="sunglasses";d.analysis.ambiguous=false
+ d.analysis.category_matches=[{category:"sunglasses",score:.4},{category:"accessory",score:.2}]
+ d.analysis.attribute_suggestions={color:{predicted:null,ambiguous:true,matches:[{value:"black",score:.3}]},season:{predicted:"all_seasons",ambiguous:true,method:"category_use_hint",matches:[]}}
+ d.attributes=suggestions.bo1AyaInitialAttributes(d.analysis)
+ assert.equal(d.attributes.season,"all_seasons")
+ assert.equal(summary(d).valued,3)
+ assert.deepEqual(summary(d).confirmable,["category","color","season"])
+ assert.match(review.bo1AyaScannerBlockingReason("ready","sunglasses",["color","season"],false,false),/Color, Season/)
+ const approved=approve(d)
+ assert.equal(approved.confirmed.size,3)
+ assert.equal(approved.confirmed.has("style"),false)
+ assert.equal(approved.attributes.style,null)
+ assert.match(review.bo1AyaScannerBlockingReason("ready","sunglasses",[],false,false),/Tick/)
+ assert.equal(review.bo1AyaScannerBlockingReason("ready","sunglasses",[],false,true),null)
+ assert.match(review.bo1AyaScannerBlockingReason("ready","",[],false,false),/Category/)
+ assert.match(review.bo1AyaScannerBlockingReason("ready","sunglasses",[],true,true),/expired/)
 })
 
 test("French labels preserve contract values, disabled reasons and keyboard-accessible controls", () => {
   assert.equal(review.bo1AyaScannerValueLabel("white"), "White")
   assert.equal(review.bo1AyaScannerValueLabel(null), "Unknown")
   assert.equal(review.bo1AyaScannerValueLabel("unrecognized"), "Value not recognized")
-  assert.match(scanner, /disabled=\{busy \|\| expired \|\| !review!\.reviewable.length\}/)
-  assert.match(scanner, /No uncertain suggestions are available/)
+  assert.match(scanner, /disabled=\{busy \|\| expired \|\| !review!\.confirmable.length\}/)
+  assert.match(scanner, /No unconfirmed suggestions remain/)
   assert.match(scanner, /I have reviewed this item and want to add it/)
   assert.match(scanner, /aria-describedby=/)
   assert.match(scanner, /aria-label="Photo review progress"/)

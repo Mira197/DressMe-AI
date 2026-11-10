@@ -443,6 +443,7 @@ export default function BO1AyaWardrobePage({
         onAdded={refreshWardrobe} onFashionConfirmed={id => setFashionUpdate({id, token: crypto.randomUUID()})} imageUrl={bo1AyaWardrobeApi.imageUrl} />}
       {selectedPassportId && (
         <BO1AyaDigitalGarmentPassport
+            onUpdated={() => { void refreshWardrobe() }}
           key={selectedPassportId}
           garmentId={selectedPassportId}
           fashionReview={fashionAssignments.get(selectedPassportId)}

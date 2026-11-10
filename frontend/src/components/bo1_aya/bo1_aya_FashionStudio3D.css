@@ -59,4 +59,5 @@
 .bo1-studio3d-showroom:fullscreen { width:100%; height:100%; border:0; border-radius:0; display:flex; flex-direction:column; }.bo1-studio3d-showroom:fullscreen .bo1-studio3d-canvas { flex:1; max-height:none; }
 @media(max-width:1050px) { .bo1-studio3d-layout { grid-template-columns:minmax(240px,290px) minmax(0,1fr); gap:14px; }.bo1-studio3d-panel { padding:18px; } }
 @media(max-width:760px) { .bo1-studio3d-layout { grid-template-columns:1fr; }.bo1-studio3d-heading { align-items:start; flex-direction:column; }.bo1-studio3d-upload { min-height:170px; }.bo1-studio3d-canvas { height:470px; }.bo1-studio3d-scene-note { left:8%; right:8%; bottom:210px; }.bo1-studio3d-controls { padding:12px; } }
+.bo1-studio3d-controls button[aria-pressed=true] { background:#574635; color:#fffaf0; border-color:#574635; }
 @media(prefers-reduced-motion:reduce) { .bo1-studio3d * { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }

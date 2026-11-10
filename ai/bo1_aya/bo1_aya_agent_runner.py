@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ai.bo1_aya.bo1_aya_seasons import season_matches
+
 import json
 import re
 from datetime import datetime, timezone
@@ -96,9 +98,7 @@ def _matches_list_filters(metadata: Any, arguments: dict[str, Any]) -> bool:
     if arguments.get("color") is not None and (metadata.color or "").strip().casefold() != str(arguments["color"]).strip().casefold():
         return False
     season = arguments.get("season")
-    if season is not None and metadata.season != season and not (
-        season in {"spring", "summer", "autumn", "winter"} and metadata.season == "all_seasons"
-    ):
+    if season is not None and not season_matches(metadata.season, season):
         return False
     return True
 
@@ -125,6 +125,7 @@ class BO1AgentRunner:
         self._llm = llm
         self._graph: Any = None
         self.business: BO1Tools | None = None
+        self.enforce_fashion_scope = False
 
     def open(self) -> BO1AgentRunner:
         if self._graph is not None:
@@ -160,12 +161,27 @@ class BO1AgentRunner:
         snapshot = self._graph.get_state(config)
         if "confirm" in snapshot.next or "fashion_confirm" in snapshot.next:
             raise PermissionError("resolve the pending authenticated confirmation before another turn")
+        if self.enforce_fashion_scope:
+            from ai.bo1_aya.bo1_aya_chat_scope import fashion_scope_allowed, FASHION, normalized, REFUSAL
+            history = snapshot.values.get("messages", [])
+            has_context = bool(request.context.get("selected_garment")) or any(
+                (isinstance(message, ToolMessage) and message.name in {"list_wardrobe", "search_wardrobe", "find_similar", "get_wardrobe_insights"}) or
+                (isinstance(message, HumanMessage) and FASHION.search(normalized(str(message.content)))
+                 and fashion_scope_allowed(str(message.content), has_context=False)) for message in history)
+            if not fashion_scope_allowed(request.message, has_context=has_context):
+                self._graph.update_state(config, {"messages":[HumanMessage(content=request.message), AIMessage(content=REFUSAL)],
+                    "session_id":str(request.session_id), "request_id":str(request.request_id),
+                    "status":"completed", "llm_steps":0, "action_log":["scope:declined"],
+                    "requested_wardrobe_page":None}, as_node="agent")
+                return AgentResponse(request_id=request.request_id, session_id=request.session_id,
+                                     user_id=self.principal.user_id,status=ExecutionStatus.COMPLETED,message=REFUSAL)
         try:
             result = self._graph.invoke({
                 "messages": [HumanMessage(content=request.message)],
                 "session_id": str(request.session_id), "request_id": str(request.request_id),
                 "status": "running", "llm_steps": 0, "action_log": [], "pending_confirmation": None,
                 "image_ref": None, "garment_id": str(request.garment_id) if request.garment_id else None,
+                "requested_wardrobe_page": request.context.get("wardrobe_page"),
                 "pending_fashion_review": None,
                 # Server-validated garment context from the current turn (or None).
                 "selected_garment_context": request.context.get("selected_garment") and request.context or None,
@@ -209,7 +225,7 @@ class BO1AgentRunner:
                     raise PermissionError("Fashion review is not pending for this request")
                 return AgentResponse(request_id=request.request_id, session_id=request.session_id,
                     user_id=self.principal.user_id, status=ExecutionStatus.AWAITING_CONFIRMATION,
-                    message="Vérifiez le corner, les alertes de doublons et utilisez une décision Fashion structurée. Aucun classement confirmé n'a encore été enregistré.",
+                    message="Review the corner and duplicate warnings, then use a structured Fashion decision. No confirmed classification has been saved yet.",
                     fashion_review=record, fashion_corner_choices=fashion_corner_choices())
             challenge_payload = next((
                 item["payload"].get("data", {}).get("challenge")
@@ -236,7 +252,7 @@ class BO1AgentRunner:
             return AgentResponse(
                 request_id=request.request_id, session_id=request.session_id, user_id=self.principal.user_id,
                 status=ExecutionStatus.AWAITING_CONFIRMATION,
-                message="Confirmation authentifiée requise ; aucune suppression n'a été effectuée.",
+                message="Authenticated confirmation is required; nothing has been deleted.",
                 confirmation_required=challenge, confirmation=confirmation,
             )
         answer = next((item for item in reversed(last_turn) if isinstance(item, AIMessage) and not item.tool_calls), None)
@@ -253,7 +269,7 @@ class BO1AgentRunner:
         if status == "completed" and verified_revision is not None:
             current_revision = GarmentRepository(self.database).wardrobe_revision(self.principal)
             if verified_revision != current_revision:
-                text = "Le dressing a changé depuis la dernière lecture vérifiée. Je ne peux pas présenter la liste mémorisée comme actuelle ; veuillez demander une nouvelle consultation."
+                text = "Your wardrobe changed since the last verified read. The remembered list may be out of date; please ask for a fresh wardrobe check."
         similarities: list[SimilaritySearchResult] = []
         for item in reversed(tool_payloads):
             payload = item["payload"]
@@ -262,10 +278,13 @@ class BO1AgentRunner:
                 similarities = [SimilaritySearchResult.model_validate(result) for result in data["results"]]
                 break
         gallery_selection = self._verified_gallery_selection(tool_payloads)
+        from ai.bo1_aya.bo1_aya_chat_knowledge import chat_wardrobe_page
+        page = next((chat_wardrobe_page(item["payload"]["data"]) for item in reversed(tool_payloads)
+                     if item["name"] == "list_wardrobe" and item["payload"].get("status") == "success"), None)
         return AgentResponse(
             request_id=request.request_id, session_id=request.session_id, user_id=self.principal.user_id,
             status=ExecutionStatus.COMPLETED if status == "completed" else ExecutionStatus.FAILED,
-            message=text, similarity_results=similarities, gallery_selection=gallery_selection,
+            message=text, similarity_results=similarities, gallery_selection=gallery_selection, wardrobe_page=page,
             error_code=None if status == "completed" else next(
                 (str(item).removeprefix("llm_error:") for item in reversed(result.get("action_log", []))
                  if str(item).startswith("llm_error:")), "AGENT_FAILED",
@@ -441,7 +460,7 @@ class BO1AgentRunner:
         self.fashion_reviews.propose(principal, result.data, thread_id=thread_id,
             session_id=session_id, request_id=request_id)
         self._graph.update_state(config, {
-            "messages": [HumanMessage(content="Demande structurée de validation Fashion depuis l'application.")],
+            "messages": [HumanMessage(content="Structured Fashion validation request from the application.")],
             "session_id": str(session_id), "request_id": str(request_id),
             "pending_confirmation": None, "pending_fashion_review": result.data.model_dump(mode="json"),
             "status": "awaiting_confirmation", "llm_steps": 0, "action_log": [],

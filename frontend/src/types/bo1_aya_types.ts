@@ -89,7 +89,8 @@ export type BO1AyaAnalysis = {
     matches: { value: string; score: number }[]
     ambiguous: boolean
     score_margin: number
-    method: "clip_cosine" | "clip_cosine_and_foreground" | "not_applicable"
+    method: "clip_cosine" | "clip_cosine_and_foreground" | "not_applicable" | "category_use_hint"
+    explanation?: string | null
   }>>
   requires_review: true
 }
@@ -189,6 +190,13 @@ export type BO1AyaAgentResponse = {
     target_garment_ids: string[]
   } | null
   gallery_selection?: BO1AyaGallerySelection | null
+  wardrobe_page?: BO1AyaChatWardrobePage | null
+}
+
+export type BO1AyaChatWardrobePage = {
+  items: {name: string; number: number; fields: {label: string; value: string; status: string}[]}[]
+  offset: number; limit: number; total: number | null; next_offset: number | null
+  filters: Record<string,string>; read_at?: string
 }
 
 export type BO1AyaDecisionOutcome = {

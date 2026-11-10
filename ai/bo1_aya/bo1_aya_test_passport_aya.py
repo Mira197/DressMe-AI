@@ -314,8 +314,8 @@ def test_clearing_target_removes_context_from_next_model_turn_but_keeps_memory(a
     })
     assert second.json()["status"] == "completed"
     model = app.state.runner._llm
-    assert "CONTEXTE DU TOUR COURANT" in model.seen[0][0].content
-    assert "CONTEXTE DU TOUR COURANT" not in model.seen[1][0].content
+    assert "CURRENT TURN CONTEXT" in model.seen[0][0].content
+    assert "CURRENT TURN CONTEXT" not in model.seen[1][0].content
     assert any(message.content == "Parle de ma piece selectionnee" for message in model.seen[1])
 
 

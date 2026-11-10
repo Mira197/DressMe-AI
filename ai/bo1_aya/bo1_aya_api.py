@@ -20,8 +20,11 @@ from ai.bo1_aya.bo1_aya_agent_runner import BO1AgentRunner
 from ai.bo1_aya.bo1_aya_config import BO1Settings
 from ai.bo1_aya.bo1_aya_confirmation_contracts import Decision
 from ai.bo1_aya.bo1_aya_memory import thread_id_for
-from ai.bo1_aya.bo1_aya_contracts import AgentRequest, BO1Contract
+from ai.bo1_aya.bo1_aya_contracts import AgentRequest, BO1Contract, AttributeProvenance
 from ai.bo1_aya.bo1_aya_database import BO1_ROOT
+from ai.bo1_aya.bo1_aya_seasons import SeasonValue
+from ai.bo1_aya.bo1_aya_tool_contracts import ListWardrobeInput
+from ai.bo1_aya.bo1_aya_garment_repository import GarmentConflict, GarmentNotFound
 from ai.bo1_aya.bo1_aya_demo_multimodal import (
     BO1DemoMultimodal,
     DuplicateRadarBackendUnavailable,
@@ -55,7 +58,7 @@ class ReviewedAttributes(BO1Contract):
     category: str = Field(min_length=1, max_length=80)
     color: str | None = Field(default=None, max_length=80)
     style: str | None = Field(default=None, max_length=80)
-    season: Literal["spring", "summer", "autumn", "winter", "all_seasons"] | None = None
+    season: SeasonValue | None = None
     pattern: Literal["solid", "striped", "checked", "floral", "polka_dot"] | None = None
     sleeve_length: Literal["sleeveless", "short", "long", "not_applicable"] | None = None
     closure: Literal["zipper", "buttons", "open_front", "pullover", "not_applicable"] | None = None
@@ -66,6 +69,11 @@ class TextSearch(BO1Contract):
     top_k: int = Field(default=5, ge=1, le=20)
 
 
+class ReviewedSeason(BO1Contract):
+    season: SeasonValue | None
+    expected_updated_at: datetime
+
+
 class ChatInput(BO1Contract):
     session_id: UUID
     message: str = Field(min_length=1, max_length=4000)
@@ -73,6 +81,7 @@ class ChatInput(BO1Contract):
     # This is NEVER treated as proof of ownership — the server revalidates against
     # SQLite (active + belonging to the current principal) on every turn.
     selected_garment_id: UUID | None = None
+    wardrobe_page: ListWardrobeInput | None = None
 
 
 class ConfirmationInput(BO1Contract):
@@ -196,6 +205,7 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
     runner = BO1AgentRunner(principal, settings=settings, database_path=business_path,
                             memory_path=memory_path, image_resolver=resolve_image_ref, llm=llm,
                             garment_image_resolver=resolve_article_image)
+    runner.enforce_fashion_scope = True
     from ai.bo1_aya.bo1_aya_3d_studio_api import StudioJobs
     studio_jobs = StudioJobs(base, principal, studio_service)
 
@@ -287,6 +297,35 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
             if len(matches) != 1:
                 raise HTTPException(404, "Image not available")
             return FileResponse(matches[0])
+
+    @app.post("/api/bo1-aya/garments/{garment_id}/season")
+    def review_season(garment_id: UUID, body: ReviewedSeason, request: Request):
+        # A structured human correction, never an automatic reclassification.
+        with lock:
+            service = wardrobe(request)
+            item = service.get_garment(principal, garment_id)
+            if item is None:
+                raise HTTPException(404, "Garment not found")
+            current_time = item.updated_at.replace(tzinfo=timezone.utc) if item.updated_at.tzinfo is None else item.updated_at.astimezone(timezone.utc)
+            expected_time = body.expected_updated_at.replace(tzinfo=timezone.utc) if body.expected_updated_at.tzinfo is None else body.expected_updated_at.astimezone(timezone.utc)
+            if current_time != expected_time:
+                raise HTTPException(409, "Item changed; refresh before confirming seasons")
+            origins = dict(item.metadata.attribute_provenance)
+            if body.season is None:
+                origins.pop("season", None)
+            else:
+                origins["season"] = AttributeProvenance.CONFIRMED
+            metadata = item.metadata.model_copy(update={"season": body.season, "attribute_provenance": origins})
+            # Validate before persisting; a model_copy alone does not validate updates.
+            metadata = type(item.metadata).model_validate(metadata.model_dump())
+            try:
+                updated = service.update_metadata(principal, garment_id, metadata,
+                                                  expected_updated_at=item.updated_at)
+            except GarmentConflict as error:
+                raise HTTPException(409, "Item changed; refresh before confirming seasons") from error
+            except GarmentNotFound as error:
+                raise HTTPException(404, "Garment not found") from error
+            return _public_garment(updated)
 
     @app.post("/api/bo1-aya/images/analyze")
     async def analyze_image(request: Request):
@@ -423,6 +462,13 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
             # Validate the optional passport target against SQLite.
             # The React-supplied ID is NEVER accepted as proof of ownership.
             verified_context: dict[str, Any] = {}
+            if body.wardrobe_page is not None:
+                verified_context["wardrobe_page"] = body.wardrobe_page.model_dump(mode="json", exclude_none=True)
+            elif body.message.strip().lower().rstrip('?.!') in {
+                "what clothes do i have in my wardrobe", "show my complete wardrobe", "list my entire wardrobe",
+                "what items do i have in my wardrobe", "show all my wardrobe items",
+            }:
+                verified_context["wardrobe_page"] = {"offset":0,"limit":20}
             if body.selected_garment_id is not None:
                 item = wardrobe(request).get_garment(principal, body.selected_garment_id)
                 if item is None:
@@ -433,7 +479,7 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
                 meta = item.metadata
                 label_parts = [p for p in [meta.color, meta.category] if p]
                 label = " ".join(label_parts) if label_parts else meta.category
-                verified_context = {
+                verified_context.update({
                     "selected_garment": {
                         # garment_id stays internal; label is safe for prose
                         "garment_id": str(meta.garment_id),
@@ -450,7 +496,7 @@ def create_app(*, llm: Any = None, analyzer: Any = None, root: Path | None = Non
                             k: v.value for k, v in meta.attribute_provenance.items()
                         },
                     }
-                }
+                })
             try:
                 response = runner.submit(AgentRequest(
                     user_id=principal.user_id,

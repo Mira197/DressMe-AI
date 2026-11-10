@@ -122,6 +122,8 @@ export function bo1AyaMaskPassportIds(text: string): string {
 }
 
 export function bo1AyaTranslateAttributeValue(raw: string): string {
+  if (raw.includes("+") && raw.split("+").every(part => ["spring", "summer", "autumn", "winter"].includes(part)))
+    return raw.split("+").map(part => part[0].toUpperCase() + part.slice(1)).join(" + ")
   const safe = bo1AyaMaskPassportIds(raw.trim())
   const normalized = safe.toLowerCase()
   if (Object.prototype.hasOwnProperty.call(attributeValueTranslations, normalized)) {

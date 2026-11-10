@@ -280,6 +280,8 @@ export const bo1AyaWardrobeApi = {
   },
   getGarment: (id: string, signal?: AbortSignal) =>
     request<BO1AyaGarment>(`/garments/${encodeURIComponent(id)}`, { signal }),
+  confirmSeasons: (id: string, season: string | null, expectedUpdatedAt: string) =>
+    request<BO1AyaGarment>(`/garments/${encodeURIComponent(id)}/season`, json({season, expected_updated_at: expectedUpdatedAt})),
   async getWardrobeInsights(
     season?: BO1AyaInsightsSeason,
     signal?: AbortSignal,
@@ -338,10 +340,12 @@ export const bo1AyaWardrobeApi = {
     sessionId: string,
     message: string,
     selectedGarmentId?: string | null,
+    wardrobePage?: {offset:number;limit:number;[key:string]:string|number},
   ): Promise<BO1AyaAgentResponse> {
     // Only send the hint if it passes local UUID validation.
     // The server independently re-validates ownership and active status.
     const body: Record<string, unknown> = { session_id: sessionId, message }
+    if (wardrobePage) body.wardrobe_page = wardrobePage
     if (
       selectedGarmentId &&
       uuidPattern.test(selectedGarmentId)

@@ -15,6 +15,8 @@ test('status-specific English messages do not expose server implementation detai
 test('foreign-language dynamic prose receives an honest fallback, not a fabricated translation',()=>{
  assert.equal(copy.customerText('Votre pièce est enregistrée.','Check your wardrobe.'),'Check your wardrobe.')
  assert.equal(copy.customerText('You have 3 jackets.'),'You have 3 jackets.')
+ assert.equal(copy.customerText('Here is your wardrobe:\n| Vêtement / Description | Color |\n| Blue jeans | Blue |','Reply unavailable.'),'Reply unavailable.')
+ assert.equal(copy.customerText('Here is your wardrobe:\n| Garment / Description | Color |\n| Blue jeans | Blue |'),'Here is your wardrobe:\n| Garment / Description | Color |\n| Blue jeans | Blue |')
  assert.equal(copy.customerText('TripoSR V9 GLB is ready.'),'3D creation 3D model is ready.')
  assert.equal(copy.developerCopyEnabled(),false)
 })

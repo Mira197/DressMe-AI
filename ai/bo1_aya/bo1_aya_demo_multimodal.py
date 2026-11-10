@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ai.bo1_aya.bo1_aya_seasons import SEASON_VALUES
+
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
@@ -70,8 +72,8 @@ class BO1DemoMultimodal:
         path = self.authorized_image(str(staged.path))
         if sha256(path.read_bytes()).hexdigest() != staged.sha256_hex:
             raise ValueError("Image changed after analysis; run /add-image again")
-        if season is not None and season not in {"spring", "summer", "autumn", "winter", "all_seasons"}:
-            raise ValueError("season must be spring, summer, autumn, winter, all_seasons or unknown")
+        if season is not None and season not in SEASON_VALUES:
+            raise ValueError("season must be a supported BO1 season or season combination, or unknown")
         garment_id = uuid5(self.principal.user_id, f"bo1_aya_image:{staged.sha256_hex}")
         request_id = uuid5(garment_id, "bo1_aya_reviewed_add")
         attributes = {"category": category, "color": color, "style": style, "season": season,

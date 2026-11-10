@@ -39,7 +39,7 @@ def visual_attribute_applicable(attribute: str, category: str | None) -> bool:
     """Controls automatic suggestions only; does not prohibit human-entered values."""
     family = article_family(category)
     if attribute == "season":
-        return family in {"clothing", "footwear"}
+        return family in {"clothing", "footwear", "bags", "jewelry", "watches", "hair_accessories", "eyewear"} or category == "accessory"
     if attribute in {"style", "pattern"}:
         return family in {"clothing", "footwear", "bags"}
     if attribute == "color":

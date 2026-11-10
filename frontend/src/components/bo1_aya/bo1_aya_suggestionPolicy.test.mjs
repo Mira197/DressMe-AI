@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs"
 import { test } from "node:test"
 import ts from "typescript"
 
+const seasonPolicyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL('../../pages/bo1_aya_seasonPolicy.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText).toString('base64')
 const englishCopyUrl = 'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(readFileSync(new URL("../../services/bo1_aya_englishCopy.ts",import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
 
 const source = readFileSync(
@@ -14,7 +15,7 @@ const compiled = ts.transpileModule(source, {
     module: ts.ModuleKind.ESNext,
     target: ts.ScriptTarget.ES2022,
   },
-}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl)
+}).outputText.replace(/(?:\.\.\/)*services\/bo1_aya_englishCopy|\.\/bo1_aya_englishCopy/g, englishCopyUrl).replace(/(?:\.\.\/)*pages\/bo1_aya_seasonPolicy/g, seasonPolicyUrl)
 
 const {
   BO1_ATTRIBUTE_CHOICES,
@@ -119,7 +120,7 @@ test("1. Chemise blanche : sept Top-1 proposés", () => {
   assert.equal(initial.category, "shirt")
   assert.equal(initial.color, "white")
   assert.equal(initial.style, "formal")
-  assert.equal(initial.season, "spring")
+  assert.equal(initial.season, null) // A season abstention must not become a Top-1 default.
   assert.equal(initial.pattern, "solid")
   assert.equal(initial.sleeve_length, "short")
   assert.equal(initial.closure, "buttons")
@@ -206,7 +207,7 @@ test("2. Veste noire : sept Top-1 proposés", () => {
     category: "jacket",
     color: "black",
     style: "sporty",
-    season: "autumn",
+    season: null,
     pattern: "solid",
     sleeve_length: "long",
     closure: "zipper",
@@ -400,7 +401,7 @@ test("7. Season incertaine : suggestion affichée ; choix all_seasons possible",
   }
 
   const initial = bo1AyaInitialAttributes(analysis)
-  assert.equal(initial.season, "spring")
+  assert.equal(initial.season, null)
   assert.ok(BO1_ATTRIBUTE_CHOICES.season.includes("all_seasons"))
   assert.ok(BO1_ATTRIBUTE_CHOICES.season.includes("spring"))
 

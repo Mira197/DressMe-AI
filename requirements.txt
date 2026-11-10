@@ -1,12 +1,85 @@
+
+# =========================
+# Backend / API
+# =========================
 fastapi>=0.115,<1
 uvicorn[standard]>=0.34,<1
 pydantic>=2.10,<3
 pydantic-settings>=2.7,<3
+python-multipart
+python-dotenv
+
+# =========================
+# HTTP / API Clients
+# =========================
+requests
 httpx>=0.28,<1
+
+# =========================
+# Database
+# =========================
 SQLAlchemy>=2.0.38,<2.1
 asyncpg>=0.30,<1
 aiosqlite>=0.21,<1
+alembic
+
+# =========================
+# Data Processing / ML
+# =========================
+numpy
+pandas
+scikit-learn
 ortools>=9.12,<10
+
+# =========================
+# Image Processing
+# =========================
+Pillow
+opencv-python
+
+# =========================
+# Deep Learning
+# =========================
+torch
+torchvision
+
+# =========================
+# Hugging Face / Embeddings
+# =========================
+transformers
+sentence-transformers
+huggingface-hub
+
+# =========================
+# Vector Database
+# =========================
+qdrant-client
+
+# =========================
+# RAG / LangChain / LangGraph
+# =========================
+langchain
+langchain-community
+langchain-core
+langchain-qdrant
+langchain-groq
+langgraph
+langgraph-checkpoint-sqlite
+
+# =========================
+# Utilities
+# =========================
+tqdm
+PyYAML>=6,<7
+
+# =========================
+# Notebooks / Experiments
+# =========================
+jupyter
+ipykernel
+
+# =========================
+# Testing
+# =========================
 pytest>=8.3,<10
 pytest-asyncio>=0.25,<2
-PyYAML>=6,<7

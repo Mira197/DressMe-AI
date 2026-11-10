@@ -7,6 +7,7 @@ import type {
   BO1AyaWardrobeInsights,
 } from "../../types/bo1_aya_types"
 import "./bo1_aya_WardrobeInsights.css"
+import { bo1AyaSeasonLabel } from "../../pages/bo1_aya_seasonPolicy"
 
 const sections: { key: BO1AyaInsightsAttribute; label: string }[] = [
   { key: "category", label: "Categories" },
@@ -26,7 +27,7 @@ const labels: Record<BO1AyaInsightsAttribute, string> = {
 }
 const pct = (value: number | null) =>
   value === null ? "Not enough information" : `${Math.round(value * 100)} %`
-const nice = (value: string) => value.replace(/_/g, " ")
+const nice = (value: string) => bo1AyaSeasonLabel(value).replace(/_/g, " ")
 
 function Distribution({
   title,

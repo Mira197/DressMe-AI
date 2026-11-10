@@ -296,7 +296,7 @@ export default function BO1AyaAddGarmentModal({
             )}
           {choices[key].map((value) => (
             <option key={value} value={value}>
-              {value === "all_seasons"
+              {key === "season" ? value === "all_seasons" ? "All Seasons" : value.split("+").map(part => part[0].toUpperCase() + part.slice(1)).join(" + ") : value === "all_seasons"
                 ? "All Seasons"
                 : value === "not_applicable"
                   ? "Not applicable"
@@ -304,6 +304,7 @@ export default function BO1AyaAddGarmentModal({
             </option>
           ))}
         </select>
+        {key === "season" && <small>{analysis?.attribute_suggestions?.season?.explanation || "Choose actual seasonal use, including multiple seasons. Fabric thickness and lining cannot be verified from a photo alone."}</small>}
         {needsConfirmation && (
           <div
             style={{

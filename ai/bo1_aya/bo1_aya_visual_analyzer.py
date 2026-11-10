@@ -38,7 +38,8 @@ class BO1AttributeSuggestion(BO1Contract):
     matches: list[BO1AttributeMatch]
     ambiguous: bool
     score_margin: float = Field(ge=0, le=2)
-    method: Literal["clip_cosine", "clip_cosine_and_foreground", "not_applicable"]
+    method: Literal["clip_cosine", "clip_cosine_and_foreground", "not_applicable", "category_use_hint"]
+    explanation: str | None = None
 
 
 class BO1VisualAnalysis(BO1Contract):
@@ -94,12 +95,21 @@ class BO1VisualAnalyzer:
     def suggest_attributes(self, path: Path, embedding: list[float], category: str | None) -> dict[str, BO1AttributeSuggestion]:
         """Rank applicable visual attributes; all values remain human-reviewable."""
         suggestions = {}
+        category_reliable = False
+        if category == "sunglasses":
+            classification = self._classifier.classify_embedding(embedding)
+            category_reliable = (not classification.abstained and not classification.ambiguous
+                                 and classification.top_categories[0].category == "sunglasses"
+                                 and classification.top_categories[0].score >= 0.25
+                                 and classification.score_margin >= 0.05)
         for attribute in ("color", "style", "season", "pattern", "sleeve_length", "closure"):
-            result = self._attributes.rank(embedding, attribute, category=category, image_path=path)
+            result = self._attributes.rank(embedding, attribute, category=category, image_path=path,
+                                           category_reliable=category_reliable)
             suggestions[attribute] = BO1AttributeSuggestion(
                 predicted=result.predicted,
                 matches=[BO1AttributeMatch(value=item.value, score=item.score) for item in result.matches],
                 ambiguous=result.ambiguous, score_margin=result.score_margin, method=result.method,
+                explanation=result.explanation,
             )
         return suggestions
 

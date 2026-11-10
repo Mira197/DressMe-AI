@@ -30,3 +30,17 @@ test("unknown and single seasons are not silently treated as all_seasons", () =>
   assert.equal(bo1AyaSeasonMatches("winter", "winter"), true)
   assert.equal(bo1AyaSeasonMatches("winter", "All"), true)
 })
+
+test("multi-season values keep their label and match only selected compatible seasons", () => {
+  assert.equal(bo1AyaSeasonLabel("spring+autumn"), "Spring + Autumn")
+  for (const season of ["spring", "autumn"]) assert.equal(bo1AyaSeasonMatches("spring+autumn", season), true)
+  for (const season of ["summer", "winter", "all_seasons"]) assert.equal(bo1AyaSeasonMatches("spring+autumn", season), false)
+  assert.equal(bo1AyaSeasonLabel("summer"), "Summer")
+})
+
+test("year-round, summer-only, winter-only, transitional and ambiguous fixtures stay distinct", () => {
+  const fixtures = {jeans: "all_seasons", summerDress: "summer", winterCoat: "winter", lightJacket: "spring+autumn", uncertainShirt: "Unknown"}
+  assert.deepEqual(Object.entries(fixtures).filter(([,s])=>bo1AyaSeasonMatches(s,"winter")).map(([id])=>id),["jeans","winterCoat"])
+  assert.deepEqual(Object.entries(fixtures).filter(([,s])=>bo1AyaSeasonMatches(s,"summer")).map(([id])=>id),["jeans","summerDress"])
+  assert.deepEqual(Object.entries(fixtures).filter(([,s])=>bo1AyaSeasonMatches(s,"autumn")).map(([id])=>id),["jeans","lightJacket"])
+})

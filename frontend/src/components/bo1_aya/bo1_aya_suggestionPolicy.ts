@@ -2,6 +2,7 @@ import type {
   BO1AyaAnalysis,
   BO1AyaReviewedAttributes,
 } from "../../types/bo1_aya_types"
+import { BO1_SEASON_CHOICES } from "../../pages/bo1_aya_seasonPolicy"
 
 export const BO1_ATTRIBUTE_CHOICES = {
   color: [
@@ -21,7 +22,7 @@ export const BO1_ATTRIBUTE_CHOICES = {
     "silver",
   ],
   style: ["casual", "formal", "sporty", "streetwear"],
-  season: ["spring", "summer", "autumn", "winter", "all_seasons"],
+  season: BO1_SEASON_CHOICES,
   pattern: ["solid", "striped", "checked", "floral", "polka_dot"],
   sleeve_length: ["sleeveless", "short", "long", "not_applicable"],
   closure: ["zipper", "buttons", "open_front", "pullover", "not_applicable"],
@@ -76,7 +77,7 @@ export function bo1AyaIsClosureApplicable(
 export function bo1AyaAutomaticAttributeApplicable(key: string, category: string | null | undefined): boolean {
   const value = bo1AyaNormalizeCategory(category)
   const clothing = new Set(["t_shirt","shirt","sweater","sweatshirt","jacket","blazer","coat","trousers","jeans","skirt","dress","shorts"])
-  if (key === "season") return clothing.has(value) || value === "shoes"
+  if (key === "season") return clothing.has(value) || new Set(["shoes","bag","accessory","earrings","necklace","bracelet","ring","watch","sunglasses","hair_clip","headband","scrunchie"]).has(value)
   if (key === "style" || key === "pattern") return clothing.has(value) || value === "shoes" || value === "bag"
   if (key === "color") return !new Set(["perfume","face_cream","serum","mascara"]).has(value)
   return true
@@ -129,6 +130,9 @@ export function bo1AyaAttributeTop1(
   if (suggestion.method === "not_applicable") {
     return null
   }
+
+  // Never turn a backend season abstention into a prefilled Top-1 prediction.
+  if (key === "season") return suggestion.predicted && (BO1_ATTRIBUTE_CHOICES.season as readonly string[]).includes(suggestion.predicted) ? suggestion.predicted : null
 
   const candidate =
     suggestion.matches?.[0]?.value ?? suggestion.predicted ?? null

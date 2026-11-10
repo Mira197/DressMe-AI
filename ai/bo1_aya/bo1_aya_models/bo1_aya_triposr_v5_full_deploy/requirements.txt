@@ -1,0 +1,11 @@
+torch
+torchvision
+transformers==4.56.2
+huggingface-hub==0.34.4
+omegaconf==2.3.0
+einops==0.7.0
+trimesh>=4,<5
+Pillow
+numpy
+scipy
+imageio[ffmpeg]

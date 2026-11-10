@@ -15,6 +15,7 @@ import {
   bo1AyaPassportImagePath,
 } from "./bo1_aya_passportPolicy"
 import BO1AyaPassportVisualFingerprint from "./bo1_aya_PassportVisualFingerprint"
+import BO1AyaSeasonEditor from "./bo1_aya_SeasonEditor"
 import "./bo1_aya_DigitalGarmentPassport.css"
 
 type Props = {
@@ -28,6 +29,7 @@ type Props = {
   onArrange?: (garment: BO1AyaGarment) => void
   onTryOn?: (garment: BO1AyaGarment) => void
   onDelete?: (garment: BO1AyaGarment) => void
+  onUpdated?: () => void
 }
 type LoadState = {
   kind: "loading" | "unavailable" | "error"
@@ -49,6 +51,7 @@ export default function BO1AyaDigitalGarmentPassport({
   onArrange,
   onTryOn,
   onDelete,
+  onUpdated,
 }: Props) {
   const [state, setState] = useState<LoadState>({ kind: "loading" })
   const [attempt, setAttempt] = useState(0)
@@ -74,7 +77,7 @@ export default function BO1AyaDigitalGarmentPassport({
       if (event.key !== "Tab" || !panel.current) return
       const focusable = [
         ...panel.current.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          'button:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
         ),
       ]
       if (!focusable.length) return
@@ -255,7 +258,7 @@ export default function BO1AyaDigitalGarmentPassport({
                     {field.state === "unknown" ? (
                       <small>Not provided</small>
                     ) : field.provenance === "confirmed" ? (
-                      <small>Confirmed when added</small>
+                      <small>Confirmed by you</small>
                     ) : field.provenance === "predicted" ? (
                       <small>Suggested — please review</small>
                     ) : (
@@ -264,6 +267,7 @@ export default function BO1AyaDigitalGarmentPassport({
                   </div>
                 ))}
               </dl>
+              <BO1AyaSeasonEditor key={garment.updated_at} garment={garment} onSaved={item => { setState({kind: "ready", garment: item}); onUpdated?.() }} />
             </section>
             <details className="bo1-ux-advanced"><summary>Dates and item history</summary><section
               className="bo1-aya-passport-section"

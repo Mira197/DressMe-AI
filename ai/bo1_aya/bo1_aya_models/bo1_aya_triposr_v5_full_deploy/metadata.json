@@ -1,0 +1,15 @@
+{
+  "project": "DressMe-AI",
+  "task": "single_image_to_3d_garment",
+  "model": "TripoSR",
+  "selected_version": "V5",
+  "base_model": "stabilityai/TripoSR",
+  "original_checkpoint": "bo1_aya_v5_best.pt",
+  "export_type": "complete_state_dict_and_source",
+  "total_parameters": 419275628,
+  "validation_rgb_mse_v5": 0.1302615,
+  "validation_rgb_mse_v4": 0.1421459,
+  "geometry_quality_verified": false,
+  "model_retrained_during_export": false,
+  "created_at": "2026-10-31T13:56:51.586051+00:00"
+}

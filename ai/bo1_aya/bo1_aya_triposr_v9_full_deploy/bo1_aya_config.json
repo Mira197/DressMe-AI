@@ -1,0 +1,13 @@
+{
+  "engine": "V7 + V9-G + V9-L/V9-N/V9-X",
+  "foreground_ratio": 0.85,
+  "connectivity": 8,
+  "resolution": 128,
+  "density_threshold": 10,
+  "depth_factor": 1.184744410070264,
+  "atlas_size": 2048,
+  "front_sign": -1,
+  "side_threshold": 0.35,
+  "rear_texture": "synthetic repeated photo patch",
+  "base_note": "V5 full state supplies original frozen TSR modules; block15 and every V5-trained post_processor/decoder tensor replaced strictly by V7 then V9-G."
+}

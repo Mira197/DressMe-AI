@@ -208,10 +208,31 @@ class BO1Tools:
             items = self._wardrobe.list_garments(
                 self._principal, offset=arguments.offset, limit=arguments.limit,
                 category=arguments.category, color=arguments.color, season=arguments.season,
-            )
+            ) if arguments.garment_id is None else [self._wardrobe.get_garment(self._principal, arguments.garment_id)]
+            if any(item is None for item in items):
+                raise GarmentNotFound("garment not found")
+            filters = {k: str(v) for k, v in arguments.model_dump().items() if k in {"category", "color", "season", "garment_id"} and v is not None}
+            total = (1 if arguments.garment_id else self._wardrobe.garments.count_garments(
+                self._principal, category=arguments.category, color=arguments.color, season=arguments.season)
+                if hasattr(self._wardrobe.garments, "count_garments") else None)
+            has_more = (arguments.offset + len(items) < total) if total is not None else len(items) == arguments.limit
+            views = []
+            for item in items:
+                view = _view(item)
+                if self._fashion_reviews is not None:
+                    try:
+                        review = self._fashion_reviews.confirmed_for_article(self._principal, item.metadata.garment_id)
+                        view.collection_status = "confirmed" if review else "unassigned"
+                        if review:
+                            view.collection = {"universe": review.final_universe, "corner": review.final_corner,
+                                               "confirmed_at": review.confirmed_at.isoformat()}
+                    except (OSError, PermissionError, ValueError):
+                        view.collection_status = "unavailable"
+                views.append(view)
             return ToolResult[WardrobeListData](
                 status=ToolStatus.SUCCESS,
-                data=WardrobeListData(items=[_view(item) for item in items], offset=arguments.offset, limit=arguments.limit),
+                data=WardrobeListData(items=views, offset=arguments.offset, limit=arguments.limit, total=total,
+                    has_more=has_more, next_offset=arguments.offset+len(items) if has_more else None, filters=filters),
             )
         except Exception as error:
             return ToolResult[WardrobeListData](status=ToolStatus.ERROR, error=_tool_error(error))
@@ -288,6 +309,9 @@ class BO1Tools:
             if current is None:
                 raise GarmentNotFound("garment not found")
             changes = arguments.model_dump(exclude_unset=True, exclude={"garment_id"})
+            if ("season" in changes and changes["season"] != current.metadata.season
+                    and current.metadata.attribute_provenance.get("season") == AttributeProvenance.CONFIRMED):
+                raise PermissionError("Confirmed seasons require an explicit season review in the item's passport; they cannot be replaced by an AI prediction.")
             provenance = dict(current.metadata.attribute_provenance)
             for field, value in changes.items():
                 if getattr(current.metadata, field) != value:

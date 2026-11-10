@@ -186,6 +186,7 @@ class AgentResponse(BO1Contract):
     fashion_review: FashionReviewRecord | None = None
     fashion_corner_choices: dict[str, list[str]] | None = None
     error_code: str | None = None
+    wardrobe_page: dict[str, Any] | None = None
 
     @model_validator(mode="after")
     def nested_data_belongs_to_user(self) -> AgentResponse:

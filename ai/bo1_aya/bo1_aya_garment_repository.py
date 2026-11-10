@@ -8,13 +8,14 @@ from datetime import datetime, timezone
 from typing import Callable
 from uuid import UUID, uuid5
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
 from ai.bo1_aya.bo1_aya_contracts import GarmentMetadata
 from ai.bo1_aya.bo1_aya_database import BO1Database
 from ai.bo1_aya.bo1_aya_models import Garment, IndexingStatus
 from ai.bo1_aya.bo1_aya_vector_repository import AuthenticatedUser
+from ai.bo1_aya.bo1_aya_seasons import SEASON_VALUES, season_matches
 
 
 class GarmentConflict(ValueError):
@@ -163,7 +164,7 @@ class GarmentRepository:
             raise ValueError("category filter must be a nonempty string")
         if color is not None and (not isinstance(color, str) or not color.strip()):
             raise ValueError("color filter must be a nonempty string")
-        if season is not None and season not in {"spring", "summer", "autumn", "winter", "all_seasons"}:
+        if season is not None and season not in SEASON_VALUES:
             raise ValueError("season filter must use a BO1 season value")
         statement = select(Garment).where(Garment.user_id == user_id, Garment.deleted_at.is_(None))
         if category is not None:
@@ -171,14 +172,25 @@ class GarmentRepository:
         if color is not None:
             statement = statement.where(func.lower(func.trim(Garment.color)) == color.strip().lower())
         if season is not None:
-            if season in {"spring", "summer", "autumn", "winter"}:
-                statement = statement.where(or_(Garment.season == season, Garment.season == "all_seasons"))
-            else:
-                statement = statement.where(Garment.season == season)
+            statement = statement.where(Garment.season.in_([
+                value for value in SEASON_VALUES if season_matches(value, season)
+            ]))
         with self.database.transaction() as session:
             return list(session.scalars(
                 statement.order_by(Garment.created_at, Garment.garment_id).offset(offset).limit(limit)
             ))
+
+    def count_garments(self, principal: AuthenticatedUser, *, category=None, color=None, season=None) -> int:
+        statement = select(func.count()).select_from(Garment).where(
+            Garment.user_id == _principal(principal), Garment.deleted_at.is_(None))
+        if category is not None:
+            statement = statement.where(func.lower(func.trim(Garment.category)) == category.strip().lower())
+        if color is not None:
+            statement = statement.where(func.lower(func.trim(Garment.color)) == color.strip().lower())
+        if season is not None:
+            statement = statement.where(Garment.season.in_([s for s in SEASON_VALUES if season_matches(s, season)]))
+        with self.database.transaction() as session:
+            return session.scalar(statement)
 
     def list_active_for_insights(self, principal: AuthenticatedUser) -> list[Garment]:
         """Read all active rows for exact, user-scoped aggregate statistics."""
@@ -199,7 +211,8 @@ class GarmentRepository:
                               f"{row.deleted_at.isoformat() if row.deleted_at else ''}:{row.indexing_status}|".encode())
             return digest.hexdigest()
 
-    def update_garment(self, principal: AuthenticatedUser, garment_id: UUID, metadata: GarmentMetadata) -> Garment:
+    def update_garment(self, principal: AuthenticatedUser, garment_id: UUID, metadata: GarmentMetadata,
+                       *, expected_updated_at: datetime | None = None) -> Garment:
         user_id = _principal(principal)
         if metadata.user_id != user_id or metadata.garment_id != garment_id:
             raise PermissionError("metadata identifiers do not match authenticated garment")
@@ -207,6 +220,8 @@ class GarmentRepository:
             row = _owned(session, user_id, garment_id)
             if row is None:
                 raise GarmentNotFound("garment not found")
+            if expected_updated_at is not None and row.updated_at != expected_updated_at:
+                raise GarmentConflict("garment changed before metadata update")
             row.category = metadata.category
             row.color = metadata.color
             row.style = metadata.style

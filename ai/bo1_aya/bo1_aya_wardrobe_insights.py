@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from ai.bo1_aya.bo1_aya_seasons import season_matches
+
 from collections import Counter
 from typing import Literal, Sequence
 from uuid import UUID
@@ -138,8 +140,7 @@ def calculate_insights(
 
     compatible = None
     if selected_season is not None:
-        compatible = sum(_value(item.metadata.season)[1] in {selected_season, "all_seasons"}
-                         for item in garments)
+        compatible = sum(season_matches(item.metadata.season, selected_season) for item in garments)
     return WardrobeInsights(
         dna=WardrobeDNA(
             total_unique=total, distributions=distributions,

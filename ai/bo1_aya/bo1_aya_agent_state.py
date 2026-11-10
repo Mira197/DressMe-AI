@@ -18,6 +18,7 @@ class BO1AgentState(TypedDict):
     pending_confirmation: NotRequired[dict[str, str] | None]
     action_log: NotRequired[list[str]]
     llm_steps: NotRequired[int]
+    requested_wardrobe_page: NotRequired[dict[str, Any] | None]
     last_read_wardrobe_revision: NotRequired[str | None]
     # Opaque refs awaiting reviewed import, never approval tokens or categories.
     fashion_review_image_refs: NotRequired[list[str]]

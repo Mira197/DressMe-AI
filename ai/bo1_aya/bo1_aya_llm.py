@@ -25,37 +25,37 @@ def classify_groq_failure(error: Exception) -> tuple[str, str]:
             NotFoundError, PermissionDeniedError, RateLimitError,
         )
     except ImportError:
-        return "LLM_ERROR", "Le service Groq a échoué. Aucun outil ne sera relancé automatiquement."
+        return "LLM_ERROR", "The Groq service failed. No tools will be retried automatically."
     if isinstance(error, RateLimitError):
-        message = "Limite temporaire Groq atteinte. Réessayez plus tard ; les outils déjà exécutés ne seront pas relancés automatiquement."
+        message = "Groq's temporary rate limit was reached. Please try again later; tools already executed will not be retried automatically."
         response = getattr(error, "response", None)
         retry_after = response.headers.get("Retry-After") if response is not None else None
         if retry_after:
             if retry_after.isdecimal() and len(retry_after) <= 10:
-                message += f" Retry-After : {retry_after} secondes."
+                message += f" Retry-After: {retry_after} seconds."
             else:
                 try:
                     when = parsedate_to_datetime(retry_after)
                     if when.tzinfo is not None:
-                        message += f" Retry-After : {when.astimezone(timezone.utc).isoformat()} UTC."
+                        message += f" Retry-After: {when.astimezone(timezone.utc).isoformat()} UTC."
                 except (TypeError, ValueError, OverflowError):
                     pass
         return "LLM_RATE_LIMIT", message
     if isinstance(error, (APIConnectionError, APITimeoutError)):
-        return "LLM_NETWORK", "Connexion à Groq impossible ou délai d'attente dépassé. Aucun outil n'est relancé automatiquement."
+        return "LLM_NETWORK", "Could not connect to Groq or the request timed out. No tools will be retried automatically."
     if isinstance(error, (AuthenticationError, PermissionDeniedError)):
-        return "LLM_AUTHENTICATION", "Authentification ou accès Groq refusé. Vérifiez la clé et les droits du compte."
+        return "LLM_AUTHENTICATION", "Groq authentication or access was refused. Check the API key and account permissions."
     if isinstance(error, NotFoundError):
-        return "LLM_MODEL_UNAVAILABLE", "Le modèle Groq configuré est indisponible pour ce compte. Aucun autre modèle n'a été utilisé."
+        return "LLM_MODEL_UNAVAILABLE", "The configured Groq model is unavailable for this account. No other model was used."
     if isinstance(error, BadRequestError):
         body = getattr(error, "body", None)
         detail = body.get("error", body) if isinstance(body, dict) else None
         code = detail.get("code") if isinstance(detail, dict) else None
         if code in {"model_not_found", "model_decommissioned", "model_not_available"}:
-            return "LLM_MODEL_UNAVAILABLE", "Le modèle Groq configuré est indisponible pour ce compte. Aucun autre modèle n'a été utilisé."
+            return "LLM_MODEL_UNAVAILABLE", "The configured Groq model is unavailable for this account. No other model was used."
         if code in {"context_length_exceeded", "token_limit_exceeded", "max_tokens_exceeded"}:
-            return "LLM_TOKEN_LIMIT", "La limite de contexte ou de tokens Groq a été atteinte. Reformulez une demande plus courte ; aucun outil n'est relancé automatiquement."
-    return "LLM_ERROR", "Le service Groq a échoué. Aucun outil ne sera relancé automatiquement."
+            return "LLM_TOKEN_LIMIT", "Groq's context or token limit was reached. Please shorten your request; no tools will be retried automatically."
+    return "LLM_ERROR", "The Groq service failed. No tools will be retried automatically."
 
 
 def select_groq_model(available_models: set[str], requested_model: str | None = None) -> str:
