@@ -7,23 +7,22 @@
     "Bohemian"
   ],
   "preferred_colors": [
+    "Cream",
     "Grey",
-    "Mauve",
     "Blue",
-    "Navy Blue",
-    "Pink"
+    "Pink",
+    "Olive",
+    "Red"
   ],
   "disliked_colors": [
     "Neon",
     "Yellow",
     "Orange",
     "Magenta",
-    "Cream",
-    "Black",
+    "Navy Blue",
     "White",
     "Beige",
-    "Brown",
-    "Olive"
+    "Black"
   ],
   "preferred_occasions": [
     "University",
@@ -38,7 +37,7 @@
     "outerwear",
     "accessories"
   ],
-  "current_season": "Winter",
+  "current_season": "Fall",
   "favorite_article_types": [
     "Shirts",
     "Jeans",
@@ -57,6 +56,6 @@
   "preferred_patterns": [
     "Graphic",
     "Textured",
-    "Animal Print"
+    "Plaid"
   ]
 }

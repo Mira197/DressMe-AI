@@ -35,6 +35,7 @@ import {
   Shirt,
   Sliders,
   Sparkles,
+  Target,
   UserRound,
   X,
 } from 'lucide-react'
@@ -180,13 +181,40 @@ const OCCASION_CARDS_BO2 = [
 ] as const
 
 const GENDERS = ['Women', 'Men', 'Unisex']
+
+const LIFESTYLE_HERO_IMAGE_BO2 = '/images/style_dna_bo2/lifestyle_hero_bo2.jpg'
+
 const LIFESTYLES = [
-  { id: 'School Student', desc: 'Casual everyday fits, easy layers' },
-  { id: 'University Student', desc: 'Smart-casual, campus-to-social looks' },
-  { id: 'Casual Workplace', desc: 'Business-casual office attire' },
-  { id: 'Formal Workplace', desc: 'Polished, elevated professional looks' },
-  { id: 'Stay at Home', desc: 'Comfortable, relaxed everyday wear' },
-  { id: 'Other', desc: 'Flexible across all contexts' },
+  {
+    id: 'School Student',
+    desc: 'Casual everyday fits, easy layers',
+    image: '/images/style_dna_bo2/lifestyle_school_bo2.jpg',
+  },
+  {
+    id: 'University Student',
+    desc: 'Smart-casual, campus-to-social looks',
+    image: '/images/style_dna_bo2/lifestyle_university_bo2.jpg',
+  },
+  {
+    id: 'Casual Workplace',
+    desc: 'Business-casual office attire',
+    image: '/images/style_dna_bo2/lifestyle_casual_work_bo2.jpg',
+  },
+  {
+    id: 'Formal Workplace',
+    desc: 'Polished, elevated professional looks',
+    image: '/images/style_dna_bo2/lifestyle_formal_work_bo2.jpg',
+  },
+  {
+    id: 'Stay at Home',
+    desc: 'Comfortable, relaxed everyday wear',
+    image: '/images/style_dna_bo2/lifestyle_home_bo2.jpg',
+  },
+  {
+    id: 'Other',
+    desc: 'Flexible across all contexts',
+    image: null,
+  },
 ]
 const BODY_SHAPES = ['Not Sure', 'Hourglass', 'Pear', 'Inverted Triangle', 'Rectangle', 'Apple']
 const FITS = ['Fitted', 'Regular', 'Relaxed', 'Oversized']
@@ -821,62 +849,68 @@ function LifestyleSection({
   onSelect: (l: string) => void
 }) {
   return (
-    <div>
-      <p style={{ color: S.taupe, fontSize: '0.82rem', marginBottom: '16px' }}>
-        Your lifestyle shapes which occasion types get a relevance boost in the recommendation engine.
-        For example, "University Student" subtly lifts University and Casual outfit scores.
-      </p>
-      <div style={{ display: 'grid', gap: '8px' }}>
-        {LIFESTYLES.map((l) => {
-          const isSelected = lifestyle === l.id
-          return (
-            <button
-              key={l.id}
-              type="button"
-              onClick={() => onSelect(l.id)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                border: `1.5px solid ${isSelected ? S.burgundy : S.border}`,
-                borderRadius: '12px',
-                background: isSelected ? S.blush : S.surface,
-                padding: '12px 16px',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-                textAlign: 'left',
-              }}
-            >
-              <div>
-                <strong
-                  style={{
-                    display: 'block',
-                    fontSize: '0.82rem',
-                    color: isSelected ? S.burgundy : S.wine,
-                  }}
-                >
-                  {l.id}
-                </strong>
-                <small style={{ color: S.taupe, fontSize: '0.72rem' }}>{l.desc}</small>
-              </div>
-              {isSelected && (
+    <div className="dna-lifestyle-layout-bo2">
+      {/* Left Column: Hero Editorial Image + Heading + Preserved Explanation */}
+      <div className="dna-lifestyle-left-col-bo2">
+        <div className="dna-lifestyle-hero-box-bo2">
+          <img
+            src={LIFESTYLE_HERO_IMAGE_BO2}
+            alt="Lifestyle personalization editorial illustration"
+            loading="lazy"
+          />
+        </div>
+        <h3 className="dna-lifestyle-heading-bo2">Your Lifestyle Preferences</h3>
+        <p className="dna-lifestyle-explanation-bo2">
+          Your lifestyle shapes which occasion types get a relevance boost in the recommendation engine.
+          For example, "University Student" subtly lifts University and Casual outfit scores.
+        </p>
+      </div>
+
+      {/* Right Column: Subheader Banner + 3x2 Responsive Card Grid */}
+      <div className="dna-lifestyle-right-col-bo2">
+        <div className="dna-lifestyle-banner-bo2">
+          <Target size={17} className="dna-lifestyle-banner-icon-bo2" />
+          <span>Select all that apply</span>
+        </div>
+
+        <div className="dna-lifestyle-grid-bo2">
+          {LIFESTYLES.map((l) => {
+            const isSelected = lifestyle === l.id
+            return (
+              <button
+                key={l.id}
+                type="button"
+                className={`dna-lifestyle-card-bo2 ${isSelected ? 'is-selected' : ''}`}
+                onClick={() => onSelect(l.id)}
+                aria-pressed={isSelected}
+              >
                 <div
-                  style={{
-                    width: '22px',
-                    height: '22px',
-                    borderRadius: '50%',
-                    background: S.burgundy,
-                    display: 'grid',
-                    placeItems: 'center',
-                    flexShrink: 0,
-                  }}
+                  className={`dna-lifestyle-image-box-bo2 ${
+                    !l.image ? 'dna-lifestyle-other-box-bo2' : ''
+                  }`}
                 >
-                  <Check size={12} color="white" strokeWidth={2.5} />
+                  {l.image ? (
+                    <img src={l.image} alt={l.id} loading="lazy" />
+                  ) : (
+                    <div className="dna-lifestyle-other-art-bo2" aria-hidden="true">
+                      <span className="dna-lifestyle-other-dot-bo2" />
+                      <span className="dna-lifestyle-other-dot-bo2" />
+                      <span className="dna-lifestyle-other-dot-bo2" />
+                    </div>
+                  )}
+                  <div className="dna-lifestyle-badge-bo2">
+                    {isSelected && <Check size={12} color="#ffffff" strokeWidth={2.8} />}
+                  </div>
                 </div>
-              )}
-            </button>
-          )
-        })}
+
+                <div className="dna-lifestyle-card-body-bo2">
+                  <strong className="dna-lifestyle-card-title-bo2">{l.id}</strong>
+                  <small className="dna-lifestyle-card-desc-bo2">{l.desc}</small>
+                </div>
+              </button>
+            )
+          })}
+        </div>
       </div>
     </div>
   )
