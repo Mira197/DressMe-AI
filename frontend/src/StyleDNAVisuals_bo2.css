@@ -1,0 +1,343 @@
+/**
+ * StyleDNAVisuals_bo2.css
+ * Dedicated visual enhancement stylesheet for Style DNA modal and Colors & Palette tab.
+ * Strictly presentation-only: two-column layout, image cards, swatches, and responsive design.
+ */
+
+/* ── Colors & Palette Two-Column Layout ────────────────────────────────────── */
+
+.dna-colors-layout-bo2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dna-colors-card-bo2 {
+  background: #ffffff;
+  border: 1px solid #eedfe2;
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 16px rgba(65, 26, 43, 0.03);
+  box-sizing: border-box;
+}
+
+.dna-right-column-bo2 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Section Headers ───────────────────────────────────────────────────────── */
+
+.dna-section-header-bo2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dna-section-header-bo2 h3 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #790d35;
+  letter-spacing: -0.01em;
+}
+
+.dna-section-header-bo2.dna-section-header-danger-bo2 h3 {
+  color: #8b1e1e;
+}
+
+.dna-section-icon-bo2 {
+  color: #790d35;
+  flex-shrink: 0;
+}
+
+.dna-section-icon-danger-bo2 {
+  color: #8b1e1e;
+  flex-shrink: 0;
+}
+
+.dna-section-divider-bo2 {
+  height: 1px;
+  background: #f5e9eb;
+  margin: 16px 0;
+}
+
+/* ── Color Swatches Grid (10 columns desktop) ─────────────────────────────── */
+
+.dna-swatches-grid-bo2 {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dna-swatch-button-bo2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 12px;
+  padding: 7px 2px 6px;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1.5px solid #eedfe2;
+  box-shadow: 0 1px 3px rgba(65, 26, 43, 0.03);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 0;
+  width: 100%;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.dna-swatch-button-bo2:hover:not(:disabled):not(.is-disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(65, 26, 43, 0.08);
+}
+
+.dna-swatch-button-bo2:focus-visible {
+  outline: 2px solid #790d35;
+  outline-offset: 2px;
+}
+
+.dna-swatch-button-bo2.is-selected {
+  border-color: #790d35;
+  background: #fdf2f4;
+  box-shadow: 0 2px 8px rgba(121, 13, 53, 0.16);
+}
+
+.dna-swatch-button-bo2.is-selected-danger {
+  border-color: #cc2222;
+  background: #fff2f2;
+  box-shadow: 0 2px 8px rgba(204, 34, 34, 0.16);
+}
+
+.dna-swatch-button-bo2.is-conflict {
+  border-color: #cc2222 !important;
+  box-shadow: 0 0 0 2px #fff0f0, 0 0 0 4px #cc2222 !important;
+}
+
+.dna-swatch-button-bo2.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.dna-swatch-circle-bo2 {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  display: block;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease;
+}
+
+.dna-swatch-button-bo2.is-selected .dna-swatch-circle-bo2 {
+  transform: scale(1.04);
+}
+
+.dna-swatch-label-bo2 {
+  font-size: 0.60rem;
+  font-weight: 500;
+  color: #7a686c;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  padding: 0 2px;
+  letter-spacing: -0.015em;
+}
+
+.dna-swatch-button-bo2.is-selected .dna-swatch-label-bo2 {
+  color: #790d35;
+  font-weight: 700;
+}
+
+.dna-swatch-button-bo2.is-selected-danger .dna-swatch-label-bo2 {
+  color: #8b1e1e;
+  font-weight: 700;
+}
+
+.dna-swatch-badge-bo2 {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #790d35;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+
+.dna-swatch-badge-bo2.dna-swatch-badge-danger-bo2 {
+  background: #cc2222;
+}
+
+/* ── Season & Occasion Image Cards ────────────────────────────────────────── */
+
+.dna-season-grid-bo2 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dna-occasion-grid-bo2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dna-image-card-bo2 {
+  position: relative;
+  border: 2px solid #eedfe2;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 5px;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(65, 26, 43, 0.03);
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.dna-image-card-bo2:hover {
+  transform: translateY(-2px);
+  border-color: #c98193;
+  box-shadow: 0 6px 16px rgba(65, 26, 43, 0.09);
+}
+
+.dna-image-card-bo2:focus-visible {
+  outline: 2px solid #790d35;
+  outline-offset: 2px;
+}
+
+.dna-image-card-bo2.is-selected {
+  border-color: #790d35;
+  background: #fdf5f6;
+  box-shadow: 0 4px 14px rgba(121, 13, 53, 0.16);
+}
+
+.dna-card-image-box-bo2 {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4ece8;
+  box-sizing: border-box;
+}
+
+.dna-season-grid-bo2 .dna-card-image-box-bo2 {
+  height: 72px;
+}
+
+.dna-occasion-grid-bo2 .dna-card-image-box-bo2 {
+  height: 72px;
+}
+
+.dna-card-image-box-bo2 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.dna-image-card-bo2:hover .dna-card-image-box-bo2 img {
+  transform: scale(1.03);
+}
+
+.dna-card-check-badge-bo2 {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #790d35;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.dna-card-title-bo2 {
+  display: block;
+  margin-top: 6px;
+  margin-bottom: 2px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #411a2b;
+  line-height: 1.2;
+  transition: color 0.15s ease;
+}
+
+.dna-image-card-bo2.is-selected .dna-card-title-bo2 {
+  color: #790d35;
+  font-weight: 700;
+}
+
+/* ── Close Button & Header Enhancement ────────────────────────────────────── */
+
+.dna-close-btn-bo2 {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #eedfe2;
+  background: #ffffff;
+  color: #411a2b;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dna-close-btn-bo2:hover {
+  background: #fdf2f4;
+  color: #790d35;
+  border-color: #c98193;
+}
+
+.dna-close-btn-bo2:focus-visible {
+  outline: 2px solid #790d35;
+  outline-offset: 2px;
+}
+
+/* ── Responsive Adaptations ───────────────────────────────────────────────── */
+
+@media (max-width: 980px) {
+  .dna-colors-layout-bo2 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dna-swatches-grid-bo2 {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .dna-season-grid-bo2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dna-occasion-grid-bo2 {
+    grid-template-columns: 1fr;
+  }
+}
+

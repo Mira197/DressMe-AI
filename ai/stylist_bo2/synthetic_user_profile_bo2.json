@@ -8,9 +8,10 @@
   ],
   "preferred_colors": [
     "Grey",
-    "Navy Blue",
     "Mauve",
-    "Blue"
+    "Blue",
+    "Navy Blue",
+    "Pink"
   ],
   "disliked_colors": [
     "Neon",
@@ -22,7 +23,7 @@
     "White",
     "Beige",
     "Brown",
-    "Pink"
+    "Olive"
   ],
   "preferred_occasions": [
     "University",
@@ -37,7 +38,7 @@
     "outerwear",
     "accessories"
   ],
-  "current_season": "Fall",
+  "current_season": "Winter",
   "favorite_article_types": [
     "Shirts",
     "Jeans",

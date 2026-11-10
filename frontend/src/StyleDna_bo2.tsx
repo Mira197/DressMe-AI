@@ -18,9 +18,29 @@
  */
 
 import { useState, useCallback } from 'react'
-import { Check, ChevronRight, Edit2, Info, RotateCcw, Save, Sliders, X } from 'lucide-react'
+import {
+  Ban,
+  CalendarDays,
+  Check,
+  ChevronRight,
+  Dna,
+  Edit2,
+  Heart,
+  Info,
+  Leaf,
+  Palette,
+  RotateCcw,
+  Ruler,
+  Save,
+  Shirt,
+  Sliders,
+  Sparkles,
+  UserRound,
+  X,
+} from 'lucide-react'
 import { photos } from './data'
 import type { ProfileUpdatePayloadBO2, UserProfileBO2 } from './stylist_types_bo2'
+import './StyleDNAVisuals_bo2.css'
 
 // ── Design tokens ────────────────────────────────────────────────────────────
 
@@ -142,6 +162,23 @@ const PATTERN_PREFERENCE_MODES = [
 
 const SEASONS = ['Fall', 'Winter', 'Spring', 'Summer']
 const OCCASIONS = ['University', 'Work', 'Casual', 'Evening']
+
+// ── BO2 Visual Assets ─────────────────────────────────────────────────────────
+
+const SEASON_CARDS_BO2 = [
+  { id: 'Fall', label: 'Fall', image: '/images/style_dna_bo2/season_fall_bo2.jpg' },
+  { id: 'Winter', label: 'Winter', image: '/images/style_dna_bo2/season_winter_bo2.jpg' },
+  { id: 'Spring', label: 'Spring', image: '/images/style_dna_bo2/season_spring_bo2.jpg' },
+  { id: 'Summer', label: 'Summer', image: '/images/style_dna_bo2/season_summer_bo2.jpg' },
+] as const
+
+const OCCASION_CARDS_BO2 = [
+  { id: 'University', label: 'University', image: '/images/style_dna_bo2/occasion_university_bo2.jpg' },
+  { id: 'Work', label: 'Work', image: '/images/style_dna_bo2/occasion_work_bo2.jpg' },
+  { id: 'Casual', label: 'Casual', image: '/images/style_dna_bo2/occasion_casual_bo2.jpg' },
+  { id: 'Evening', label: 'Evening', image: '/images/style_dna_bo2/occasion_evening_bo2.jpg' },
+] as const
+
 const GENDERS = ['Women', 'Men', 'Unisex']
 const LIFESTYLES = [
   { id: 'School Student', desc: 'Casual everyday fits, easy layers' },
@@ -170,7 +207,11 @@ function SectionNav({
   active,
   onSelect,
 }: {
-  sections: { id: string; label: string }[]
+  sections: {
+    id: string
+    label: string
+    icon?: React.ComponentType<{ size?: number | string; style?: React.CSSProperties }>
+  }[]
   active: string
   onSelect: (id: string) => void
 }) {
@@ -178,36 +219,53 @@ function SectionNav({
     <nav
       style={{
         display: 'flex',
-        gap: '4px',
+        gap: '6px',
         borderBottom: `1px solid ${S.border}`,
-        marginBottom: '24px',
+        marginBottom: '20px',
         overflowX: 'auto',
         paddingBottom: '0',
         flexShrink: 0,
       }}
     >
-      {sections.map((s) => (
-        <button
-          key={s.id}
-          type="button"
-          onClick={() => onSelect(s.id)}
-          style={{
-            border: 'none',
-            borderBottom: active === s.id ? `2px solid ${S.burgundy}` : '2px solid transparent',
-            background: 'transparent',
-            padding: '10px 14px',
-            fontSize: '0.78rem',
-            fontWeight: active === s.id ? 700 : 500,
-            color: active === s.id ? S.burgundy : S.taupe,
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            transition: 'all 0.15s ease',
-            marginBottom: '-1px',
-          }}
-        >
-          {s.label}
-        </button>
-      ))}
+      {sections.map((s) => {
+        const isActive = active === s.id
+        const IconComponent = s.icon
+        return (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => onSelect(s.id)}
+            style={{
+              border: 'none',
+              borderBottom: isActive ? `2.5px solid ${S.burgundy}` : '2.5px solid transparent',
+              background: 'transparent',
+              padding: '10px 14px',
+              fontSize: '0.78rem',
+              fontWeight: isActive ? 700 : 500,
+              color: isActive ? S.burgundy : S.taupe,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+              transition: 'all 0.15s ease',
+              marginBottom: '-1px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+            }}
+          >
+            {IconComponent && (
+              <IconComponent
+                size={14}
+                style={{
+                  flexShrink: 0,
+                  color: isActive ? S.burgundy : S.taupe,
+                  transition: 'color 0.15s ease',
+                }}
+              />
+            )}
+            <span>{s.label}</span>
+          </button>
+        )
+      })}
     </nav>
   )
 }
@@ -350,21 +408,22 @@ function ColorsSection({
   conflictColors: string[]
 }) {
   return (
-    <div style={{ display: 'grid', gap: '24px' }}>
+    <div style={{ display: 'grid', gap: '16px' }}>
       {conflictColors.length > 0 && (
         <div
           style={{
             background: '#fff0f0',
             border: '1px solid #f5c2c2',
-            borderRadius: '10px',
-            padding: '10px 13px',
+            borderRadius: '12px',
+            padding: '10px 14px',
             fontSize: '0.75rem',
             color: '#8b1e1e',
             display: 'flex',
+            alignItems: 'center',
             gap: '8px',
           }}
         >
-          <X size={14} style={{ flexShrink: 0, marginTop: '2px' }} />
+          <X size={14} style={{ flexShrink: 0 }} />
           <span>
             These colors appear in both lists — please resolve the conflict before saving:{' '}
             <strong>{conflictColors.join(', ')}</strong>
@@ -372,125 +431,156 @@ function ColorsSection({
         </div>
       )}
 
-      <div>
-        <strong style={{ display: 'block', fontSize: '0.8rem', color: S.burgundy, marginBottom: '12px' }}>
-          Favorite Colors
-        </strong>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          {ALL_COLORS.map((c) => {
-            const isPreferred = preferredColors.includes(c.name)
-            const isDisliked = dislikedColors.includes(c.name)
-            const conflict = conflictColors.includes(c.name)
-            return (
-              <button
-                key={`pref-${c.name}`}
-                type="button"
-                onClick={() => !isDisliked && onTogglePreferred(c.name)}
-                title={isDisliked ? `${c.name} is in your excluded list` : c.name}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '4px',
-                  border: `2px solid ${conflict ? '#cc2222' : isPreferred ? S.burgundy : S.border}`,
-                  borderRadius: '10px',
-                  background: isPreferred ? S.blush : S.surface,
-                  padding: '8px 10px',
-                  cursor: isDisliked ? 'not-allowed' : 'pointer',
-                  opacity: isDisliked ? 0.45 : 1,
-                  transition: 'all 0.15s ease',
-                  minWidth: '56px',
-                }}
-              >
-                <span
-                  style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '50%',
-                    background: c.hex,
-                    border: '1px solid rgba(0,0,0,0.12)',
-                    boxShadow: isPreferred ? `0 0 0 2px white, 0 0 0 4px ${S.burgundy}` : 'none',
-                    display: 'block',
-                  }}
-                />
-                <span style={{ fontSize: '0.6rem', color: isPreferred ? S.burgundy : S.taupe, textAlign: 'center', lineHeight: 1.2 }}>
-                  {c.name}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </div>
+      <div className="dna-colors-layout-bo2">
+        {/* Left column: Favorite Colors + Excluded Colors */}
+        <div className="dna-colors-card-bo2">
+          {/* Favorite Colors */}
+          <div>
+            <div className="dna-section-header-bo2">
+              <Palette size={16} className="dna-section-icon-bo2" />
+              <h3>Favorite Colors</h3>
+            </div>
+            <div className="dna-swatches-grid-bo2">
+              {ALL_COLORS.map((c) => {
+                const isPreferred = preferredColors.includes(c.name)
+                const isDisliked = dislikedColors.includes(c.name)
+                const conflict = conflictColors.includes(c.name)
+                return (
+                  <button
+                    key={`pref-${c.name}`}
+                    type="button"
+                    onClick={() => !isDisliked && onTogglePreferred(c.name)}
+                    title={isDisliked ? `${c.name} is in your excluded list` : c.name}
+                    aria-pressed={isPreferred}
+                    aria-label={`Favorite color: ${c.name}`}
+                    className={`dna-swatch-button-bo2 ${isPreferred ? 'is-selected' : ''} ${
+                      conflict ? 'is-conflict' : ''
+                    } ${isDisliked ? 'is-disabled' : ''}`}
+                  >
+                    {isPreferred && (
+                      <span className="dna-swatch-badge-bo2">
+                        <Check size={9} strokeWidth={3} />
+                      </span>
+                    )}
+                    <span
+                      className="dna-swatch-circle-bo2"
+                      style={{ background: c.hex }}
+                    />
+                    <span className="dna-swatch-label-bo2">{c.name}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
 
-      <div>
-        <strong style={{ display: 'block', fontSize: '0.8rem', color: '#8b1e1e', marginBottom: '12px' }}>
-          Excluded Colors (Never Recommended)
-        </strong>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          {ALL_COLORS.map((c) => {
-            const isDisliked = dislikedColors.includes(c.name)
-            const isPreferred = preferredColors.includes(c.name)
-            const conflict = conflictColors.includes(c.name)
-            return (
-              <button
-                key={`dis-${c.name}`}
-                type="button"
-                onClick={() => !isPreferred && onToggleDisliked(c.name)}
-                title={isPreferred ? `${c.name} is in your favorites` : c.name}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '4px',
-                  border: `2px solid ${conflict ? '#cc2222' : isDisliked ? '#cc2222' : S.border}`,
-                  borderRadius: '10px',
-                  background: isDisliked ? '#fff0f0' : S.surface,
-                  padding: '8px 10px',
-                  cursor: isPreferred ? 'not-allowed' : 'pointer',
-                  opacity: isPreferred ? 0.45 : 1,
-                  transition: 'all 0.15s ease',
-                  minWidth: '56px',
-                }}
-              >
-                <span
-                  style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '50%',
-                    background: c.hex,
-                    border: '1px solid rgba(0,0,0,0.12)',
-                    boxShadow: isDisliked ? `0 0 0 2px white, 0 0 0 4px #cc2222` : 'none',
-                    display: 'block',
-                  }}
-                />
-                <span style={{ fontSize: '0.6rem', color: isDisliked ? '#cc2222' : S.taupe, textAlign: 'center', lineHeight: 1.2 }}>
-                  {c.name}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </div>
+          <div className="dna-section-divider-bo2" />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-        <div>
-          <strong style={{ display: 'block', fontSize: '0.8rem', color: S.burgundy, marginBottom: '10px' }}>
-            Active Season
-          </strong>
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            {SEASONS.map((s) => (
-              <Chip key={s} label={s} selected={season === s} onClick={() => onSetSeason(s)} />
-            ))}
+          {/* Excluded Colors (Never Recommended) */}
+          <div>
+            <div className="dna-section-header-bo2 dna-section-header-danger-bo2">
+              <Ban size={16} className="dna-section-icon-danger-bo2" />
+              <h3>Excluded Colors (Never Recommended)</h3>
+            </div>
+            <div className="dna-swatches-grid-bo2">
+              {ALL_COLORS.map((c) => {
+                const isDisliked = dislikedColors.includes(c.name)
+                const isPreferred = preferredColors.includes(c.name)
+                const conflict = conflictColors.includes(c.name)
+                return (
+                  <button
+                    key={`dis-${c.name}`}
+                    type="button"
+                    onClick={() => !isPreferred && onToggleDisliked(c.name)}
+                    title={isPreferred ? `${c.name} is in your favorites` : c.name}
+                    aria-pressed={isDisliked}
+                    aria-label={`Excluded color: ${c.name}`}
+                    className={`dna-swatch-button-bo2 ${isDisliked ? 'is-selected-danger' : ''} ${
+                      conflict ? 'is-conflict' : ''
+                    } ${isPreferred ? 'is-disabled' : ''}`}
+                  >
+                    {isDisliked && (
+                      <span className="dna-swatch-badge-bo2 dna-swatch-badge-danger-bo2">
+                        <Check size={9} strokeWidth={3} />
+                      </span>
+                    )}
+                    <span
+                      className="dna-swatch-circle-bo2"
+                      style={{ background: c.hex }}
+                    />
+                    <span className="dna-swatch-label-bo2">{c.name}</span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </div>
-        <div>
-          <strong style={{ display: 'block', fontSize: '0.8rem', color: S.burgundy, marginBottom: '10px' }}>
-            Preferred Occasions
-          </strong>
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            {OCCASIONS.map((occ) => (
-              <Chip key={occ} label={occ} selected={occasions.includes(occ)} onClick={() => onToggleOccasion(occ)} />
-            ))}
+
+        {/* Right column: Active Season + Preferred Occasions */}
+        <div className="dna-right-column-bo2">
+          {/* Active Season */}
+          <div className="dna-colors-card-bo2">
+            <div className="dna-section-header-bo2">
+              <Leaf size={16} className="dna-section-icon-bo2" />
+              <h3>Active Season</h3>
+            </div>
+            <div className="dna-season-grid-bo2">
+              {SEASON_CARDS_BO2.map((s) => {
+                const isSelected = season === s.id
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => onSetSeason(s.id)}
+                    aria-pressed={isSelected}
+                    aria-label={`Season: ${s.label}`}
+                    className={`dna-image-card-bo2 ${isSelected ? 'is-selected' : ''}`}
+                  >
+                    <div className="dna-card-image-box-bo2">
+                      <img src={s.image} alt={s.label} loading="lazy" />
+                      {isSelected && (
+                        <div className="dna-card-check-badge-bo2">
+                          <Check size={11} strokeWidth={3} />
+                        </div>
+                      )}
+                    </div>
+                    <span className="dna-card-title-bo2">{s.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Preferred Occasions */}
+          <div className="dna-colors-card-bo2">
+            <div className="dna-section-header-bo2">
+              <CalendarDays size={16} className="dna-section-icon-bo2" />
+              <h3>Preferred Occasions</h3>
+            </div>
+            <div className="dna-occasion-grid-bo2">
+              {OCCASION_CARDS_BO2.map((occ) => {
+                const isSelected = occasions.includes(occ.id)
+                return (
+                  <button
+                    key={occ.id}
+                    type="button"
+                    onClick={() => onToggleOccasion(occ.id)}
+                    aria-pressed={isSelected}
+                    aria-label={`Occasion: ${occ.label}`}
+                    className={`dna-image-card-bo2 ${isSelected ? 'is-selected' : ''}`}
+                  >
+                    <div className="dna-card-image-box-bo2">
+                      <img src={occ.image} alt={occ.label} loading="lazy" />
+                      {isSelected && (
+                        <div className="dna-card-check-badge-bo2">
+                          <Check size={11} strokeWidth={3} />
+                        </div>
+                      )}
+                    </div>
+                    <span className="dna-card-title-bo2">{occ.label}</span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -1038,12 +1128,12 @@ interface StyleDnaProps {
 const COLOR_HEX: Record<string, string> = Object.fromEntries(ALL_COLORS.map((c) => [c.name, c.hex]))
 
 const EDITOR_SECTIONS = [
-  { id: 'style', label: 'My Style' },
-  { id: 'colors', label: 'Colors & Palette' },
-  { id: 'patterns', label: 'Patterns & Prints' },
-  { id: 'lifestyle', label: 'Lifestyle' },
-  { id: 'body', label: 'Body & Fit' },
-  { id: 'personal', label: 'Personal Details' },
+  { id: 'style', label: 'My Style', icon: Sparkles },
+  { id: 'colors', label: 'Colors & Palette', icon: Palette },
+  { id: 'patterns', label: 'Patterns & Prints', icon: Ruler },
+  { id: 'lifestyle', label: 'Lifestyle', icon: Heart },
+  { id: 'body', label: 'Body & Fit', icon: Shirt },
+  { id: 'personal', label: 'Personal Details', icon: UserRound },
 ]
 
 const DEFAULT_PROFILE: Required<ProfileUpdatePayloadBO2> = {
@@ -1525,13 +1615,13 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
             aria-label="Edit Style DNA"
             onMouseDown={(e) => e.stopPropagation()}
             style={{
-              width: 'min(100%, 760px)',
+              width: 'min(96vw, 1040px)',
               maxHeight: 'calc(100vh - 40px)',
               overflow: 'hidden',
               display: 'flex',
               flexDirection: 'column',
               border: `1px solid ${S.border}`,
-              borderRadius: '22px',
+              borderRadius: '24px',
               background: S.ivory,
               padding: 0,
               boxShadow: '0 30px 80px rgba(65,26,43,.22)',
@@ -1562,13 +1652,24 @@ export function StyleDna_bo2({ profile, notify, saveProfile, savingProfile, prof
                 >
                   Style Personalization
                 </span>
-                <h2 style={{ margin: 0, fontFamily: 'Cormorant Garamond, serif', fontSize: '1.7rem' }}>
-                  Edit My Style DNA
+                <h2
+                  style={{
+                    margin: 0,
+                    fontFamily: 'Cormorant Garamond, serif',
+                    fontSize: '1.75rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    color: S.wine,
+                  }}
+                >
+                  <Dna size={22} color={S.burgundy} style={{ flexShrink: 0 }} />
+                  <span>Edit My Style DNA</span>
                 </h2>
               </div>
               <button
                 type="button"
-                className="icon-button"
+                className="dna-close-btn-bo2"
                 onClick={handleCancel}
                 aria-label="Cancel editing"
               >
