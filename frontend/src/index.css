@@ -157,7 +157,7 @@ select, .form-label input, .form-label select { min-height: 44px; border: 1px so
 /* Colors */
 .color-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; margin-bottom: 36px; }
 .portrait-card { padding: 12px; text-align: center; }
-.portrait-card > img { width: 100%; height: 300px; border-radius: 13px; object-fit: cover; }
+.portrait-card > img { width: 100%; max-width: 320px; height: 380px; margin-inline: auto; border-radius: 13px; object-fit: cover; object-position: center; }
 .upload-btn { display: flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; background: var(--burgundy); padding: 10px 14px; color: white; font-weight: 600; cursor: pointer; }
 .upload-btn input, .icon-upload input { display: none; }
 .portrait-card .upload-btn { margin-top: 10px; }
@@ -288,6 +288,30 @@ select, .form-label input, .form-label select { min-height: 44px; border: 1px so
 .modal-wide { width: min(100%, 900px); }
 .modal-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
 .modal-head h2 { margin: 0; }
+
+/* BO3 palette editor */
+.palette-save-modal { width: min(90vw, 800px); display: flex; flex-direction: column; overflow: hidden; padding: clamp(20px, 3vw, 32px); }
+.palette-save-modal .modal-head { flex: 0 0 auto; margin-bottom: 10px; }
+.palette-modal-subtitle { margin: 0 0 20px; font-size: .9rem; }
+.palette-modal-meta { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; color: var(--wine); font-size: .85rem; font-weight: 600; }
+.palette-modal-meta .btn { min-height: 36px; border: 1px solid var(--border); border-radius: 9px; padding: 6px 14px; font-size: .8rem; }
+.palette-modal-meta .btn:hover { background: var(--blush); }
+.palette-edit-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 10px; min-height: 0; max-height: 360px; overflow-y: auto; padding: 2px; }
+.palette-edit-card { display: flex; min-width: 0; align-items: center; gap: 10px; min-height: 58px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 10px 10px 10px 12px; color: var(--wine); transition: border-color .18s ease, box-shadow .18s ease; }
+.palette-edit-card:hover { border-color: var(--rose); box-shadow: var(--shadow); }
+.palette-edit-card > i { display: block; flex: 0 0 32px; width: 32px; height: 32px; border: 1px solid rgba(65, 26, 43, .14); border-radius: 50%; }
+.palette-edit-card > span { min-width: 0; flex: 1; overflow-wrap: anywhere; font-size: .82rem; font-weight: 600; text-transform: capitalize; }
+.palette-remove-button { display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--burgundy); cursor: pointer; }
+.palette-remove-button:hover { background: var(--blush); }
+.palette-remove-button svg { width: 16px; height: 16px; }
+.palette-empty-message { margin: 8px 0 0; font-size: .85rem; }
+.palette-modal-actions { display: flex; flex: 0 0 auto; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+@media (max-width: 700px) { .palette-edit-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 440px) {
+  .palette-save-modal { width: 95vw; }
+  .palette-edit-list { grid-template-columns: 1fr; }
+  .palette-modal-actions .btn { flex: 1; }
+}
 .upload-preview { display: grid; height: 230px; place-items: center; overflow: hidden; margin-bottom: 10px; border: 1px dashed var(--rose); border-radius: 13px; background: white; color: var(--rose); }
 .upload-preview img, .detail-image { width: 100%; height: 100%; object-fit: cover; }
 .upload-preview svg { width: 40px; height: 40px; }
@@ -376,7 +400,7 @@ select, .form-label input, .form-label select { min-height: 44px; border: 1px so
   .outfit-list small { display: none; }
   .dna-grid { grid-template-columns: 1fr; }
   .portrait-card { display: block; }
-  .portrait-card > img { height: 330px; }
+  .portrait-card > img { height: auto; max-height: 400px; aspect-ratio: 16 / 19; }
   .swatches { flex-wrap: wrap; }
   .swatches button { min-width: 54px; }
   .recommend-card { grid-template-columns: 42% 1fr; }
@@ -414,3 +438,14 @@ select, .form-label input, .form-label select { min-height: 44px; border: 1px so
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.hair-recommendations { margin: 0 0 36px; padding: 24px; }
+.hair-color-list { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 22px; }
+.hair-color-item { display: flex; align-items: center; gap: 9px; color: var(--wine); font-weight: 600; }
+.hair-color-item i { display: block; width: 42px; height: 42px; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px var(--border); }
+.hair-tryon { margin: 0 0 36px; padding: 24px; }
+.hair-tryon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 16px; }
+.hair-tryon-grid figure { margin: 0; }
+.hair-tryon-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; border-radius: 12px; }
+.hair-tryon-grid figcaption { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.hair-tryon-grid figcaption i { width: 18px; height: 18px; border-radius: 50%; }

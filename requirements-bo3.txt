@@ -1,0 +1,22 @@
+# Independent BO3 service; BO6 OR-Tools requires incompatible protobuf versions.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+python-multipart
+python-dotenv
+httpx
+mediapipe==0.10.21
+opencv-python==4.10.0.84
+numpy<2
+protobuf<5
+Pillow
+torch
+torchvision
+transformers
+sentence-transformers
+qdrant-client
+langchain-core
+langgraph
+langchain-groq
+datasets
+pyarrow<20
+pytest

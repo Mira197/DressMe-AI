@@ -20,6 +20,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/api': 'http://127.0.0.1:8000',
+      '/color-analysis': 'http://127.0.0.1:8763',
     },
   },
   preview: {

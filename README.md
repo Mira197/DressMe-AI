@@ -1,5 +1,34 @@
 # DressMe — Life & Style Planner (BO6 / DSO6)
 
+## BO1 + BO3 + BO4 + BO6
+
+This branch adds Personal Color Analysis at `/colors` to the existing BO1, BO4 and BO6 application. The modules retain their own data flows; BO3 does not send its palette or profile to the other modules. See `BO1_BO4_BO6_INTEGRATION.md` for the existing BO1/BO4/BO6 setup and limitations.
+
+Use Windows, Python 3.12, a Node version supported by Vite 8, and Docker Desktop for the full BO6 service setup. Keep the separate BO1, BO4 and BO6 environments described in the integration guide. BO3 uses its own environment because MediaPipe's protobuf requirement conflicts with BO6's OR-Tools. `datasets` supports optional dataset ingestion. Install BO3 into a **new** environment rather than changing an existing one:
+
+```powershell
+python -m venv .venv-bo3
+.\.venv-bo3\Scripts\python.exe -m pip install -r requirements-bo3.txt
+npm.cmd --prefix frontend ci
+```
+
+For the full BO6 PostgreSQL, Qdrant, Ollama and n8n setup, follow the existing Windows instructions below and preserve the existing `.env` and volumes. The integration guide also documents BO6's explicitly limited offline mode.
+
+Start the BO1, BO4 and BO6 services using `BO1_BO4_BO6_INTEGRATION.md`. Start BO3 and the frontend in separate terminals from the repository root:
+
+```powershell
+.\.venv-bo3\Scripts\python.exe -m uvicorn backend.app.bo3_main:app --host 127.0.0.1 --port 8763 --workers 1
+.\scripts\start-frontend.ps1 -Port 8443
+```
+
+Open `http://localhost:8443/wardrobe` (BO1), `/colors` (BO3), `/shopping` (BO4), or `/planner` (BO6). BO1 uses port 8761, BO3 8763, BO4 8764, and BO6 8000. Vite proxies `/api` to BO6 and `/color-analysis` to BO3; production or Vite preview needs equivalent proxy rules. `VITE_API_BASE_URL` can override BO3's same-origin API base when a deployment provides suitable CORS.
+
+BO3 accepts an image and optional style preference through `POST /color-analysis/analyze`. Its Qdrant collection is `bo3_color_profiles`, with separate image and profile vectors. Qdrant defaults to `http://127.0.0.1:6333` and uses `QDRANT_URL` and `QDRANT_API_KEY`; missing retrieval has an existing fallback. The optional dataset ingestion script loads `lihicarmeli/fashion-stylist-multimodal-v2`; the hair knowledge JSON is included in the source. CLIP and MiniLM weights may be downloaded on first use. BiSeNet uses an optional local `BO3_BISENET_MODEL_PATH`, otherwise its source checkpoint is downloaded; failures retain the implementation's fallback. Never run `scripts/recreate_bo3_multivector_collection.py` against data you need to preserve: it deletes the BO3 collection.
+
+Optional Groq reasoning uses `GROQ_API_KEY` and `BO3_LLM_MODEL`; BO3 quality thresholds are listed in `.env.example`. Keep credentials in the ignored `.env`. Set `BO3_HAIRCLIP_API_URL` to the remote HairCLIP service URL to enable optional hair-color previews. The original uploaded portrait is sent to that service, once per supported recommendation, and up to four previews are returned; generation can take several minutes. If the service is unavailable, analysis continues without previews. The separate generic outfit try-on remains a sample preview.
+
+Checks include `python -m pytest -q tests/test_bo3_hair_color.py tests/test_bo3_integration.py`, the existing BO1 and BO4 tests described in their guides, `python -m pytest -q tests/test_planner_api.py`, and `npm.cmd --prefix frontend run typecheck` / `npm.cmd --prefix frontend run build`.
+
 ## BO4 + BO6 : installation et lancement
 
 Cette branche réunit le planner BO6 et Smart Shopping BO4 dans la même interface. BO4 fonctionne avec son propre service local et ses propres images et données ; les garde-robes BO4 et BO6 ne sont pas encore synchronisées. Les deux modules sont des démonstrations locales à utilisateur unique.

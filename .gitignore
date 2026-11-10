@@ -54,6 +54,7 @@ frontend/node_modules/
 vite.config.*.timestamp-*
 
 # Frontend build outputs
+/output/bo3_hairclip_test.png
 frontend/dist/
 frontend/build/
 dist/
@@ -259,6 +260,7 @@ ai/agents/**/bo4_farah_storage/
 ai/agents/**/bo4_farah_pip_cache/
 !ai/agents/**/data/
 !ai/agents/**/data/*.py
+!ai/agents/color_agent/data/bo3_hair_color_knowledge.json
 /ai/agents/bo4_farah_smart_shopping/data/bo4_farah_polyvore/
 /ai/agents/bo4_farah_smart_shopping/data/bo4_farah_polyvore_compatibility_sample/
 !ai/agents/**/bo4_farah_models/

@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     PLANNER_COMPACT_PROMPTS: bool = True
     OLLAMA_TIMEOUT_SECONDS: float = 180
     JOB_TIMEOUT_SECONDS: int = 1500
+    BO3_HAIRCLIP_API_URL: str = ""
 
 
 settings = Settings()

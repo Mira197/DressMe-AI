@@ -42,6 +42,7 @@ import {
 
 import BO4FarahShoppingPage from "./pages/bo4_farah_ShoppingPage"
 import BO6PlannerPage from "./PlannerPage"
+import BO3ColorsPage from "./pages/ColorsPage"
 import BO1AyaWardrobePage from "./pages/bo1_aya_WardrobePage"
 const BO1AyaClosetPage = lazy(() => import("./pages/bo1_aya_My3DClosetPage"))
 
@@ -1684,6 +1685,8 @@ export default function App() {
 
   // BO4 try-on saves must not become BO1 wardrobe outfits through shared UI state.
   const [shoppingLooks, setShoppingLooks] = useLocal<Look[]>("bo4_farah_try_on_looks", [])
+  const [colorLooks, setColorLooks] = useLocal<Look[]>("bo3_try_on_looks", [])
+  const [colorFavorites, setColorFavorites] = useLocal<string[]>("bo3_favorites", [])
 
   const [wishlist, setWishlist] = useLocal<string[]>("dressme-wishlist", [])
 
@@ -1695,6 +1698,7 @@ export default function App() {
   const [tryOn, setTryOn] = useState<TryOnItem | null>(null)
 
   const [shoppingTryOn, setShoppingTryOn] = useState(false)
+  const [colorTryOn, setColorTryOn] = useState(false)
 
   const [toast, setToast] = useState("")
 
@@ -1752,10 +1756,10 @@ export default function App() {
         <BO1AyaClosetPage onBack={() => navigate("wardrobe")} />
       </Suspense>}
       {route === "colors" && (
-        <ColorsPage
-          favorites={favorites}
-          setFavorites={setFavorites}
-          tryOn={setTryOn}
+        <BO3ColorsPage
+          favorites={colorFavorites}
+          setFavorites={setColorFavorites}
+          tryOn={item => { setColorTryOn(true); setTryOn(item) }}
           notify={notify}
         />
       )}
@@ -1766,10 +1770,11 @@ export default function App() {
       {tryOn && (
         <TryOnModal
           item={tryOn}
-          onClose={() => { setTryOn(null); setShoppingTryOn(false) }}
+          onClose={() => { setTryOn(null); setShoppingTryOn(false); setColorTryOn(false) }}
           onSave={() => {
             const look = { id: `try-${Date.now()}`, name: tryOn.name, subtitle: "Saved from try-on", image: tryOn.image, items: [] }
             if (shoppingTryOn) setShoppingLooks(shoppingLooks.some(x => x.name === tryOn.name) ? shoppingLooks : [...shoppingLooks, look])
+            else if (colorTryOn) setColorLooks(colorLooks.some(x => x.name === tryOn.name) ? colorLooks : [...colorLooks, look])
             else setSaved(saved.some(x => x.name === tryOn.name) ? saved : [...saved, look])
           }}
           notify={notify}
