@@ -43,6 +43,8 @@ import {
 import BO4FarahShoppingPage from "./pages/bo4_farah_ShoppingPage"
 import BO6PlannerPage from "./PlannerPage"
 import BO3ColorsPage from "./pages/ColorsPage"
+import BO5DiscoveryPage from "./DiscoveryPage"
+import type { BO5Look } from "./OutfitBoard"
 import BO1AyaWardrobePage from "./pages/bo1_aya_WardrobePage"
 const BO1AyaClosetPage = lazy(() => import("./pages/bo1_aya_My3DClosetPage"))
 
@@ -1682,6 +1684,7 @@ export default function App() {
   ])
 
   const [saved, setSaved] = useLocal<Look[]>("dressme-outfits", [])
+  const [discoveryLooks, setDiscoveryLooks] = useLocal<BO5Look[]>("bo5-discovery-outfits", [])
 
   // BO4 try-on saves must not become BO1 wardrobe outfits through shared UI state.
   const [shoppingLooks, setShoppingLooks] = useLocal<Look[]>("bo4_farah_try_on_looks", [])
@@ -1764,7 +1767,7 @@ export default function App() {
         />
       )}
       {route === "shopping" && <BO4FarahShoppingPage wishlist={wishlist} setWishlist={setWishlist} tryOn={item => { setShoppingTryOn(true); setTryOn(item) }} notify={notify} ui={{ Button, Field, PageTitle }} />}
-      {route === "discover" && <DiscoverPage {...props} />}
+      {route === "discover" && <BO5DiscoveryPage saved={discoveryLooks} onSaveOutfit={look => { const next = [...discoveryLooks, look]; localStorage.setItem("bo5-discovery-outfits", JSON.stringify(next)); setDiscoveryLooks(next) }} onRemoveOutfit={id => { const next = discoveryLooks.filter(look => look.id !== id); localStorage.setItem("bo5-discovery-outfits", JSON.stringify(next)); setDiscoveryLooks(next) }} />}
       {route === "planner" && <BO6PlannerPage />}
 
       {tryOn && (

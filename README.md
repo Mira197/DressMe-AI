@@ -1,5 +1,36 @@
 # DressMe — Life & Style Planner (BO6 / DSO6)
 
+## BO1 + BO3 + BO4 + BO5 + BO6
+
+This branch adds BO5 Visual Fashion Discovery to `/discover`. Its catalogue, local vectors, feedback and saved browser outfits are independent of BO1, BO3, BO4 and BO6. BO5's saved outfits use the browser key `bo5-discovery-outfits` and are shown in Discover, not My Wardrobe. Existing storage is not migrated. The BO5 source branch's historical standalone instructions and observations are in `BO5.md`; use the commands below for this integrated branch.
+
+Use Windows, Python 3.12 and a Node version supported by Vite 8. Keep the existing BO1, BO3, BO4 and BO6 environments and `.env`. BO5 requires its own environment because its pinned Transformers version differs from the existing BO6 environment. Create `.venv-bo5` only if it does not already exist, then install BO5's source requirements:
+
+```powershell
+python -m venv .venv-bo5
+.\.venv-bo5\Scripts\python.exe -m pip install -r requirements-bo5.txt
+npm.cmd --prefix frontend ci
+```
+
+BO5 installation on the integration machine stopped with insufficient disk space. After freeing space safely, resume the `pip install` command above; do not overwrite existing environments. BO5's first model and catalogue preparation may require substantial additional disk space and network access. The source provides the following optional model preparation commands:
+
+```powershell
+.\.venv-bo5\Scripts\python.exe -m scripts.prepare_fashionclip
+.\.venv-bo5\Scripts\python.exe -m scripts.prepare_outfit_detector
+```
+
+Start the existing services as documented in `BO1_BO4_BO6_INTEGRATION.md` and the BO3 section below. In a separate terminal, start BO5 from the project root:
+
+```powershell
+.\.venv-bo5\Scripts\python.exe -m uvicorn backend.app.bo5_main:app --host 127.0.0.1 --port 8765 --workers 1
+```
+
+Start the frontend with `.\scripts\start-frontend.ps1 -Port 8443`. Open `http://localhost:8443/wardrobe` (BO1), `/colors` (BO3), `/shopping` (BO4), `/discover` (BO5), or `/planner` (BO6). BO5 owns `/api/discovery` on port 8765; Vite proxies that prefix to BO5, `/api` to BO6 on 8000 and `/color-analysis` to BO3 on 8763. BO1 and BO4 use ports 8761 and 8764. Production and Vite preview need equivalent reverse-proxy routing. One BO5 worker must own its local Qdrant files.
+
+BO5 uses embedded local Qdrant at `qdrant_storage/bo5`, collection `fashionclip_products_v1`, and product images and review data under `data/processed/`. Its runtime does not need PostgreSQL or a remote Qdrant key. FashionCLIP and Grounding DINO weights are cached under `models/`; optional trained heads and datasets are described in `BO5_REAL_PHOTO_TRAINING.md`. The catalogue must be populated using the BO5 interface before real discovery searches. Do not delete or recreate any existing store; initial model downloads and catalogue import require network access. BO3/BO6 Qdrant configuration and all other modules' data remain separate.
+
+BO5 checks: `.\.venv-bo5\Scripts\python.exe -m pytest -q tests/test_discovery.py tests/test_real_photo_training.py`. The source tests use a deterministic encoder and temporary/in-memory stores; they do not establish real model accuracy. Existing BO1, BO3, BO4 and BO6 checks remain documented below.
+
 ## BO1 + BO3 + BO4 + BO6
 
 This branch adds Personal Color Analysis at `/colors` to the existing BO1, BO4 and BO6 application. The modules retain their own data flows; BO3 does not send its palette or profile to the other modules. See `BO1_BO4_BO6_INTEGRATION.md` for the existing BO1/BO4/BO6 setup and limitations.

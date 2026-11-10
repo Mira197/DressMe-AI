@@ -19,6 +19,7 @@ export default defineConfig({
     port: parseInt(process.env.PORT || '8443', 10),
     strictPort: true,
     proxy: {
+      '/api/discovery': 'http://127.0.0.1:8765',
       '/api': 'http://127.0.0.1:8000',
       '/color-analysis': 'http://127.0.0.1:8763',
     },

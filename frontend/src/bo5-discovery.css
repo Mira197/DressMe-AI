@@ -1,0 +1,105 @@
+.bo5-catalogue { padding: 22px; margin-bottom: 24px; }
+.bo5-catalogue p { margin: 12px 0; }
+.bo5-catalogue details { margin-top: 18px; }
+.bo5-catalogue summary { cursor: pointer; }
+.bo5-add { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.bo5-controls { display: flex; flex-wrap: wrap; gap: 18px; margin: 16px 0; }
+.bo5-controls label { display: grid; gap: 8px; min-width: 150px; }
+.bo5-controls select { padding: 10px; border: 1px solid #d8c8bf; border-radius: 10px; background: white; }
+.bo5-inspiration { padding: 20px; max-width: 720px; margin: 20px 0; }
+.bo5-inspiration canvas { display: block; max-width: 100%; max-height: 420px; object-fit: contain; margin-bottom: 18px; }
+.bo5-alert { padding: 16px; border: 1px solid #e0b4aa; background: #fff0ed; border-radius: 12px; }
+.bo5-outfit { margin-top: 22px; }
+.bo5-outfit > p { margin: 14px 0; }
+.bo5-outfit-photo { position: relative; max-width: 420px; margin: 18px auto; }
+.bo5-outfit-photo img { display: block; width: 100%; }
+.bo5-outfit-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bo5-detected-pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.bo5-detected-pieces article { padding: 12px; }
+.bo5-detected-pieces img { display: block; width: 100%; height: 140px; object-fit: contain; margin: 12px 0; }
+.bo5-outfit-results > section { margin-top: 26px; }
+.bo5-compose, .bo5-saved-look { padding: 20px; }
+.bo5-compose > p { margin: 12px 0; }
+.bo5-compose .form-label { margin: 18px 0; }
+.bo5-look-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin: 18px 0; }
+.bo5-look-board article { display: grid; align-content: start; gap: 8px; background: white; border: 1px solid #ead8d5; border-radius: 14px; padding: 12px; }
+.bo5-look-board img { width: 100%; height: 180px; object-fit: contain; }
+.bo5-look-board strong { font-size: 14px; }
+.bo5-look-board span, .bo5-look-board small { font-size: 12px; }
+.bo5-results .btn { margin-top: 12px; width: 100%; white-space: normal; }
+.bo5-product-selected { outline: 2px solid #810c36; outline-offset: -2px; }
+.bo5-saved-outfits { margin-top: 36px; }
+.bo5-saved-look { margin-top: 16px; }
+.bo5-saved-look summary { cursor: pointer; font-weight: 600; }
+.bo5-product-editor { margin-top: 12px; }
+.bo5-product-editor .form-label { margin: 12px 0; min-width: 0; }
+.bo5-product-editor select { width: 100%; min-width: 0; }
+.bo5-product-editor p, .bo5-corrected-label { display: block; font-size: 12px; line-height: 1.5; }
+.bo5-corrected-label { color: #745e4a; }
+.bo5-catalogue-browser { margin-top: 22px; border-top: 1px solid #ead8d5; padding-top: 20px; }
+.bo5-catalogue-query, .bo5-catalogue-pagination { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 16px 0; }
+.bo5-catalogue-query .form-label { flex: 1; min-width: 180px; }
+.bo5-saved-thumbnails { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: white; }
+.saved-look .bo5-saved-thumbnails img { width: 100%; height: 150px; object-fit: contain; }
+@media (max-width: 600px) { .bo5-detected-pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bo5-results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.bo5-results article { padding: 14px; }
+.bo5-results img { width: 100%; height: 220px; object-fit: contain; background: #fff; border-radius: 12px; }
+.bo5-results h3 { font-size: 15px; margin: 14px 0 8px; }
+.bo5-results p { font-size: 13px; margin-bottom: 8px; }
+@media (max-width: 900px) { .bo5-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .bo5-add { grid-template-columns: 1fr; } .bo5-results { gap: 10px; } .bo5-results img { height: 150px; } }
+
+.bo5-result-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 32px; }
+.bo5-result-pager > span { color: var(--text-muted, #806b70); }
+
+/* Clear, readable titles for each detected-piece result group. */
+.bo5-outfit-results > section:not(.bo5-compose) > .section-head {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 24px 0 16px;
+  padding: 14px 18px;
+  border-left: 4px solid #a51b50;
+  border-radius: 0 12px 12px 0;
+  background: #fcf0f4;
+}
+.bo5-outfit-results > section > .section-head > h3 {
+  margin: 0;
+  color: #931443;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+.bo5-outfit-results > section:not(.bo5-compose) > .section-head > span {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border: 1px solid #efd0dc;
+  border-radius: 999px;
+  background: white;
+  color: #931443;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.bo5-review-notice { padding: 12px 16px; border: 1px solid #e5c9a2; border-radius: 12px; background: #fff9ec; color: #684618; line-height: 1.6; }
+.bo5-review-badge { display: inline-block; margin: 10px 0; padding: 5px 10px; border-radius: 999px; background: #fff1d6; color: #714500; font-size: .75rem; font-weight: 600; }
+.bo5-review-badge.confirmed { background: #e6f3e9; color: #225f37; }
+.bo5-review-details { margin-bottom: 12px; color: var(--taupe); font-size: .8rem; line-height: 1.5; }
+.bo5-review-details ul { padding-left: 20px; }
+.bo5-review-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.bo5-shopping-market { max-width: 280px; margin: 20px 0; }
+.bo5-web-shopping { margin: 18px 0; }
+.bo5-web-shopping.panel { padding: 22px; }
+.bo5-web-shopping h2 { margin-top: 0; }
+.bo5-web-shopping summary { color: #931443; font-weight: 600; cursor: pointer; line-height: 1.5; }
+.bo5-web-shopping .form-label { margin: 14px 0; }
+.bo5-web-shopping small { display: block; color: var(--taupe); line-height: 1.6; }
+.bo5-shop-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.bo5-shop-links a { text-decoration: none; }
+.bo5-detected-pieces .bo5-shop-links a { width: 100%; }
