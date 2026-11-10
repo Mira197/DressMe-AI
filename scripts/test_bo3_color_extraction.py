@@ -1,6 +1,7 @@
 """Run BO3 color extraction and classification on a local image."""
 
 import sys
+import logging
 from PIL import Image
 
 from ai.agents.color_agent.color_classifier import (
@@ -14,6 +15,8 @@ from ai.agents.color_agent.undertone_analyzer import analyze_undertone
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    logging.getLogger("ai.agents.color_agent.color_classifier").setLevel(logging.DEBUG)
     if len(sys.argv) != 2:
         raise SystemExit("Usage: python -m scripts.test_bo3_color_extraction IMAGE.jpg")
     with Image.open(sys.argv[1]) as image:

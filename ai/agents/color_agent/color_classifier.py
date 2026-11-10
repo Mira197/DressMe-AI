@@ -1,6 +1,9 @@
 """Explainable coarse color categories for BO3."""
 
 import colorsys
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def classify_skin_tone(lab: list[float]) -> str:
@@ -17,18 +20,40 @@ def classify_skin_tone(lab: list[float]) -> str:
 
 
 def classify_hair_color(rgb: list[int], lab: list[float] | None = None) -> str:
-    """Classify hair using LAB lightness first, then hue/chroma."""
+    """Classify RGB using HSV and OpenCV's uint8 LAB lightness convention.
+
+    Brown and copper share orange hues; redness alone is insufficient. Require
+    both strong saturation and red/orange hue before overriding a brown class.
+    """
     r, g, b = [float(value) for value in rgb]
-    lightness = float(lab[0]) * 100 / 255 if lab else max(rgb) * 100 / 255
-    value = max(rgb)
-    saturation = max(rgb) - min(rgb)
-    if lightness < 18 or value < 48:
+    if lab is None:
+        from ai.agents.color_agent.color_extractor import rgb_to_lab
+        lab = rgb_to_lab(rgb)
+    lightness = float(lab[0]) * 100 / 255
+    hue, saturation, value = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    hue *= 360
+    label = _hair_label(lightness, hue, saturation, value, r, b)
+    logger.debug("HAIR RGB: %s", rgb)
+    logger.debug("HAIR HSV: H=%.2f degrees S=%.4f V=%.4f", hue, saturation, value)
+    logger.debug("HAIR LAB: %s (OpenCV uint8)", lab)
+    logger.debug("HAIR BRIGHTNESS: L*=%.2f V=%.4f", lightness, value)
+    logger.debug("HAIR LABEL: %s", label)
+    return label
+
+
+def _hair_label(lightness: float, hue: float, saturation: float,
+                value: float, r: float, b: float) -> str:
+    """Thresholds use L* 0..100, hue degrees, and S/V 0..1."""
+    if lightness < 18 or value < 48 / 255:
         return "Black"
-    if r > g * 1.35 and r > b * 1.25 and lightness < 65:
+    # Measured warm browns have S=.50-.55, vs copper/auburn S=.78-.81.
+    # Require a visible signal even for saturated shadows; preserve dark brown.
+    red_hue = hue <= 32 or hue >= 345
+    if red_hue and saturation >= 0.65 and value >= 0.35 and 24 <= lightness < 65:
         return "Red"
-    if lightness > 78 and saturation < 42:
+    if lightness >= 45 and saturation < 0.16:
         return "Gray"
-    if lightness > 68 and r >= b * 1.05 and saturation < 100:
+    if lightness > 68 and r >= b * 1.05 and saturation < 0.60:
         return "Blonde"
     if lightness < 35:
         return "Dark Brown"

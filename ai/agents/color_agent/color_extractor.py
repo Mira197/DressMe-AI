@@ -72,6 +72,26 @@ def describe_color(region: np.ndarray) -> ColorSample:
     return {"rgb": rgb, "hex": rgb_to_hex(rgb), "lab": rgb_to_lab(rgb), "hsv": rgb_to_hsv(rgb)}
 
 
+def _describe_masked_hair(image: np.ndarray, masks: dict[str, np.ndarray]) -> ColorSample:
+    """Use only semantic hair pixels, with a conservative boundary inset."""
+    mask = masks["hair_mask"].astype(bool).copy()
+    for name in ("skin_mask", "background_mask", "left_eye_mask", "right_eye_mask"):
+        mask &= ~masks[name].astype(bool)
+    interior = cv2.erode(mask.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    if np.count_nonzero(interior) >= max(8, np.count_nonzero(mask) // 2):
+        mask = interior
+    pixels = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)[mask]
+    if not len(pixels):
+        raise ValueError("hair mask contains no valid pixels")
+    # Symmetric percentile trimming removes extreme shadows and highlights,
+    # without deleting naturally blond or gray hair by an absolute RGB cutoff.
+    lightness = cv2.cvtColor(pixels.reshape(-1, 1, 3), cv2.COLOR_RGB2LAB)[:, 0, 0]
+    low, high = np.percentile(lightness, [5, 95])
+    pixels = pixels[(lightness >= low) & (lightness <= high)]
+    color = np.rint(np.median(pixels, axis=0)).astype(int).tolist()
+    return {"rgb": color, "hex": rgb_to_hex(color), "lab": rgb_to_lab(color), "hsv": rgb_to_hsv(color)}
+
+
 def _hair_pixels(regions: list[np.ndarray], skin_rgb: list[int]) -> np.ndarray:
     pixels = np.concatenate(
         [cv2.cvtColor(region, cv2.COLOR_BGR2RGB).reshape(-1, 3) for region in regions],
@@ -122,7 +142,7 @@ def describe_regions(regions: dict[str, Any]) -> dict[str, Any]:
     if regions.get("segmented"):
         image = regions["face_crop"]
         skin = extract_color_from_mask(image, regions["masks"]["skin_mask"])
-        hair = extract_color_from_mask(image, regions["masks"]["hair_mask"])
+        hair = _describe_masked_hair(image, regions["masks"])
         eyes = extract_color_from_mask(
             image,
             regions["masks"]["left_eye_mask"] | regions["masks"]["right_eye_mask"],
