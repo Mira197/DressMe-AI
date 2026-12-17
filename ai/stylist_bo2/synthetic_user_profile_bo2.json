@@ -1,0 +1,61 @@
+{
+  "user_id": "usr_nour_001",
+  "name": "Nour",
+  "gender": "Women",
+  "style_dna": [
+    "Soft neutrals",
+    "Bohemian"
+  ],
+  "preferred_colors": [
+    "Cream",
+    "Grey",
+    "Blue",
+    "Pink",
+    "Olive",
+    "Red"
+  ],
+  "disliked_colors": [
+    "Neon",
+    "Yellow",
+    "Orange",
+    "Magenta",
+    "Navy Blue",
+    "White",
+    "Beige",
+    "Black"
+  ],
+  "preferred_occasions": [
+    "University",
+    "Work",
+    "Casual",
+    "Evening"
+  ],
+  "preferred_categories": [
+    "tops",
+    "bottoms",
+    "footwear",
+    "outerwear",
+    "accessories"
+  ],
+  "current_season": "Fall",
+  "favorite_article_types": [
+    "Shirts",
+    "Jeans",
+    "Trousers",
+    "Blazers",
+    "Casual Shoes",
+    "Handbags"
+  ],
+  "notes": "Prefers understated elegance, comfortable university fits, and balanced neutral palettes.",
+  "lifestyle": "University Student",
+  "body_shape": null,
+  "height_cm": null,
+  "preferred_fit": null,
+  "hair_color": null,
+  "pattern_preference": "I like patterns",
+  "preferred_patterns": [
+    "Graphic",
+    "Textured",
+    "Plaid"
+  ]
+}

@@ -1,0 +1,1802 @@
+{
+  "pilot_collection": "dressme_garments_pilot_bo2",
+  "production_collection": "dressme_garments_bo2",
+  "pilot_points": 78,
+  "production_points": 919,
+  "test_profile": {
+    "user_id": "pilot_test_001",
+    "name": "Alex",
+    "gender": "Women",
+    "age": 28,
+    "style_preferences": [
+      "casual",
+      "modern",
+      "minimalist"
+    ],
+    "body_type": "average",
+    "preferred_colors": [
+      "black",
+      "white",
+      "navy"
+    ],
+    "sizes": {
+      "tops": "M",
+      "bottoms": "M",
+      "shoes": "38"
+    }
+  },
+  "pilot_results": {
+    "University": {
+      "tops": [
+        {
+          "garment_id": 900000008,
+          "name": "asu fork em devils zip hoodie - gold",
+          "category": "tops",
+          "article_type": "sweatshirts",
+          "color": "Orange",
+          "usage": "Casual",
+          "score": 0.2867
+        },
+        {
+          "garment_id": 116379047,
+          "name": "Frugan longsleeve",
+          "category": "tops",
+          "article_type": "top",
+          "color": "Dark Blue",
+          "usage": "Casual",
+          "score": 0.2647
+        },
+        {
+          "garment_id": 233672016,
+          "name": "V-NECK LS SLIM",
+          "category": "tops",
+          "article_type": "sweaters",
+          "color": "Dark Blue",
+          "usage": "Casual",
+          "score": 0.2589
+        },
+        {
+          "garment_id": 189955076,
+          "name": "Nora tee",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Light Blue",
+          "usage": "Casual",
+          "score": 0.2582
+        },
+        {
+          "garment_id": 215248002,
+          "name": "Bob v-neck tee",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2562
+        }
+      ],
+      "bottoms": [
+        {
+          "garment_id": 120129001,
+          "name": "Babette long",
+          "category": "bottoms",
+          "article_type": "track pants",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2529
+        },
+        {
+          "garment_id": 900000012,
+          "name": "lightweight georgette wide leg pant with pockets",
+          "category": "bottoms",
+          "article_type": "tops",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.247
+        },
+        {
+          "garment_id": 900000032,
+          "name": "logo-patch jeans",
+          "category": "bottoms",
+          "article_type": "jeans",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2466
+        },
+        {
+          "garment_id": 900000020,
+          "name": "courtney jeans",
+          "category": "bottoms",
+          "article_type": "jeans",
+          "color": "Light Blue",
+          "usage": "Casual",
+          "score": 0.2447
+        },
+        {
+          "garment_id": 900000023,
+          "name": "cropped trousers",
+          "category": "bottoms",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2445
+        }
+      ],
+      "footwear": [
+        {
+          "garment_id": 900000203,
+          "name": "cheri wedge",
+          "category": "footwear",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2356
+        },
+        {
+          "garment_id": 900003125,
+          "name": "x aritzia ao boat shoe",
+          "category": "footwear",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2122
+        }
+      ],
+      "outerwear": [
+        {
+          "garment_id": 900000664,
+          "name": "lillia cashmere cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2613
+        },
+        {
+          "garment_id": 900000430,
+          "name": "womens rib-knit linen-blend v-neck cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2591
+        },
+        {
+          "garment_id": 900000694,
+          "name": "embellished cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2589
+        },
+        {
+          "garment_id": 900000386,
+          "name": "pam cropped cotton cardigan",
+          "category": "outerwear",
+          "article_type": "tops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2557
+        },
+        {
+          "garment_id": 900000395,
+          "name": "virgin wool bouclé vest",
+          "category": "outerwear",
+          "article_type": "tops",
+          "color": "Navy Blue",
+          "usage": "Casual",
+          "score": 0.2516
+        }
+      ],
+      "accessories": [
+        {
+          "garment_id": 900000007,
+          "name": "nano moon shoulder bag",
+          "category": "accessories",
+          "article_type": "handbags",
+          "color": "Green",
+          "usage": "Casual",
+          "score": 0.2427
+        },
+        {
+          "garment_id": 900000017,
+          "name": "carol top handle crescent shoulder bag",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2395
+        },
+        {
+          "garment_id": 900000009,
+          "name": "bow tie small satin clutch",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2366
+        },
+        {
+          "garment_id": 900000019,
+          "name": "tote",
+          "category": "accessories",
+          "article_type": "handbags",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2339
+        },
+        {
+          "garment_id": 900000011,
+          "name": "buckle saddle mini bag",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2331
+        }
+      ]
+    },
+    "Work": {
+      "tops": [
+        {
+          "garment_id": 116379047,
+          "name": "Frugan longsleeve",
+          "category": "tops",
+          "article_type": "top",
+          "color": "Dark Blue",
+          "usage": "Casual",
+          "score": 0.2684
+        },
+        {
+          "garment_id": 215248002,
+          "name": "Bob v-neck tee",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.26
+        },
+        {
+          "garment_id": 189955076,
+          "name": "Nora tee",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Light Blue",
+          "usage": "Casual",
+          "score": 0.2558
+        },
+        {
+          "garment_id": 900000015,
+          "name": "fine-knit sweater",
+          "category": "tops",
+          "article_type": "sweaters",
+          "color": "Grey",
+          "usage": "Casual",
+          "score": 0.2551
+        },
+        {
+          "garment_id": 900000003,
+          "name": "kathlen cropped cardigan",
+          "category": "tops",
+          "article_type": "tops",
+          "color": "Grey",
+          "usage": "Casual",
+          "score": 0.2541
+        }
+      ],
+      "bottoms": [
+        {
+          "garment_id": 120129001,
+          "name": "Babette long",
+          "category": "bottoms",
+          "article_type": "track pants",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2616
+        },
+        {
+          "garment_id": 900000032,
+          "name": "logo-patch jeans",
+          "category": "bottoms",
+          "article_type": "jeans",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2512
+        },
+        {
+          "garment_id": 900000023,
+          "name": "cropped trousers",
+          "category": "bottoms",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.251
+        },
+        {
+          "garment_id": 900000012,
+          "name": "lightweight georgette wide leg pant with pockets",
+          "category": "bottoms",
+          "article_type": "tops",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2479
+        },
+        {
+          "garment_id": 129085001,
+          "name": "Pirate Leggings (1)",
+          "category": "bottoms",
+          "article_type": "track pants",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2475
+        }
+      ],
+      "footwear": [
+        {
+          "garment_id": 900000203,
+          "name": "cheri wedge",
+          "category": "footwear",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2436
+        },
+        {
+          "garment_id": 900003125,
+          "name": "x aritzia ao boat shoe",
+          "category": "footwear",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2143
+        }
+      ],
+      "outerwear": [
+        {
+          "garment_id": 900000694,
+          "name": "embellished cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2703
+        },
+        {
+          "garment_id": 900000664,
+          "name": "lillia cashmere cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2644
+        },
+        {
+          "garment_id": 900000386,
+          "name": "pam cropped cotton cardigan",
+          "category": "outerwear",
+          "article_type": "tops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2625
+        },
+        {
+          "garment_id": 900000395,
+          "name": "virgin wool bouclé vest",
+          "category": "outerwear",
+          "article_type": "tops",
+          "color": "Navy Blue",
+          "usage": "Casual",
+          "score": 0.2551
+        },
+        {
+          "garment_id": 900000430,
+          "name": "womens rib-knit linen-blend v-neck cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2537
+        }
+      ],
+      "accessories": [
+        {
+          "garment_id": 900000017,
+          "name": "carol top handle crescent shoulder bag",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2464
+        },
+        {
+          "garment_id": 900000007,
+          "name": "nano moon shoulder bag",
+          "category": "accessories",
+          "article_type": "handbags",
+          "color": "Green",
+          "usage": "Casual",
+          "score": 0.2426
+        },
+        {
+          "garment_id": 900000009,
+          "name": "bow tie small satin clutch",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2411
+        },
+        {
+          "garment_id": 900000011,
+          "name": "buckle saddle mini bag",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2369
+        },
+        {
+          "garment_id": 900000019,
+          "name": "tote",
+          "category": "accessories",
+          "article_type": "handbags",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2284
+        }
+      ]
+    },
+    "Casual": {
+      "tops": [
+        {
+          "garment_id": 116379047,
+          "name": "Frugan longsleeve",
+          "category": "tops",
+          "article_type": "top",
+          "color": "Dark Blue",
+          "usage": "Casual",
+          "score": 0.28
+        },
+        {
+          "garment_id": 189955076,
+          "name": "Nora tee",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Light Blue",
+          "usage": "Casual",
+          "score": 0.2693
+        },
+        {
+          "garment_id": 215248002,
+          "name": "Bob v-neck tee",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.265
+        },
+        {
+          "garment_id": 233672016,
+          "name": "V-NECK LS SLIM",
+          "category": "tops",
+          "article_type": "sweaters",
+          "color": "Dark Blue",
+          "usage": "Casual",
+          "score": 0.2636
+        },
+        {
+          "garment_id": 203027045,
+          "name": "Linni tee (1)",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Off White",
+          "usage": "Casual",
+          "score": 0.2635
+        }
+      ],
+      "bottoms": [
+        {
+          "garment_id": 120129001,
+          "name": "Babette long",
+          "category": "bottoms",
+          "article_type": "track pants",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2497
+        },
+        {
+          "garment_id": 900000020,
+          "name": "courtney jeans",
+          "category": "bottoms",
+          "article_type": "jeans",
+          "color": "Light Blue",
+          "usage": "Casual",
+          "score": 0.2495
+        },
+        {
+          "garment_id": 900000032,
+          "name": "logo-patch jeans",
+          "category": "bottoms",
+          "article_type": "jeans",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2476
+        },
+        {
+          "garment_id": 900000028,
+          "name": "fitness club track pants",
+          "category": "bottoms",
+          "article_type": "trousers",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2426
+        },
+        {
+          "garment_id": 900000006,
+          "name": "hobbs london carla shorts",
+          "category": "bottoms",
+          "article_type": "shorts",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2412
+        }
+      ],
+      "footwear": [
+        {
+          "garment_id": 900000203,
+          "name": "cheri wedge",
+          "category": "footwear",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2248
+        },
+        {
+          "garment_id": 900003125,
+          "name": "x aritzia ao boat shoe",
+          "category": "footwear",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2112
+        }
+      ],
+      "outerwear": [
+        {
+          "garment_id": 900000386,
+          "name": "pam cropped cotton cardigan",
+          "category": "outerwear",
+          "article_type": "tops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2623
+        },
+        {
+          "garment_id": 900000664,
+          "name": "lillia cashmere cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2613
+        },
+        {
+          "garment_id": 900000694,
+          "name": "embellished cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2593
+        },
+        {
+          "garment_id": 900000430,
+          "name": "womens rib-knit linen-blend v-neck cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2569
+        },
+        {
+          "garment_id": 900000395,
+          "name": "virgin wool bouclé vest",
+          "category": "outerwear",
+          "article_type": "tops",
+          "color": "Navy Blue",
+          "usage": "Casual",
+          "score": 0.2511
+        }
+      ],
+      "accessories": [
+        {
+          "garment_id": 900000007,
+          "name": "nano moon shoulder bag",
+          "category": "accessories",
+          "article_type": "handbags",
+          "color": "Green",
+          "usage": "Casual",
+          "score": 0.242
+        },
+        {
+          "garment_id": 900000017,
+          "name": "carol top handle crescent shoulder bag",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2402
+        },
+        {
+          "garment_id": 900000019,
+          "name": "tote",
+          "category": "accessories",
+          "article_type": "handbags",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2318
+        },
+        {
+          "garment_id": 900000011,
+          "name": "buckle saddle mini bag",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2314
+        },
+        {
+          "garment_id": 900000009,
+          "name": "bow tie small satin clutch",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2284
+        }
+      ]
+    },
+    "Evening": {
+      "tops": [
+        {
+          "garment_id": 116379047,
+          "name": "Frugan longsleeve",
+          "category": "tops",
+          "article_type": "top",
+          "color": "Dark Blue",
+          "usage": "Casual",
+          "score": 0.261
+        },
+        {
+          "garment_id": 900000015,
+          "name": "fine-knit sweater",
+          "category": "tops",
+          "article_type": "sweaters",
+          "color": "Grey",
+          "usage": "Casual",
+          "score": 0.2528
+        },
+        {
+          "garment_id": 215248002,
+          "name": "Bob v-neck tee",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2494
+        },
+        {
+          "garment_id": 900000003,
+          "name": "kathlen cropped cardigan",
+          "category": "tops",
+          "article_type": "tops",
+          "color": "Grey",
+          "usage": "Casual",
+          "score": 0.2475
+        },
+        {
+          "garment_id": 203027045,
+          "name": "Linni tee (1)",
+          "category": "tops",
+          "article_type": "tshirts",
+          "color": "Off White",
+          "usage": "Casual",
+          "score": 0.2443
+        }
+      ],
+      "bottoms": [
+        {
+          "garment_id": 120129001,
+          "name": "Babette long",
+          "category": "bottoms",
+          "article_type": "track pants",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2412
+        },
+        {
+          "garment_id": 900000012,
+          "name": "lightweight georgette wide leg pant with pockets",
+          "category": "bottoms",
+          "article_type": "tops",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2362
+        },
+        {
+          "garment_id": 900000023,
+          "name": "cropped trousers",
+          "category": "bottoms",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2335
+        },
+        {
+          "garment_id": 900000006,
+          "name": "hobbs london carla shorts",
+          "category": "bottoms",
+          "article_type": "shorts",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2321
+        },
+        {
+          "garment_id": 900000032,
+          "name": "logo-patch jeans",
+          "category": "bottoms",
+          "article_type": "jeans",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2319
+        }
+      ],
+      "footwear": [
+        {
+          "garment_id": 900000203,
+          "name": "cheri wedge",
+          "category": "footwear",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2388
+        },
+        {
+          "garment_id": 900003125,
+          "name": "x aritzia ao boat shoe",
+          "category": "footwear",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2024
+        }
+      ],
+      "outerwear": [
+        {
+          "garment_id": 900000694,
+          "name": "embellished cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2518
+        },
+        {
+          "garment_id": 900000430,
+          "name": "womens rib-knit linen-blend v-neck cardigan",
+          "category": "outerwear",
+          "article_type": "sweaters",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2499
+        },
+        {
+          "garment_id": 900000386,
+          "name": "pam cropped cotton cardigan",
+          "category": "outerwear",
+          "article_type": "tops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2491
+        },
+        {
+          "garment_id": 900000395,
+          "name": "virgin wool bouclé vest",
+          "category": "outerwear",
+          "article_type": "tops",
+          "color": "Navy Blue",
+          "usage": "Casual",
+          "score": 0.2478
+        },
+        {
+          "garment_id": 312878001,
+          "name": "Pablo coat",
+          "category": "outerwear",
+          "article_type": "coats",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2465
+        }
+      ],
+      "accessories": [
+        {
+          "garment_id": 900000007,
+          "name": "nano moon shoulder bag",
+          "category": "accessories",
+          "article_type": "handbags",
+          "color": "Green",
+          "usage": "Casual",
+          "score": 0.2437
+        },
+        {
+          "garment_id": 900000009,
+          "name": "bow tie small satin clutch",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2421
+        },
+        {
+          "garment_id": 900000017,
+          "name": "carol top handle crescent shoulder bag",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2414
+        },
+        {
+          "garment_id": 900000011,
+          "name": "buckle saddle mini bag",
+          "category": "accessories",
+          "article_type": "tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2367
+        },
+        {
+          "garment_id": 900000019,
+          "name": "tote",
+          "category": "accessories",
+          "article_type": "handbags",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.228
+        }
+      ]
+    }
+  },
+  "baseline_results": {
+    "University": {
+      "tops": [
+        {
+          "garment_id": 33026,
+          "name": "Mother Earth Women Pink Kurta",
+          "category": "tops",
+          "article_type": "Kurtas",
+          "color": "Pink",
+          "usage": "Ethnic",
+          "score": 0.2586
+        },
+        {
+          "garment_id": 2244,
+          "name": "ADIDAS Women's Black T-shirt",
+          "category": "tops",
+          "article_type": "Tshirts",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2582
+        },
+        {
+          "garment_id": 22392,
+          "name": "ADIDAS Women Whalf Striper White Top",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2554
+        },
+        {
+          "garment_id": 21174,
+          "name": "s.Oliver Women Stripes Beige Top",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2538
+        },
+        {
+          "garment_id": 13270,
+          "name": "Palm Tree Kids Girls Printed White Tops",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2522
+        }
+      ],
+      "bottoms": [
+        {
+          "garment_id": 23045,
+          "name": "Arrow Woman Black Printed Jeggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2703
+        },
+        {
+          "garment_id": 12163,
+          "name": "Aurelia Women Solid Purple Leggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Purple",
+          "usage": "Ethnic",
+          "score": 0.2692
+        },
+        {
+          "garment_id": 12154,
+          "name": "Aurelia Women Solid Black Leggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Black",
+          "usage": "Ethnic",
+          "score": 0.2681
+        },
+        {
+          "garment_id": 12155,
+          "name": "Aurelia Women Solid Beige Leggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Beige",
+          "usage": "Ethnic",
+          "score": 0.2672
+        },
+        {
+          "garment_id": 12759,
+          "name": "Spykar Women Washed Blue Jeans",
+          "category": "bottoms",
+          "article_type": "Jeans",
+          "color": "Blue",
+          "usage": "Casual",
+          "score": 0.2672
+        }
+      ],
+      "footwear": [
+        {
+          "garment_id": 50784,
+          "name": "Clarks Women Cream Coloured Onslow Beat Leather Wedges",
+          "category": "footwear",
+          "article_type": "Heels",
+          "color": "Cream",
+          "usage": "Casual",
+          "score": 0.232
+        },
+        {
+          "garment_id": 2629,
+          "name": "Carlton London Women Four Strapped Black Sandal",
+          "category": "footwear",
+          "article_type": "Flats",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2294
+        },
+        {
+          "garment_id": 19124,
+          "name": "Lotto Women XL Kelly Pink Slippers",
+          "category": "footwear",
+          "article_type": "Flip Flops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2244
+        },
+        {
+          "garment_id": 24633,
+          "name": "ADIDAS Women Polka Pink Flip Flops",
+          "category": "footwear",
+          "article_type": "Flip Flops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2237
+        },
+        {
+          "garment_id": 15526,
+          "name": "Rockport Women Jeanie Oneband Brown Flats",
+          "category": "footwear",
+          "article_type": "Heels",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.217
+        }
+      ],
+      "outerwear": [
+        {
+          "garment_id": 20233,
+          "name": "Wrangler Women Felt Grey Sweater",
+          "category": "outerwear",
+          "article_type": "Sweaters",
+          "color": "Red",
+          "usage": "Casual",
+          "score": 0.2649
+        },
+        {
+          "garment_id": 19342,
+          "name": "United Colors of Benetton Women Solid Black Jacket",
+          "category": "outerwear",
+          "article_type": "Jackets",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2628
+        },
+        {
+          "garment_id": 15371,
+          "name": "Urban Yoga Women Solid Purple Sweatshirts",
+          "category": "outerwear",
+          "article_type": "Sweatshirts",
+          "color": "Purple",
+          "usage": "Casual",
+          "score": 0.2587
+        },
+        {
+          "garment_id": 1609,
+          "name": "Reebok Women Boat-Neck Wildberry Sweatshirt",
+          "category": "outerwear",
+          "article_type": "Sweatshirts",
+          "color": "Pink",
+          "usage": "Sports",
+          "score": 0.2567
+        },
+        {
+          "garment_id": 11370,
+          "name": "United Colors Of Benetton Women Light Wintersweat Green Sweatshirts",
+          "category": "outerwear",
+          "article_type": "Sweatshirts",
+          "color": "Green",
+          "usage": "Casual",
+          "score": 0.2548
+        }
+      ],
+      "accessories": [
+        {
+          "garment_id": 58170,
+          "name": "Rocky S Women Red Clutch",
+          "category": "accessories",
+          "article_type": "Clutches",
+          "color": "Red",
+          "usage": "Casual",
+          "score": 0.2338
+        },
+        {
+          "garment_id": 47392,
+          "name": "Baggit Women Beige Bag",
+          "category": "accessories",
+          "article_type": "Handbags",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2182
+        }
+      ]
+    },
+    "Work": {
+      "tops": [
+        {
+          "garment_id": 2244,
+          "name": "ADIDAS Women's Black T-shirt",
+          "category": "tops",
+          "article_type": "Tshirts",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2791
+        },
+        {
+          "garment_id": 33026,
+          "name": "Mother Earth Women Pink Kurta",
+          "category": "tops",
+          "article_type": "Kurtas",
+          "color": "Pink",
+          "usage": "Ethnic",
+          "score": 0.2692
+        },
+        {
+          "garment_id": 27283,
+          "name": "Mother Earth Women Magenta Kurta",
+          "category": "tops",
+          "article_type": "Kurtas",
+          "color": "Magenta",
+          "usage": "Ethnic",
+          "score": 0.2648
+        },
+        {
+          "garment_id": 21174,
+          "name": "s.Oliver Women Stripes Beige Top",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2616
+        },
+        {
+          "garment_id": 23240,
+          "name": "Aneri Women Ashna Blue Kurta",
+          "category": "tops",
+          "article_type": "Kurtas",
+          "color": "Blue",
+          "usage": "Ethnic",
+          "score": 0.2613
+        }
+      ],
+      "bottoms": [
+        {
+          "garment_id": 23045,
+          "name": "Arrow Woman Black Printed Jeggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2858
+        },
+        {
+          "garment_id": 12154,
+          "name": "Aurelia Women Solid Black Leggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Black",
+          "usage": "Ethnic",
+          "score": 0.2834
+        },
+        {
+          "garment_id": 51605,
+          "name": "Kraus Jeans Women Black Trousers",
+          "category": "bottoms",
+          "article_type": "Trousers",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.282
+        },
+        {
+          "garment_id": 7707,
+          "name": "Jealous 21 Women's Abbie Black Jegging",
+          "category": "bottoms",
+          "article_type": "Jeans",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2817
+        },
+        {
+          "garment_id": 12155,
+          "name": "Aurelia Women Solid Beige Leggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Beige",
+          "usage": "Ethnic",
+          "score": 0.281
+        }
+      ],
+      "footwear": [
+        {
+          "garment_id": 50784,
+          "name": "Clarks Women Cream Coloured Onslow Beat Leather Wedges",
+          "category": "footwear",
+          "article_type": "Heels",
+          "color": "Cream",
+          "usage": "Casual",
+          "score": 0.2458
+        },
+        {
+          "garment_id": 19124,
+          "name": "Lotto Women XL Kelly Pink Slippers",
+          "category": "footwear",
+          "article_type": "Flip Flops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2444
+        },
+        {
+          "garment_id": 2629,
+          "name": "Carlton London Women Four Strapped Black Sandal",
+          "category": "footwear",
+          "article_type": "Flats",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2392
+        },
+        {
+          "garment_id": 24633,
+          "name": "ADIDAS Women Polka Pink Flip Flops",
+          "category": "footwear",
+          "article_type": "Flip Flops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2364
+        },
+        {
+          "garment_id": 15526,
+          "name": "Rockport Women Jeanie Oneband Brown Flats",
+          "category": "footwear",
+          "article_type": "Heels",
+          "color": "Brown",
+          "usage": "Casual",
+          "score": 0.2288
+        }
+      ],
+      "outerwear": [
+        {
+          "garment_id": 19342,
+          "name": "United Colors of Benetton Women Solid Black Jacket",
+          "category": "outerwear",
+          "article_type": "Jackets",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2785
+        },
+        {
+          "garment_id": 15370,
+          "name": "Urban Yoga Women Solid Pink Sweatshirts",
+          "category": "outerwear",
+          "article_type": "Sweatshirts",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2618
+        },
+        {
+          "garment_id": 14091,
+          "name": "Flying Machine Women Solid Peach Sweaters",
+          "category": "outerwear",
+          "article_type": "Sweaters",
+          "color": "Peach",
+          "usage": "Casual",
+          "score": 0.2607
+        },
+        {
+          "garment_id": 15371,
+          "name": "Urban Yoga Women Solid Purple Sweatshirts",
+          "category": "outerwear",
+          "article_type": "Sweatshirts",
+          "color": "Purple",
+          "usage": "Casual",
+          "score": 0.258
+        },
+        {
+          "garment_id": 8785,
+          "name": "Lotto Women Cathy Pink Jacket",
+          "category": "outerwear",
+          "article_type": "Jackets",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2579
+        }
+      ],
+      "accessories": [
+        {
+          "garment_id": 58170,
+          "name": "Rocky S Women Red Clutch",
+          "category": "accessories",
+          "article_type": "Clutches",
+          "color": "Red",
+          "usage": "Casual",
+          "score": 0.2406
+        },
+        {
+          "garment_id": 47392,
+          "name": "Baggit Women Beige Bag",
+          "category": "accessories",
+          "article_type": "Handbags",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2232
+        }
+      ]
+    },
+    "Casual": {
+      "tops": [
+        {
+          "garment_id": 42248,
+          "name": "Sepia Women Pink Top",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2837
+        },
+        {
+          "garment_id": 31118,
+          "name": "Gini and Jony Girls Red Top",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "Red",
+          "usage": "Casual",
+          "score": 0.2813
+        },
+        {
+          "garment_id": 43538,
+          "name": "French Connection Women Blue Top",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "Blue",
+          "usage": "Casual",
+          "score": 0.2795
+        },
+        {
+          "garment_id": 34009,
+          "name": "Gini and Jony Girls Black Top",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2792
+        },
+        {
+          "garment_id": 58513,
+          "name": "Tonga Women Maroon Top",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "Off White",
+          "usage": "Casual",
+          "score": 0.2791
+        }
+      ],
+      "bottoms": [
+        {
+          "garment_id": 27029,
+          "name": "Jealous 21 Women Blue Capris",
+          "category": "bottoms",
+          "article_type": "Capris",
+          "color": "Blue",
+          "usage": "Casual",
+          "score": 0.2849
+        },
+        {
+          "garment_id": 27020,
+          "name": "Jealous 21 Women Navy Blue Jeans",
+          "category": "bottoms",
+          "article_type": "Jeans",
+          "color": "Navy Blue",
+          "usage": "Casual",
+          "score": 0.2816
+        },
+        {
+          "garment_id": 26994,
+          "name": "Jealous 21 Women Black Jeans",
+          "category": "bottoms",
+          "article_type": "Jeans",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2811
+        },
+        {
+          "garment_id": 51605,
+          "name": "Kraus Jeans Women Black Trousers",
+          "category": "bottoms",
+          "article_type": "Trousers",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2802
+        },
+        {
+          "garment_id": 12759,
+          "name": "Spykar Women Washed Blue Jeans",
+          "category": "bottoms",
+          "article_type": "Jeans",
+          "color": "Blue",
+          "usage": "Casual",
+          "score": 0.2786
+        }
+      ],
+      "footwear": [
+        {
+          "garment_id": 2618,
+          "name": "Carlton London Women Silver Wedge Sandal",
+          "category": "footwear",
+          "article_type": "Flats",
+          "color": "Silver",
+          "usage": "Casual",
+          "score": 0.2446
+        },
+        {
+          "garment_id": 34455,
+          "name": "Rocia Women Black Shoes",
+          "category": "footwear",
+          "article_type": "Heels",
+          "color": "Black",
+          "usage": "Formal",
+          "score": 0.2395
+        }
+      ],
+      "outerwear": [
+        {
+          "garment_id": 44376,
+          "name": "ONLY Women Blue Waistcoat",
+          "category": "outerwear",
+          "article_type": "Waistcoat",
+          "color": "Blue",
+          "usage": "Casual",
+          "score": 0.2777
+        },
+        {
+          "garment_id": 14091,
+          "name": "Flying Machine Women Solid Peach Sweaters",
+          "category": "outerwear",
+          "article_type": "Sweaters",
+          "color": "Peach",
+          "usage": "Casual",
+          "score": 0.2734
+        },
+        {
+          "garment_id": 19342,
+          "name": "United Colors of Benetton Women Solid Black Jacket",
+          "category": "outerwear",
+          "article_type": "Jackets",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2718
+        },
+        {
+          "garment_id": 51455,
+          "name": "Tonga Women Pink Printed Shrug",
+          "category": "outerwear",
+          "article_type": "Shrug",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2709
+        },
+        {
+          "garment_id": 20091,
+          "name": "United Colors of Benetton Women Grey Sweater",
+          "category": "outerwear",
+          "article_type": "Sweaters",
+          "color": "Grey",
+          "usage": "Casual",
+          "score": 0.2703
+        }
+      ],
+      "accessories": [
+        {
+          "garment_id": 25940,
+          "name": "Femella Women Yellow & Blue Scarf",
+          "category": "accessories",
+          "article_type": "Scarves",
+          "color": "Yellow",
+          "usage": "Casual",
+          "score": 0.2556
+        },
+        {
+          "garment_id": 25144,
+          "name": "Lino Perros Women Leatherite Orange Handbag",
+          "category": "accessories",
+          "article_type": "Handbags",
+          "color": "Orange",
+          "usage": "Casual",
+          "score": 0.2545
+        },
+        {
+          "garment_id": 35913,
+          "name": "Peperone Women Black & White Handbag",
+          "category": "accessories",
+          "article_type": "Handbags",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2505
+        },
+        {
+          "garment_id": 31924,
+          "name": "Fabindia Women Black Silk Handbag",
+          "category": "accessories",
+          "article_type": "Handbags",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2503
+        },
+        {
+          "garment_id": 37640,
+          "name": "Wills Lifestyle Women Red Clutch",
+          "category": "accessories",
+          "article_type": "Clutches",
+          "color": "Red",
+          "usage": "Casual",
+          "score": 0.2466
+        }
+      ]
+    },
+    "Evening": {
+      "tops": [
+        {
+          "garment_id": 13270,
+          "name": "Palm Tree Kids Girls Printed White Tops",
+          "category": "tops",
+          "article_type": "Tops",
+          "color": "White",
+          "usage": "Casual",
+          "score": 0.2591
+        },
+        {
+          "garment_id": 2244,
+          "name": "ADIDAS Women's Black T-shirt",
+          "category": "tops",
+          "article_type": "Tshirts",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2553
+        },
+        {
+          "garment_id": 33026,
+          "name": "Mother Earth Women Pink Kurta",
+          "category": "tops",
+          "article_type": "Kurtas",
+          "color": "Pink",
+          "usage": "Ethnic",
+          "score": 0.2467
+        },
+        {
+          "garment_id": 27283,
+          "name": "Mother Earth Women Magenta Kurta",
+          "category": "tops",
+          "article_type": "Kurtas",
+          "color": "Magenta",
+          "usage": "Ethnic",
+          "score": 0.2455
+        },
+        {
+          "garment_id": 27277,
+          "name": "Mother Earth Women Blue Kurta",
+          "category": "tops",
+          "article_type": "Kurtas",
+          "color": "Green",
+          "usage": "Ethnic",
+          "score": 0.2446
+        }
+      ],
+      "bottoms": [
+        {
+          "garment_id": 51605,
+          "name": "Kraus Jeans Women Black Trousers",
+          "category": "bottoms",
+          "article_type": "Trousers",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2672
+        },
+        {
+          "garment_id": 12155,
+          "name": "Aurelia Women Solid Beige Leggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Beige",
+          "usage": "Ethnic",
+          "score": 0.259
+        },
+        {
+          "garment_id": 7707,
+          "name": "Jealous 21 Women's Abbie Black Jegging",
+          "category": "bottoms",
+          "article_type": "Jeans",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2576
+        },
+        {
+          "garment_id": 39122,
+          "name": "Aneri Women Blue Leggings",
+          "category": "bottoms",
+          "article_type": "Leggings",
+          "color": "Blue",
+          "usage": "Casual",
+          "score": 0.2553
+        },
+        {
+          "garment_id": 20037,
+          "name": "United Colors Of Benetton Women Black Tights",
+          "category": "bottoms",
+          "article_type": "Stockings",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2552
+        }
+      ],
+      "footwear": [
+        {
+          "garment_id": 19124,
+          "name": "Lotto Women XL Kelly Pink Slippers",
+          "category": "footwear",
+          "article_type": "Flip Flops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.235
+        },
+        {
+          "garment_id": 50784,
+          "name": "Clarks Women Cream Coloured Onslow Beat Leather Wedges",
+          "category": "footwear",
+          "article_type": "Heels",
+          "color": "Cream",
+          "usage": "Casual",
+          "score": 0.2334
+        },
+        {
+          "garment_id": 2629,
+          "name": "Carlton London Women Four Strapped Black Sandal",
+          "category": "footwear",
+          "article_type": "Flats",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2324
+        },
+        {
+          "garment_id": 24633,
+          "name": "ADIDAS Women Polka Pink Flip Flops",
+          "category": "footwear",
+          "article_type": "Flip Flops",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.229
+        },
+        {
+          "garment_id": 2627,
+          "name": "Carlton London Women Wedge Silver Sandal",
+          "category": "footwear",
+          "article_type": "Flats",
+          "color": "Silver",
+          "usage": "Casual",
+          "score": 0.2191
+        }
+      ],
+      "outerwear": [
+        {
+          "garment_id": 14091,
+          "name": "Flying Machine Women Solid Peach Sweaters",
+          "category": "outerwear",
+          "article_type": "Sweaters",
+          "color": "Peach",
+          "usage": "Casual",
+          "score": 0.2447
+        },
+        {
+          "garment_id": 15371,
+          "name": "Urban Yoga Women Solid Purple Sweatshirts",
+          "category": "outerwear",
+          "article_type": "Sweatshirts",
+          "color": "Purple",
+          "usage": "Casual",
+          "score": 0.2413
+        },
+        {
+          "garment_id": 19342,
+          "name": "United Colors of Benetton Women Solid Black Jacket",
+          "category": "outerwear",
+          "article_type": "Jackets",
+          "color": "Black",
+          "usage": "Casual",
+          "score": 0.2358
+        },
+        {
+          "garment_id": 1609,
+          "name": "Reebok Women Boat-Neck Wildberry Sweatshirt",
+          "category": "outerwear",
+          "article_type": "Sweatshirts",
+          "color": "Pink",
+          "usage": "Sports",
+          "score": 0.2351
+        },
+        {
+          "garment_id": 15370,
+          "name": "Urban Yoga Women Solid Pink Sweatshirts",
+          "category": "outerwear",
+          "article_type": "Sweatshirts",
+          "color": "Pink",
+          "usage": "Casual",
+          "score": 0.2328
+        }
+      ],
+      "accessories": [
+        {
+          "garment_id": 58170,
+          "name": "Rocky S Women Red Clutch",
+          "category": "accessories",
+          "article_type": "Clutches",
+          "color": "Red",
+          "usage": "Casual",
+          "score": 0.2364
+        },
+        {
+          "garment_id": 47392,
+          "name": "Baggit Women Beige Bag",
+          "category": "accessories",
+          "article_type": "Handbags",
+          "color": "Beige",
+          "usage": "Casual",
+          "score": 0.2148
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "University": {
+      "pilot": {
+        "categories": {
+          "tops": 5,
+          "bottoms": 5,
+          "footwear": 2,
+          "outerwear": 5,
+          "accessories": 5
+        },
+        "total_candidates": 22
+      },
+      "baseline": {
+        "categories": {
+          "tops": 5,
+          "bottoms": 5,
+          "footwear": 5,
+          "outerwear": 5,
+          "accessories": 2
+        },
+        "total_candidates": 22
+      }
+    },
+    "Work": {
+      "pilot": {
+        "categories": {
+          "tops": 5,
+          "bottoms": 5,
+          "footwear": 2,
+          "outerwear": 5,
+          "accessories": 5
+        },
+        "total_candidates": 22
+      },
+      "baseline": {
+        "categories": {
+          "tops": 5,
+          "bottoms": 5,
+          "footwear": 5,
+          "outerwear": 5,
+          "accessories": 2
+        },
+        "total_candidates": 22
+      }
+    },
+    "Casual": {
+      "pilot": {
+        "categories": {
+          "tops": 5,
+          "bottoms": 5,
+          "footwear": 2,
+          "outerwear": 5,
+          "accessories": 5
+        },
+        "total_candidates": 22
+      },
+      "baseline": {
+        "categories": {
+          "tops": 5,
+          "bottoms": 5,
+          "footwear": 2,
+          "outerwear": 5,
+          "accessories": 5
+        },
+        "total_candidates": 22
+      }
+    },
+    "Evening": {
+      "pilot": {
+        "categories": {
+          "tops": 5,
+          "bottoms": 5,
+          "footwear": 2,
+          "outerwear": 5,
+          "accessories": 5
+        },
+        "total_candidates": 22
+      },
+      "baseline": {
+        "categories": {
+          "tops": 5,
+          "bottoms": 5,
+          "footwear": 5,
+          "outerwear": 5,
+          "accessories": 2
+        },
+        "total_candidates": 22
+      }
+    }
+  }
+}

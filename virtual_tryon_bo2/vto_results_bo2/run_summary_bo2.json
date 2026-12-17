@@ -1,0 +1,20 @@
+{
+  "run_timestamp": "2026-10-22T04:07:20.080775",
+  "gpu_name": "Tesla T4",
+  "vram_total_gb": 14.6,
+  "catvton_repo": "https://github.com/Zheng-Chong/CatVTON",
+  "model_ckpt": "zhengchong/CatVTON mix-48k-1024 (mix)",
+  "resolution": "1024x768",
+  "num_steps": 50,
+  "guidance_scale": 2.5,
+  "seed": 42,
+  "mask_method": "Cloth-Agnostic Upper-Body Mask (Anatomical SCHP/DensePose, 8.5% coverage; background/face/jeans protected)",
+  "primary_result": {
+    "pair_id": "pair_01",
+    "garment_id": 2288,
+    "garment_name": "Nike Women Black T-shirt",
+    "inference_time_s": 107.35,
+    "peak_vram_mb": 4245.8,
+    "output_file": "pair_01_garment2288_result_bo2.png"
+  }
+}

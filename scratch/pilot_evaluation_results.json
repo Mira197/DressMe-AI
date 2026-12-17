@@ -1,0 +1,526 @@
+{
+  "model_comparison": {
+    "u2net": {
+      "model_name": "U2-Net (rembg)",
+      "size_mb": 176,
+      "avg_time_sec": 0.678,
+      "hardware": "CPU (ONNX Runtime)",
+      "license": "Apache-2.0"
+    },
+    "isnet": {
+      "model_name": "IS-Net / isnet-general-use (rembg)",
+      "size_mb": 179,
+      "avg_time_sec": 1.777,
+      "hardware": "CPU (ONNX Runtime)",
+      "license": "MIT"
+    },
+    "realesrgan_x4": {
+      "model_name": "Real-ESRGAN x4 (ai-forever)",
+      "size_mb": 67,
+      "avg_time_sec": 1.025,
+      "hardware": "CPU (PyTorch)",
+      "license": "BSD-3-Clause"
+    },
+    "combined_pipeline": {
+      "model_name": "Real-ESRGAN x4 + IS-Net High-Res Mask",
+      "avg_time_sec": 2.603,
+      "hardware": "CPU"
+    }
+  },
+  "garment_evaluations": [
+    {
+      "garment_id": 2288,
+      "name": "Nike Women Black T-shirt",
+      "archetype": "top_packshot",
+      "color": "Black",
+      "category": "tops",
+      "has_human_model": false,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.585,
+        "isnet": 3.159,
+        "realesrgan_x4": 1.544,
+        "combined_pipeline": 4.539
+      },
+      "transparency_metrics": {
+        "opaque_pct": 37.7,
+        "transparent_pct": 56.8,
+        "semi_trans_pct": 5.5
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/2288.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/2288.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/2288.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/2288.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/2288.png"
+      }
+    },
+    {
+      "garment_id": 2049,
+      "name": "ADIDAS Men's Slim Fit White T-shirt",
+      "archetype": "white_on_white",
+      "color": "White",
+      "category": "tops",
+      "has_human_model": false,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 1.63,
+        "isnet": 3.362,
+        "realesrgan_x4": 1.233,
+        "combined_pipeline": 2.932
+      },
+      "transparency_metrics": {
+        "opaque_pct": 32.3,
+        "transparent_pct": 47.7,
+        "semi_trans_pct": 20.0
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "WARNING: White fabric eroded (center opacity 219.6/255).",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/2049.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/2049.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/2049.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/2049.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/2049.png"
+      }
+    },
+    {
+      "garment_id": 39727,
+      "name": "Arrow Woman Blue Shirt",
+      "archetype": "top_packshot",
+      "color": "Blue",
+      "category": "tops",
+      "has_human_model": false,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 1.276,
+        "isnet": 1.351,
+        "realesrgan_x4": 0.955,
+        "combined_pipeline": 2.344
+      },
+      "transparency_metrics": {
+        "opaque_pct": 39.1,
+        "transparent_pct": 54.3,
+        "semi_trans_pct": 6.6
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/39727.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/39727.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/39727.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/39727.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/39727.png"
+      }
+    },
+    {
+      "garment_id": 21173,
+      "name": "s.Oliver Women Grey Shirt",
+      "archetype": "top_model",
+      "color": "Grey",
+      "category": "tops",
+      "has_human_model": true,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.494,
+        "isnet": 1.381,
+        "realesrgan_x4": 0.948,
+        "combined_pipeline": 2.356
+      },
+      "transparency_metrics": {
+        "opaque_pct": 29.2,
+        "transparent_pct": 64.5,
+        "semi_trans_pct": 6.3
+      },
+      "evaluations": {
+        "model_isolation": "FAILED: Salient object detector isolated the entire person (face, arms, hair), not just the garment. Unsuitable for product-only flat-lay.",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/21173.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/21173.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/21173.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/21173.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/21173.png"
+      }
+    },
+    {
+      "garment_id": 20232,
+      "name": "Wrangler Women Felt Blue Sweater",
+      "archetype": "top_model",
+      "color": "Blue",
+      "category": "outerwear",
+      "has_human_model": true,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.631,
+        "isnet": 1.366,
+        "realesrgan_x4": 0.942,
+        "combined_pipeline": 2.364
+      },
+      "transparency_metrics": {
+        "opaque_pct": 22.4,
+        "transparent_pct": 56.2,
+        "semi_trans_pct": 21.3
+      },
+      "evaluations": {
+        "model_isolation": "FAILED: Salient object detector isolated the entire person (face, arms, hair), not just the garment. Unsuitable for product-only flat-lay.",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/20232.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/20232.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/20232.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/20232.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/20232.png"
+      }
+    },
+    {
+      "garment_id": 19342,
+      "name": "United Colors of Benetton Women Solid Black Jacket",
+      "archetype": "outerwear_model",
+      "color": "Black",
+      "category": "outerwear",
+      "has_human_model": true,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.544,
+        "isnet": 1.438,
+        "realesrgan_x4": 0.932,
+        "combined_pipeline": 2.374
+      },
+      "transparency_metrics": {
+        "opaque_pct": 38.1,
+        "transparent_pct": 56.8,
+        "semi_trans_pct": 5.1
+      },
+      "evaluations": {
+        "model_isolation": "FAILED: Salient object detector isolated the entire person (face, arms, hair), not just the garment. Unsuitable for product-only flat-lay.",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/19342.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/19342.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/19342.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/19342.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/19342.png"
+      }
+    },
+    {
+      "garment_id": 7193,
+      "name": "Jealous 21 Women Black Jegging",
+      "archetype": "bottoms_jegging",
+      "color": "Black",
+      "category": "bottoms",
+      "has_human_model": false,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.545,
+        "isnet": 1.467,
+        "realesrgan_x4": 1.103,
+        "combined_pipeline": 2.473
+      },
+      "transparency_metrics": {
+        "opaque_pct": 20.1,
+        "transparent_pct": 69.8,
+        "semi_trans_pct": 10.1
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/7193.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/7193.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/7193.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/7193.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/7193.png"
+      }
+    },
+    {
+      "garment_id": 44581,
+      "name": "Lee Rinse Navy Blue Slim Fit Jeans",
+      "archetype": "bottoms_jeans",
+      "color": "Navy Blue",
+      "category": "bottoms",
+      "has_human_model": false,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.514,
+        "isnet": 1.466,
+        "realesrgan_x4": 0.937,
+        "combined_pipeline": 2.331
+      },
+      "transparency_metrics": {
+        "opaque_pct": 18.9,
+        "transparent_pct": 74.7,
+        "semi_trans_pct": 6.4
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/44581.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/44581.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/44581.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/44581.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/44581.png"
+      }
+    },
+    {
+      "garment_id": 57139,
+      "name": "Elle Women Black Etra Slim Fit Trousers",
+      "archetype": "bottoms_trouser",
+      "color": "Black",
+      "category": "bottoms",
+      "has_human_model": false,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.492,
+        "isnet": 1.329,
+        "realesrgan_x4": 0.999,
+        "combined_pipeline": 2.444
+      },
+      "transparency_metrics": {
+        "opaque_pct": 19.8,
+        "transparent_pct": 71.6,
+        "semi_trans_pct": 8.6
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/57139.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/57139.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/57139.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/57139.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/57139.png"
+      }
+    },
+    {
+      "garment_id": 2629,
+      "name": "Carlton London Women Four Strapped Black Sandal",
+      "archetype": "footwear_grey_bg",
+      "color": "Black",
+      "category": "footwear",
+      "has_human_model": false,
+      "bg_type": "grey_vignette",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.522,
+        "isnet": 1.387,
+        "realesrgan_x4": 0.903,
+        "combined_pipeline": 2.297
+      },
+      "transparency_metrics": {
+        "opaque_pct": 9.8,
+        "transparent_pct": 70.1,
+        "semi_trans_pct": 20.1
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "n/a",
+        "background_removal": "EXCELLENT: Grey studio vignette box completely removed. Clean strappy sandal isolated."
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/2629.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/2629.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/2629.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/2629.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/2629.png"
+      }
+    },
+    {
+      "garment_id": 50784,
+      "name": "Clarks Women Cream Coloured Onslow Beat Leather Wedges",
+      "archetype": "footwear_cream",
+      "color": "Cream",
+      "category": "footwear",
+      "has_human_model": false,
+      "bg_type": "off_white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.566,
+        "isnet": 1.416,
+        "realesrgan_x4": 0.92,
+        "combined_pipeline": 2.301
+      },
+      "transparency_metrics": {
+        "opaque_pct": 8.9,
+        "transparent_pct": 76.0,
+        "semi_trans_pct": 15.1
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/50784.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/50784.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/50784.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/50784.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/50784.png"
+      }
+    },
+    {
+      "garment_id": 3391,
+      "name": "Murcia Women White With Stitch Bag",
+      "archetype": "accessory_bag",
+      "color": "White",
+      "category": "accessories",
+      "has_human_model": false,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.516,
+        "isnet": 2.627,
+        "realesrgan_x4": 0.931,
+        "combined_pipeline": 2.703
+      },
+      "transparency_metrics": {
+        "opaque_pct": 0.3,
+        "transparent_pct": 79.8,
+        "semi_trans_pct": 19.9
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "WARNING: White fabric eroded (center opacity 70.7/255).",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/3391.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/3391.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/3391.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/3391.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/3391.png"
+      }
+    },
+    {
+      "garment_id": 14869,
+      "name": "United Colors of Benetton Men Solid Black Wallets",
+      "archetype": "accessory_belt",
+      "color": "Black",
+      "category": "accessories",
+      "has_human_model": false,
+      "bg_type": "white",
+      "resolutions": {
+        "original": "60x80",
+        "bg_removed": "60x80",
+        "upscaled": "240x320",
+        "combined": "240x320"
+      },
+      "timings_sec": {
+        "u2net": 0.497,
+        "isnet": 1.35,
+        "realesrgan_x4": 0.983,
+        "combined_pipeline": 2.375
+      },
+      "transparency_metrics": {
+        "opaque_pct": 20.1,
+        "transparent_pct": 76.5,
+        "semi_trans_pct": 3.4
+      },
+      "evaluations": {
+        "model_isolation": "n/a",
+        "white_preservation": "n/a",
+        "background_removal": "Clean transparent background"
+      },
+      "paths": {
+        "original": "scratch/pilot_images/original/14869.jpg",
+        "u2net": "scratch/pilot_images/bg_removed_u2net/14869.png",
+        "isnet": "scratch/pilot_images/bg_removed_isnet/14869.png",
+        "upscaled": "scratch/pilot_images/upscaled_realesrgan/14869.png",
+        "combined": "scratch/pilot_images/bg_removed_and_upscaled/14869.png"
+      }
+    }
+  ]
+}

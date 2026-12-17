@@ -6,15 +6,25 @@ import {
   WandSparkles, X,
 } from "lucide-react"
 import { initialWardrobe, looks, palette, photos, sampleProducts, stylistLooks, type Garment, type Look } from "./data"
+import { useStylist_bo2 } from "./useStylist_bo2"
+import { OutfitCard_bo2 } from "./OutfitCard_bo2"
+import { StylistChat_bo2 } from "./StylistChat_bo2"
+import { StyleDna_bo2 } from "./StyleDna_bo2"
+import { TryOnModal_bo2, type TryOnItemBO2 } from "./TryOnModal_bo2"
+import { SavedLooksPage_bo2 } from "./SavedLooksPage_bo2"
+import { getFavorites_bo2, saveFavorite_bo2, deleteFavorite_bo2 } from "./favorites_api_bo2"
+import type { FavoriteOutfitBO2 } from "./favorites_types_bo2"
+import type { OutfitItemBO2 } from "./stylist_types_bo2"
 
-type Route = "wardrobe" | "stylist" | "colors" | "shopping" | "discover" | "planner"
+type Route = "wardrobe" | "stylist" | "colors" | "saved" | "shopping" | "discover" | "planner"
 type EventItem = { id: string; date: string; day: string; occasion: string; outfit: string; temp: number }
-type TryOnItem = { name: string; image: string; details?: string }
+type TryOnItem = TryOnItemBO2
 
 const nav = [
   { id: "wardrobe", label: "My Wardrobe", icon: Shirt },
   { id: "stylist", label: "AI Stylist", icon: Sparkles },
   { id: "colors", label: "My Colors", icon: Palette },
+  { id: "saved", label: "My Saved Looks", icon: Heart },
   { id: "shopping", label: "Smart Shopping", icon: ShoppingBag },
   { id: "discover", label: "Discover Looks", icon: Compass },
   { id: "planner", label: "Style Planner", icon: CalendarDays },
@@ -93,7 +103,7 @@ function Shell({ route, navigate, children, openTryOn }: { route: Route; navigat
         <IconButton label="Open navigation" onClick={() => setDrawer(true)}><Menu /></IconButton>
         <Field icon={<Search />} placeholder="Search outfits, items or occasions..." aria-label="Global search" onKeyDown={(e) => { if (e.key === "Enter") navigate("discover") }} />
         <div className="top-actions"><IconButton label="Notifications" active={topMenu === "notifications"} onClick={() => setTopMenu(topMenu === "notifications" ? null : "notifications")}><Bell /></IconButton><button type="button" className="mini-avatar" aria-label="Open profile" onClick={() => setTopMenu(topMenu === "profile" ? null : "profile")}>N</button></div>
-        {topMenu && <div className="top-popover">{topMenu === "notifications" ? <><span className="eyebrow">Updates</span><strong>Your Paris packing list is ready.</strong><p>3 of 8 pieces selected.</p><Button variant="soft" onClick={() => { navigate("planner"); setTopMenu(null) }}>Open planner</Button></> : <><span className="eyebrow">Your profile</span><strong>Nour</strong><p>Soft Autumn · Casual chic</p><Button variant="soft" onClick={() => { navigate("colors"); setTopMenu(null) }}>View preferences</Button></>}</div>}
+        {topMenu && <div className="top-popover">{topMenu === "notifications" ? <><span className="eyebrow">Updates</span><strong>Your Paris packing list is ready.</strong><p>3 of 8 pieces selected.</p><Button variant="soft" onClick={() => { navigate("planner"); setTopMenu(null) }}>Open planner</Button></> : <><span className="eyebrow">Your profile</span><strong>Nour</strong><p>Soft Autumn Â· Casual chic</p><Button variant="soft" onClick={() => { navigate("colors"); setTopMenu(null) }}>View preferences</Button></>}</div>}
       </header>
       <main>{children}</main>
     </div>
@@ -104,7 +114,7 @@ function GarmentCard({ item, favorite, onFavorite, onOpen, onTry }: { item: Garm
   return <article className="garment-card">
     <button type="button" className="garment-image" onClick={onOpen}><img src={item.image} alt={item.name} /></button>
     <IconButton label={favorite ? `Remove ${item.name} from favorites` : `Favorite ${item.name}`} active={favorite} onClick={onFavorite}><Heart fill={favorite ? "currentColor" : "none"} /></IconButton>
-    <button type="button" className="card-copy" onClick={onOpen}><strong>{item.name}</strong><span>{item.category} · {item.color}</span></button>
+    <button type="button" className="card-copy" onClick={onOpen}><strong>{item.name}</strong><span>{item.category} Â· {item.color}</span></button>
     <Button variant="soft" onClick={onTry}><Shirt /> Try It On</Button>
   </article>
 }
@@ -144,7 +154,7 @@ function WardrobePage({ wardrobe, setWardrobe, favorites, setFavorites, saved, n
         {tab === "Outfits" ? <div className="saved-grid">{saved.length ? saved.map((look) => <button type="button" key={look.id} className="saved-look" onClick={() => tryOn({ name: look.name, image: look.image })}><img src={look.image} alt="" /><span>{look.name}</span></button>) : <Empty title="No saved outfits yet" copy="Save a look from your stylist or Discover." action={<Button onClick={() => navigate("stylist")}>Meet your stylist</Button>} />}</div> : <>
           <div className="filter-row"><Field icon={<Search />} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by garment name" aria-label="Search wardrobe" /><select value={color} onChange={(e) => setColor(e.target.value)} aria-label="Filter by color"><option>All</option>{[...new Set(wardrobe.map((x) => x.color))].map((x) => <option key={x}>{x}</option>)}</select><select value={season} onChange={(e) => setSeason(e.target.value)} aria-label="Filter by season"><option>All</option><option>All season</option><option>Summer</option><option>Winter</option></select></div>
           <div className="chips">{categories.map((x) => <button type="button" key={x} onClick={() => setCategory(x)} className={category === x ? "active" : ""}>{x}</button>)}</div>
-          {filtered.length ? <div className="garment-grid">{filtered.map((item) => <GarmentCard key={item.id} item={item} favorite={favorites.includes(item.id)} onFavorite={() => setFavorites(favorites.includes(item.id) ? favorites.filter((x) => x !== item.id) : [...favorites, item.id])} onOpen={() => setDetail(item)} onTry={() => tryOn({ name: item.name, image: item.image, details: `${item.color} · ${item.category}` })} />)}</div> : <Empty title="Nothing here yet" copy="Try another filter or add something new." action={<Button onClick={() => { setQuery(""); setCategory("All"); setColor("All"); setSeason("All") }}>Clear filters</Button>} />}</>}
+          {filtered.length ? <div className="garment-grid">{filtered.map((item) => <GarmentCard key={item.id} item={item} favorite={favorites.includes(item.id)} onFavorite={() => setFavorites(favorites.includes(item.id) ? favorites.filter((x) => x !== item.id) : [...favorites, item.id])} onOpen={() => setDetail(item)} onTry={() => tryOn({ name: item.name, image: item.image, details: `${item.color} Â· ${item.category}` })} />)}</div> : <Empty title="Nothing here yet" copy="Try another filter or add something new." action={<Button onClick={() => { setQuery(""); setCategory("All"); setColor("All"); setSeason("All") }}>Clear filters</Button>} />}</>}
       </section>
       <aside className="insights">
         <div className="panel"><span className="eyebrow">Closet insights</span><h3>{wardrobe.length} pieces, endless possibilities</h3><div className="insight-number">{wardrobe.length}<small>curated pieces</small></div><div className="breakdown">{categories.slice(1).map((x) => <div key={x}><span>{x}</span><b>{wardrobe.filter((i) => i.category === x).length}</b></div>)}</div></div>
@@ -160,46 +170,139 @@ function Empty({ title, copy, action }: { title: string; copy: string; action?: 
   return <div className="empty"><Shirt /><h3>{title}</h3><p>{copy}</p>{action}</div>
 }
 
-function StylistPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSaved: (x: Look[]) => void; tryOn: (x: TryOnItem) => void; notify: (x: string) => void }) {
-  const [occasion, setOccasion] = useState<keyof typeof stylistLooks>("University")
-  const [messages, setMessages] = useState([{ from: "user", text: "A chic outfit for university, using my clothes." }, { from: "stylist", text: "Try your beige blazer with a white shirt and straight-leg jeans. Comfortable, polished, and already in your wardrobe." }])
-  const [text, setText] = useState("")
-  const [loading, setLoading] = useState(false)
-  const [replacement, setReplacement] = useState(false)
-  const look = stylistLooks[occasion]
-  const send = (prompt = text) => {
-    if (!prompt.trim()) return
-    setMessages((m) => [...m, { from: "user", text: prompt }]); setText(""); setLoading(true)
-    const lower = prompt.toLowerCase()
-    const next: keyof typeof stylistLooks = lower.includes("dinner") ? "Evening" : lower.includes("work") ? "Work" : lower.includes("casual") || lower.includes("favorite") ? "Casual" : "University"
-    setTimeout(() => { setOccasion(next); setMessages((m) => [...m, { from: "stylist", text: `I made a ${next.toLowerCase()} look in your signature neutrals. Every piece works together and most are already in your wardrobe.` }]); setLoading(false) }, 650)
+function StylistPage({
+  saved,
+  setSaved,
+  savedFavorites,
+  onToggleFavorite,
+  tryOn,
+  notify,
+}: {
+  saved: Look[]
+  setSaved: (x: Look[]) => void
+  savedFavorites?: FavoriteOutfitBO2[]
+  onToggleFavorite?: (outfit: OutfitItemBO2) => Promise<void> | void
+  tryOn: (x: TryOnItem) => void
+  notify: (x: string) => void
+}) {
+  const {
+    sessionId,
+    messages,
+    currentOccasion,
+    selectedTab,
+    isStylistPicks,
+    displayedOccasion,
+    outfits,
+    activeOutfit,
+    activeOutfitIndex,
+    profile,
+    loadingChat,
+    loadingOutfits,
+    error,
+    selectTab,
+    selectOccasion,
+    setActiveOutfitIndex,
+    sendMessage,
+    startNewSession,
+    refreshOccasion,
+    saveProfile,
+    savingProfile,
+    profileSaveError,
+  } = useStylist_bo2()
+
+  const handleToggleSave = (look: Look) => {
+    const exists = saved.some((x) => x.id === look.id)
+    if (exists) {
+      setSaved(saved.filter((x) => x.id !== look.id))
+      notify("Outfit removed from saved looks")
+    } else {
+      setSaved([...saved, look])
+      notify("Outfit saved to your collection")
+    }
   }
-  const savedAlready = saved.some((x) => x.id === `stylist-${occasion}`)
-  const save = () => {
-    if (savedAlready) { setSaved(saved.filter((x) => x.id !== `stylist-${occasion}`)); notify("Outfit removed from saved looks") }
-    else { setSaved([...saved, { id: `stylist-${occasion}`, name: look.title, subtitle: `${occasion} outfit`, image: look.image, items: [] }]); notify("Outfit saved") }
-  }
-  return <div className="page">
-    <PageTitle eyebrow="Personal stylist" title="Your style. A little smarter." subtitle="Thoughtful outfits, styled from what you own." />
-    <div className="occasion-row">{(["Casual", "Work", "University", "Evening"] as const).map((x) => <button type="button" className={occasion === x ? "active" : ""} onClick={() => setOccasion(x)} key={x}>{x}</button>)}</div>
-    <div className="stylist-layout">
-      <section className="outfit-board panel">
-        <div className="section-head"><div><span className="eyebrow">Today's edit</span><h2>{look.title}</h2></div><span className="match"><Sparkles /> 94% style match</span></div>
-        <div className="outfit-visual"><img src={look.image} alt={`${occasion} outfit inspiration`} /><div className="outfit-list">{look.items.map((x, i) => <button type="button" onClick={() => i === 0 && setReplacement(true)} key={x}><span>{String(i + 1).padStart(2, "0")}</span>{x}{i === 0 && <small>Replace</small>}</button>)}</div></div>
-        <div className="explain-chips"><span>Your neutral palette</span><span>Great for mild weather</span><span>All items owned</span></div>
-        <div className="two-actions"><Button onClick={() => tryOn({ name: look.title, image: look.image, details: look.items.join(" · ") })}><Shirt /> Try This Look</Button><Button variant="outline" onClick={save}><Heart fill={savedAlready ? "currentColor" : "none"} /> {savedAlready ? "Saved" : "Save Outfit"}</Button></div>
-      </section>
-      <aside className="chat panel">
-        <div className="chat-title"><MessageCircle /><div><h3>Your personal stylist</h3><p>Here to make getting dressed feel easy.</p></div></div>
-        <div className="messages">{messages.map((m, i) => <div className={`message ${m.from}`} key={i}>{m.text}</div>)}{loading && <div className="message stylist loading">Styling your edit<span>...</span></div>}</div>
-        <div className="quick-prompts">{["For university", "A dinner look", "Use my favorites"].map((x) => <button type="button" key={x} onClick={() => send(x)}>{x}</button>)}</div>
-        <form className="chat-input" onSubmit={(e) => { e.preventDefault(); send() }}><input value={text} onChange={(e) => setText(e.target.value)} placeholder="What would you like to wear?" aria-label="Message your stylist" /><IconButton label="Send message" onClick={() => send()}><Send /></IconButton></form>
-      </aside>
+
+  return (
+    <div className="page">
+      <PageTitle
+        eyebrow="Personal AI Stylist"
+        title="Your style. A little smarter."
+        subtitle="Personalized outfits for EVERY occasion, curated from your wardrobe and style profile."
+      />
+
+      {/* Controls Header: Occasion Filter */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "16px" }}>
+        <div className="occasion-row" style={{ margin: 0, display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
+          {(["Casual", "Work", "University", "Evening"] as const).map((occ) => (
+            <button
+              type="button"
+              className={selectedTab === occ ? "active" : ""}
+              onClick={() => selectTab(occ)}
+              key={occ}
+            >
+              {occ}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={selectedTab === "AI Stylist Picks" ? "active" : ""}
+            onClick={() => selectTab("AI Stylist Picks")}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "7px 14px",
+              borderRadius: "20px",
+              fontSize: "0.8rem",
+              fontWeight: 600,
+              cursor: "pointer",
+              transition: "all 0.15s ease",
+              border: selectedTab === "AI Stylist Picks" ? "1px solid var(--burgundy)" : "1px solid var(--border)",
+              background: selectedTab === "AI Stylist Picks" ? "var(--burgundy)" : "#ffffff",
+              color: selectedTab === "AI Stylist Picks" ? "#ffffff" : "var(--burgundy)",
+              boxShadow: selectedTab === "AI Stylist Picks" ? "0 2px 8px rgba(65, 26, 43, 0.18)" : "none",
+            }}
+          >
+            <Sparkles size={13} fill={selectedTab === "AI Stylist Picks" ? "#ffffff" : "none"} />
+            AI Stylist Picks
+          </button>
+        </div>
+      </div>
+
+      {/* Stylist Grid: Featured Outfit Card (left) & Stylist Chat (right) */}
+      <div className="stylist-layout">
+        <OutfitCard_bo2
+          outfits={outfits}
+          activeOutfit={activeOutfit}
+          activeOutfitIndex={activeOutfitIndex}
+          onSelectOutfitIndex={setActiveOutfitIndex}
+          occasion={displayedOccasion}
+          loading={loadingOutfits}
+          saved={saved}
+          savedFavorites={savedFavorites}
+          onToggleSave={handleToggleSave}
+          onToggleFavorite={onToggleFavorite}
+          onTryOn={tryOn}
+          onRefresh={refreshOccasion}
+          isStylistPicks={isStylistPicks}
+          onShare={() => notify("Outfit link copied to clipboard")}
+        />
+
+        <StylistChat_bo2
+          messages={messages}
+          loading={loadingChat}
+          error={error}
+          sessionId={sessionId}
+          onSendMessage={sendMessage}
+          onNewSession={startNewSession}
+        />
+      </div>
+
+      {/* Style DNA & Preferences Section */}
+      <StyleDna_bo2 profile={profile} notify={notify} saveProfile={saveProfile} savingProfile={savingProfile ?? false} profileSaveError={profileSaveError ?? null} />
     </div>
-    <section className="dna"><div className="section-head"><h2>Your Style DNA</h2><button type="button" onClick={() => notify("Style preferences updated")}>Edit preferences</button></div><div className="dna-grid">{[["Minimal", "Clean lines, timeless pieces"], ["Soft neutrals", "Cream, beige and warm taupe"], ["Casual chic", "Polished basics for every day"]].map(([a, b], i) => <button type="button" key={a} onClick={() => notify(`${a} preference selected`)}><img src={[photos.neutral, photos.cozy, photos.discover][i]} alt="" /><span><strong>{a}</strong><small>{b}</small></span></button>)}</div></section>
-    {replacement && <Modal title="Replace the blazer" onClose={() => setReplacement(false)}><p>Choose a piece that keeps the same polished balance.</p><div className="replacement-grid">{[["Cream Knit Cardigan", photos.cozy], ["Camel Trench", photos.trench], ["Black Tailored Blazer", photos.suit]].map(([name, image]) => <button type="button" key={name} onClick={() => { setReplacement(false); notify(`${name} added to the look`) }}><img src={image} alt="" /><span>{name}</span></button>)}</div></Modal>}
-  </div>
+  )
 }
+
 
 function filePreview(event: React.ChangeEvent<HTMLInputElement>, setter: (x: string) => void) {
   const file = event.target.files?.[0]
@@ -231,16 +334,16 @@ function ShoppingPage({ wishlist, setWishlist, tryOn, notify }: { wishlist: stri
   const [upload, setUpload] = useState("")
   const [loading, setLoading] = useState(false)
   const product = sampleProducts[productIndex]
-  const evaluate = () => { setLoading(true); setTimeout(() => { setLoading(false); notify(link ? "Sample evaluation shown — links aren't fetched in this prototype" : "Sample product evaluation ready") }, 650) }
+  const evaluate = () => { setLoading(true); setTimeout(() => { setLoading(false); notify(link ? "Sample evaluation shown â€” links aren't fetched in this prototype" : "Sample product evaluation ready") }, 650) }
   return <div className="page">
     <PageTitle eyebrow="Smart Shopping" title="Buy less. Choose better." subtitle="A considered second opinion before you buy." />
     <div className="shopping-search"><Field icon={<Search />} value={link} onChange={(e) => setLink(e.target.value)} placeholder="Paste a product link" aria-label="Product link" /><label className="icon-upload" title="Upload a product photo"><ImagePlus /><input type="file" accept="image/*" onChange={(e) => filePreview(e, setUpload)} /></label><Button onClick={evaluate}>{loading ? "Checking..." : "Check This Item"} <ChevronRight /></Button></div>
     <div className="sample-switch"><span>Try a demo product</span>{sampleProducts.map((x, i) => <button type="button" className={i === productIndex ? "active" : ""} onClick={() => setProductIndex(i)} key={x.id}>{x.name}</button>)}</div>
     <div className="shopping-layout">
       <section className="product-showcase"><div className="product-photo"><img src={upload || product.image} alt={product.name} /><span>{upload ? "Uploaded preview" : "Demo product"}</span></div><div className="product-copy"><span className="eyebrow">The considered edit</span><h2>{product.name}</h2><p>{product.color}</p><strong>{product.price} TND</strong><div className="product-points"><span>Tailored silhouette</span><span>All-season styling</span><span>Versatile with neutrals</span></div></div></section>
-      <aside className="evaluation panel"><div className="score">{product.match}%</div><h2>{product.match > 85 ? "A thoughtful addition" : "Worth considering"}</h2><p>This piece fits beautifully with your personal palette and wardrobe.</p><ul><li><Check /> Works with {product.works} pieces</li><li><Check /> {product.price <= budget ? `Within your ${budget} TND budget` : `${product.price - budget} TND over your budget`}</li><li><Check /> {product.duplicate ? "One similar accessory found" : "No close duplicate found"}</li></ul><Button className="full" onClick={() => tryOn({ name: product.name, image: upload || product.image, details: `${product.color} · ${product.price} TND` })}>Try It On</Button><Button variant="outline" className="full" onClick={() => { setWishlist(wishlist.includes(product.id) ? wishlist.filter((x) => x !== product.id) : [...wishlist, product.id]); notify(wishlist.includes(product.id) ? "Removed from wishlist" : "Saved to wishlist") }}><Heart fill={wishlist.includes(product.id) ? "currentColor" : "none"} />{wishlist.includes(product.id) ? "Saved to Wishlist" : "Save to Wishlist"}</Button></aside>
+      <aside className="evaluation panel"><div className="score">{product.match}%</div><h2>{product.match > 85 ? "A thoughtful addition" : "Worth considering"}</h2><p>This piece fits beautifully with your personal palette and wardrobe.</p><ul><li><Check /> Works with {product.works} pieces</li><li><Check /> {product.price <= budget ? `Within your ${budget} TND budget` : `${product.price - budget} TND over your budget`}</li><li><Check /> {product.duplicate ? "One similar accessory found" : "No close duplicate found"}</li></ul><Button className="full" onClick={() => tryOn({ name: product.name, image: upload || product.image, details: `${product.color} Â· ${product.price} TND` })}>Try It On</Button><Button variant="outline" className="full" onClick={() => { setWishlist(wishlist.includes(product.id) ? wishlist.filter((x) => x !== product.id) : [...wishlist, product.id]); notify(wishlist.includes(product.id) ? "Removed from wishlist" : "Saved to wishlist") }}><Heart fill={wishlist.includes(product.id) ? "currentColor" : "none"} />{wishlist.includes(product.id) ? "Saved to Wishlist" : "Save to Wishlist"}</Button></aside>
     </div>
-    <div className="shopping-bottom"><section className="panel compatible"><div className="section-head"><div><span className="eyebrow">Styles this piece pairs with</span><h2>Already in your wardrobe</h2></div></div><div>{initialWardrobe.slice(1, 5).map((x) => <article key={x.id}><img src={x.image} alt={x.name} /><span>{x.name}</span><small>In your wardrobe</small></article>)}</div></section><aside className="panel budget"><div className="section-head"><h3>Monthly budget</h3><b>{product.price} / {budget} TND</b></div><input type="range" min="100" max="400" value={budget} onChange={(e) => setBudget(Number(e.target.value))} aria-label="Monthly budget" /><p>{product.price <= budget ? `You will have ${budget - product.price} TND left this month.` : `This is ${product.price - budget} TND above your current budget.`}</p><label>Set budget <input type="number" min="1" value={budget} onChange={(e) => setBudget(Number(e.target.value))} /> TND</label>{product.duplicate && <div className="duplicate"><strong>Similar item you own</strong><span>Taupe Handbag · similar structure, different color</span></div>}</aside></div>
+    <div className="shopping-bottom"><section className="panel compatible"><div className="section-head"><div><span className="eyebrow">Styles this piece pairs with</span><h2>Already in your wardrobe</h2></div></div><div>{initialWardrobe.slice(1, 5).map((x) => <article key={x.id}><img src={x.image} alt={x.name} /><span>{x.name}</span><small>In your wardrobe</small></article>)}</div></section><aside className="panel budget"><div className="section-head"><h3>Monthly budget</h3><b>{product.price} / {budget} TND</b></div><input type="range" min="100" max="400" value={budget} onChange={(e) => setBudget(Number(e.target.value))} aria-label="Monthly budget" /><p>{product.price <= budget ? `You will have ${budget - product.price} TND left this month.` : `This is ${product.price - budget} TND above your current budget.`}</p><label>Set budget <input type="number" min="1" value={budget} onChange={(e) => setBudget(Number(e.target.value))} /> TND</label>{product.duplicate && <div className="duplicate"><strong>Similar item you own</strong><span>Taupe Handbag Â· similar structure, different color</span></div>}</aside></div>
   </div>
 }
 
@@ -259,7 +362,7 @@ function DiscoverPage({ saved, setSaved, tryOn, notify }: { saved: Look[]; setSa
     <div className="discover-search"><Field icon={<Search />} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Describe a look or upload an image" aria-label="Describe a look" /><label className="icon-upload"><Camera /><input type="file" accept="image/*" onChange={(e) => filePreview(e, setUpload)} /></label><Button onClick={search}>{loading ? "Finding..." : "Search"}</Button></div>
     <div className="discover-layout">
       <div className="inspiration"><img src={upload || selected.image} alt="Selected fashion inspiration" /><span><ImagePlus /> {upload ? "Your uploaded inspiration" : selected.name}</span></div>
-      <section className="recreate panel"><div className="section-head"><div><span className="eyebrow">Sample recreation result</span><h2>Recreate this look</h2><p><b>{owned} of 5</b> pieces found · 86% visual similarity</p></div><div className="segmented">{(["My Wardrobe", "Explore Catalog"] as const).map((x) => <button type="button" className={mode === x ? "active" : ""} onClick={() => setMode(x)} key={x}>{x}</button>)}</div></div>
+      <section className="recreate panel"><div className="section-head"><div><span className="eyebrow">Sample recreation result</span><h2>Recreate this look</h2><p><b>{owned} of 5</b> pieces found Â· 86% visual similarity</p></div><div className="segmented">{(["My Wardrobe", "Explore Catalog"] as const).map((x) => <button type="button" className={mode === x ? "active" : ""} onClick={() => setMode(x)} key={x}>{x}</button>)}</div></div>
         <div className="look-pieces">{selected.items.map((id, i) => { const item = initialWardrobe.find((x) => x.id === id) || initialWardrobe[i]; const has = i < owned; return <article key={`${id}-${i}`}><div><img src={item.image} alt={item.name} /><span className={has ? "owned" : "missing"}>{has ? <Check /> : <Plus />}</span></div><strong>{item.name}</strong><small>{has ? "In your wardrobe" : mode === "My Wardrobe" ? "Missing piece" : "From catalog"}</small>{!has && <button type="button" onClick={() => notify(`Similar ${item.category.toLowerCase()} found`)}>Find Similar</button>}</article> })}</div>
         <div className="two-actions"><Button onClick={() => tryOn({ name: selected.name, image: upload || selected.image, details: selected.subtitle })}>Try This Look</Button><Button variant="outline" onClick={() => { setSaved(isSaved ? saved.filter((x) => x.id !== selected.id) : [...saved, selected]); notify(isSaved ? "Outfit removed" : "Outfit saved") }}><Heart fill={isSaved ? "currentColor" : "none"} />{isSaved ? "Saved" : "Save Outfit"}</Button></div>
       </section>
@@ -273,28 +376,22 @@ function PlannerPage({ events, setEvents, saved, tryOn, notify }: { events: Even
   const [editing, setEditing] = useState<EventItem | null>(null)
   const [packing, setPacking] = useState(false)
   const [packed, setPacked] = useLocal<string[]>("dressme-packing", ["blazer", "shirt", "jeans"])
-  const dateRange = week === 0 ? "October 14 — 18" : week > 0 ? `October ${14 + week * 7} — ${18 + week * 7}` : `October ${14 + week * 7} — ${18 + week * 7}`
+  const dateRange = week === 0 ? "October 14 â€” 18" : week > 0 ? `October ${14 + week * 7} â€” ${18 + week * 7}` : `October ${14 + week * 7} â€” ${18 + week * 7}`
   const remove = (id: string) => { setEvents(events.filter((x) => x.id !== id)); notify("Event removed") }
   return <div className="page">
-    <PageTitle eyebrow="Your week" title="Good outfits. Great plans." subtitle={`${dateRange} · Weather shown is demo data`} action={<Button onClick={() => setEditing({ id: "", date: "19", day: "Sat", occasion: "Lunch", outfit: saved[0]?.name || "Soft Neutral Layers", temp: 20 })}><Plus /> Add Event</Button>} />
+    <PageTitle eyebrow="Your week" title="Good outfits. Great plans." subtitle={`${dateRange} Â· Weather shown is demo data`} action={<Button onClick={() => setEditing({ id: "", date: "19", day: "Sat", occasion: "Lunch", outfit: saved[0]?.name || "Soft Neutral Layers", temp: 20 })}><Plus /> Add Event</Button>} />
     <div className="week-nav"><IconButton label="Previous week" onClick={() => setWeek(week - 1)}><ChevronLeft /></IconButton><button type="button" onClick={() => setWeek(0)}>This week</button><IconButton label="Next week" onClick={() => setWeek(week + 1)}><ChevronRight /></IconButton><select aria-label="Occasion preference" onChange={() => notify("Occasion preference updated")}><option>All occasions</option><option>Work</option><option>University</option><option>Social</option></select></div>
-    <section className="calendar-grid">{events.map((event, i) => { const garment = initialWardrobe[i % initialWardrobe.length]; return <article className={i === 1 ? "featured" : ""} key={event.id}><div className="day"><span><b>{event.day}</b> {Number(event.date) + week * 7}</span><span>{i % 2 ? <CloudSun /> : <Sun />} {event.temp}°</span></div><h3>{event.occasion}</h3><img src={garment.image} alt={event.outfit} /><strong>{event.outfit}</strong><div className="event-actions"><Button variant="outline" onClick={() => tryOn({ name: event.outfit, image: garment.image, details: `${event.day} · ${event.occasion}` })}>Try It On</Button><IconButton label={`Edit ${event.occasion}`} onClick={() => setEditing(event)}><ChevronRight /></IconButton></div></article> })}</section>
+    <section className="calendar-grid">{events.map((event, i) => { const garment = initialWardrobe[i % initialWardrobe.length]; return <article className={i === 1 ? "featured" : ""} key={event.id}><div className="day"><span><b>{event.day}</b> {Number(event.date) + week * 7}</span><span>{i % 2 ? <CloudSun /> : <Sun />} {event.temp}Â°</span></div><h3>{event.occasion}</h3><img src={garment.image} alt={event.outfit} /><strong>{event.outfit}</strong><div className="event-actions"><Button variant="outline" onClick={() => tryOn({ name: event.outfit, image: garment.image, details: `${event.day} Â· ${event.occasion}` })}>Try It On</Button><IconButton label={`Edit ${event.occasion}`} onClick={() => setEditing(event)}><ChevronRight /></IconButton></div></article> })}</section>
     <div className="planner-bottom">
-      <section className="escape panel"><img src={photos.paris} alt="Paris and the Eiffel Tower" /><div><span className="eyebrow">Your next escape</span><h2>Paris · 5 days</h2><p>8 pieces. 12 outfits. One beautifully light suitcase.</p><div className="packing-thumbs">{initialWardrobe.slice(0, 3).map((x) => <img key={x.id} src={x.image} alt={x.name} />)}</div><Button className="full" onClick={() => setPacking(true)}>Build Packing List <ChevronRight /></Button></div></section>
-      <section className="upcoming panel"><div className="section-head"><h2>Upcoming occasions</h2></div>{[["Wedding", "Saturday, October 25"], ["Weekend getaway", "October 31 — November 2"]].map(([name, date], i) => <article key={name}><img src={[photos.pink, photos.trench][i]} alt="" /><span><strong>{name}</strong><small>{date}</small></span><Button variant="ghost" onClick={() => setEditing({ id: "", date: "25", day: "Sat", occasion: name, outfit: "Unassigned", temp: 19 })}>Plan a Look</Button></article>)}</section>
+      <section className="escape panel"><img src={photos.paris} alt="Paris and the Eiffel Tower" /><div><span className="eyebrow">Your next escape</span><h2>Paris Â· 5 days</h2><p>8 pieces. 12 outfits. One beautifully light suitcase.</p><div className="packing-thumbs">{initialWardrobe.slice(0, 3).map((x) => <img key={x.id} src={x.image} alt={x.name} />)}</div><Button className="full" onClick={() => setPacking(true)}>Build Packing List <ChevronRight /></Button></div></section>
+      <section className="upcoming panel"><div className="section-head"><h2>Upcoming occasions</h2></div>{[["Wedding", "Saturday, October 25"], ["Weekend getaway", "October 31 â€” November 2"]].map(([name, date], i) => <article key={name}><img src={[photos.pink, photos.trench][i]} alt="" /><span><strong>{name}</strong><small>{date}</small></span><Button variant="ghost" onClick={() => setEditing({ id: "", date: "25", day: "Sat", occasion: name, outfit: "Unassigned", temp: 19 })}>Plan a Look</Button></article>)}</section>
     </div>
     {editing && <Modal title={editing.id ? "Edit your plan" : "Add an event"} onClose={() => setEditing(null)}><form onSubmit={(e) => { e.preventDefault(); const form = new FormData(e.currentTarget); const next = { ...editing, occasion: String(form.get("occasion")), outfit: String(form.get("outfit")) }; setEvents(editing.id ? events.map((x) => x.id === editing.id ? next : x) : [...events, { ...next, id: `event-${Date.now()}` }]); setEditing(null); notify(editing.id ? "Event updated" : "Event added") }}><label className="form-label">Occasion<input name="occasion" defaultValue={editing.occasion} /></label><label className="form-label">Assigned outfit<select name="outfit" defaultValue={editing.outfit}><option>{editing.outfit}</option>{saved.map((x) => <option key={x.id}>{x.name}</option>)}<option>Soft Neutral Layers</option><option>Rose Midi Dress</option></select></label><div className="modal-actions"><Button type="submit">Save Plan</Button>{editing.id && <Button variant="outline" onClick={() => { remove(editing.id); setEditing(null) }}><Trash2 /> Remove</Button>}</div></form></Modal>}
     {packing && <Modal title="Paris packing list" onClose={() => setPacking(false)}><p>Select the pieces you want to take. Your progress is saved.</p><div className="packing-list">{initialWardrobe.map((item) => <label key={item.id}><input type="checkbox" checked={packed.includes(item.id)} onChange={() => setPacked(packed.includes(item.id) ? packed.filter((x) => x !== item.id) : [...packed, item.id])} /><img src={item.image} alt="" /><span><strong>{item.name}</strong><small>{item.category}</small></span></label>)}</div><Button className="full" onClick={() => { setPacking(false); notify(`${packed.length} pieces packed for Paris`) }}>Save Packing List</Button></Modal>}
   </div>
 }
 
-function TryOnModal({ item, onClose, onSave, notify }: { item: TryOnItem; onClose: () => void; onSave: () => void; notify: (x: string) => void }) {
-  const [photo, setPhoto] = useState("")
-  const [sample, setSample] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const preview = () => { setLoading(true); setTimeout(() => { setLoading(false); setSample(true) }, 700) }
-  return <Modal title="Virtual Try-On" onClose={onClose} wide><div className="tryon-layout"><section><span className="eyebrow">Selected look</span><img className="tryon-item" src={item.image} alt={item.name} /><h3>{item.name}</h3><p>{item.details || "Selected from your DressMe edit"}</p></section><section className="tryon-preview"><span className="demo-label">Demo preview</span>{sample ? <div className="sample-result"><img src={photo || photos.discover} alt="Sample try-on result" /><span>Sample result</span></div> : photo ? <img src={photo} alt="Your uploaded preview" /> : <div className="model-placeholder"><CircleUserRound /><p>Upload your photo or use our sample model.</p></div>}<div className="two-actions"><label className="upload-btn"><Upload /> Upload Your Photo<input type="file" accept="image/*" onChange={(e) => filePreview(e, setPhoto)} /></label><Button variant="outline" onClick={() => setPhoto(photos.discover)}>Use Sample Model</Button></div><p className="disclaimer">This prototype shows a prepared style preview. Uploading a photo does not perform real generation.</p><Button className="full" onClick={preview}>{loading ? "Preparing sample..." : "Preview Sample Try-On"}</Button>{sample && <Button variant="outline" className="full" onClick={() => { onSave(); notify("Try-on look saved") }}>Save Look</Button>}</section></div></Modal>
-}
+
 
 export default function App() {
   const fromPath = () => {
@@ -309,18 +406,114 @@ export default function App() {
   const [events, setEvents] = useLocal<EventItem[]>("dressme-events", initialEvents)
   const [tryOn, setTryOn] = useState<TryOnItem | null>(null)
   const [toast, setToast] = useState("")
+
+  // Phase 8: Backend JSON-persisted favorites
+  const [savedFavorites, setSavedFavorites] = useState<FavoriteOutfitBO2[]>([])
+  const [loadingFavorites, setLoadingFavorites] = useState<boolean>(true)
+  const [favoritesError, setFavoritesError] = useState<string | null>(null)
+
   const notify = (text: string) => { setToast(text); setTimeout(() => setToast(""), 2200) }
   const navigate = (next: Route) => { history.pushState({}, "", `/${next}`); setRoute(next); window.scrollTo({ top: 0, behavior: "smooth" }) }
+
+  const loadFavorites = async () => {
+    try {
+      setLoadingFavorites(true)
+      setFavoritesError(null)
+      const res = await getFavorites_bo2()
+      setSavedFavorites(res.favorites || [])
+    } catch (err: any) {
+      console.warn("Failed to load favorites from backend:", err)
+      setFavoritesError("Unable to connect to favorites storage.")
+    } finally {
+      setLoadingFavorites(false)
+    }
+  }
+
+  useEffect(() => {
+    loadFavorites()
+  }, [])
+
+  const handleToggleFavoriteOutfit = async (outfit: OutfitItemBO2) => {
+    const isAlreadySaved = savedFavorites.some(
+      (f) => f.outfit_id === outfit.outfit_id || f.id === outfit.outfit_id
+    )
+
+    if (isAlreadySaved) {
+      try {
+        await deleteFavorite_bo2(outfit.outfit_id)
+        setSavedFavorites((prev) =>
+          prev.filter((f) => f.outfit_id !== outfit.outfit_id && f.id !== outfit.outfit_id)
+        )
+        setSaved((prev) => prev.filter((x) => x.id !== outfit.outfit_id))
+        notify("Outfit removed from My Saved Looks")
+      } catch (err) {
+        console.error("Failed to remove favorite:", err)
+        notify("Failed to remove outfit from favorites")
+      }
+    } else {
+      try {
+        const created = await saveFavorite_bo2(outfit)
+        setSavedFavorites((prev) => [created, ...prev])
+        const heroImg =
+          outfit.garments?.find((g) => g.image_url)?.image_url || photos.discover
+        const lookObj: Look = {
+          id: outfit.outfit_id,
+          name: outfit.title,
+          subtitle: `${outfit.occasion} Look (${outfit.style_match_percent}% match)`,
+          image: heroImg,
+          items: outfit.garments.map((g) => g.name),
+        }
+        setSaved((prev) => (prev.some((x) => x.id === lookObj.id) ? prev : [lookObj, ...prev]))
+        notify("Outfit saved to My Saved Looks")
+      } catch (err) {
+        console.error("Failed to save favorite:", err)
+        notify("Failed to save outfit to favorites")
+      }
+    }
+  }
+
+  const handleRemoveFavoriteById = async (favId: string) => {
+    try {
+      await deleteFavorite_bo2(favId)
+      setSavedFavorites((prev) =>
+        prev.filter((f) => f.id !== favId && f.outfit_id !== favId)
+      )
+      setSaved((prev) => prev.filter((x) => x.id !== favId))
+      notify("Outfit removed from My Saved Looks")
+    } catch (err) {
+      console.error("Failed to remove favorite:", err)
+      notify("Failed to remove outfit from favorites")
+    }
+  }
+
   useEffect(() => { const pop = () => setRoute(fromPath()); window.addEventListener("popstate", pop); if (location.pathname === "/") history.replaceState({}, "", "/wardrobe"); return () => window.removeEventListener("popstate", pop) }, [])
   const props = { saved, setSaved, tryOn: setTryOn, notify }
+
   return <Shell route={route} navigate={navigate} openTryOn={() => setTryOn({ name: "Your chosen look", image: photos.flatlay })}>
     {route === "wardrobe" && <WardrobePage wardrobe={wardrobe} setWardrobe={setWardrobe} favorites={favorites} setFavorites={setFavorites} saved={saved} navigate={navigate} tryOn={setTryOn} notify={notify} />}
-    {route === "stylist" && <StylistPage {...props} />}
+    {route === "stylist" && (
+      <StylistPage
+        {...props}
+        savedFavorites={savedFavorites}
+        onToggleFavorite={handleToggleFavoriteOutfit}
+      />
+    )}
     {route === "colors" && <ColorsPage favorites={favorites} setFavorites={setFavorites} tryOn={setTryOn} notify={notify} />}
+    {route === "saved" && (
+      <SavedLooksPage_bo2
+        favorites={savedFavorites}
+        loading={loadingFavorites}
+        error={favoritesError}
+        onRemoveFavorite={handleRemoveFavoriteById}
+        onTryOn={setTryOn}
+        onNavigate={navigate}
+        onRefresh={loadFavorites}
+      />
+    )}
     {route === "shopping" && <ShoppingPage wishlist={wishlist} setWishlist={setWishlist} tryOn={setTryOn} notify={notify} />}
     {route === "discover" && <DiscoverPage {...props} />}
     {route === "planner" && <PlannerPage events={events} setEvents={setEvents} saved={saved} tryOn={setTryOn} notify={notify} />}
-    {tryOn && <TryOnModal item={tryOn} onClose={() => setTryOn(null)} onSave={() => setSaved(saved.some((x) => x.name === tryOn.name) ? saved : [...saved, { id: `try-${Date.now()}`, name: tryOn.name, subtitle: "Saved from try-on", image: tryOn.image, items: [] }])} notify={notify} />}
+    {tryOn && <TryOnModal_bo2 item={tryOn} onClose={() => setTryOn(null)} onSave={() => setSaved(saved.some((x) => x.name === tryOn.name) ? saved : [...saved, { id: `try-${Date.now()}`, name: tryOn.name, subtitle: "Saved from try-on", image: tryOn.image, items: [] }])} notify={notify} />}
     {toast && <Toast text={toast} />}
   </Shell>
 }

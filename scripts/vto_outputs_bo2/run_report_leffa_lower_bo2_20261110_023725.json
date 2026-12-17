@@ -1,0 +1,38 @@
+{
+  "phase": "7.5 \u2014 Leffa Lower-Body Virtual Try-On Test",
+  "timestamp": "2026-11-10T02:37:25.717406",
+  "space": "franciszzj/Leffa",
+  "endpoint": "/leffa_predict_vt",
+  "status": "SUCCESS",
+  "elapsed_seconds": 22.78,
+  "auth_info": {
+    "authenticated": true,
+    "username": "NourBdr",
+    "plan": null,
+    "error": null
+  },
+  "inputs": {
+    "person_image": "D:\\5emeesprit\\PI\\DressMe-AI\\virtual_tryon_bo2\\_staging_bo2\\person_female_model_8.png",
+    "person_size_kb": 582,
+    "garment_image": "D:\\5emeesprit\\PI\\DressMe-AI\\virtual_tryon_bo2\\_staging_bo2\\garment_44581_hires_padded_bo2.jpg",
+    "garment_size_kb": 152,
+    "garment_name": "Lee Rinse Navy Blue Slim Fit Jeans",
+    "garment_id": 44581
+  },
+  "parameters": {
+    "ref_acceleration": false,
+    "step": 30,
+    "scale": 2.5,
+    "seed": 42,
+    "vt_model_type": "dress_code",
+    "vt_garment_type": "lower_body",
+    "vt_repaint": false
+  },
+  "saved_files": {
+    "generated_image": "D:\\5emeesprit\\PI\\DressMe-AI\\scripts\\vto_outputs_bo2\\result_leffa_lower_garment44581_bo2_20261110_023725.png",
+    "generated_size_kb": 17,
+    "generated_mask": "D:\\5emeesprit\\PI\\DressMe-AI\\scripts\\vto_outputs_bo2\\mask_leffa_lower_garment44581_bo2_20261110_023725.png",
+    "generated_densepose": "D:\\5emeesprit\\PI\\DressMe-AI\\scripts\\vto_outputs_bo2\\densepose_leffa_lower_garment44581_bo2_20261110_023725.png"
+  },
+  "error": null
+}

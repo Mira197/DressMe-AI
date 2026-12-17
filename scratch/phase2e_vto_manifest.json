@@ -1,0 +1,313 @@
+{
+  "manifest_version": "1.0",
+  "phase": "Phase 2E \u2014 High-Resolution Evaluation",
+  "total_garments": 13,
+  "vto_eligible_apparel_garments": 9,
+  "model_worn_garments": 3,
+  "packshot_garments": 10,
+  "intended_models": [
+    "CatVTON (Diffusion / Cross-Attention, 768x1024)",
+    "IDM-VTON (Diffusion / SDXL backbone, 768x1024)"
+  ],
+  "garments": [
+    {
+      "garment_id": 2288,
+      "name": "Nike Women Black T-shirt",
+      "category": "tops",
+      "article_type": "Tshirts",
+      "is_model_worn": false,
+      "vto_target_region": "upper_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2288.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/2288.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/2288.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/2288.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Direct feed: Resize 900x1200 to 768x1024 with white padding. Clean packshot on white requires zero pre-segmentation.",
+        "idmvton": "Direct feed: Pad/center on 768x1024 canvas with pure #FFFFFF background. Excellent candidate for SDXL cross-attention.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 2049,
+      "name": "ADIDAS Men's Slim Fit White T-shirt",
+      "category": "tops",
+      "article_type": "Tshirts",
+      "is_model_worn": false,
+      "vto_target_region": "upper_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2049.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/2049.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/2049.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/2049.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Direct feed: Resize 900x1200 to 768x1024 with white padding. Clean packshot on white requires zero pre-segmentation.",
+        "idmvton": "Direct feed: Pad/center on 768x1024 canvas with pure #FFFFFF background. Excellent candidate for SDXL cross-attention.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 39727,
+      "name": "Arrow Woman Blue Shirt",
+      "category": "tops",
+      "article_type": "Shirts",
+      "is_model_worn": false,
+      "vto_target_region": "upper_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39727.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/39727.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/39727.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/39727.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Direct feed: Resize 900x1200 to 768x1024 with white padding. Clean packshot on white requires zero pre-segmentation.",
+        "idmvton": "Direct feed: Pad/center on 768x1024 canvas with pure #FFFFFF background. Excellent candidate for SDXL cross-attention.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 21173,
+      "name": "s.Oliver Women Grey Shirt",
+      "category": "tops",
+      "article_type": "Shirts",
+      "is_model_worn": true,
+      "vto_target_region": "upper_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/21173.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/21173.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/21173.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/21173.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Model-worn: CatVTON can process model-worn reference, but applying SCHP Upper-clothes cutout removes donor model skin/hair contamination.",
+        "idmvton": "Mandatory preprocessing: Run SCHP semantic parser to isolate Upper-clothes (class 4). Mask model head/arms; composite on white canvas before inpainting.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 20232,
+      "name": "Wrangler Women Felt Blue Sweater",
+      "category": "outerwear",
+      "article_type": "Sweaters",
+      "is_model_worn": true,
+      "vto_target_region": "upper_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20232.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/20232.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/20232.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/20232.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Model-worn: CatVTON can process model-worn reference, but applying SCHP Upper-clothes cutout removes donor model skin/hair contamination.",
+        "idmvton": "Mandatory preprocessing: Run SCHP semantic parser to isolate Upper-clothes (class 4). Mask model head/arms; composite on white canvas before inpainting.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 19342,
+      "name": "United Colors of Benetton Women Solid Black Jacket",
+      "category": "outerwear",
+      "article_type": "Jackets",
+      "is_model_worn": true,
+      "vto_target_region": "upper_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/19342.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/19342.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/19342.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/19342.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Model-worn: CatVTON can process model-worn reference, but applying SCHP Upper-clothes cutout removes donor model skin/hair contamination.",
+        "idmvton": "Mandatory preprocessing: Run SCHP semantic parser to isolate Upper-clothes (class 4). Mask model head/arms; composite on white canvas before inpainting.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 7193,
+      "name": "Jealous 21 Women Black Jegging",
+      "category": "bottoms",
+      "article_type": "Jeans",
+      "is_model_worn": false,
+      "vto_target_region": "lower_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/7193.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/7193.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/7193.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/7193.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Direct feed for full-body / lower-body CatVTON: Pad to 768x1024 on white canvas.",
+        "idmvton": "IDM-VTON is primarily tuned for upper-body; lower-body requires custom agnostic mask targeting pants/legs region.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 44581,
+      "name": "Lee Rinse Navy Blue Slim Fit Jeans",
+      "category": "bottoms",
+      "article_type": "Jeans",
+      "is_model_worn": false,
+      "vto_target_region": "lower_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/44581.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/44581.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/44581.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/44581.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Direct feed for full-body / lower-body CatVTON: Pad to 768x1024 on white canvas.",
+        "idmvton": "IDM-VTON is primarily tuned for upper-body; lower-body requires custom agnostic mask targeting pants/legs region.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 57139,
+      "name": "Elle Women Black Etra Slim Fit Trousers",
+      "category": "bottoms",
+      "article_type": "Trousers",
+      "is_model_worn": false,
+      "vto_target_region": "lower_body",
+      "is_vto_candidate": true,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/57139.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/57139.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/57139.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/57139.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Direct feed for full-body / lower-body CatVTON: Pad to 768x1024 on white canvas.",
+        "idmvton": "IDM-VTON is primarily tuned for upper-body; lower-body requires custom agnostic mask targeting pants/legs region.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 2629,
+      "name": "Carlton London Women Four Strapped Black Sandal",
+      "category": "footwear",
+      "article_type": "Flats",
+      "is_model_worn": false,
+      "vto_target_region": "accessory / footwear (not supported by standard 2D VTON)",
+      "is_vto_candidate": false,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/2629.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/2629.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/2629.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Standard 2D diffusion VTON (CatVTON/IDM-VTON) does NOT support footwear/bags directly. Keep for editorial collage only.",
+        "idmvton": "Unsupported by apparel inpainting models. Use 2D editorial collage layer rather than diffusion try-on.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 50784,
+      "name": "Clarks Women Cream Coloured Onslow Beat Leather Wedges",
+      "category": "footwear",
+      "article_type": "Heels",
+      "is_model_worn": false,
+      "vto_target_region": "accessory / footwear (not supported by standard 2D VTON)",
+      "is_vto_candidate": false,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/50784.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/50784.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/50784.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/50784.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Standard 2D diffusion VTON (CatVTON/IDM-VTON) does NOT support footwear/bags directly. Keep for editorial collage only.",
+        "idmvton": "Unsupported by apparel inpainting models. Use 2D editorial collage layer rather than diffusion try-on.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 3391,
+      "name": "Murcia Women White With Stitch Bag",
+      "category": "accessories",
+      "article_type": "Handbags",
+      "is_model_worn": false,
+      "vto_target_region": "accessory / footwear (not supported by standard 2D VTON)",
+      "is_vto_candidate": false,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/3391.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/3391.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/3391.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/3391.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Standard 2D diffusion VTON (CatVTON/IDM-VTON) does NOT support footwear/bags directly. Keep for editorial collage only.",
+        "idmvton": "Unsupported by apparel inpainting models. Use 2D editorial collage layer rather than diffusion try-on.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    },
+    {
+      "garment_id": 14869,
+      "name": "United Colors of Benetton Men Solid Black Wallets",
+      "category": "accessories",
+      "article_type": "Wallets",
+      "is_model_worn": false,
+      "vto_target_region": "accessory / footwear (not supported by standard 2D VTON)",
+      "is_vto_candidate": false,
+      "images": {
+        "current_cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/14869.jpg",
+        "current_thumbnail_path": "scratch/pilot_images/original/14869.jpg",
+        "current_thumbnail_resolution": "60x80",
+        "realesrgan_x4_path": "scratch/pilot_images/upscaled_realesrgan/14869.png",
+        "realesrgan_x4_resolution": "240x320",
+        "original_hires_path": "scratch/phase2e_images/original_hires/14869.jpg",
+        "original_hires_resolution": "900x1200"
+      },
+      "preprocessing_notes": {
+        "catvton": "Standard 2D diffusion VTON (CatVTON/IDM-VTON) does NOT support footwear/bags directly. Keep for editorial collage only.",
+        "idmvton": "Unsupported by apparel inpainting models. Use 2D editorial collage layer rather than diffusion try-on.",
+        "quality_tier_comparison_plan": "Test identical target person pose across 3 quality levels: (1) 60x80 upscaled naively, (2) Real-ESRGAN 240x320 upscaled, (3) True 900x1200 downscaled to native model resolution (768x1024)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "phase": "7.4.1 \u2014 Authenticated Leffa Virtual Try-On Test",
+  "timestamp": "2026-11-10T02:13:08.982315",
+  "space": "franciszzj/Leffa",
+  "endpoint": "/leffa_predict_vt",
+  "status": "FAILED",
+  "elapsed_seconds": 11.66,
+  "auth_info": {
+    "authenticated": true,
+    "username": "NourBdr",
+    "plan": null,
+    "error": null
+  },
+  "inputs": {
+    "person_image": "D:\\5emeesprit\\PI\\DressMe-AI\\virtual_tryon_bo2\\_staging_bo2\\person_female_model_8.png",
+    "person_size_kb": 582,
+    "garment_image": "D:\\5emeesprit\\PI\\DressMe-AI\\virtual_tryon_bo2\\_staging_bo2\\garment_2288_hires_padded_bo2.jpg",
+    "garment_size_kb": 85,
+    "garment_name": "Nike Women Black T-shirt",
+    "garment_id": 2288
+  },
+  "parameters": {
+    "ref_acceleration": false,
+    "step": 30,
+    "scale": 2.5,
+    "seed": 42,
+    "vt_model_type": "viton_hd",
+    "vt_garment_type": "upper_body",
+    "vt_repaint": false
+  },
+  "saved_files": {},
+  "error": "AppError: RuntimeError"
+}

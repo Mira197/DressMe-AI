@@ -1,0 +1,164 @@
+[
+  {
+    "id": 21173,
+    "name": "s.Oliver Grey Shirt (model)",
+    "input_size": "240x320",
+    "240x320_esrgan": {
+      "garment_labels": [
+        "Upper-clothes",
+        "Pants",
+        "Bag"
+      ],
+      "garment_pct": 23.2,
+      "class_distribution": {
+        "Background": 67.5,
+        "Hair": 0.4,
+        "Upper-clothes": 15.3,
+        "Pants": 7.6,
+        "Face": 6.8,
+        "Left arm": 1.2,
+        "Right arm": 0.9,
+        "Bag": 0.3
+      },
+      "output": "scratch\\pilot_images\\schp_v2_esrgan\\21173_240x320_esrgan_garment.png"
+    },
+    "512x512_stretch": {
+      "garment_labels": [
+        "Upper-clothes",
+        "Pants",
+        "Bag"
+      ],
+      "garment_pct": 25.7,
+      "class_distribution": {
+        "Background": 67.5,
+        "Hat": 0.2,
+        "Hair": 0.2,
+        "Upper-clothes": 17.5,
+        "Pants": 7.6,
+        "Face": 4.7,
+        "Left arm": 1.2,
+        "Right arm": 0.7,
+        "Bag": 0.6
+      },
+      "output": "scratch\\pilot_images\\schp_v2_esrgan\\21173_512x512_stretch_garment.png"
+    }
+  },
+  {
+    "id": 19342,
+    "name": "UCB Black Jacket (model)",
+    "input_size": "240x320",
+    "240x320_esrgan": {
+      "garment_labels": [
+        "Upper-clothes",
+        "Pants"
+      ],
+      "garment_pct": 30.8,
+      "class_distribution": {
+        "Background": 57.6,
+        "Hair": 2.6,
+        "Upper-clothes": 23.8,
+        "Pants": 7.0,
+        "Face": 6.0,
+        "Left leg": 0.0,
+        "Left arm": 1.9,
+        "Right arm": 1.1
+      },
+      "output": "scratch\\pilot_images\\schp_v2_esrgan\\19342_240x320_esrgan_garment.png"
+    },
+    "512x512_stretch": {
+      "garment_labels": [
+        "Upper-clothes",
+        "Pants"
+      ],
+      "garment_pct": 31.0,
+      "class_distribution": {
+        "Background": 57.8,
+        "Hair": 2.4,
+        "Upper-clothes": 23.9,
+        "Pants": 7.1,
+        "Face": 6.0,
+        "Left leg": 0.0,
+        "Left arm": 1.8,
+        "Right arm": 1.0
+      },
+      "output": "scratch\\pilot_images\\schp_v2_esrgan\\19342_512x512_stretch_garment.png"
+    }
+  },
+  {
+    "id": 20232,
+    "name": "Wrangler Blue Sweater (model)",
+    "input_size": "240x320",
+    "240x320_esrgan": {
+      "garment_labels": [
+        "Upper-clothes",
+        "Pants",
+        "Bag"
+      ],
+      "garment_pct": 33.7,
+      "class_distribution": {
+        "Background": 59.0,
+        "Hair": 3.2,
+        "Upper-clothes": 25.0,
+        "Pants": 8.6,
+        "Face": 3.0,
+        "Right arm": 1.1,
+        "Bag": 0.1
+      },
+      "output": "scratch\\pilot_images\\schp_v2_esrgan\\20232_240x320_esrgan_garment.png"
+    },
+    "512x512_stretch": {
+      "garment_labels": [
+        "Upper-clothes",
+        "Pants",
+        "Bag"
+      ],
+      "garment_pct": 34.3,
+      "class_distribution": {
+        "Background": 58.8,
+        "Hair": 3.0,
+        "Upper-clothes": 25.3,
+        "Pants": 8.6,
+        "Face": 3.0,
+        "Right arm": 1.0,
+        "Bag": 0.4
+      },
+      "output": "scratch\\pilot_images\\schp_v2_esrgan\\20232_512x512_stretch_garment.png"
+    }
+  },
+  {
+    "id": 2049,
+    "name": "ADIDAS White T-shirt",
+    "input_size": "240x320",
+    "240x320_esrgan": {
+      "garment_labels": [
+        "Upper-clothes",
+        "Skirt"
+      ],
+      "garment_pct": 36.699999999999996,
+      "class_distribution": {
+        "Background": 55.9,
+        "Hair": 2.3,
+        "Upper-clothes": 32.3,
+        "Skirt": 4.4,
+        "Face": 5.1,
+        "Right arm": 0.0
+      },
+      "output": "scratch\\pilot_images\\schp_v2_esrgan\\2049_240x320_esrgan_garment.png"
+    },
+    "512x512_stretch": {
+      "garment_labels": [
+        "Upper-clothes",
+        "Skirt"
+      ],
+      "garment_pct": 37.5,
+      "class_distribution": {
+        "Background": 56.3,
+        "Hair": 2.3,
+        "Upper-clothes": 33.0,
+        "Skirt": 4.5,
+        "Face": 4.0
+      },
+      "output": "scratch\\pilot_images\\schp_v2_esrgan\\2049_512x512_stretch_garment.png"
+    }
+  }
+]

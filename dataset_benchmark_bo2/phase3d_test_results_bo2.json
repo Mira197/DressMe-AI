@@ -1,0 +1,2124 @@
+{
+  "timestamp": "2026-10-29 03:41:26",
+  "elapsed_seconds": 19.23,
+  "profile": {
+    "name": "Nour",
+    "gender": "Women",
+    "style_dna": [
+      "Minimal",
+      "Casual chic",
+      "Soft neutrals"
+    ]
+  },
+  "qdrant_safety": {
+    "dressme_garments_bo2": {
+      "points": 919,
+      "expected": 919,
+      "ok": true
+    },
+    "dressme_garments_pilot_bo2": {
+      "points": 78,
+      "expected": 78,
+      "ok": true
+    },
+    "dressme_garments_pilot_v2_bo2": {
+      "points": 96,
+      "expected": 96,
+      "ok": true
+    }
+  },
+  "retrieval_tests": {
+    "production": {
+      "hits_count": 4,
+      "sources": [
+        "dressme_garments_bo2",
+        "dressme_garments_bo2",
+        "dressme_garments_bo2",
+        "dressme_garments_bo2"
+      ],
+      "sample_items": [
+        {
+          "garment_id": 6886,
+          "name": "Forever New Women Puff Sleeve Tux Black Jacket",
+          "score": 0.2758,
+          "source": "dressme_garments_bo2"
+        },
+        {
+          "garment_id": 27846,
+          "name": "Scullers For Her Charcoal Blazer",
+          "score": 0.2638,
+          "source": "dressme_garments_bo2"
+        },
+        {
+          "garment_id": 19342,
+          "name": "United Colors of Benetton Women Solid Black Jacket",
+          "score": 0.2517,
+          "source": "dressme_garments_bo2"
+        },
+        {
+          "garment_id": 8581,
+          "name": "Scullers Men Black Waistcoat",
+          "score": 0.2431,
+          "source": "dressme_garments_bo2"
+        }
+      ]
+    },
+    "pilot_v2": {
+      "hits_count": 4,
+      "sources": [
+        "dressme_garments_pilot_v2_bo2",
+        "dressme_garments_pilot_v2_bo2",
+        "dressme_garments_pilot_v2_bo2",
+        "dressme_garments_pilot_v2_bo2"
+      ],
+      "sample_items": [
+        {
+          "garment_id": 300908002,
+          "name": "Freja Coat",
+          "score": 0.2634,
+          "source": "dressme_garments_pilot_v2_bo2"
+        },
+        {
+          "garment_id": 900000164,
+          "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+          "score": 0.2593,
+          "source": "dressme_garments_pilot_v2_bo2"
+        },
+        {
+          "garment_id": 316657001,
+          "name": "Karenina Jacket",
+          "score": 0.2589,
+          "source": "dressme_garments_pilot_v2_bo2"
+        },
+        {
+          "garment_id": 900000664,
+          "name": "lillia cashmere cardigan",
+          "score": 0.2541,
+          "source": "dressme_garments_pilot_v2_bo2"
+        }
+      ]
+    },
+    "hybrid": {
+      "hits_count": 4,
+      "sources": [
+        "dressme_garments_bo2",
+        "dressme_garments_bo2",
+        "dressme_garments_pilot_v2_bo2",
+        "dressme_garments_pilot_v2_bo2"
+      ],
+      "sample_items": [
+        {
+          "garment_id": 6886,
+          "name": "Forever New Women Puff Sleeve Tux Black Jacket",
+          "score": 0.2758,
+          "source": "dressme_garments_bo2"
+        },
+        {
+          "garment_id": 27846,
+          "name": "Scullers For Her Charcoal Blazer",
+          "score": 0.2638,
+          "source": "dressme_garments_bo2"
+        },
+        {
+          "garment_id": 300908002,
+          "name": "Freja Coat",
+          "score": 0.2634,
+          "source": "dressme_garments_pilot_v2_bo2"
+        },
+        {
+          "garment_id": 900000164,
+          "name": "otelie hand embroidered cardigan in baby alpaca-merino wool knit",
+          "score": 0.2593,
+          "source": "dressme_garments_pilot_v2_bo2"
+        }
+      ]
+    }
+  },
+  "scenario_matrix": {
+    "University": {
+      "production": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 92.3,
+        "avg_final_score": 0.9252,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "United Colors Of Benetton Women Light Winter Grey T-Shirts + Arrow Woman Black Printed Jeggings",
+          "ADIDAS Women Whalf Striper White Top + Aurelia Women Solid Beige Leggings",
+          "s.Oliver Women Stripes Beige Top + Aurelia Women Solid Black Leggings"
+        ],
+        "source_distribution": {
+          "dressme_garments_bo2": 12
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_university_1",
+            "title": "Campus Polished Edit",
+            "occasion": "University",
+            "match_percent": 93,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.8875,
+              "profile_alignment": 0.85,
+              "season_suitability": 1.0,
+              "final_score": 0.9319
+            },
+            "silhouette": "United Colors Of Benetton Women Light Winter Grey T-Shirts + Arrow Woman Black Printed Jeggings",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 11382,
+                "name": "United Colors Of Benetton Women Light Winter Grey T-Shirts",
+                "category": "tops",
+                "article_type": "Tshirts",
+                "color": "Grey",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/11382.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 23045,
+                "name": "Arrow Woman Black Printed Jeggings",
+                "category": "bottoms",
+                "article_type": "Leggings",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/23045.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 22702,
+                "name": "Nike Women Beige Dunk High Casual Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22702.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the United Colors Of Benetton Women Light Winter Grey T-Shirts effortlessly with Arrow Woman Black Printed Jeggings and Nike Women Beige Dunk High Casual Shoes. The Grey, Black, Beige color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_university_2",
+            "title": "Casual Lecture Tailoring",
+            "occasion": "University",
+            "match_percent": 92,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.8875,
+              "profile_alignment": 0.8,
+              "season_suitability": 1.0,
+              "final_score": 0.9219
+            },
+            "silhouette": "ADIDAS Women Whalf Striper White Top + Aurelia Women Solid Beige Leggings",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 22392,
+                "name": "ADIDAS Women Whalf Striper White Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "White",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 12155,
+                "name": "Aurelia Women Solid Beige Leggings",
+                "category": "bottoms",
+                "article_type": "Leggings",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12155.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 22702,
+                "name": "Nike Women Beige Dunk High Casual Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22702.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the ADIDAS Women Whalf Striper White Top effortlessly with Aurelia Women Solid Beige Leggings and Nike Women Beige Dunk High Casual Shoes. The White, Beige, Beige color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_university_3",
+            "title": "Effortless Library Layers",
+            "occasion": "University",
+            "match_percent": 92,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.8875,
+              "profile_alignment": 0.8,
+              "season_suitability": 1.0,
+              "final_score": 0.9219
+            },
+            "silhouette": "s.Oliver Women Stripes Beige Top + Aurelia Women Solid Black Leggings",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 21174,
+                "name": "s.Oliver Women Stripes Beige Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/21174.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 12154,
+                "name": "Aurelia Women Solid Black Leggings",
+                "category": "bottoms",
+                "article_type": "Leggings",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12154.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 22702,
+                "name": "Nike Women Beige Dunk High Casual Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22702.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the s.Oliver Women Stripes Beige Top effortlessly with Aurelia Women Solid Black Leggings and Nike Women Beige Dunk High Casual Shoes. The Beige, Black, Beige color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          }
+        ]
+      },
+      "pilot_v2": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 95.7,
+        "avg_final_score": 0.9542,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "Bob v-neck tee + fitness club track pants",
+          "Bob v-neck tee + ribbed trousers",
+          "Bob v-neck tee + lightweight georgette wide leg pant with pockets"
+        ],
+        "source_distribution": {
+          "dressme_garments_pilot_v2_bo2": 10
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_university_1",
+            "title": "Campus Polished Edit",
+            "occasion": "University",
+            "match_percent": 96,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.9,
+              "season_suitability": 1.0,
+              "final_score": 0.9575
+            },
+            "silhouette": "Bob v-neck tee + fitness club track pants",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 215248002,
+                "name": "Bob v-neck tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222325/dressme_pilot_bo2/pilot_hm_215248002.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000028,
+                "name": "fitness club track pants",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222280/dressme_pilot_bo2/pilot_zoo_28.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 800022198,
+                "name": "Timberland Men Black Casual Shoes",
+                "category": "footwear",
+                "article_type": "casual shoes",
+                "color": "black",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225188/dressme_pilot_v2_bo2/pilot_v2_ashraq_22198.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Pairs the Bob v-neck tee effortlessly with fitness club track pants and Timberland Men Black Casual Shoes. The Black, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 96% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_university_2",
+            "title": "Casual Lecture Tailoring",
+            "occasion": "University",
+            "match_percent": 96,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.9,
+              "season_suitability": 1.0,
+              "final_score": 0.9575
+            },
+            "silhouette": "Bob v-neck tee + ribbed trousers",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 215248002,
+                "name": "Bob v-neck tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222325/dressme_pilot_bo2/pilot_hm_215248002.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000021,
+                "name": "ribbed trousers",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 800039988,
+                "name": "Gas Men Europa White Shoes",
+                "category": "footwear",
+                "article_type": "casual shoes",
+                "color": "white",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225183/dressme_pilot_v2_bo2/pilot_v2_ashraq_39988.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Pairs the Bob v-neck tee effortlessly with ribbed trousers and Gas Men Europa White Shoes. The Black, Beige, white color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 96% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_university_3",
+            "title": "Effortless Library Layers",
+            "occasion": "University",
+            "match_percent": 95,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.85,
+              "season_suitability": 1.0,
+              "final_score": 0.9475
+            },
+            "silhouette": "Bob v-neck tee + lightweight georgette wide leg pant with pockets",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "outerwear"
+            ],
+            "items": [
+              {
+                "garment_id": 215248002,
+                "name": "Bob v-neck tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222325/dressme_pilot_bo2/pilot_hm_215248002.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000012,
+                "name": "lightweight georgette wide leg pant with pockets",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222274/dressme_pilot_bo2/pilot_zoo_12.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 800022198,
+                "name": "Timberland Men Black Casual Shoes",
+                "category": "footwear",
+                "article_type": "casual shoes",
+                "color": "black",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225188/dressme_pilot_v2_bo2/pilot_v2_ashraq_22198.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000664,
+                "name": "lillia cashmere cardigan",
+                "category": "outerwear",
+                "article_type": "sweaters",
+                "color": "Beige",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222295/dressme_pilot_bo2/pilot_zoo_664.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Combines the lillia cashmere cardigan layered over the Bob v-neck tee with lightweight georgette wide leg pant with pockets and Timberland Men Black Casual Shoes. The Black, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 95% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 92.3,
+        "avg_final_score": 0.9252,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "United Colors Of Benetton Women Light Winter Grey T-Shirts + Arrow Woman Black Printed Jeggings",
+          "ADIDAS Women Whalf Striper White Top + Aurelia Women Solid Beige Leggings",
+          "s.Oliver Women Stripes Beige Top + Aurelia Women Solid Black Leggings"
+        ],
+        "source_distribution": {
+          "dressme_garments_bo2": 12
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_university_1",
+            "title": "Campus Polished Edit",
+            "occasion": "University",
+            "match_percent": 93,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.8875,
+              "profile_alignment": 0.85,
+              "season_suitability": 1.0,
+              "final_score": 0.9319
+            },
+            "silhouette": "United Colors Of Benetton Women Light Winter Grey T-Shirts + Arrow Woman Black Printed Jeggings",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 11382,
+                "name": "United Colors Of Benetton Women Light Winter Grey T-Shirts",
+                "category": "tops",
+                "article_type": "Tshirts",
+                "color": "Grey",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/11382.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 23045,
+                "name": "Arrow Woman Black Printed Jeggings",
+                "category": "bottoms",
+                "article_type": "Leggings",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/23045.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 22702,
+                "name": "Nike Women Beige Dunk High Casual Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22702.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the United Colors Of Benetton Women Light Winter Grey T-Shirts effortlessly with Arrow Woman Black Printed Jeggings and Nike Women Beige Dunk High Casual Shoes. The Grey, Black, Beige color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_university_2",
+            "title": "Casual Lecture Tailoring",
+            "occasion": "University",
+            "match_percent": 92,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.8875,
+              "profile_alignment": 0.8,
+              "season_suitability": 1.0,
+              "final_score": 0.9219
+            },
+            "silhouette": "ADIDAS Women Whalf Striper White Top + Aurelia Women Solid Beige Leggings",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 22392,
+                "name": "ADIDAS Women Whalf Striper White Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "White",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 12155,
+                "name": "Aurelia Women Solid Beige Leggings",
+                "category": "bottoms",
+                "article_type": "Leggings",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12155.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 22702,
+                "name": "Nike Women Beige Dunk High Casual Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22702.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the ADIDAS Women Whalf Striper White Top effortlessly with Aurelia Women Solid Beige Leggings and Nike Women Beige Dunk High Casual Shoes. The White, Beige, Beige color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_university_3",
+            "title": "Effortless Library Layers",
+            "occasion": "University",
+            "match_percent": 92,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.8875,
+              "profile_alignment": 0.8,
+              "season_suitability": 1.0,
+              "final_score": 0.9219
+            },
+            "silhouette": "s.Oliver Women Stripes Beige Top + Aurelia Women Solid Black Leggings",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 21174,
+                "name": "s.Oliver Women Stripes Beige Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/21174.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 12154,
+                "name": "Aurelia Women Solid Black Leggings",
+                "category": "bottoms",
+                "article_type": "Leggings",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12154.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 22702,
+                "name": "Nike Women Beige Dunk High Casual Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22702.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the s.Oliver Women Stripes Beige Top effortlessly with Aurelia Women Solid Black Leggings and Nike Women Beige Dunk High Casual Shoes. The Beige, Black, Beige color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for University"
+            ]
+          }
+        ]
+      }
+    },
+    "Work": {
+      "production": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 90.7,
+        "avg_final_score": 0.9091,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "s.Oliver Women Grey Shirt + United Colors Of Benetton Women Black Tights",
+          "s.Oliver Women Grey Shirt + United Colors of Benetton Women Olive Floral Design Tights",
+          "United Colors Of Benetton Women Light Winter Grey Tops + United Colors Of Benetton Women Black Tights"
+        ],
+        "source_distribution": {
+          "dressme_garments_bo2": 14
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_work_1",
+            "title": "Executive Minimalist",
+            "occasion": "Work",
+            "match_percent": 92,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.8875,
+              "profile_alignment": 0.8,
+              "season_suitability": 1.0,
+              "final_score": 0.9219
+            },
+            "silhouette": "s.Oliver Women Grey Shirt + United Colors Of Benetton Women Black Tights",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 21173,
+                "name": "s.Oliver Women Grey Shirt",
+                "category": "tops",
+                "article_type": "Shirts",
+                "color": "Grey",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/21173.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 20037,
+                "name": "United Colors Of Benetton Women Black Tights",
+                "category": "bottoms",
+                "article_type": "Stockings",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20037.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 2629,
+                "name": "Carlton London Women Four Strapped Black Sandal",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the s.Oliver Women Grey Shirt effortlessly with United Colors Of Benetton Women Black Tights and Carlton London Women Four Strapped Black Sandal. The Grey, Black, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_work_2",
+            "title": "Modern Monday Tailored",
+            "occasion": "Work",
+            "match_percent": 90,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.9,
+              "profile_alignment": 0.7,
+              "season_suitability": 1.0,
+              "final_score": 0.905
+            },
+            "silhouette": "s.Oliver Women Grey Shirt + United Colors of Benetton Women Olive Floral Design Tights",
+            "items_count": 5,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "outerwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 21173,
+                "name": "s.Oliver Women Grey Shirt",
+                "category": "tops",
+                "article_type": "Shirts",
+                "color": "Grey",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/21173.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 20039,
+                "name": "United Colors of Benetton Women Olive Floral Design Tights",
+                "category": "bottoms",
+                "article_type": "Tights",
+                "color": "Olive",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20039.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 2629,
+                "name": "Carlton London Women Four Strapped Black Sandal",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 19342,
+                "name": "United Colors of Benetton Women Solid Black Jacket",
+                "category": "outerwear",
+                "article_type": "Jackets",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/19342.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Combines the United Colors of Benetton Women Solid Black Jacket layered over the s.Oliver Women Grey Shirt with United Colors of Benetton Women Olive Floral Design Tights and Carlton London Women Four Strapped Black Sandal. The Grey, Olive, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 90% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_work_3",
+            "title": "Quiet Luxury Office",
+            "occasion": "Work",
+            "match_percent": 90,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.85,
+              "profile_alignment": 0.74,
+              "season_suitability": 1.0,
+              "final_score": 0.9005
+            },
+            "silhouette": "United Colors Of Benetton Women Light Winter Grey Tops + United Colors Of Benetton Women Black Tights",
+            "items_count": 5,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "outerwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 11376,
+                "name": "United Colors Of Benetton Women Light Winter Grey Tops",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "Grey",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/11376.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 20037,
+                "name": "United Colors Of Benetton Women Black Tights",
+                "category": "bottoms",
+                "article_type": "Stockings",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20037.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 2629,
+                "name": "Carlton London Women Four Strapped Black Sandal",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 19342,
+                "name": "United Colors of Benetton Women Solid Black Jacket",
+                "category": "outerwear",
+                "article_type": "Jackets",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/19342.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Combines the United Colors of Benetton Women Solid Black Jacket layered over the United Colors Of Benetton Women Light Winter Grey Tops with United Colors Of Benetton Women Black Tights and Carlton London Women Four Strapped Black Sandal. The Grey, Black, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 90% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          }
+        ]
+      },
+      "pilot_v2": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 94.0,
+        "avg_final_score": 0.9442,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "claudia shirt + lightweight georgette wide leg pant with pockets",
+          "claudia shirt + Connor pants",
+          "claudia shirt + ribbed trousers"
+        ],
+        "source_distribution": {
+          "dressme_garments_pilot_v2_bo2": 9
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_work_1",
+            "title": "Executive Minimalist",
+            "occasion": "Work",
+            "match_percent": 94,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.8333,
+              "season_suitability": 1.0,
+              "final_score": 0.9442
+            },
+            "silhouette": "claudia shirt + lightweight georgette wide leg pant with pockets",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 900000024,
+                "name": "claudia shirt",
+                "category": "tops",
+                "article_type": "shirts",
+                "color": "White",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222265/dressme_pilot_bo2/pilot_zoo_24.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000012,
+                "name": "lightweight georgette wide leg pant with pockets",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222274/dressme_pilot_bo2/pilot_zoo_12.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 800009036,
+                "name": "Buckaroo Men Flores Black Formal Shoes",
+                "category": "footwear",
+                "article_type": "formal shoes",
+                "color": "black",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225182/dressme_pilot_v2_bo2/pilot_v2_ashraq_9036.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Pairs the claudia shirt effortlessly with lightweight georgette wide leg pant with pockets and Buckaroo Men Flores Black Formal Shoes. The White, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 94% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_work_2",
+            "title": "Modern Monday Tailored",
+            "occasion": "Work",
+            "match_percent": 94,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.8333,
+              "season_suitability": 1.0,
+              "final_score": 0.9442
+            },
+            "silhouette": "claudia shirt + Connor pants",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 900000024,
+                "name": "claudia shirt",
+                "category": "tops",
+                "article_type": "shirts",
+                "color": "White",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222265/dressme_pilot_bo2/pilot_zoo_24.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 156610001,
+                "name": "Connor pants",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222314/dressme_pilot_bo2/pilot_hm_156610001.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000203,
+                "name": "cheri wedge",
+                "category": "footwear",
+                "article_type": "heels",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_203.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Pairs the claudia shirt effortlessly with Connor pants and cheri wedge. The White, Black, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 94% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_work_3",
+            "title": "Quiet Luxury Office",
+            "occasion": "Work",
+            "match_percent": 94,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.8333,
+              "season_suitability": 1.0,
+              "final_score": 0.9442
+            },
+            "silhouette": "claudia shirt + ribbed trousers",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 900000024,
+                "name": "claudia shirt",
+                "category": "tops",
+                "article_type": "shirts",
+                "color": "White",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222265/dressme_pilot_bo2/pilot_zoo_24.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000021,
+                "name": "ribbed trousers",
+                "category": "bottoms",
+                "article_type": "trousers",
+                "color": "Beige",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222276/dressme_pilot_bo2/pilot_zoo_21.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 800010268,
+                "name": "Clarks Men Hang Work Leather Black Formal Shoes",
+                "category": "footwear",
+                "article_type": "formal shoes",
+                "color": "black",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225187/dressme_pilot_v2_bo2/pilot_v2_ashraq_10268.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Pairs the claudia shirt effortlessly with ribbed trousers and Clarks Men Hang Work Leather Black Formal Shoes. The White, Beige, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 94% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 90.7,
+        "avg_final_score": 0.9091,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "s.Oliver Women Grey Shirt + United Colors Of Benetton Women Black Tights",
+          "s.Oliver Women Grey Shirt + United Colors of Benetton Women Olive Floral Design Tights",
+          "United Colors Of Benetton Women Light Winter Grey Tops + United Colors Of Benetton Women Black Tights"
+        ],
+        "source_distribution": {
+          "dressme_garments_bo2": 14
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_work_1",
+            "title": "Executive Minimalist",
+            "occasion": "Work",
+            "match_percent": 92,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.8875,
+              "profile_alignment": 0.8,
+              "season_suitability": 1.0,
+              "final_score": 0.9219
+            },
+            "silhouette": "s.Oliver Women Grey Shirt + United Colors Of Benetton Women Black Tights",
+            "items_count": 4,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 21173,
+                "name": "s.Oliver Women Grey Shirt",
+                "category": "tops",
+                "article_type": "Shirts",
+                "color": "Grey",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/21173.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 20037,
+                "name": "United Colors Of Benetton Women Black Tights",
+                "category": "bottoms",
+                "article_type": "Stockings",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20037.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 2629,
+                "name": "Carlton London Women Four Strapped Black Sandal",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the s.Oliver Women Grey Shirt effortlessly with United Colors Of Benetton Women Black Tights and Carlton London Women Four Strapped Black Sandal. The Grey, Black, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_work_2",
+            "title": "Modern Monday Tailored",
+            "occasion": "Work",
+            "match_percent": 90,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.9,
+              "profile_alignment": 0.7,
+              "season_suitability": 1.0,
+              "final_score": 0.905
+            },
+            "silhouette": "s.Oliver Women Grey Shirt + United Colors of Benetton Women Olive Floral Design Tights",
+            "items_count": 5,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "outerwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 21173,
+                "name": "s.Oliver Women Grey Shirt",
+                "category": "tops",
+                "article_type": "Shirts",
+                "color": "Grey",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/21173.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 20039,
+                "name": "United Colors of Benetton Women Olive Floral Design Tights",
+                "category": "bottoms",
+                "article_type": "Tights",
+                "color": "Olive",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20039.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 2629,
+                "name": "Carlton London Women Four Strapped Black Sandal",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 19342,
+                "name": "United Colors of Benetton Women Solid Black Jacket",
+                "category": "outerwear",
+                "article_type": "Jackets",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/19342.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Combines the United Colors of Benetton Women Solid Black Jacket layered over the s.Oliver Women Grey Shirt with United Colors of Benetton Women Olive Floral Design Tights and Carlton London Women Four Strapped Black Sandal. The Grey, Olive, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 90% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_work_3",
+            "title": "Quiet Luxury Office",
+            "occasion": "Work",
+            "match_percent": 90,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.85,
+              "profile_alignment": 0.74,
+              "season_suitability": 1.0,
+              "final_score": 0.9005
+            },
+            "silhouette": "United Colors Of Benetton Women Light Winter Grey Tops + United Colors Of Benetton Women Black Tights",
+            "items_count": 5,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear",
+              "outerwear",
+              "accessories"
+            ],
+            "items": [
+              {
+                "garment_id": 11376,
+                "name": "United Colors Of Benetton Women Light Winter Grey Tops",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "Grey",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/11376.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 20037,
+                "name": "United Colors Of Benetton Women Black Tights",
+                "category": "bottoms",
+                "article_type": "Stockings",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20037.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 2629,
+                "name": "Carlton London Women Four Strapped Black Sandal",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 19342,
+                "name": "United Colors of Benetton Women Solid Black Jacket",
+                "category": "outerwear",
+                "article_type": "Jackets",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/19342.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 47392,
+                "name": "Baggit Women Beige Bag",
+                "category": "accessories",
+                "article_type": "Handbags",
+                "color": "Beige",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/47392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Combines the United Colors of Benetton Women Solid Black Jacket layered over the United Colors Of Benetton Women Light Winter Grey Tops with United Colors Of Benetton Women Black Tights and Carlton London Women Four Strapped Black Sandal. The Grey, Black, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 90% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Work"
+            ]
+          }
+        ]
+      }
+    },
+    "Casual": {
+      "production": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 91.3,
+        "avg_final_score": 0.9136,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "Arrow Woman Blue Shirt + Jealous 21 Women Washed Blue Jeans",
+          "ADIDAS Women Whalf Striper White Top + Spykar Women Washed Blue Jeans",
+          "United Colors of Benetton Women White Top + Jealous 21 Women Washed Light Blue Jeans"
+        ],
+        "source_distribution": {
+          "dressme_garments_bo2": 9
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_casual_1",
+            "title": "Weekend Ease",
+            "occasion": "Casual",
+            "match_percent": 92,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.9,
+              "season_suitability": 0.65,
+              "final_score": 0.9225
+            },
+            "silhouette": "Arrow Woman Blue Shirt + Jealous 21 Women Washed Blue Jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 39727,
+                "name": "Arrow Woman Blue Shirt",
+                "category": "tops",
+                "article_type": "Shirts",
+                "color": "Blue",
+                "season": "Summer",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39727.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 27018,
+                "name": "Jealous 21 Women Washed Blue Jeans",
+                "category": "bottoms",
+                "article_type": "Jeans",
+                "color": "Blue",
+                "season": "Summer",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/27018.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 59056,
+                "name": "Carlton London Women Blue & Cream Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Blue",
+                "season": "Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the Arrow Woman Blue Shirt effortlessly with Jealous 21 Women Washed Blue Jeans and Carlton London Women Blue & Cream Shoes. The Blue, Blue, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_casual_2",
+            "title": "Minimal Street Silhouette",
+            "occasion": "Casual",
+            "match_percent": 91,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.8333,
+              "season_suitability": 0.65,
+              "final_score": 0.9092
+            },
+            "silhouette": "ADIDAS Women Whalf Striper White Top + Spykar Women Washed Blue Jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 22392,
+                "name": "ADIDAS Women Whalf Striper White Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "White",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/22392.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 12759,
+                "name": "Spykar Women Washed Blue Jeans",
+                "category": "bottoms",
+                "article_type": "Jeans",
+                "color": "Blue",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12759.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 59056,
+                "name": "Carlton London Women Blue & Cream Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Blue",
+                "season": "Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the ADIDAS Women Whalf Striper White Top effortlessly with Spykar Women Washed Blue Jeans and Carlton London Women Blue & Cream Shoes. The White, Blue, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_casual_3",
+            "title": "Everyday Chic",
+            "occasion": "Casual",
+            "match_percent": 91,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.8333,
+              "season_suitability": 0.65,
+              "final_score": 0.9092
+            },
+            "silhouette": "United Colors of Benetton Women White Top + Jealous 21 Women Washed Light Blue Jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 19576,
+                "name": "United Colors of Benetton Women White Top",
+                "category": "tops",
+                "article_type": "Tops",
+                "color": "White",
+                "season": "Summer",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/19576.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 26992,
+                "name": "Jealous 21 Women Washed Light Blue Jeans",
+                "category": "bottoms",
+                "article_type": "Jeans",
+                "color": "Blue",
+                "season": "Summer",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/26992.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 59056,
+                "name": "Carlton London Women Blue & Cream Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Blue",
+                "season": "Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the United Colors of Benetton Women White Top effortlessly with Jealous 21 Women Washed Light Blue Jeans and Carlton London Women Blue & Cream Shoes. The White, Blue, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          }
+        ]
+      },
+      "pilot_v2": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 92.3,
+        "avg_final_score": 0.9236,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "Bob v-neck tee + logo-patch jeans",
+          "Nora tee + courtney jeans",
+          "Bob v-neck tee + courtney jeans"
+        ],
+        "source_distribution": {
+          "dressme_garments_pilot_v2_bo2": 9
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_casual_1",
+            "title": "Weekend Ease",
+            "occasion": "Casual",
+            "match_percent": 93,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.8333,
+              "season_suitability": 0.8833,
+              "final_score": 0.9325
+            },
+            "silhouette": "Bob v-neck tee + logo-patch jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 215248002,
+                "name": "Bob v-neck tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222325/dressme_pilot_bo2/pilot_hm_215248002.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000032,
+                "name": "logo-patch jeans",
+                "category": "bottoms",
+                "article_type": "jeans",
+                "color": "White",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222281/dressme_pilot_bo2/pilot_zoo_32.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 800059051,
+                "name": "Carlton London Women Black & Gold Toned Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "black",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Pairs the Bob v-neck tee effortlessly with logo-patch jeans and Carlton London Women Black & Gold Toned Flats. The Black, White, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_casual_2",
+            "title": "Minimal Street Silhouette",
+            "occasion": "Casual",
+            "match_percent": 93,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.8333,
+              "season_suitability": 0.8833,
+              "final_score": 0.9325
+            },
+            "silhouette": "Nora tee + courtney jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 189955076,
+                "name": "Nora tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Light Blue",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222321/dressme_pilot_bo2/pilot_hm_189955076.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000020,
+                "name": "courtney jeans",
+                "category": "bottoms",
+                "article_type": "jeans",
+                "color": "Light Blue",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222275/dressme_pilot_bo2/pilot_zoo_20.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 800059051,
+                "name": "Carlton London Women Black & Gold Toned Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "black",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225184/dressme_pilot_v2_bo2/pilot_v2_ashraq_59051.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Pairs the Nora tee effortlessly with courtney jeans and Carlton London Women Black & Gold Toned Flats. The Light Blue, Light Blue, black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_casual_3",
+            "title": "Everyday Chic",
+            "occasion": "Casual",
+            "match_percent": 91,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.7,
+              "season_suitability": 0.8833,
+              "final_score": 0.9058
+            },
+            "silhouette": "Bob v-neck tee + courtney jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 215248002,
+                "name": "Bob v-neck tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222325/dressme_pilot_bo2/pilot_hm_215248002.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 900000020,
+                "name": "courtney jeans",
+                "category": "bottoms",
+                "article_type": "jeans",
+                "color": "Light Blue",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222275/dressme_pilot_bo2/pilot_zoo_20.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 800002886,
+                "name": "Catwalk Women Leather Brown Flats",
+                "category": "footwear",
+                "article_type": "flats",
+                "color": "brown",
+                "season": "Fall/Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793225186/dressme_pilot_v2_bo2/pilot_v2_ashraq_2886.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              }
+            ],
+            "explanation": "Pairs the Bob v-neck tee effortlessly with courtney jeans and Catwalk Women Leather Brown Flats. The Black, Light Blue, brown color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 91% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "outfits_count": 3,
+        "complete_outfits": true,
+        "avg_match_percent": 92.7,
+        "avg_final_score": 0.9297,
+        "silhouettes_diverse": true,
+        "silhouettes": [
+          "Bob v-neck tee + Jealous 21 Women Washed Blue Jeans",
+          "Nora tee + Spykar Women Washed Blue Jeans",
+          "Bob v-neck tee + Spykar Women Washed Blue Jeans"
+        ],
+        "source_distribution": {
+          "dressme_garments_pilot_v2_bo2": 3,
+          "dressme_garments_bo2": 6
+        },
+        "outfits": [
+          {
+            "rank": 1,
+            "outfit_id": "bo2_outfit_casual_1",
+            "title": "Weekend Ease",
+            "occasion": "Casual",
+            "match_percent": 93,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.9,
+              "season_suitability": 0.7667,
+              "final_score": 0.9342
+            },
+            "silhouette": "Bob v-neck tee + Jealous 21 Women Washed Blue Jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 215248002,
+                "name": "Bob v-neck tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222325/dressme_pilot_bo2/pilot_hm_215248002.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 27018,
+                "name": "Jealous 21 Women Washed Blue Jeans",
+                "category": "bottoms",
+                "article_type": "Jeans",
+                "color": "Blue",
+                "season": "Summer",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/27018.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 59056,
+                "name": "Carlton London Women Blue & Cream Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Blue",
+                "season": "Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the Bob v-neck tee effortlessly with Jealous 21 Women Washed Blue Jeans and Carlton London Women Blue & Cream Shoes. The Black, Blue, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          },
+          {
+            "rank": 2,
+            "outfit_id": "bo2_outfit_casual_2",
+            "title": "Minimal Street Silhouette",
+            "occasion": "Casual",
+            "match_percent": 93,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.9,
+              "season_suitability": 0.7667,
+              "final_score": 0.9342
+            },
+            "silhouette": "Nora tee + Spykar Women Washed Blue Jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 189955076,
+                "name": "Nora tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Light Blue",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222321/dressme_pilot_bo2/pilot_hm_189955076.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 12759,
+                "name": "Spykar Women Washed Blue Jeans",
+                "category": "bottoms",
+                "article_type": "Jeans",
+                "color": "Blue",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12759.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 59056,
+                "name": "Carlton London Women Blue & Cream Shoes",
+                "category": "footwear",
+                "article_type": "Casual Shoes",
+                "color": "Blue",
+                "season": "Winter",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/59056.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the Nora tee effortlessly with Spykar Women Washed Blue Jeans and Carlton London Women Blue & Cream Shoes. The Light Blue, Blue, Blue color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 93% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          },
+          {
+            "rank": 3,
+            "outfit_id": "bo2_outfit_casual_3",
+            "title": "Everyday Chic",
+            "occasion": "Casual",
+            "match_percent": 92,
+            "scores": {
+              "visual_harmony": 1.0,
+              "color_harmony": 0.95,
+              "occasion_suitability": 0.95,
+              "profile_alignment": 0.8333,
+              "season_suitability": 0.7667,
+              "final_score": 0.9208
+            },
+            "silhouette": "Bob v-neck tee + Spykar Women Washed Blue Jeans",
+            "items_count": 3,
+            "categories": [
+              "tops",
+              "bottoms",
+              "footwear"
+            ],
+            "items": [
+              {
+                "garment_id": 215248002,
+                "name": "Bob v-neck tee",
+                "category": "tops",
+                "article_type": "tshirts",
+                "color": "Black",
+                "season": "All season",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/v1793222325/dressme_pilot_bo2/pilot_hm_215248002.jpg",
+                "source_collection": "dressme_garments_pilot_v2_bo2"
+              },
+              {
+                "garment_id": 12759,
+                "name": "Spykar Women Washed Blue Jeans",
+                "category": "bottoms",
+                "article_type": "Jeans",
+                "color": "Blue",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/12759.jpg",
+                "source_collection": "dressme_garments_bo2"
+              },
+              {
+                "garment_id": 2629,
+                "name": "Carlton London Women Four Strapped Black Sandal",
+                "category": "footwear",
+                "article_type": "Flats",
+                "color": "Black",
+                "season": "Fall",
+                "image_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+                "source_collection": "dressme_garments_bo2"
+              }
+            ],
+            "explanation": "Pairs the Bob v-neck tee effortlessly with Spykar Women Washed Blue Jeans and Carlton London Women Four Strapped Black Sandal. The Black, Blue, Black color balance adheres strictly to your soft neutral preferences with zero clashing tones. Delivers a 92% style match, balanced for comfort and polished style.",
+            "style_chips": [
+              "Your signature neutral palette",
+              "High visual silhouette coherence",
+              "Ideal for Casual"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "health_service": {
+    "status": "ok",
+    "catalog_modes": [
+      "production",
+      "pilot_v2",
+      "hybrid"
+    ],
+    "collections": {
+      "dressme_garments_bo2": {
+        "status": "ready",
+        "points_count": 919
+      },
+      "dressme_garments_pilot_v2_bo2": {
+        "status": "ready",
+        "points_count": 96
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "phase": "7.6 \u2014 Leffa Sequential Full-Outfit Virtual Try-On Test",
+  "timestamp": "2026-11-10T02:41:11.169263",
+  "space": "franciszzj/Leffa",
+  "endpoint": "/leffa_predict_vt",
+  "status": "AUTH_FAILED",
+  "elapsed_seconds": 0,
+  "auth_info": {
+    "authenticated": false,
+    "username": null,
+    "error": "HF_TOKEN not found in environment"
+  },
+  "inputs": {
+    "stage1_person_image": "D:\\5emeesprit\\PI\\DressMe-AI\\scripts\\vto_outputs_bo2\\result_leffa_garment2288_bo2_20261110_021939.png",
+    "stage1_size_kb": 20,
+    "upper_garment": "Nike Women Black T-shirt (ID #2288)",
+    "lower_garment_image": "D:\\5emeesprit\\PI\\DressMe-AI\\virtual_tryon_bo2\\_staging_bo2\\garment_44581_hires_padded_bo2.jpg",
+    "lower_garment_size_kb": 152,
+    "lower_garment_name": "Lee Rinse Navy Blue Slim Fit Jeans",
+    "lower_garment_id": 44581
+  },
+  "parameters": {
+    "ref_acceleration": false,
+    "step": 30,
+    "scale": 2.5,
+    "seed": 42,
+    "vt_model_type": "dress_code",
+    "vt_garment_type": "lower_body",
+    "vt_repaint": false
+  },
+  "saved_files": {},
+  "error": "HF_TOKEN not found in environment"
+}

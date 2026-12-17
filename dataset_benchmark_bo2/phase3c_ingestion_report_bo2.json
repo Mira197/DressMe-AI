@@ -1,0 +1,22 @@
+{
+  "phase": "3C",
+  "step": "ingestion",
+  "total_input_records": 96,
+  "ingested": 96,
+  "skipped_no_image": 0,
+  "errors": 0,
+  "elapsed_seconds": 11.5,
+  "category_distribution": {
+    "tops": 26,
+    "bottoms": 15,
+    "footwear": 17,
+    "outerwear": 20,
+    "accessories": 18
+  },
+  "qdrant_collections": {
+    "dressme_garments_pilot_v2_bo2": 96,
+    "dressme_garments_pilot_bo2": 78,
+    "dressme_garments_bo2": 919
+  },
+  "safety_verified": true
+}

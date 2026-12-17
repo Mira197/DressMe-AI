@@ -1,0 +1,49 @@
+{
+  "project": "DressMe BO2 \u2014 Phase 2G CatVTON Pilot",
+  "catvton_repo": "https://github.com/Zheng-Chong/CatVTON",
+  "model_ckpt": "zhengchong/CatVTON  (mix-48k-1024)",
+  "inference_resolution": "768x1024",
+  "person_license": "Official CatVTON demo assets (research use, provided by Zheng-Chong/CatVTON repo)",
+  "garment_license": "MIT (benitomartin/fashion-product-images-small-900x1200 via Phase 2E retrieval)",
+  "pairs": [
+    {
+      "pair_id": "pair_01",
+      "garment_id": 2288,
+      "garment_name": "Nike Women Black T-shirt",
+      "cloth_type": "upper",
+      "description": "Primary test: dark packshot + female reference (CatVTON optimal)",
+      "garment_file": "garment_2288_hires_padded_bo2.jpg",
+      "garment_original_size": "900x1200",
+      "garment_padded_size": "768x1024",
+      "person_file": "person_female_model_8.png",
+      "person_size": "768x1024",
+      "mask_file": "mask_female_model_8_upper_bo2.png"
+    },
+    {
+      "pair_id": "pair_02",
+      "garment_id": 2049,
+      "garment_name": "ADIDAS Slim Fit White T-shirt",
+      "cloth_type": "upper",
+      "description": "White-on-white challenge: male reference",
+      "garment_file": "garment_2049_hires_padded_bo2.jpg",
+      "garment_original_size": "900x1200",
+      "garment_padded_size": "768x1024",
+      "person_file": "person_male_model_5.png",
+      "person_size": "768x1024",
+      "mask_file": "mask_male_model_5_upper_bo2.png"
+    },
+    {
+      "pair_id": "pair_03",
+      "garment_id": 39727,
+      "garment_name": "Arrow Woman Blue Shirt",
+      "cloth_type": "upper",
+      "description": "Structured shirt with collar: female reference",
+      "garment_file": "garment_39727_hires_padded_bo2.jpg",
+      "garment_original_size": "900x1200",
+      "garment_padded_size": "768x1024",
+      "person_file": "person_female_model_8.png",
+      "person_size": "768x1024",
+      "mask_file": "mask_female_model_8_upper_bo2.png"
+    }
+  ]
+}

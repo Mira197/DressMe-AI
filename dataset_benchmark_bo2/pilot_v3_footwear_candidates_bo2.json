@@ -1,0 +1,3101 @@
+[
+  {
+    "garment_id": 900002906,
+    "name": "Theory Ring Sandal In Leather",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University",
+      "Party"
+    ],
+    "style_tags": [
+      "Chic",
+      "Minimal",
+      "Casual"
+    ],
+    "brand": "Theory",
+    "source_dataset": "zooclaw",
+    "original_id": 2906,
+    "metadata_confidence": "high",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "zooclaw_corpus_bytes"
+  },
+  {
+    "garment_id": 900003440,
+    "name": "Theory Pointed-Toe Pump In Leather",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Work",
+      "Evening",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Quiet Luxury",
+      "Classic",
+      "Chic"
+    ],
+    "brand": "Theory",
+    "source_dataset": "zooclaw",
+    "original_id": 3440,
+    "metadata_confidence": "high",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "zooclaw_corpus_bytes"
+  },
+  {
+    "garment_id": 900008231,
+    "name": "Boden Block-Heel Chelsea Boots",
+    "category": "footwear",
+    "subcategory": "Chelsea Boots",
+    "article_type": "boots",
+    "color": "Brown",
+    "colors": [
+      "Brown",
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Work",
+      "University"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "Boden",
+    "source_dataset": "zooclaw",
+    "original_id": 8231,
+    "metadata_confidence": "high",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "zooclaw_corpus_bytes"
+  },
+  {
+    "garment_id": 900010686,
+    "name": "Fashion Nova Mini All Business Flats",
+    "category": "footwear",
+    "subcategory": "Ballet Flats",
+    "article_type": "flats",
+    "color": "Beige",
+    "colors": [
+      "Beige",
+      "Brown",
+      "Black"
+    ],
+    "pattern": "Animal",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Work",
+      "University"
+    ],
+    "style_tags": [
+      "Chic",
+      "Trendy",
+      "Casual"
+    ],
+    "brand": "Fashion Nova",
+    "source_dataset": "zooclaw",
+    "original_id": 10686,
+    "metadata_confidence": "high",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "zooclaw_corpus_bytes"
+  },
+  {
+    "garment_id": 900010965,
+    "name": "Reformation Ludo Toe Ring Strappy Flat Sandal",
+    "category": "footwear",
+    "subcategory": "Strappy Sandals",
+    "article_type": "sandals",
+    "color": "Brown",
+    "colors": [
+      "Brown",
+      "Tan"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party"
+    ],
+    "style_tags": [
+      "Chic",
+      "Minimal",
+      "Casual"
+    ],
+    "brand": "Reformation",
+    "source_dataset": "zooclaw",
+    "original_id": 10965,
+    "metadata_confidence": "high",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "zooclaw_corpus_bytes"
+  },
+  {
+    "garment_id": 556658001,
+    "name": "H&M Mela Platform Sandalette",
+    "category": "footwear",
+    "subcategory": "Heeled Sandals",
+    "article_type": "heels",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 556658001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0556658001.jpg",
+    "zip_filename": "0556658001.jpg"
+  },
+  {
+    "garment_id": 667909002,
+    "name": "H&M Kitty Boot",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 667909002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0667909002.jpg",
+    "zip_filename": "0667909002.jpg"
+  },
+  {
+    "garment_id": 777088002,
+    "name": "H&M William Sporty Chukka",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Brown",
+    "colors": [
+      "Brown"
+    ],
+    "pattern": "Solid",
+    "gender": "Men",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 777088002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0777088002.jpg",
+    "zip_filename": "0777088002.jpg"
+  },
+  {
+    "garment_id": 806071003,
+    "name": "H&M Piti Pq Loafer",
+    "category": "footwear",
+    "subcategory": "Loafers",
+    "article_type": "loafers",
+    "color": "Yellow",
+    "colors": [
+      "Yellow"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 806071003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0806071003.jpg",
+    "zip_filename": "0806071003.jpg"
+  },
+  {
+    "garment_id": 580477002,
+    "name": "H&M Ol Nixon Pq Pump",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Pink",
+    "colors": [
+      "Pink"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 580477002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0580477002.jpg",
+    "zip_filename": "0580477002.jpg"
+  },
+  {
+    "garment_id": 621915003,
+    "name": "H&M Jupiter Sandal",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 621915003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0621915003.jpg",
+    "zip_filename": "0621915003.jpg"
+  },
+  {
+    "garment_id": 550879003,
+    "name": "H&M Sergei Boot Pq (1)",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Men",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 550879003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0550879003.jpg",
+    "zip_filename": "0550879003.jpg"
+  },
+  {
+    "garment_id": 712052005,
+    "name": "H&M Echo Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Men",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 712052005,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0712052005.jpg",
+    "zip_filename": "0712052005.jpg"
+  },
+  {
+    "garment_id": 556655004,
+    "name": "H&M Pauline Sandalette",
+    "category": "footwear",
+    "subcategory": "Heeled Sandals",
+    "article_type": "heels",
+    "color": "Orange",
+    "colors": [
+      "Orange"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 556655004,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0556655004.jpg",
+    "zip_filename": "0556655004.jpg"
+  },
+  {
+    "garment_id": 831650001,
+    "name": "H&M Hypatia Sandalette",
+    "category": "footwear",
+    "subcategory": "Heeled Sandals",
+    "article_type": "heels",
+    "color": "White",
+    "colors": [
+      "White"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 831650001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0831650001.jpg",
+    "zip_filename": "0831650001.jpg"
+  },
+  {
+    "garment_id": 725112003,
+    "name": "H&M Maui Semiboot",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Brown",
+    "colors": [
+      "Brown"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 725112003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0725112003.jpg",
+    "zip_filename": "0725112003.jpg"
+  },
+  {
+    "garment_id": 766093001,
+    "name": "H&M Rhino Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "White",
+    "colors": [
+      "White"
+    ],
+    "pattern": "Stripe",
+    "gender": "Men",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 766093001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0766093001.jpg",
+    "zip_filename": "0766093001.jpg"
+  },
+  {
+    "garment_id": 821338004,
+    "name": "H&M Bertie Ballerina",
+    "category": "footwear",
+    "subcategory": "Ballet Flats",
+    "article_type": "flats",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 821338004,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0821338004.jpg",
+    "zip_filename": "0821338004.jpg"
+  },
+  {
+    "garment_id": 875899001,
+    "name": "H&M Maxi Flip Flop",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 875899001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0875899001.jpg",
+    "zip_filename": "0875899001.jpg"
+  },
+  {
+    "garment_id": 529321001,
+    "name": "H&M Tommen(1)",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Men",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 529321001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0529321001.jpg",
+    "zip_filename": "0529321001.jpg"
+  },
+  {
+    "garment_id": 663406001,
+    "name": "H&M Erik Lace-Up Boot",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Brown",
+    "colors": [
+      "Brown"
+    ],
+    "pattern": "Solid",
+    "gender": "Men",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 663406001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0663406001.jpg",
+    "zip_filename": "0663406001.jpg"
+  },
+  {
+    "garment_id": 659146008,
+    "name": "H&M Tyko Fancy Court Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Yellow",
+    "colors": [
+      "Yellow"
+    ],
+    "pattern": "Solid",
+    "gender": "Men",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 659146008,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0659146008.jpg",
+    "zip_filename": "0659146008.jpg"
+  },
+  {
+    "garment_id": 843213001,
+    "name": "H&M Laila Ballerina",
+    "category": "footwear",
+    "subcategory": "Ballet Flats",
+    "article_type": "flats",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 843213001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0843213001.jpg",
+    "zip_filename": "0843213001.jpg"
+  },
+  {
+    "garment_id": 599729005,
+    "name": "H&M Ol Polk Pq Pump",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "White",
+    "colors": [
+      "White"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 599729005,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0599729005.jpg",
+    "zip_filename": "0599729005.jpg"
+  },
+  {
+    "garment_id": 736489020,
+    "name": "H&M Zenit Highlift Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 736489020,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0736489020.jpg",
+    "zip_filename": "0736489020.jpg"
+  },
+  {
+    "garment_id": 631258001,
+    "name": "H&M Clarissa Sandalette",
+    "category": "footwear",
+    "subcategory": "Heeled Sandals",
+    "article_type": "heels",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 631258001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0631258001.jpg",
+    "zip_filename": "0631258001.jpg"
+  },
+  {
+    "garment_id": 808628004,
+    "name": "H&M Frida Espadrille",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "Brown",
+    "colors": [
+      "Brown"
+    ],
+    "pattern": "Glittering/Metallic",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 808628004,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0808628004.jpg",
+    "zip_filename": "0808628004.jpg"
+  },
+  {
+    "garment_id": 739578005,
+    "name": "H&M Selena Sock Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 739578005,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0739578005.jpg",
+    "zip_filename": "0739578005.jpg"
+  },
+  {
+    "garment_id": 663388003,
+    "name": "H&M Lucky Luke Boot Pq",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Brown",
+    "colors": [
+      "Brown"
+    ],
+    "pattern": "Solid",
+    "gender": "Men",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 663388003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0663388003.jpg",
+    "zip_filename": "0663388003.jpg"
+  },
+  {
+    "garment_id": 578198001,
+    "name": "H&M Ol Palvin Pq Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Grey",
+    "colors": [
+      "Grey"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 578198001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0578198001.jpg",
+    "zip_filename": "0578198001.jpg"
+  },
+  {
+    "garment_id": 713996002,
+    "name": "H&M Sweetheart",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 713996002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0713996002.jpg",
+    "zip_filename": "0713996002.jpg"
+  },
+  {
+    "garment_id": 734872002,
+    "name": "H&M Erica Sandalette",
+    "category": "footwear",
+    "subcategory": "Heeled Sandals",
+    "article_type": "heels",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 734872002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0734872002.jpg",
+    "zip_filename": "0734872002.jpg"
+  },
+  {
+    "garment_id": 673918001,
+    "name": "H&M Ol Tidy Pq Ballerina",
+    "category": "footwear",
+    "subcategory": "Ballet Flats",
+    "article_type": "flats",
+    "color": "Orange",
+    "colors": [
+      "Orange"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 673918001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0673918001.jpg",
+    "zip_filename": "0673918001.jpg"
+  },
+  {
+    "garment_id": 622964001,
+    "name": "H&M Martha Sandal",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 622964001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0622964001.jpg",
+    "zip_filename": "0622964001.jpg"
+  },
+  {
+    "garment_id": 808687002,
+    "name": "H&M Gamma Sandalette",
+    "category": "footwear",
+    "subcategory": "Heeled Sandals",
+    "article_type": "heels",
+    "color": "Pink",
+    "colors": [
+      "Pink"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 808687002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0808687002.jpg",
+    "zip_filename": "0808687002.jpg"
+  },
+  {
+    "garment_id": 734874001,
+    "name": "H&M Amber Sandalette",
+    "category": "footwear",
+    "subcategory": "Heeled Sandals",
+    "article_type": "heels",
+    "color": "Yellow",
+    "colors": [
+      "Yellow"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 734874001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0734874001.jpg",
+    "zip_filename": "0734874001.jpg"
+  },
+  {
+    "garment_id": 573704003,
+    "name": "H&M Gianna Sandalette",
+    "category": "footwear",
+    "subcategory": "Heeled Sandals",
+    "article_type": "heels",
+    "color": "Pink",
+    "colors": [
+      "Pink"
+    ],
+    "pattern": "Stripe",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 573704003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0573704003.jpg",
+    "zip_filename": "0573704003.jpg"
+  },
+  {
+    "garment_id": 645134004,
+    "name": "H&M Gina Wedge Heel",
+    "category": "footwear",
+    "subcategory": "Wedges",
+    "article_type": "wedge",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 645134004,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0645134004.jpg",
+    "zip_filename": "0645134004.jpg"
+  },
+  {
+    "garment_id": 647794001,
+    "name": "H&M Rasmus Sandal",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "White",
+    "colors": [
+      "White"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 647794001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0647794001.jpg",
+    "zip_filename": "0647794001.jpg"
+  },
+  {
+    "garment_id": 607788001,
+    "name": "H&M Gabriella Slip-In",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 607788001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0607788001.jpg",
+    "zip_filename": "0607788001.jpg"
+  },
+  {
+    "garment_id": 606710001,
+    "name": "H&M Ashley Espadrille",
+    "category": "footwear",
+    "subcategory": "Wedges",
+    "article_type": "wedge",
+    "color": "Orange",
+    "colors": [
+      "Orange"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 606710001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0606710001.jpg",
+    "zip_filename": "0606710001.jpg"
+  },
+  {
+    "garment_id": 502224001,
+    "name": "H&M Duffy",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 502224001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0502224001.jpg",
+    "zip_filename": "0502224001.jpg"
+  },
+  {
+    "garment_id": 512630003,
+    "name": "H&M Ol Trance",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 512630003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0512630003.jpg",
+    "zip_filename": "0512630003.jpg"
+  },
+  {
+    "garment_id": 545258017,
+    "name": "H&M Ol Donald Pump",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Brown",
+    "colors": [
+      "Brown"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 545258017,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0545258017.jpg",
+    "zip_filename": "0545258017.jpg"
+  },
+  {
+    "garment_id": 578311011,
+    "name": "H&M Ol Kate Pq Ballerina",
+    "category": "footwear",
+    "subcategory": "Ballet Flats",
+    "article_type": "flats",
+    "color": "Yellow",
+    "colors": [
+      "Yellow"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 578311011,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0578311011.jpg",
+    "zip_filename": "0578311011.jpg"
+  },
+  {
+    "garment_id": 652570001,
+    "name": "H&M Ol Clinton",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 652570001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0652570001.jpg",
+    "zip_filename": "0652570001.jpg"
+  },
+  {
+    "garment_id": 502621002,
+    "name": "H&M Jenny Elastic",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 502621002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0502621002.jpg",
+    "zip_filename": "0502621002.jpg"
+  },
+  {
+    "garment_id": 710085003,
+    "name": "H&M Speed Heel P3 Paloma",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 710085003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0710085003.jpg",
+    "zip_filename": "0710085003.jpg"
+  },
+  {
+    "garment_id": 739578003,
+    "name": "H&M Selena Sock Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Orange",
+    "colors": [
+      "Orange"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 739578003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0739578003.jpg",
+    "zip_filename": "0739578003.jpg"
+  },
+  {
+    "garment_id": 727880011,
+    "name": "H&M Mimmi New",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Blue",
+    "colors": [
+      "Blue"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 727880011,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0727880011.jpg",
+    "zip_filename": "0727880011.jpg"
+  },
+  {
+    "garment_id": 748344001,
+    "name": "H&M Ol Imari Pq Sandal",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 748344001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0748344001.jpg",
+    "zip_filename": "0748344001.jpg"
+  },
+  {
+    "garment_id": 866097002,
+    "name": "H&M Vivvi Sandal",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 866097002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0866097002.jpg",
+    "zip_filename": "0866097002.jpg"
+  },
+  {
+    "garment_id": 349301045,
+    "name": "H&M Glassig Espadrille",
+    "category": "footwear",
+    "subcategory": "Ballet Flats",
+    "article_type": "flats",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 349301045,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0349301045.jpg",
+    "zip_filename": "0349301045.jpg"
+  },
+  {
+    "garment_id": 721435004,
+    "name": "H&M Love Espadrille",
+    "category": "footwear",
+    "subcategory": "Flat Sandals",
+    "article_type": "sandals",
+    "color": "Pink",
+    "colors": [
+      "Pink"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 721435004,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0721435004.jpg",
+    "zip_filename": "0721435004.jpg"
+  },
+  {
+    "garment_id": 689166002,
+    "name": "H&M Sapporo Wl",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 689166002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0689166002.jpg",
+    "zip_filename": "0689166002.jpg"
+  },
+  {
+    "garment_id": 656989001,
+    "name": "H&M Ol Trance Lace",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 656989001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0656989001.jpg",
+    "zip_filename": "0656989001.jpg"
+  },
+  {
+    "garment_id": 789729001,
+    "name": "H&M Karen Pq Boot",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 789729001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0789729001.jpg",
+    "zip_filename": "0789729001.jpg"
+  },
+  {
+    "garment_id": 619234005,
+    "name": "H&M Inca Boot",
+    "category": "footwear",
+    "subcategory": "Boots",
+    "article_type": "boots",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "Casual",
+      "University",
+      "Evening"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Casual"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 619234005,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0619234005.jpg",
+    "zip_filename": "0619234005.jpg"
+  },
+  {
+    "garment_id": 808617001,
+    "name": "H&M Selma Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Pink",
+    "colors": [
+      "Pink"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 808617001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0808617001.jpg",
+    "zip_filename": "0808617001.jpg"
+  },
+  {
+    "garment_id": 574750003,
+    "name": "H&M Feven Slipper",
+    "category": "footwear",
+    "subcategory": "Loafers",
+    "article_type": "loafers",
+    "color": "Orange",
+    "colors": [
+      "Orange"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 574750003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0574750003.jpg",
+    "zip_filename": "0574750003.jpg"
+  },
+  {
+    "garment_id": 710328002,
+    "name": "H&M Ol Charlee Pq Slip-In",
+    "category": "footwear",
+    "subcategory": "Loafers",
+    "article_type": "loafers",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 710328002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0710328002.jpg",
+    "zip_filename": "0710328002.jpg"
+  },
+  {
+    "garment_id": 734178002,
+    "name": "H&M Ol Noeme Pq Wedge",
+    "category": "footwear",
+    "subcategory": "Wedges",
+    "article_type": "wedge",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 734178002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0734178002.jpg",
+    "zip_filename": "0734178002.jpg"
+  },
+  {
+    "garment_id": 684044002,
+    "name": "H&M Lilja Sock Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Orange",
+    "colors": [
+      "Orange"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 684044002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0684044002.jpg",
+    "zip_filename": "0684044002.jpg"
+  },
+  {
+    "garment_id": 739578006,
+    "name": "H&M Selena Sock Sneaker",
+    "category": "footwear",
+    "subcategory": "Sneakers",
+    "article_type": "sneakers",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Streetwear",
+      "Sporty"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 739578006,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0739578006.jpg",
+    "zip_filename": "0739578006.jpg"
+  },
+  {
+    "garment_id": 581153008,
+    "name": "H&M Maggi Espadrille",
+    "category": "footwear",
+    "subcategory": "Loafers",
+    "article_type": "loafers",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 581153008,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0581153008.jpg",
+    "zip_filename": "0581153008.jpg"
+  },
+  {
+    "garment_id": 469039035,
+    "name": "H&M Henrik Ballerina",
+    "category": "footwear",
+    "subcategory": "Ballet Flats",
+    "article_type": "flats",
+    "color": "Blue",
+    "colors": [
+      "Blue"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 469039035,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0469039035.jpg",
+    "zip_filename": "0469039035.jpg"
+  },
+  {
+    "garment_id": 557051001,
+    "name": "H&M Sadie Open Pump",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Beige",
+    "colors": [
+      "Beige"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 557051001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0557051001.jpg",
+    "zip_filename": "0557051001.jpg"
+  },
+  {
+    "garment_id": 808021006,
+    "name": "H&M Emi Pump",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Blue",
+    "colors": [
+      "Blue"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 808021006,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0808021006.jpg",
+    "zip_filename": "0808021006.jpg"
+  },
+  {
+    "garment_id": 705805001,
+    "name": "H&M Lewinsky Pq Pump",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 705805001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0705805001.jpg",
+    "zip_filename": "0705805001.jpg"
+  },
+  {
+    "garment_id": 585812003,
+    "name": "H&M Rhea Open Pump",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Red",
+    "colors": [
+      "Red"
+    ],
+    "pattern": "Solid",
+    "gender": "Women",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 585812003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0585812003.jpg",
+    "zip_filename": "0585812003.jpg"
+  },
+  {
+    "garment_id": 594094003,
+    "name": "H&M Paloma Mid Heel",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Red",
+    "colors": [
+      "Red"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 594094003,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0594094003.jpg",
+    "zip_filename": "0594094003.jpg"
+  },
+  {
+    "garment_id": 664333001,
+    "name": "H&M Ferrari Heel",
+    "category": "footwear",
+    "subcategory": "Pumps",
+    "article_type": "pumps",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "All season",
+    "seasons": [
+      "Spring",
+      "Summer",
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Formal",
+    "occasions": [
+      "Evening",
+      "Work",
+      "Party",
+      "Formal"
+    ],
+    "style_tags": [
+      "Elegant",
+      "Chic",
+      "Classic"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 664333001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0664333001.jpg",
+    "zip_filename": "0664333001.jpg"
+  },
+  {
+    "garment_id": 528931002,
+    "name": "H&M Jane Espandrille",
+    "category": "footwear",
+    "subcategory": "Loafers",
+    "article_type": "loafers",
+    "color": "Black",
+    "colors": [
+      "Black"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 528931002,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0528931002.jpg",
+    "zip_filename": "0528931002.jpg"
+  },
+  {
+    "garment_id": 528931005,
+    "name": "H&M Jane Espandrille",
+    "category": "footwear",
+    "subcategory": "Loafers",
+    "article_type": "loafers",
+    "color": "Silver",
+    "colors": [
+      "Silver"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "Spring/Summer",
+    "seasons": [
+      "Spring",
+      "Summer"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Work",
+      "University",
+      "Casual"
+    ],
+    "style_tags": [
+      "Classic",
+      "Chic",
+      "Minimal"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 528931005,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0528931005.jpg",
+    "zip_filename": "0528931005.jpg"
+  },
+  {
+    "garment_id": 645134001,
+    "name": "H&M Gina Wedge Heel",
+    "category": "footwear",
+    "subcategory": "Wedges",
+    "article_type": "wedge",
+    "color": "Pink",
+    "colors": [
+      "Pink"
+    ],
+    "pattern": "Solid",
+    "gender": "Unisex",
+    "season": "Fall/Winter",
+    "seasons": [
+      "Fall",
+      "Winter"
+    ],
+    "usage": "Casual",
+    "occasions": [
+      "Casual",
+      "Party",
+      "University"
+    ],
+    "style_tags": [
+      "Casual",
+      "Chic",
+      "Bohemian"
+    ],
+    "brand": "H&M",
+    "source_dataset": "hm",
+    "original_id": 645134001,
+    "metadata_confidence": "verified",
+    "metadata_provenance": "phase5_2_verified_audit",
+    "image_quality_status": "valid_packshot",
+    "is_clearly_children_garment": false,
+    "source_collection": "dressme_garments_pilot_v3_bo2",
+    "ingestion_version": "pilot_v3",
+    "image_source": "hm_zip:0645134001.jpg",
+    "zip_filename": "0645134001.jpg"
+  }
+]

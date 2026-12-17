@@ -1,0 +1,431 @@
+[
+  {
+    "garment_id": 2288,
+    "name": "Nike Women Black T-shirt",
+    "category": "tops",
+    "article_type": "Tshirts",
+    "archetype": "Topwear packshot",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2288.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 1871,
+      "file_size_kb": 1.83,
+      "path": "scratch/pilot_images/original/2288.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 38951,
+      "file_size_kb": 38.04,
+      "path": "scratch/pilot_images/upscaled_realesrgan/2288.png",
+      "assessment": "Crisp contour, but Nike swoosh logo and neckline tag are slightly softened/smoothed; fabric weave is synthesized as smooth plastic-like texture.",
+      "hallucination_detected": true,
+      "hallucination_note": "ESRGAN smoothed out inner neckline print into indistinct grey smudges; synthetic contrast enhancement around crewneck collar."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 114241,
+      "file_size_kb": 111.56,
+      "path": "scratch/phase2e_images/original_hires/2288.jpg",
+      "assessment": "Authentic knit fabric texture clearly visible. Nike swoosh and printed inner collar sizing/label ('DRI-FIT') are fully legible. Authentic cotton-poly sheen."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 61.1
+  },
+  {
+    "garment_id": 2049,
+    "name": "ADIDAS Men's Slim Fit White T-shirt",
+    "category": "tops",
+    "article_type": "Tshirts",
+    "archetype": "White-on-white packshot",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2049.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 2198,
+      "file_size_kb": 2.15,
+      "path": "scratch/pilot_images/original/2049.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 60130,
+      "file_size_kb": 58.72,
+      "path": "scratch/pilot_images/upscaled_realesrgan/2049.png",
+      "assessment": "Sharp edges, but white fabric tone shifted slightly warmer; subtle jersey ribbing on crewneck lost.",
+      "hallucination_detected": false,
+      "hallucination_note": "Real-ESRGAN handled white-on-white relatively well, but lacks macro thread definition."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 140910,
+      "file_size_kb": 137.61,
+      "path": "scratch/phase2e_images/original_hires/2049.jpg",
+      "assessment": "Genuine pure cotton jersey weave, delicate stitching around shoulders and sleeve hems cleanly delineated, true neutral studio white."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 64.1
+  },
+  {
+    "garment_id": 39727,
+    "name": "Arrow Woman Blue Shirt",
+    "category": "tops",
+    "article_type": "Shirts",
+    "archetype": "Structured shirt packshot",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/39727.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 2155,
+      "file_size_kb": 2.1,
+      "path": "scratch/pilot_images/original/39727.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 58832,
+      "file_size_kb": 57.45,
+      "path": "scratch/pilot_images/upscaled_realesrgan/39727.png",
+      "assessment": "Button placket and collar shape enhanced, but buttonholes and weave patterns appear blurry/wavy.",
+      "hallucination_detected": true,
+      "hallucination_note": "Button outlines synthesized with slightly distorted circular symmetry; fabric grain replaced with flat gradient."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 148359,
+      "file_size_kb": 144.88,
+      "path": "scratch/phase2e_images/original_hires/39727.jpg",
+      "assessment": "Buttons have clear 4-hole stitching, fine Oxford cloth weave texture is razor sharp, collar stays and crisp fold lines authentic."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 68.8
+  },
+  {
+    "garment_id": 21173,
+    "name": "s.Oliver Women Grey Shirt",
+    "category": "tops",
+    "article_type": "Shirts",
+    "archetype": "Model topwear",
+    "has_human_model": true,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/21173.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 1970,
+      "file_size_kb": 1.92,
+      "path": "scratch/pilot_images/original/21173.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 50553,
+      "file_size_kb": 49.37,
+      "path": "scratch/pilot_images/upscaled_realesrgan/21173.png",
+      "assessment": "Sharp model face and hair, but grey shirt heathering is turned into blotchy noise; model eyes look slightly plastic/uncanny.",
+      "hallucination_detected": true,
+      "hallucination_note": "Facial features (pupils, teeth) over-sharpened with uncanny valley effect; heather marl pattern turned into unnatural clumped artifacts."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 118350,
+      "file_size_kb": 115.58,
+      "path": "scratch/phase2e_images/original_hires/21173.jpg",
+      "assessment": "Photographic portrait quality: individual strands of hair, genuine heather grey marl fabric texture, authentic skin pores and lighting specular highlights."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 60.1
+  },
+  {
+    "garment_id": 20232,
+    "name": "Wrangler Women Felt Blue Sweater",
+    "category": "outerwear",
+    "article_type": "Sweaters",
+    "archetype": "Model knitwear",
+    "has_human_model": true,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/20232.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 2307,
+      "file_size_kb": 2.25,
+      "path": "scratch/pilot_images/original/20232.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 63303,
+      "file_size_kb": 61.82,
+      "path": "scratch/pilot_images/upscaled_realesrgan/20232.png",
+      "assessment": "Blue horizontal stripes are sharp, but knit ribbing texture is heavily smeared into solid color blocks.",
+      "hallucination_detected": true,
+      "hallucination_note": "Knit ribs converted into smooth plastic bands; neckline seam lines simplified."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 204054,
+      "file_size_kb": 199.27,
+      "path": "scratch/phase2e_images/original_hires/20232.jpg",
+      "assessment": "Intricate fine-gauge knit loops visible on close-up; stripe transition boundaries show authentic yarn interlocking rather than razor-hard vector edges."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 88.4
+  },
+  {
+    "garment_id": 19342,
+    "name": "United Colors of Benetton Women Solid Black Jacket",
+    "category": "outerwear",
+    "article_type": "Jackets",
+    "archetype": "Model outerwear",
+    "has_human_model": true,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/19342.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 2114,
+      "file_size_kb": 2.06,
+      "path": "scratch/pilot_images/original/19342.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 55727,
+      "file_size_kb": 54.42,
+      "path": "scratch/pilot_images/upscaled_realesrgan/19342.png",
+      "assessment": "Black jacket silhouette is sharp, but black fabric texture is completely crushed into near-zero shadow detail.",
+      "hallucination_detected": true,
+      "hallucination_note": "Lost dark zipper and seam details due to low-bitrate 60x80 source compression."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 185206,
+      "file_size_kb": 180.87,
+      "path": "scratch/phase2e_images/original_hires/19342.jpg",
+      "assessment": "Rich dynamic range in deep shadows: zipper teeth, metal pull tab, lapel stitching, and pockets are clearly defined against the dark jacket fabric."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 87.6
+  },
+  {
+    "garment_id": 7193,
+    "name": "Jealous 21 Women Black Jegging",
+    "category": "bottoms",
+    "article_type": "Jeans",
+    "archetype": "Bottoms jegging on legs",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/7193.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 1990,
+      "file_size_kb": 1.94,
+      "path": "scratch/pilot_images/original/7193.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 40933,
+      "file_size_kb": 39.97,
+      "path": "scratch/pilot_images/upscaled_realesrgan/7193.png",
+      "assessment": "Smooth outline, but denim/twill weave is missing; waistband elastic texture is blurred.",
+      "hallucination_detected": false,
+      "hallucination_note": "Acceptable edge recovery by ESRGAN, but lacks micro-denim texture."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 148280,
+      "file_size_kb": 144.8,
+      "path": "scratch/phase2e_images/original_hires/7193.jpg",
+      "assessment": "Clear stretch-twill denim texture, visible seam double-stitching along outer legs, authentic denim wash highlights."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 74.5
+  },
+  {
+    "garment_id": 44581,
+    "name": "Lee Rinse Navy Blue Slim Fit Jeans",
+    "category": "bottoms",
+    "article_type": "Jeans",
+    "archetype": "Bottoms jeans packshot",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/44581.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 1959,
+      "file_size_kb": 1.91,
+      "path": "scratch/pilot_images/original/44581.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 67508,
+      "file_size_kb": 65.93,
+      "path": "scratch/pilot_images/upscaled_realesrgan/44581.png",
+      "assessment": "Dark blue denim silhouette looks clean, but copper rivets and Lee leather waistband patch are illegible.",
+      "hallucination_detected": true,
+      "hallucination_note": "Leather patch text blurred into flat brown rectangle in ESRGAN; diagonal denim twill grain completely missing."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 213596,
+      "file_size_kb": 208.59,
+      "path": "scratch/phase2e_images/original_hires/44581.jpg",
+      "assessment": "Authentic denim twill diagonal grain, yellow topstitching on pockets, embossed 'Lee' logo clearly readable on leather back patch, metallic sheen on rivets."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 109.0
+  },
+  {
+    "garment_id": 57139,
+    "name": "Elle Women Black Etra Slim Fit Trousers",
+    "category": "bottoms",
+    "article_type": "Trousers",
+    "archetype": "Tailored trousers packshot",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/57139.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 2106,
+      "file_size_kb": 2.06,
+      "path": "scratch/pilot_images/original/57139.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 70163,
+      "file_size_kb": 68.52,
+      "path": "scratch/pilot_images/upscaled_realesrgan/57139.png",
+      "assessment": "Crease line along front leg is sharp, but tailored wool-blend weave is absent.",
+      "hallucination_detected": false,
+      "hallucination_note": "Real-ESRGAN did well on high-contrast solid black suiting, though high-res has superior fabric depth."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 169575,
+      "file_size_kb": 165.6,
+      "path": "scratch/phase2e_images/original_hires/57139.jpg",
+      "assessment": "Impeccable tailored drape, pressed front crease, subtle suiting sheen, belt loops and pocket welt construction sharp."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 80.5
+  },
+  {
+    "garment_id": 2629,
+    "name": "Carlton London Women Four Strapped Black Sandal",
+    "category": "footwear",
+    "article_type": "Flats",
+    "archetype": "Footwear on grey vignette",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/2629.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 2096,
+      "file_size_kb": 2.05,
+      "path": "scratch/pilot_images/original/2629.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 102374,
+      "file_size_kb": 99.97,
+      "path": "scratch/pilot_images/upscaled_realesrgan/2629.png",
+      "assessment": "Straps are defined, but grey background vignette shows stepped banding; buckle hardware is soft.",
+      "hallucination_detected": true,
+      "hallucination_note": "Compression artifacts in grey background amplified into noisy halo around delicate footwear straps."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 218283,
+      "file_size_kb": 213.17,
+      "path": "scratch/phase2e_images/original_hires/2629.jpg",
+      "assessment": "Smooth continuous-tone studio lighting gradient, genuine patent/matte leather contrast, individual strap buckle prongs and insole branding clearly legible."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 104.1
+  },
+  {
+    "garment_id": 50784,
+    "name": "Clarks Women Cream Coloured Onslow Beat Leather Wedges",
+    "category": "footwear",
+    "article_type": "Heels",
+    "archetype": "Footwear cream wedges",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/50784.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 1516,
+      "file_size_kb": 1.48,
+      "path": "scratch/pilot_images/original/50784.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 38222,
+      "file_size_kb": 37.33,
+      "path": "scratch/pilot_images/upscaled_realesrgan/50784.png",
+      "assessment": "Cream leather straps distinct, but braided wedge sole texture is blurred and flattened.",
+      "hallucination_detected": true,
+      "hallucination_note": "Intricate wedge sole texture smoothed into generic tan block in ESRGAN."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 129323,
+      "file_size_kb": 126.29,
+      "path": "scratch/phase2e_images/original_hires/50784.jpg",
+      "assessment": "Braided jute/espadrille or cork wedge texture exquisitely visible, perforated strap detailing and Clarks gold foil insole stamping razor sharp."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 85.3
+  },
+  {
+    "garment_id": 3391,
+    "name": "Murcia Women White With Stitch Bag",
+    "category": "accessories",
+    "article_type": "Handbags",
+    "archetype": "Accessory handbag packshot",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/3391.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 1108,
+      "file_size_kb": 1.08,
+      "path": "scratch/pilot_images/original/3391.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 19330,
+      "file_size_kb": 18.88,
+      "path": "scratch/pilot_images/upscaled_realesrgan/3391.png",
+      "assessment": "White bag outline clean, but contrast topstitching is blurred into dashed fuzzy lines.",
+      "hallucination_detected": true,
+      "hallucination_note": "Pebbled leather texture smoothed out; fine handle stitching turned into irregular dotted artifacts."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 71805,
+      "file_size_kb": 70.12,
+      "path": "scratch/phase2e_images/original_hires/3391.jpg",
+      "assessment": "Every individual saddle stitch thread in contrasting brown thread is crisp and countable; pebbled leather grain clearly evident."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 64.8
+  },
+  {
+    "garment_id": 14869,
+    "name": "United Colors of Benetton Men Solid Black Wallets",
+    "category": "accessories",
+    "article_type": "Wallets",
+    "archetype": "Accessory wallet packshot",
+    "has_human_model": false,
+    "cloudinary_url": "https://res.cloudinary.com/ovqwqjlf/image/upload/dressme_garments/14869.jpg",
+    "original_thumbnail": {
+      "resolution": "60x80",
+      "file_size_bytes": 1202,
+      "file_size_kb": 1.17,
+      "path": "scratch/pilot_images/original/14869.jpg"
+    },
+    "realesrgan_x4": {
+      "resolution": "240x320",
+      "file_size_bytes": 16562,
+      "file_size_kb": 16.17,
+      "path": "scratch/pilot_images/upscaled_realesrgan/14869.png",
+      "assessment": "Rectangular wallet outline clean, but leather grain and embossed Benetton logo are faint smudges.",
+      "hallucination_detected": true,
+      "hallucination_note": "Embossed branding blurred beyond recognition in ESRGAN; leather grain replaced by flat surface."
+    },
+    "original_hires": {
+      "resolution": "900x1200",
+      "file_size_bytes": 63744,
+      "file_size_kb": 62.25,
+      "path": "scratch/phase2e_images/original_hires/14869.jpg",
+      "assessment": "Rich nappa leather grain, crisp perimeter stitching, embossed Benetton emblem and card slot folds distinct."
+    },
+    "resolution_multiplier_vs_original": 225.0,
+    "file_size_multiplier_vs_original": 53.0
+  }
+]
